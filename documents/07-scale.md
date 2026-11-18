@@ -25,7 +25,7 @@ getScale("G", 1, "DORIAN")         // G# 多利亚
 
 ## 有哪些调式
 
-music12 内置了 60 种调式，按家族分组在 `SCALE_MODE_GROUPS` 里（v4 把五个七声调式制家族全部补全到 7 个成员）：
+music12 内置了 63 种调式，按家族分组在 `SCALE_MODE_GROUPS` 里（七个七声调式制家族全部补全到 7 个成员，另有对称六声一组三员）：
 
 ```ts
 import { SCALE_MODE_GROUPS } from "music12"
@@ -45,6 +45,9 @@ SCALE_MODE_GROUPS.DIATONIC
 | `NEAPOLITAN` / `HUNGARIAN` | 那不勒斯大/小调、匈牙利大调 | 特色民族调式 |
 | `CHINESE_PENTATONIC` | 宫商角徵羽 | 5 声，无半音，中国风 |
 | `CHINESE_YAYUE` / `QINGYUE` / `YANYUE` | 雅乐/清乐/燕乐 | 中国传统七声 |
+| `SYMMETRIC_HEXATONIC` | 全 3 个：`WHOLE_TONE` `PROMETHEUS` `AUGMENTED` | 对称六声，色彩均质 |
+
+> **为什么没有八声音阶（octatonic）**：减音阶（全-半交替，8 个音）在 12 个键位里放 8 个度数，必有两个度数挤在同一个 pianoKeyId 上——违反「度数 ↔ 音 1:1」铁律（鸽笼论证）。八音对称结构永久属于 special-sets 通道（同度双音键集），不进 scale 体系。
 
 教会调式（Dorian/Phrygian/Lydian...）其实就是自然大调从不同音开始弹——D Dorian 就是 C 大调从 D 开始弹到下一个 D。它们共享相同的音，但根音不同导致色彩不同。这就是为什么 D Dorian 听起来比 C 大调「暗」——因为它的根音变了，音程关系变了。
 

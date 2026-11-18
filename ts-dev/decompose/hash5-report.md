@@ -3,7 +3,7 @@
 > 按 tier 分大区:Tier 1(完全命中)在最前 → Tier 6(极端)在最后。
 > tier 语义:1=零变换 / 2=纯省略 / 3=自然扩展 / 4=组合变换 / 5=avoid note / 6=双变化
 > 来源标注:✋ = 人工裁决钦定(bake-rules.verdicts) / ⚙ = 类型化规则
-> set 条目方括号 = Forte 音级集合编号(2026-09-11 全 114 形逐一查证:素数形匹配 + 音程向量双校验 100%)
+> set 条目方括号 = Forte 音级集合编号(1 全 114 形逐一查证:素数形匹配 + 音程向量双校验 100%)
 > 🗑 每组下方完整列出被保留管线过滤的条目(tier/变换/cost)——想捞回某条就改 bake-rules.json5
 > 审核流:看完报告 → 改 ts-dev/raw-static/bake-rules.json5 → 重新 bake
 > 生成:`npx tsx ts-dev/decompose/hash3-report.ts 5`
@@ -21,7 +21,7 @@
 
 ## C-P-D-Q-E  `{0,1,2,3,4}`  ✋ verdict(0,1,2,3,4) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -50,7 +50,7 @@
 
 ## C-P-D-Q-F  `{0,1,2,3,5}`  ✋ verdict(0,1,2,3,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
+> ✋ 人工裁决():四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -97,7 +97,7 @@
 
 ## C-P-D-Q-X  `{0,1,2,3,6}`  ✋ verdict(0,1,2,3,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -148,7 +148,7 @@
 
 ## C-P-D-Q-G  `{0,1,2,3,7}`  ✋ verdict(0,1,2,3,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -189,7 +189,7 @@
 
 ## C-P-D-Q-Y  `{0,1,2,3,8}`  ✋ verdict(0,1,2,3,8) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -221,7 +221,7 @@
 
 ## C-P-D-Q-A  `{0,1,2,3,9}`  ✋ verdict(0,1,2,3,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -252,7 +252,7 @@
 
 ## C-P-D-Q-Z  `{0,1,2,3,10}`  ✋ verdict(0,1,2,3,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -289,7 +289,7 @@
 
 ## C-P-D-Q-B  `{0,1,2,3,11}`  ✋ verdict(0,1,2,3,4) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -318,7 +318,7 @@
 
 ## C-P-D-E-F  `{0,1,2,4,5}`  ✋ verdict(0,1,2,4,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -362,7 +362,7 @@
 
 ## C-P-D-E-X  `{0,1,2,4,6}`  ✋ verdict(0,1,2,4,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -414,7 +414,7 @@
 
 ## C-P-D-E-A  `{0,1,2,4,9}`  ✋ verdict(0,1,2,4,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -467,7 +467,7 @@
 
 ## C-P-D-E-B  `{0,1,2,4,11}`  ✋ verdict(0,1,2,3,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
+> ✋ 人工裁决():四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -514,7 +514,7 @@
 
 ## C-P-D-F-G  `{0,1,2,5,7}`  ✋ verdict(0,1,2,5,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -622,7 +622,7 @@
 
 ## C-P-D-F-A  `{0,1,2,5,9}`  ✋ verdict(0,1,2,5,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -667,7 +667,7 @@
 
 ## C-P-D-F-B  `{0,1,2,5,11}`  ✋ verdict(0,1,2,3,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -718,7 +718,7 @@
 
 ## C-P-D-X-G  `{0,1,2,6,7}`  ✋ verdict(0,1,2,6,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -757,7 +757,7 @@
 
 ## C-P-D-X-A  `{0,1,2,6,9}`  ✋ verdict(0,1,2,6,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -800,7 +800,7 @@
 
 ## C-P-D-X-Z  `{0,1,2,6,10}`  ✋ verdict(0,1,2,6,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -850,7 +850,7 @@
 
 ## C-P-D-X-B  `{0,1,2,6,11}`  ✋ verdict(0,1,2,3,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -891,7 +891,7 @@
 
 ## C-P-D-G-Z  `{0,1,2,7,10}`  ✋ verdict(0,1,2,7,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -932,7 +932,7 @@
 
 ## C-P-D-G-B  `{0,1,2,7,11}`  ✋ verdict(0,1,2,3,8) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -964,7 +964,7 @@
 
 ## C-P-D-Y-A  `{0,1,2,8,9}`  ✋ verdict(0,1,2,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -992,7 +992,7 @@
 
 ## C-P-D-Y-B  `{0,1,2,8,11}`  ✋ verdict(0,1,2,3,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1023,7 +1023,7 @@
 
 ## C-P-D-A-Z  `{0,1,2,9,10}`  ✋ verdict(0,1,2,9,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1051,7 +1051,7 @@
 
 ## C-P-D-A-B  `{0,1,2,9,11}`  ✋ verdict(0,1,2,3,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1088,7 +1088,7 @@
 
 ## C-P-D-Z-B  `{0,1,2,10,11}`  ✋ verdict(0,1,2,3,4) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1117,7 +1117,7 @@
 
 ## C-P-Q-E-F  `{0,1,3,4,5}`  ✋ verdict(0,1,2,9,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1202,7 +1202,7 @@
 
 ## C-P-Q-E-B  `{0,1,3,4,11}`  ✋ verdict(0,1,2,4,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1414,7 +1414,7 @@
 
 ## C-P-Q-F-B  `{0,1,3,5,11}`  ✋ verdict(0,1,2,4,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1713,7 +1713,7 @@
 
 ## C-P-Q-Y-A  `{0,1,3,8,9}`  ✋ verdict(0,1,3,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1856,7 +1856,7 @@
 
 ## C-P-Q-Y-B  `{0,1,3,8,11}`  ✋ verdict(0,1,2,4,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1909,7 +1909,7 @@
 
 ## C-P-Q-Z-B  `{0,1,3,10,11}`  ✋ verdict(0,1,2,3,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
+> ✋ 人工裁决():四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1956,7 +1956,7 @@
 
 ## C-P-E-F-X  `{0,1,4,5,6}`  ✋ verdict(0,1,2,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1984,7 +1984,7 @@
 
 ## C-P-E-F-G  `{0,1,4,5,7}`  ✋ verdict(0,1,3,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2167,7 +2167,7 @@
 
 ## C-P-E-X-B  `{0,1,4,6,11}`  ✋ verdict(0,1,2,5,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2520,7 +2520,7 @@
 
 ## C-P-E-Y-B  `{0,1,4,8,11}`  ✋ verdict(0,1,2,5,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2565,7 +2565,7 @@
 
 ## C-P-E-Z-B  `{0,1,4,10,11}`  ✋ verdict(0,1,2,3,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2711,7 +2711,7 @@
 
 ## C-P-F-X-B  `{0,1,5,6,11}`  ✋ verdict(0,1,2,6,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3094,7 +3094,7 @@
 
 ## C-P-F-Y-B  `{0,1,5,8,11}`  ✋ verdict(0,1,2,6,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3194,7 +3194,7 @@
 
 ## C-P-F-A-B  `{0,1,5,9,11}`  ✋ verdict(0,1,2,6,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3244,7 +3244,7 @@
 
 ## C-P-F-Z-B  `{0,1,5,10,11}`  ✋ verdict(0,1,2,3,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3285,7 +3285,7 @@
 
 ## C-P-X-G-Y  `{0,1,6,7,8}`  ✋ verdict(0,1,2,6,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3324,7 +3324,7 @@
 
 ## C-P-X-A-B  `{0,1,6,9,11}`  ✋ verdict(0,1,2,7,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3365,7 +3365,7 @@
 
 ## C-P-X-Z-B  `{0,1,6,10,11}`  ✋ verdict(0,1,2,3,8) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3397,7 +3397,7 @@
 
 ## C-P-G-Y-B  `{0,1,7,8,11}`  ✋ verdict(0,1,2,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3425,7 +3425,7 @@
 
 ## C-P-G-Z-B  `{0,1,7,10,11}`  ✋ verdict(0,1,2,3,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3456,7 +3456,7 @@
 
 ## C-P-Y-A-Z  `{0,1,8,9,10}`  ✋ verdict(0,1,2,4,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3500,7 +3500,7 @@
 
 ## C-P-Y-A-B  `{0,1,8,9,11}`  ✋ verdict(0,1,2,9,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3528,7 +3528,7 @@
 
 ## C-P-Y-Z-B  `{0,1,8,10,11}`  ✋ verdict(0,1,2,3,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3565,7 +3565,7 @@
 
 ## C-P-A-Z-B  `{0,1,9,10,11}`  ✋ verdict(0,1,2,3,4) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3594,7 +3594,7 @@
 
 ## C-D-Q-E-F  `{0,2,3,4,5}`  ✋ verdict(0,1,2,3,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3631,7 +3631,7 @@
 
 ## C-D-Q-E-Y  `{0,2,3,4,8}`  ✋ verdict(0,1,2,6,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3680,7 +3680,7 @@
 
 ## C-D-Q-E-A  `{0,2,3,4,9}`  ✋ verdict(0,1,2,7,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3719,7 +3719,7 @@
 
 ## C-D-Q-E-B  `{0,2,3,4,11}`  ✋ verdict(0,1,2,9,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -4412,7 +4412,7 @@
 
 ## C-D-Q-Z-B  `{0,2,3,10,11}`  ✋ verdict(0,1,2,4,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -5582,7 +5582,7 @@
 
 ## C-D-E-Z-B  `{0,2,4,10,11}`  ✋ verdict(0,1,2,4,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -6806,7 +6806,7 @@
 
 ## C-D-G-Y-A  `{0,2,7,8,9}`  ✋ verdict(0,1,2,5,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -6924,7 +6924,7 @@
 
 ## C-D-G-Y-B  `{0,2,7,8,11}`  ✋ verdict(0,1,3,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -7067,7 +7067,7 @@
 
 ## C-D-G-Z-B  `{0,2,7,10,11}`  ✋ verdict(0,1,2,4,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -7120,7 +7120,7 @@
 
 ## C-D-Y-A-Z  `{0,2,8,9,10}`  ✋ verdict(0,1,2,4,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -7172,7 +7172,7 @@
 
 ## C-D-A-Z-B  `{0,2,9,10,11}`  ✋ verdict(0,1,2,3,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
+> ✋ 人工裁决():四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -7219,7 +7219,7 @@
 
 ## C-Q-E-F-X  `{0,3,4,5,6}`  ✋ verdict(0,1,2,3,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -7247,7 +7247,7 @@
 
 ## C-Q-E-F-G  `{0,3,4,5,7}`  ✋ verdict(0,1,2,4,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -7307,7 +7307,7 @@
 
 ## C-Q-E-F-Y  `{0,3,4,5,8}`  ✋ verdict(0,1,2,5,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -7357,7 +7357,7 @@
 
 ## C-Q-E-F-A  `{0,3,4,5,9}`  ✋ verdict(0,1,2,6,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -7404,7 +7404,7 @@
 
 ## C-Q-E-F-B  `{0,3,4,5,11}`  ✋ verdict(0,1,2,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -7565,7 +7565,7 @@
 
 ## C-Q-E-X-B  `{0,3,4,6,11}`  ✋ verdict(0,1,3,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -7870,7 +7870,7 @@
 
 ## C-Q-F-X-G  `{0,3,5,6,7}`  ✋ verdict(0,1,2,7,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -8706,7 +8706,7 @@
 
 ## C-Q-F-Z-B  `{0,3,5,10,11}`  ✋ verdict(0,1,2,5,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -8765,7 +8765,7 @@
 
 ## C-Q-X-G-Y  `{0,3,6,7,8}`  ✋ verdict(0,1,2,6,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -9366,7 +9366,7 @@
 
 ## C-Q-G-Z-B  `{0,3,7,10,11}`  ✋ verdict(0,1,2,5,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -9411,7 +9411,7 @@
 
 ## C-Q-A-Z-B  `{0,3,9,10,11}`  ✋ verdict(0,1,2,3,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -9462,7 +9462,7 @@
 
 ## C-E-F-X-G  `{0,4,5,6,7}`  ✋ verdict(0,1,2,3,8) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -9861,7 +9861,7 @@
 
 ## C-E-F-Z-B  `{0,4,5,10,11}`  ✋ verdict(0,1,2,6,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -9900,7 +9900,7 @@
 
 ## C-E-X-G-Y  `{0,4,6,7,8}`  ✋ verdict(0,1,2,6,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -10506,7 +10506,7 @@
 
 ## C-E-G-Y-A  `{0,4,7,8,9}`  ✋ verdict(0,1,2,5,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -10791,7 +10791,7 @@
 
 ## C-E-G-Z-B  `{0,4,7,10,11}`  ✋ verdict(0,1,2,6,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -10891,7 +10891,7 @@
 
 ## C-E-Y-Z-B  `{0,4,8,10,11}`  ✋ verdict(0,1,2,6,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -10941,7 +10941,7 @@
 
 ## C-E-A-Z-B  `{0,4,9,10,11}`  ✋ verdict(0,1,2,3,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -10982,7 +10982,7 @@
 
 ## C-F-X-G-Y  `{0,5,6,7,8}`  ✋ verdict(0,1,2,3,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -11020,7 +11020,7 @@
 
 ## C-F-X-G-Z  `{0,5,6,7,10}`  ✋ verdict(0,1,2,5,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -11076,7 +11076,7 @@
 
 ## C-F-X-G-B  `{0,5,6,7,11}`  ✋ verdict(0,1,2,6,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -11172,7 +11172,7 @@
 
 ## C-F-X-A-Z  `{0,5,6,9,10}`  ✋ verdict(0,1,3,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -11312,7 +11312,7 @@
 
 ## C-F-Y-A-Z  `{0,5,8,9,10}`  ✋ verdict(0,1,2,4,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -11365,7 +11365,7 @@
 
 ## C-F-Y-Z-B  `{0,5,8,10,11}`  ✋ verdict(0,1,2,7,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -11406,7 +11406,7 @@
 
 ## C-F-A-Z-B  `{0,5,9,10,11}`  ✋ verdict(0,1,2,3,8) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -11438,7 +11438,7 @@
 
 ## C-X-G-Y-A  `{0,6,7,8,9}`  ✋ verdict(0,1,2,3,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -11487,7 +11487,7 @@
 
 ## C-X-G-Y-Z  `{0,6,7,8,10}`  ✋ verdict(0,1,2,4,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -11538,7 +11538,7 @@
 
 ## C-X-G-Z-B  `{0,6,7,10,11}`  ✋ verdict(0,1,2,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -11566,7 +11566,7 @@
 
 ## C-X-A-Z-B  `{0,6,9,10,11}`  ✋ verdict(0,1,2,3,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -11597,7 +11597,7 @@
 
 ## C-G-Y-A-Z  `{0,7,8,9,10}`  ✋ verdict(0,1,2,3,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
+> ✋ 人工裁决():四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -11644,7 +11644,7 @@
 
 ## C-G-Y-A-B  `{0,7,8,9,11}`  ✋ verdict(0,1,2,4,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -11688,7 +11688,7 @@
 
 ## C-G-Y-Z-B  `{0,7,8,10,11}`  ✋ verdict(0,1,2,9,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -11716,7 +11716,7 @@
 
 ## C-G-A-Z-B  `{0,7,9,10,11}`  ✋ verdict(0,1,2,3,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -11753,7 +11753,7 @@
 
 ## C-Y-A-Z-B  `{0,8,9,10,11}`  ✋ verdict(0,1,2,3,4) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -11782,7 +11782,7 @@
 
 ## P-D-Q-E-F  `{1,2,3,4,5}`  ✋ verdict(0,1,2,3,4) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -11811,7 +11811,7 @@
 
 ## P-D-Q-E-X  `{1,2,3,4,6}`  ✋ verdict(0,1,2,3,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
+> ✋ 人工裁决():四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -11858,7 +11858,7 @@
 
 ## P-D-Q-E-G  `{1,2,3,4,7}`  ✋ verdict(0,1,2,3,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -11909,7 +11909,7 @@
 
 ## P-D-Q-E-Y  `{1,2,3,4,8}`  ✋ verdict(0,1,2,3,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -11950,7 +11950,7 @@
 
 ## P-D-Q-E-A  `{1,2,3,4,9}`  ✋ verdict(0,1,2,3,8) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -11982,7 +11982,7 @@
 
 ## P-D-Q-E-Z  `{1,2,3,4,10}`  ✋ verdict(0,1,2,3,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -12013,7 +12013,7 @@
 
 ## P-D-Q-E-B  `{1,2,3,4,11}`  ✋ verdict(0,1,2,3,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -12050,7 +12050,7 @@
 
 ## P-D-Q-F-X  `{1,2,3,5,6}`  ✋ verdict(0,1,2,4,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -12094,7 +12094,7 @@
 
 ## P-D-Q-F-G  `{1,2,3,5,7}`  ✋ verdict(0,1,2,4,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -12146,7 +12146,7 @@
 
 ## P-D-Q-F-Z  `{1,2,3,5,10}`  ✋ verdict(0,1,2,4,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -12199,7 +12199,7 @@
 
 ## P-D-Q-X-Y  `{1,2,3,6,8}`  ✋ verdict(0,1,2,5,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -12307,7 +12307,7 @@
 
 ## P-D-Q-X-Z  `{1,2,3,6,10}`  ✋ verdict(0,1,2,5,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -12352,7 +12352,7 @@
 
 ## P-D-Q-G-Y  `{1,2,3,7,8}`  ✋ verdict(0,1,2,6,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -12391,7 +12391,7 @@
 
 ## P-D-Q-G-Z  `{1,2,3,7,10}`  ✋ verdict(0,1,2,6,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -12434,7 +12434,7 @@
 
 ## P-D-Q-G-B  `{1,2,3,7,11}`  ✋ verdict(0,1,2,6,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -12484,7 +12484,7 @@
 
 ## P-D-Q-Y-B  `{1,2,3,8,11}`  ✋ verdict(0,1,2,7,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -12525,7 +12525,7 @@
 
 ## P-D-Q-A-Z  `{1,2,3,9,10}`  ✋ verdict(0,1,2,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -12553,7 +12553,7 @@
 
 ## P-D-Q-Z-B  `{1,2,3,10,11}`  ✋ verdict(0,1,2,9,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -12581,7 +12581,7 @@
 
 ## P-D-E-F-X  `{1,2,4,5,6}`  ✋ verdict(0,1,2,9,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -13081,7 +13081,7 @@
 
 ## P-D-E-A-Z  `{1,2,4,9,10}`  ✋ verdict(0,1,3,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -13224,7 +13224,7 @@
 
 ## P-D-F-X-G  `{1,2,5,6,7}`  ✋ verdict(0,1,2,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -13252,7 +13252,7 @@
 
 ## P-D-F-X-Y  `{1,2,5,6,8}`  ✋ verdict(0,1,3,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -14179,7 +14179,7 @@
 
 ## P-D-G-Y-A  `{1,2,7,8,9}`  ✋ verdict(0,1,2,6,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -14218,7 +14218,7 @@
 
 ## P-D-A-Z-B  `{1,2,9,10,11}`  ✋ verdict(0,1,2,4,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -14262,7 +14262,7 @@
 
 ## P-Q-E-F-X  `{1,3,4,5,6}`  ✋ verdict(0,1,2,3,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -14299,7 +14299,7 @@
 
 ## P-Q-E-F-A  `{1,3,4,5,9}`  ✋ verdict(0,1,2,6,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -14349,7 +14349,7 @@
 
 ## P-Q-E-F-Z  `{1,3,4,5,10}`  ✋ verdict(0,1,2,7,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -16917,7 +16917,7 @@
 
 ## P-Q-Y-A-Z  `{1,3,8,9,10}`  ✋ verdict(0,1,2,5,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -17036,7 +17036,7 @@
 
 ## P-Q-A-Z-B  `{1,3,9,10,11}`  ✋ verdict(0,1,2,4,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -17086,7 +17086,7 @@
 
 ## P-E-F-X-G  `{1,4,5,6,7}`  ✋ verdict(0,1,2,3,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -17117,7 +17117,7 @@
 
 ## P-E-F-X-Y  `{1,4,5,6,8}`  ✋ verdict(0,1,2,4,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -17170,7 +17170,7 @@
 
 ## P-E-F-X-A  `{1,4,5,6,9}`  ✋ verdict(0,1,2,5,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -17215,7 +17215,7 @@
 
 ## P-E-F-X-Z  `{1,4,5,6,10}`  ✋ verdict(0,1,2,6,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -17581,7 +17581,7 @@
 
 ## P-E-X-G-Y  `{1,4,6,7,8}`  ✋ verdict(0,1,2,7,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -18347,7 +18347,7 @@
 
 ## P-E-G-Y-A  `{1,4,7,8,9}`  ✋ verdict(0,1,2,6,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -18657,7 +18657,7 @@
 
 ## P-F-X-G-Y  `{1,5,6,7,8}`  ✋ verdict(0,1,2,3,8) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -18956,7 +18956,7 @@
 
 ## P-F-G-Y-A  `{1,5,7,8,9}`  ✋ verdict(0,1,2,6,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -19330,7 +19330,7 @@
 
 ## P-F-Y-A-Z  `{1,5,8,9,10}`  ✋ verdict(0,1,2,5,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -19491,7 +19491,7 @@
 
 ## P-X-G-Y-A  `{1,6,7,8,9}`  ✋ verdict(0,1,2,3,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -19532,7 +19532,7 @@
 
 ## P-X-G-Y-B  `{1,6,7,8,11}`  ✋ verdict(0,1,2,5,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -19647,7 +19647,7 @@
 
 ## P-X-G-Z-B  `{1,6,7,10,11}`  ✋ verdict(0,1,3,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -19775,7 +19775,7 @@
 
 ## P-X-A-Z-B  `{1,6,9,10,11}`  ✋ verdict(0,1,2,4,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -19824,7 +19824,7 @@
 
 ## P-G-Y-A-Z  `{1,7,8,9,10}`  ✋ verdict(0,1,2,3,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -19875,7 +19875,7 @@
 
 ## P-G-Y-A-B  `{1,7,8,9,11}`  ✋ verdict(0,1,2,4,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -19926,7 +19926,7 @@
 
 ## P-Y-A-Z-B  `{1,8,9,10,11}`  ✋ verdict(0,1,2,3,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
+> ✋ 人工裁决():四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -19969,7 +19969,7 @@
 
 ## D-Q-E-F-X  `{2,3,4,5,6}`  ✋ verdict(0,1,2,3,4) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -19998,7 +19998,7 @@
 
 ## D-Q-E-F-G  `{2,3,4,5,7}`  ✋ verdict(0,1,2,3,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
+> ✋ 人工裁决():四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -20045,7 +20045,7 @@
 
 ## D-Q-E-F-Y  `{2,3,4,5,8}`  ✋ verdict(0,1,2,3,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -20096,7 +20096,7 @@
 
 ## D-Q-E-F-A  `{2,3,4,5,9}`  ✋ verdict(0,1,2,3,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -20137,7 +20137,7 @@
 
 ## D-Q-E-F-Z  `{2,3,4,5,10}`  ✋ verdict(0,1,2,3,8) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -20169,7 +20169,7 @@
 
 ## D-Q-E-F-B  `{2,3,4,5,11}`  ✋ verdict(0,1,2,3,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -20197,7 +20197,7 @@
 
 ## D-Q-E-X-G  `{2,3,4,6,7}`  ✋ verdict(0,1,2,4,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -20241,7 +20241,7 @@
 
 ## D-Q-E-X-Y  `{2,3,4,6,8}`  ✋ verdict(0,1,2,4,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -20293,7 +20293,7 @@
 
 ## D-Q-E-X-B  `{2,3,4,6,11}`  ✋ verdict(0,1,2,4,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -20353,7 +20353,7 @@
 
 ## D-Q-E-G-A  `{2,3,4,7,9}`  ✋ verdict(0,1,2,5,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -20461,7 +20461,7 @@
 
 ## D-Q-E-G-B  `{2,3,4,7,11}`  ✋ verdict(0,1,2,5,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -20511,7 +20511,7 @@
 
 ## D-Q-E-Y-A  `{2,3,4,8,9}`  ✋ verdict(0,1,2,6,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -20550,7 +20550,7 @@
 
 ## D-Q-E-Y-B  `{2,3,4,8,11}`  ✋ verdict(0,1,2,6,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -20597,7 +20597,7 @@
 
 ## D-Q-E-Z-B  `{2,3,4,10,11}`  ✋ verdict(0,1,2,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -20625,7 +20625,7 @@
 
 ## D-Q-F-X-G  `{2,3,5,6,7}`  ✋ verdict(0,1,2,9,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -21058,7 +21058,7 @@
 
 ## D-Q-F-Z-B  `{2,3,5,10,11}`  ✋ verdict(0,1,3,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -21117,7 +21117,7 @@
 
 ## D-Q-X-G-Y  `{2,3,6,7,8}`  ✋ verdict(0,1,2,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -21145,7 +21145,7 @@
 
 ## D-Q-X-G-A  `{2,3,6,7,9}`  ✋ verdict(0,1,3,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -21537,7 +21537,7 @@
 
 ## D-Q-Y-A-Z  `{2,3,8,9,10}`  ✋ verdict(0,1,2,6,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -21576,7 +21576,7 @@
 
 ## D-E-F-X-G  `{2,4,5,6,7}`  ✋ verdict(0,1,2,3,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -21613,7 +21613,7 @@
 
 ## D-E-F-X-Z  `{2,4,5,6,10}`  ✋ verdict(0,1,2,6,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -21663,7 +21663,7 @@
 
 ## D-E-F-X-B  `{2,4,5,6,11}`  ✋ verdict(0,1,2,7,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -23157,7 +23157,7 @@
 
 ## D-E-A-Z-B  `{2,4,9,10,11}`  ✋ verdict(0,1,2,5,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -23216,7 +23216,7 @@
 
 ## D-F-X-G-Y  `{2,5,6,7,8}`  ✋ verdict(0,1,2,3,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -23247,7 +23247,7 @@
 
 ## D-F-X-G-A  `{2,5,6,7,9}`  ✋ verdict(0,1,2,4,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -23300,7 +23300,7 @@
 
 ## D-F-X-G-Z  `{2,5,6,7,10}`  ✋ verdict(0,1,2,5,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -23345,7 +23345,7 @@
 
 ## D-F-X-G-B  `{2,5,6,7,11}`  ✋ verdict(0,1,2,6,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -23484,7 +23484,7 @@
 
 ## D-F-G-Y-A  `{2,5,7,8,9}`  ✋ verdict(0,1,2,7,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -23887,7 +23887,7 @@
 
 ## D-F-Y-A-Z  `{2,5,8,9,10}`  ✋ verdict(0,1,2,6,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -24059,7 +24059,7 @@
 
 ## D-X-G-Y-A  `{2,6,7,8,9}`  ✋ verdict(0,1,2,3,8) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -24254,7 +24254,7 @@
 
 ## D-X-Y-A-Z  `{2,6,8,9,10}`  ✋ verdict(0,1,2,6,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -24397,7 +24397,7 @@
 
 ## D-X-A-Z-B  `{2,6,9,10,11}`  ✋ verdict(0,1,2,5,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -24442,7 +24442,7 @@
 
 ## D-G-Y-A-Z  `{2,7,8,9,10}`  ✋ verdict(0,1,2,3,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -24483,7 +24483,7 @@
 
 ## D-Y-A-Z-B  `{2,8,9,10,11}`  ✋ verdict(0,1,2,3,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -24534,7 +24534,7 @@
 
 ## Q-E-F-X-G  `{3,4,5,6,7}`  ✋ verdict(0,1,2,3,4) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -24563,7 +24563,7 @@
 
 ## Q-E-F-X-Y  `{3,4,5,6,8}`  ✋ verdict(0,1,2,3,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
+> ✋ 人工裁决():四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -24610,7 +24610,7 @@
 
 ## Q-E-F-X-A  `{3,4,5,6,9}`  ✋ verdict(0,1,2,3,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -24661,7 +24661,7 @@
 
 ## Q-E-F-X-Z  `{3,4,5,6,10}`  ✋ verdict(0,1,2,3,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -24702,7 +24702,7 @@
 
 ## Q-E-F-X-B  `{3,4,5,6,11}`  ✋ verdict(0,1,2,3,8) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -24734,7 +24734,7 @@
 
 ## Q-E-F-G-Y  `{3,4,5,7,8}`  ✋ verdict(0,1,2,4,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -24778,7 +24778,7 @@
 
 ## Q-E-F-G-A  `{3,4,5,7,9}`  ✋ verdict(0,1,2,4,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -24830,7 +24830,7 @@
 
 ## Q-E-F-Y-Z  `{3,4,5,8,10}`  ✋ verdict(0,1,2,5,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -24932,7 +24932,7 @@
 
 ## Q-E-F-A-Z  `{3,4,5,9,10}`  ✋ verdict(0,1,2,6,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -24971,7 +24971,7 @@
 
 ## Q-E-X-G-Y  `{3,4,6,7,8}`  ✋ verdict(0,1,2,9,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -25281,7 +25281,7 @@
 
 ## Q-E-G-Y-A  `{3,4,7,8,9}`  ✋ verdict(0,1,2,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -25309,7 +25309,7 @@
 
 ## Q-E-G-Y-Z  `{3,4,7,8,10}`  ✋ verdict(0,1,3,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -25463,7 +25463,7 @@
 
 ## Q-E-A-Z-B  `{3,4,9,10,11}`  ✋ verdict(0,1,2,6,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -25502,7 +25502,7 @@
 
 ## Q-F-X-G-Y  `{3,5,6,7,8}`  ✋ verdict(0,1,2,3,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -25539,7 +25539,7 @@
 
 ## Q-F-X-G-B  `{3,5,6,7,11}`  ✋ verdict(0,1,2,6,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -26220,7 +26220,7 @@
 
 ## Q-X-G-Y-A  `{3,6,7,8,9}`  ✋ verdict(0,1,2,3,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -26251,7 +26251,7 @@
 
 ## Q-X-G-Y-Z  `{3,6,7,8,10}`  ✋ verdict(0,1,2,4,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -26304,7 +26304,7 @@
 
 ## Q-X-G-Y-B  `{3,6,7,8,11}`  ✋ verdict(0,1,2,5,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇四度六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -26449,7 +26449,7 @@
 
 ## Q-X-Y-A-Z  `{3,6,8,9,10}`  ✋ verdict(0,1,2,7,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -26621,7 +26621,7 @@
 
 ## Q-X-A-Z-B  `{3,6,9,10,11}`  ✋ verdict(0,1,2,6,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音加六为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -26664,7 +26664,7 @@
 
 ## Q-G-Y-A-Z  `{3,7,8,9,10}`  ✋ verdict(0,1,2,3,8) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -26753,7 +26753,7 @@
 
 ## Q-G-A-Z-B  `{3,7,9,10,11}`  ✋ verdict(0,1,2,6,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇三全音小七度为唯一解释(硬规则):cluster_tritone 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -26803,7 +26803,7 @@
 
 ## Q-Y-A-Z-B  `{3,8,9,10,11}`  ✋ verdict(0,1,2,3,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -26844,7 +26844,7 @@
 
 ## E-F-X-G-Y  `{4,5,6,7,8}`  ✋ verdict(0,1,2,3,4) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -26873,7 +26873,7 @@
 
 ## E-F-X-G-A  `{4,5,6,7,9}`  ✋ verdict(0,1,2,3,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
+> ✋ 人工裁决():四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -26920,7 +26920,7 @@
 
 ## E-F-X-G-Z  `{4,5,6,7,10}`  ✋ verdict(0,1,2,3,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -26971,7 +26971,7 @@
 
 ## E-F-X-G-B  `{4,5,6,7,11}`  ✋ verdict(0,1,2,3,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇纯五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -27009,7 +27009,7 @@
 
 ## E-F-X-Y-A  `{4,5,6,8,9}`  ✋ verdict(0,1,2,4,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -27053,7 +27053,7 @@
 
 ## E-F-X-Y-Z  `{4,5,6,8,10}`  ✋ verdict(0,1,2,4,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -27105,7 +27105,7 @@
 
 ## E-F-X-A-B  `{4,5,6,9,11}`  ✋ verdict(0,1,2,5,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():梦之和弦加四为唯一解释(硬规则):dream 家族直系扩展,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -27161,7 +27161,7 @@
 
 ## E-F-X-Z-B  `{4,5,6,10,11}`  ✋ verdict(0,1,2,6,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇三全音五度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -27200,7 +27200,7 @@
 
 ## E-F-G-Y-A  `{4,5,7,8,9}`  ✋ verdict(0,1,2,9,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -27285,7 +27285,7 @@
 
 ## E-F-Y-A-Z  `{4,5,8,9,10}`  ✋ verdict(0,1,2,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -27313,7 +27313,7 @@
 
 ## E-F-Y-A-B  `{4,5,8,9,11}`  ✋ verdict(0,1,3,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():Phrygian双六度为唯一解释(硬规则):phrygian 家族五音延伸,♭6♮6 同度双音,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -27369,7 +27369,7 @@
 
 ## E-X-G-Y-A  `{4,6,7,8,9}`  ✋ verdict(0,1,2,3,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -27490,7 +27490,7 @@
 
 ## E-G-Y-A-Z  `{4,7,8,9,10}`  ✋ verdict(0,1,2,3,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -27521,7 +27521,7 @@
 
 ## E-G-Y-A-B  `{4,7,8,9,11}`  ✋ verdict(0,1,2,4,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇大三度加六为唯一解释(硬规则):cluster_third 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -27574,7 +27574,7 @@
 
 ## E-G-A-Z-B  `{4,7,9,10,11}`  ✋ verdict(0,1,2,7,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():梦之和弦加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -27615,7 +27615,7 @@
 
 ## E-Y-A-Z-B  `{4,8,9,10,11}`  ✋ verdict(0,1,2,3,8) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇小六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -27647,7 +27647,7 @@
 
 ## F-X-G-Y-A  `{5,6,7,8,9}`  ✋ verdict(0,1,2,3,4) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -27676,7 +27676,7 @@
 
 ## F-X-G-Y-Z  `{5,6,7,8,10}`  ✋ verdict(0,1,2,3,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
+> ✋ 人工裁决():四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -27723,7 +27723,7 @@
 
 ## F-X-G-Y-B  `{5,6,7,8,11}`  ✋ verdict(0,1,2,3,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇三全音为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -27772,7 +27772,7 @@
 
 ## F-X-G-A-Z  `{5,6,7,9,10}`  ✋ verdict(0,1,2,4,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -27816,7 +27816,7 @@
 
 ## F-X-G-A-B  `{5,6,7,9,11}`  ✋ verdict(0,1,2,4,6) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
+> ✋ 人工裁决():半音簇大三度三全音为唯一解释(硬规则):Hijaz 家族五音延伸,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -27867,7 +27867,7 @@
 
 ## F-X-Y-A-Z  `{5,6,8,9,10}`  ✋ verdict(0,1,2,9,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -27895,7 +27895,7 @@
 
 ## F-X-A-Z-B  `{5,6,9,10,11}`  ✋ verdict(0,1,2,8,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇双六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -27923,7 +27923,7 @@
 
 ## F-G-Y-A-Z  `{5,7,8,9,10}`  ✋ verdict(0,1,2,3,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -27960,7 +27960,7 @@
 
 ## F-Y-A-Z-B  `{5,8,9,10,11}`  ✋ verdict(0,1,2,3,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():四连簇大六度为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -27991,7 +27991,7 @@
 
 ## X-G-Y-A-Z  `{6,7,8,9,10}`  ✋ verdict(0,1,2,3,4) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -28020,7 +28020,7 @@
 
 ## X-G-Y-A-B  `{6,7,8,9,11}`  ✋ verdict(0,1,2,3,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
+> ✋ 人工裁决():四连簇纯四度为唯一解释(硬规则):Forte 5-2 紧致簇,chromatic genus 极值,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -28067,7 +28067,7 @@
 
 ## X-G-Y-Z-B  `{6,7,8,10,11}`  ✋ verdict(0,1,2,4,5) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大三度加四为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -28111,7 +28111,7 @@
 
 ## X-G-A-Z-B  `{6,7,9,10,11}`  ✋ verdict(0,1,2,9,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():半音簇大六度加七为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -28139,7 +28139,7 @@
 
 ## X-Y-A-Z-B  `{6,8,9,10,11}`  ✋ verdict(0,1,2,3,10) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
+> ✋ 人工裁决():半音簇小七度加三为唯一解释(硬规则):cluster_minor7 家族五音延伸,guide tone 变形解释全滤,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -28176,7 +28176,7 @@
 
 ## G-Y-A-Z-B  `{7,8,9,10,11}`  ✋ verdict(0,1,2,3,4) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-07):五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
+> ✋ 人工裁决():五连半音簇为唯一解释(硬规则):簇家族五音延伸,chord 解释全凑数,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -28207,7 +28207,7 @@
 
 ## C-P-D-F-Z  `{0,1,2,5,10}`  ✋ verdict(0,1,2,5,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
+> ✋ 人工裁决():maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -28962,7 +28962,7 @@
 
 ## C-P-E-A-B  `{0,1,4,9,11}`  ✋ verdict(0,1,2,5,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
+> ✋ 人工裁决():maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -29344,7 +29344,7 @@
 
 ## C-D-Q-E-G  `{0,2,3,4,7}`  ✋ verdict(0,1,2,5,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
+> ✋ 人工裁决():maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -30873,7 +30873,7 @@
 
 ## C-Q-Y-Z-B  `{0,3,8,10,11}`  ✋ verdict(0,1,2,5,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
+> ✋ 人工裁决():maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -31148,7 +31148,7 @@
 
 ## C-F-G-Y-A  `{0,5,7,8,9}`  ✋ verdict(0,1,2,5,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
+> ✋ 人工裁决():maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -31600,7 +31600,7 @@
 
 ## P-D-Q-X-B  `{1,2,3,6,11}`  ✋ verdict(0,1,2,5,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
+> ✋ 人工裁决():maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -32641,7 +32641,7 @@
 
 ## P-Q-E-F-Y  `{1,3,4,5,8}`  ✋ verdict(0,1,2,5,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
+> ✋ 人工裁决():maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -33675,7 +33675,7 @@
 
 ## P-X-Y-A-Z  `{1,6,8,9,10}`  ✋ verdict(0,1,2,5,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
+> ✋ 人工裁决():maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -34257,7 +34257,7 @@
 
 ## D-E-F-X-A  `{2,4,5,6,9}`  ✋ verdict(0,1,2,5,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
+> ✋ 人工裁决():maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -34858,7 +34858,7 @@
 
 ## D-G-A-Z-B  `{2,7,9,10,11}`  ✋ verdict(0,1,2,5,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
+> ✋ 人工裁决():maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -35164,7 +35164,7 @@
 
 ## Q-F-X-G-Z  `{3,5,6,7,10}`  ✋ verdict(0,1,2,5,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
+> ✋ 人工裁决():maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -35831,7 +35831,7 @@
 
 ## E-X-G-Y-B  `{4,6,7,8,11}`  ✋ verdict(0,1,2,5,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
+> ✋ 人工裁决():maj13b9(omit11 omit5) 为唯一解释(硬规则):E 记 13 度入公式本体(七和弦语境 6→13,add6 是语境化不足的冗余记法),全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -36345,7 +36345,7 @@
 
 ## C-P-D-E-G  `{0,1,2,4,7}`  ✋ verdict(0,1,2,4,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
+> ✋ 人工裁决():min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -36419,7 +36419,7 @@
 
 ## C-P-D-E-Y  `{0,1,2,4,8}`  ✋ verdict(0,1,2,4,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
+> ✋ 人工裁决():dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -36471,7 +36471,7 @@
 
 ## C-P-D-E-Z  `{0,1,2,4,10}`  ✋ verdict(0,1,2,4,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
+> ✋ 人工裁决():dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -36529,7 +36529,7 @@
 
 ## C-P-D-F-X  `{0,1,2,5,6}`  ✋ verdict(0,1,2,5,6) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
+> ✋ 人工裁决():maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -36568,7 +36568,7 @@
 
 ## C-P-D-X-Y  `{0,1,2,6,8}`  ✋ verdict(0,1,2,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
+> ✋ 人工裁决():dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -36620,7 +36620,7 @@
 
 ## C-P-D-G-Y  `{0,1,2,7,8}`  ✋ verdict(0,1,2,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
+> ✋ 人工裁决():maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -36658,7 +36658,7 @@
 
 ## C-P-D-Y-Z  `{0,1,2,8,10}`  ✋ verdict(0,1,2,8,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
+> ✋ 人工裁决():双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -36697,7 +36697,7 @@
 
 ## C-P-Q-E-A  `{0,1,3,4,9}`  ✋ verdict(0,1,3,4,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -36754,7 +36754,7 @@
 
 ## C-P-Q-X-A  `{0,1,3,6,9}`  ✋ verdict(0,1,3,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
+> ✋ 人工裁决():halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -36844,7 +36844,7 @@
 
 ## C-P-Q-X-B  `{0,1,3,6,11}`  ✋ verdict(0,1,2,4,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
+> ✋ 人工裁决():min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -36918,7 +36918,7 @@
 
 ## C-P-Q-G-B  `{0,1,3,7,11}`  ✋ verdict(0,1,2,4,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
+> ✋ 人工裁决():dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -36970,7 +36970,7 @@
 
 ## C-P-Q-A-B  `{0,1,3,9,11}`  ✋ verdict(0,1,2,4,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
+> ✋ 人工裁决():dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -37028,7 +37028,7 @@
 
 ## C-P-E-F-Y  `{0,1,4,5,8}`  ✋ verdict(0,1,4,5,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
+> ✋ 人工裁决():aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -37068,7 +37068,7 @@
 
 ## C-P-E-F-B  `{0,1,4,5,11}`  ✋ verdict(0,1,2,5,6) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
+> ✋ 人工裁决():maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -37107,7 +37107,7 @@
 
 ## C-P-E-X-G  `{0,1,4,6,7}`  ✋ verdict(0,1,4,6,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -37172,7 +37172,7 @@
 
 ## C-P-E-X-Y  `{0,1,4,6,8}`  ✋ verdict(0,1,4,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
+> ✋ 人工裁决():三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -37232,7 +37232,7 @@
 
 ## C-P-E-X-A  `{0,1,4,6,9}`  ✋ verdict(0,1,4,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -37308,7 +37308,7 @@
 
 ## C-P-E-G-Y  `{0,1,4,7,8}`  ✋ verdict(0,1,4,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -37358,7 +37358,7 @@
 
 ## C-P-E-Y-A  `{0,1,4,8,9}`  ✋ verdict(0,1,4,5,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
+> ✋ 人工裁决():aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -37398,7 +37398,7 @@
 
 ## C-P-F-X-G  `{0,1,5,6,7}`  ✋ verdict(0,1,2,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
+> ✋ 人工裁决():maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -37436,7 +37436,7 @@
 
 ## C-P-F-X-A  `{0,1,5,6,9}`  ✋ verdict(0,1,4,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -37486,7 +37486,7 @@
 
 ## C-P-F-G-B  `{0,1,5,7,11}`  ✋ verdict(0,1,2,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
+> ✋ 人工裁决():dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -37538,7 +37538,7 @@
 
 ## C-P-X-G-Z  `{0,1,6,7,10}`  ✋ verdict(0,1,4,6,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -37603,7 +37603,7 @@
 
 ## C-P-X-G-B  `{0,1,6,7,11}`  ✋ verdict(0,1,2,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
+> ✋ 人工裁决():maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -37641,7 +37641,7 @@
 
 ## C-P-X-A-Z  `{0,1,6,9,10}`  ✋ verdict(0,1,3,4,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -37697,7 +37697,7 @@
 
 ## C-P-G-Y-A  `{0,1,7,8,9}`  ✋ verdict(0,1,2,5,6) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
+> ✋ 人工裁决():maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -37736,7 +37736,7 @@
 
 ## C-P-G-A-B  `{0,1,7,9,11}`  ✋ verdict(0,1,2,8,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
+> ✋ 人工裁决():双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -37775,7 +37775,7 @@
 
 ## C-D-Q-E-X  `{0,2,3,4,6}`  ✋ verdict(0,1,2,4,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
+> ✋ 人工裁决():dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -37828,7 +37828,7 @@
 
 ## C-D-Q-E-Z  `{0,2,3,4,10}`  ✋ verdict(0,1,2,8,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
+> ✋ 人工裁决():双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -37867,7 +37867,7 @@
 
 ## C-D-Q-Y-A  `{0,2,3,8,9}`  ✋ verdict(0,1,4,6,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -37929,7 +37929,7 @@
 
 ## C-D-Q-Y-B  `{0,2,3,8,11}`  ✋ verdict(0,1,3,4,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -37986,7 +37986,7 @@
 
 ## C-D-E-F-X  `{0,2,4,5,6}`  ✋ verdict(0,1,2,8,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
+> ✋ 人工裁决():双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -38022,7 +38022,7 @@
 
 ## C-D-E-Y-A  `{0,2,4,8,9}`  ✋ verdict(0,1,4,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
+> ✋ 人工裁决():三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -38083,7 +38083,7 @@
 
 ## C-D-F-Y-A  `{0,2,5,8,9}`  ✋ verdict(0,1,4,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -38156,7 +38156,7 @@
 
 ## C-D-F-Y-B  `{0,2,5,8,11}`  ✋ verdict(0,1,3,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
+> ✋ 人工裁决():halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -38246,7 +38246,7 @@
 
 ## C-D-F-Z-B  `{0,2,5,10,11}`  ✋ verdict(0,1,2,4,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
+> ✋ 人工裁决():min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -38320,7 +38320,7 @@
 
 ## C-D-X-G-Y  `{0,2,6,7,8}`  ✋ verdict(0,1,2,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
+> ✋ 人工裁决():dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -38371,7 +38371,7 @@
 
 ## C-D-X-G-Z  `{0,2,6,7,10}`  ✋ verdict(0,1,4,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
+> ✋ 人工裁决():三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -38430,7 +38430,7 @@
 
 ## C-D-X-Z-B  `{0,2,6,10,11}`  ✋ verdict(0,1,2,4,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
+> ✋ 人工裁决():dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -38482,7 +38482,7 @@
 
 ## C-D-Y-Z-B  `{0,2,8,10,11}`  ✋ verdict(0,1,2,4,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
+> ✋ 人工裁决():dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -38540,7 +38540,7 @@
 
 ## C-Q-E-X-G  `{0,3,4,6,7}`  ✋ verdict(0,1,3,4,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -38595,7 +38595,7 @@
 
 ## C-Q-E-X-A  `{0,3,4,6,9}`  ✋ verdict(0,1,3,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
+> ✋ 人工裁决():halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -38677,7 +38677,7 @@
 
 ## C-Q-E-G-A  `{0,3,4,7,9}`  ✋ verdict(0,1,4,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -38761,7 +38761,7 @@
 
 ## C-Q-E-G-B  `{0,3,4,7,11}`  ✋ verdict(0,1,4,5,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
+> ✋ 人工裁决():aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -38801,7 +38801,7 @@
 
 ## C-Q-E-Y-A  `{0,3,4,8,9}`  ✋ verdict(0,1,4,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -38854,7 +38854,7 @@
 
 ## C-Q-E-Z-B  `{0,3,4,10,11}`  ✋ verdict(0,1,2,5,6) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
+> ✋ 人工裁决():maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -38893,7 +38893,7 @@
 
 ## C-Q-F-X-B  `{0,3,5,6,11}`  ✋ verdict(0,1,4,6,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -38958,7 +38958,7 @@
 
 ## C-Q-F-G-B  `{0,3,5,7,11}`  ✋ verdict(0,1,4,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
+> ✋ 人工裁决():三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -39018,7 +39018,7 @@
 
 ## C-Q-F-Y-B  `{0,3,5,8,11}`  ✋ verdict(0,1,4,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -39094,7 +39094,7 @@
 
 ## C-Q-X-G-A  `{0,3,6,7,9}`  ✋ verdict(0,1,3,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
+> ✋ 人工裁决():halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -39189,7 +39189,7 @@
 
 ## C-Q-X-G-Z  `{0,3,6,7,10}`  ✋ verdict(0,1,4,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -39264,7 +39264,7 @@
 
 ## C-Q-X-G-B  `{0,3,6,7,11}`  ✋ verdict(0,1,4,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -39314,7 +39314,7 @@
 
 ## C-Q-X-A-Z  `{0,3,6,9,10}`  ✋ verdict(0,1,3,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
+> ✋ 人工裁决():halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -39403,7 +39403,7 @@
 
 ## C-Q-G-Y-B  `{0,3,7,8,11}`  ✋ verdict(0,1,4,5,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
+> ✋ 人工裁决():aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -39443,7 +39443,7 @@
 
 ## C-Q-Y-A-Z  `{0,3,8,9,10}`  ✋ verdict(0,1,2,4,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
+> ✋ 人工裁决():min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -39517,7 +39517,7 @@
 
 ## C-E-F-X-Y  `{0,4,5,6,8}`  ✋ verdict(0,1,2,4,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
+> ✋ 人工裁决():dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -39567,7 +39567,7 @@
 
 ## C-E-F-X-Z  `{0,4,5,6,10}`  ✋ verdict(0,1,2,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
+> ✋ 人工裁决():dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -39616,7 +39616,7 @@
 
 ## C-E-F-X-B  `{0,4,5,6,11}`  ✋ verdict(0,1,2,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
+> ✋ 人工裁决():maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -39654,7 +39654,7 @@
 
 ## C-E-F-Y-A  `{0,4,5,8,9}`  ✋ verdict(0,1,4,5,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
+> ✋ 人工裁决():aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -39697,7 +39697,7 @@
 
 ## C-E-F-Y-Z  `{0,4,5,8,10}`  ✋ verdict(0,1,4,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
+> ✋ 人工裁决():三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -39759,7 +39759,7 @@
 
 ## C-E-F-Y-B  `{0,4,5,8,11}`  ✋ verdict(0,1,4,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -39809,7 +39809,7 @@
 
 ## C-E-X-Z-B  `{0,4,6,10,11}`  ✋ verdict(0,1,2,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
+> ✋ 人工裁决():dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -39861,7 +39861,7 @@
 
 ## C-E-Y-A-Z  `{0,4,8,9,10}`  ✋ verdict(0,1,2,4,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
+> ✋ 人工裁决():dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -39915,7 +39915,7 @@
 
 ## C-F-X-G-A  `{0,5,6,7,9}`  ✋ verdict(0,1,2,4,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
+> ✋ 人工裁决():min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -39985,7 +39985,7 @@
 
 ## C-F-X-A-B  `{0,5,6,9,11}`  ✋ verdict(0,1,4,6,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -40050,7 +40050,7 @@
 
 ## C-F-X-Z-B  `{0,5,6,10,11}`  ✋ verdict(0,1,2,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
+> ✋ 人工裁决():maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -40088,7 +40088,7 @@
 
 ## C-F-Y-A-B  `{0,5,8,9,11}`  ✋ verdict(0,1,3,4,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -40145,7 +40145,7 @@
 
 ## C-X-G-Y-B  `{0,6,7,8,11}`  ✋ verdict(0,1,2,5,6) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
+> ✋ 人工裁决():maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -40184,7 +40184,7 @@
 
 ## C-X-Y-A-Z  `{0,6,8,9,10}`  ✋ verdict(0,1,2,4,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
+> ✋ 人工裁决():dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -40241,7 +40241,7 @@
 
 ## C-X-Y-Z-B  `{0,6,8,10,11}`  ✋ verdict(0,1,2,8,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
+> ✋ 人工裁决():双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -40280,7 +40280,7 @@
 
 ## P-D-Q-F-Y  `{1,2,3,5,8}`  ✋ verdict(0,1,2,4,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
+> ✋ 人工裁决():min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -40354,7 +40354,7 @@
 
 ## P-D-Q-F-A  `{1,2,3,5,9}`  ✋ verdict(0,1,2,4,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
+> ✋ 人工裁决():dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -40406,7 +40406,7 @@
 
 ## P-D-Q-F-B  `{1,2,3,5,11}`  ✋ verdict(0,1,2,4,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
+> ✋ 人工裁决():dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -40464,7 +40464,7 @@
 
 ## P-D-Q-X-G  `{1,2,3,6,7}`  ✋ verdict(0,1,2,5,6) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
+> ✋ 人工裁决():maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -40503,7 +40503,7 @@
 
 ## P-D-Q-G-A  `{1,2,3,7,9}`  ✋ verdict(0,1,2,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
+> ✋ 人工裁决():dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -40555,7 +40555,7 @@
 
 ## P-D-Q-Y-A  `{1,2,3,8,9}`  ✋ verdict(0,1,2,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
+> ✋ 人工裁决():maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -40593,7 +40593,7 @@
 
 ## P-D-Q-A-B  `{1,2,3,9,11}`  ✋ verdict(0,1,2,8,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
+> ✋ 人工裁决():双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -40632,7 +40632,7 @@
 
 ## P-D-E-F-Z  `{1,2,4,5,10}`  ✋ verdict(0,1,3,4,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -40689,7 +40689,7 @@
 
 ## P-D-E-G-Z  `{1,2,4,7,10}`  ✋ verdict(0,1,3,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
+> ✋ 人工裁决():halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -40779,7 +40779,7 @@
 
 ## P-D-F-X-A  `{1,2,5,6,9}`  ✋ verdict(0,1,4,5,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
+> ✋ 人工裁决():aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -40819,7 +40819,7 @@
 
 ## P-D-F-G-Y  `{1,2,5,7,8}`  ✋ verdict(0,1,4,6,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -40884,7 +40884,7 @@
 
 ## P-D-F-G-A  `{1,2,5,7,9}`  ✋ verdict(0,1,4,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
+> ✋ 人工裁决():三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -40944,7 +40944,7 @@
 
 ## P-D-F-G-Z  `{1,2,5,7,10}`  ✋ verdict(0,1,4,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -41020,7 +41020,7 @@
 
 ## P-D-F-Y-A  `{1,2,5,8,9}`  ✋ verdict(0,1,4,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -41070,7 +41070,7 @@
 
 ## P-D-F-A-Z  `{1,2,5,9,10}`  ✋ verdict(0,1,4,5,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
+> ✋ 人工裁决():aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -41110,7 +41110,7 @@
 
 ## P-D-X-G-Y  `{1,2,6,7,8}`  ✋ verdict(0,1,2,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
+> ✋ 人工裁决():maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -41148,7 +41148,7 @@
 
 ## P-D-X-G-Z  `{1,2,6,7,10}`  ✋ verdict(0,1,4,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -41198,7 +41198,7 @@
 
 ## P-D-G-Y-B  `{1,2,7,8,11}`  ✋ verdict(0,1,4,6,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -41264,7 +41264,7 @@
 
 ## P-D-G-Z-B  `{1,2,7,10,11}`  ✋ verdict(0,1,3,4,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -41320,7 +41320,7 @@
 
 ## P-D-Y-A-Z  `{1,2,8,9,10}`  ✋ verdict(0,1,2,5,6) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
+> ✋ 人工裁决():maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -41359,7 +41359,7 @@
 
 ## P-Q-E-F-G  `{1,3,4,5,7}`  ✋ verdict(0,1,2,4,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
+> ✋ 人工裁决():dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -41417,7 +41417,7 @@
 
 ## P-Q-E-F-B  `{1,3,4,5,11}`  ✋ verdict(0,1,2,8,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
+> ✋ 人工裁决():双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -41456,7 +41456,7 @@
 
 ## P-Q-E-A-Z  `{1,3,4,9,10}`  ✋ verdict(0,1,4,6,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -41521,7 +41521,7 @@
 
 ## P-Q-F-X-G  `{1,3,5,6,7}`  ✋ verdict(0,1,2,8,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
+> ✋ 人工裁决():双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -41560,7 +41560,7 @@
 
 ## P-Q-F-A-Z  `{1,3,5,9,10}`  ✋ verdict(0,1,4,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
+> ✋ 人工裁决():三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -41620,7 +41620,7 @@
 
 ## P-Q-X-A-Z  `{1,3,6,9,10}`  ✋ verdict(0,1,4,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -41696,7 +41696,7 @@
 
 ## P-Q-G-Y-A  `{1,3,7,8,9}`  ✋ verdict(0,1,2,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
+> ✋ 人工裁决():dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -41748,7 +41748,7 @@
 
 ## P-Q-G-Y-B  `{1,3,7,8,11}`  ✋ verdict(0,1,4,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
+> ✋ 人工裁决():三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -41811,7 +41811,7 @@
 
 ## P-E-F-G-Y  `{1,4,5,7,8}`  ✋ verdict(0,1,3,4,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -41868,7 +41868,7 @@
 
 ## P-E-F-G-Z  `{1,4,5,7,10}`  ✋ verdict(0,1,3,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
+> ✋ 人工裁决():halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -41958,7 +41958,7 @@
 
 ## P-E-F-Y-Z  `{1,4,5,8,10}`  ✋ verdict(0,1,4,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -42034,7 +42034,7 @@
 
 ## P-E-F-A-Z  `{1,4,5,9,10}`  ✋ verdict(0,1,4,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -42084,7 +42084,7 @@
 
 ## P-E-G-Y-Z  `{1,4,7,8,10}`  ✋ verdict(0,1,3,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
+> ✋ 人工裁决():halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -42174,7 +42174,7 @@
 
 ## P-E-G-Y-B  `{1,4,7,8,11}`  ✋ verdict(0,1,4,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -42250,7 +42250,7 @@
 
 ## P-E-G-Z-B  `{1,4,7,10,11}`  ✋ verdict(0,1,3,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
+> ✋ 人工裁决():halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -42336,7 +42336,7 @@
 
 ## P-E-A-Z-B  `{1,4,9,10,11}`  ✋ verdict(0,1,2,4,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
+> ✋ 人工裁决():min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -42405,7 +42405,7 @@
 
 ## P-F-X-G-A  `{1,5,6,7,9}`  ✋ verdict(0,1,2,4,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
+> ✋ 人工裁决():dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -42457,7 +42457,7 @@
 
 ## P-F-X-G-B  `{1,5,6,7,11}`  ✋ verdict(0,1,2,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
+> ✋ 人工裁决():dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -42506,7 +42506,7 @@
 
 ## P-F-X-A-Z  `{1,5,6,9,10}`  ✋ verdict(0,1,4,5,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
+> ✋ 人工裁决():aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -42546,7 +42546,7 @@
 
 ## P-F-X-A-B  `{1,5,6,9,11}`  ✋ verdict(0,1,4,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
+> ✋ 人工裁决():三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -42606,7 +42606,7 @@
 
 ## P-F-A-Z-B  `{1,5,9,10,11}`  ✋ verdict(0,1,2,4,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
+> ✋ 人工裁决():dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -42657,7 +42657,7 @@
 
 ## P-X-G-Y-Z  `{1,6,7,8,10}`  ✋ verdict(0,1,2,4,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
+> ✋ 人工裁决():min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -42731,7 +42731,7 @@
 
 ## P-G-A-Z-B  `{1,7,9,10,11}`  ✋ verdict(0,1,2,4,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
+> ✋ 人工裁决():dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -42783,7 +42783,7 @@
 
 ## D-Q-E-X-A  `{2,3,4,6,9}`  ✋ verdict(0,1,2,4,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
+> ✋ 人工裁决():min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -42857,7 +42857,7 @@
 
 ## D-Q-E-X-Z  `{2,3,4,6,10}`  ✋ verdict(0,1,2,4,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
+> ✋ 人工裁决():dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -42909,7 +42909,7 @@
 
 ## D-Q-E-G-Y  `{2,3,4,7,8}`  ✋ verdict(0,1,2,5,6) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
+> ✋ 人工裁决():maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -42948,7 +42948,7 @@
 
 ## D-Q-E-Y-Z  `{2,3,4,8,10}`  ✋ verdict(0,1,2,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
+> ✋ 人工裁决():dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -43000,7 +43000,7 @@
 
 ## D-Q-E-A-Z  `{2,3,4,9,10}`  ✋ verdict(0,1,2,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
+> ✋ 人工裁决():maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -43038,7 +43038,7 @@
 
 ## D-Q-F-X-B  `{2,3,5,6,11}`  ✋ verdict(0,1,3,4,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -43093,7 +43093,7 @@
 
 ## D-Q-F-Y-B  `{2,3,5,8,11}`  ✋ verdict(0,1,3,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
+> ✋ 人工裁决():halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -43175,7 +43175,7 @@
 
 ## D-Q-X-G-Z  `{2,3,6,7,10}`  ✋ verdict(0,1,4,5,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
+> ✋ 人工裁决():aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -43215,7 +43215,7 @@
 
 ## D-Q-X-Y-A  `{2,3,6,8,9}`  ✋ verdict(0,1,4,6,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -43280,7 +43280,7 @@
 
 ## D-Q-X-Y-Z  `{2,3,6,8,10}`  ✋ verdict(0,1,4,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
+> ✋ 人工裁决():三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -43340,7 +43340,7 @@
 
 ## D-Q-X-Y-B  `{2,3,6,8,11}`  ✋ verdict(0,1,4,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -43424,7 +43424,7 @@
 
 ## D-Q-X-A-Z  `{2,3,6,9,10}`  ✋ verdict(0,1,4,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -43474,7 +43474,7 @@
 
 ## D-Q-X-Z-B  `{2,3,6,10,11}`  ✋ verdict(0,1,4,5,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
+> ✋ 人工裁决():aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -43514,7 +43514,7 @@
 
 ## D-Q-G-Y-A  `{2,3,7,8,9}`  ✋ verdict(0,1,2,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
+> ✋ 人工裁决():maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -43552,7 +43552,7 @@
 
 ## D-Q-G-Y-B  `{2,3,7,8,11}`  ✋ verdict(0,1,4,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -43605,7 +43605,7 @@
 
 ## D-Q-A-Z-B  `{2,3,9,10,11}`  ✋ verdict(0,1,2,5,6) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
+> ✋ 人工裁决():maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -43644,7 +43644,7 @@
 
 ## D-E-F-X-Y  `{2,4,5,6,8}`  ✋ verdict(0,1,2,4,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
+> ✋ 人工裁决():dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -43702,7 +43702,7 @@
 
 ## D-E-F-Z-B  `{2,4,5,10,11}`  ✋ verdict(0,1,4,6,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -43767,7 +43767,7 @@
 
 ## D-E-X-G-Y  `{2,4,6,7,8}`  ✋ verdict(0,1,2,8,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
+> ✋ 人工裁决():双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -43806,7 +43806,7 @@
 
 ## D-E-X-Z-B  `{2,4,6,10,11}`  ✋ verdict(0,1,4,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
+> ✋ 人工裁决():三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -43866,7 +43866,7 @@
 
 ## D-E-G-Z-B  `{2,4,7,10,11}`  ✋ verdict(0,1,4,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -43942,7 +43942,7 @@
 
 ## D-E-Y-A-Z  `{2,4,8,9,10}`  ✋ verdict(0,1,2,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
+> ✋ 人工裁决():dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -43994,7 +43994,7 @@
 
 ## D-F-X-Y-A  `{2,5,6,8,9}`  ✋ verdict(0,1,3,4,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -44051,7 +44051,7 @@
 
 ## D-F-X-Y-B  `{2,5,6,8,11}`  ✋ verdict(0,1,3,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
+> ✋ 人工裁决():halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -44146,7 +44146,7 @@
 
 ## D-F-X-A-B  `{2,5,6,9,11}`  ✋ verdict(0,1,4,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -44221,7 +44221,7 @@
 
 ## D-F-X-Z-B  `{2,5,6,10,11}`  ✋ verdict(0,1,4,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -44271,7 +44271,7 @@
 
 ## D-F-Y-A-B  `{2,5,8,9,11}`  ✋ verdict(0,1,3,6,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
+> ✋ 人工裁决():halfdim7(add6) 为唯一解释(硬规则):半减七本体全在场+唯一外挂,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -44360,7 +44360,7 @@
 
 ## D-X-G-Y-Z  `{2,6,7,8,10}`  ✋ verdict(0,1,2,4,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
+> ✋ 人工裁决():dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -44412,7 +44412,7 @@
 
 ## D-X-G-Z-B  `{2,6,7,10,11}`  ✋ verdict(0,1,4,5,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
+> ✋ 人工裁决():aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -44452,7 +44452,7 @@
 
 ## D-G-Y-A-B  `{2,7,8,9,11}`  ✋ verdict(0,1,2,4,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
+> ✋ 人工裁决():min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -44526,7 +44526,7 @@
 
 ## Q-E-F-G-Z  `{3,4,5,7,10}`  ✋ verdict(0,1,2,4,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
+> ✋ 人工裁决():min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -44600,7 +44600,7 @@
 
 ## Q-E-F-G-B  `{3,4,5,7,11}`  ✋ verdict(0,1,2,4,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
+> ✋ 人工裁决():dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -44650,7 +44650,7 @@
 
 ## Q-E-F-Y-A  `{3,4,5,8,9}`  ✋ verdict(0,1,2,5,6) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
+> ✋ 人工裁决():maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -44689,7 +44689,7 @@
 
 ## Q-E-F-A-B  `{3,4,5,9,11}`  ✋ verdict(0,1,2,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
+> ✋ 人工裁决():dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -44738,7 +44738,7 @@
 
 ## Q-E-F-Z-B  `{3,4,5,10,11}`  ✋ verdict(0,1,2,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
+> ✋ 人工裁决():maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -44776,7 +44776,7 @@
 
 ## Q-E-G-Y-B  `{3,4,7,8,11}`  ✋ verdict(0,1,4,5,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
+> ✋ 人工裁决():aug3(add6 add4) 为唯一解释(硬规则):增三骨架完整+双自然扩展,Hijaz 家族身份记档不升
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -44819,7 +44819,7 @@
 
 ## Q-E-G-A-Z  `{3,4,7,9,10}`  ✋ verdict(0,1,4,6,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -44884,7 +44884,7 @@
 
 ## Q-E-G-A-B  `{3,4,7,9,11}`  ✋ verdict(0,1,4,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
+> ✋ 人工裁决():三根音三视角:dom7#5(add4)(E 根)+ minmaj7(add4)(A 根)+ aug3(add2 add6)(C 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -44944,7 +44944,7 @@
 
 ## Q-E-G-Z-B  `{3,4,7,10,11}`  ✋ verdict(0,1,4,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -44994,7 +44994,7 @@
 
 ## Q-E-Y-A-Z  `{3,4,8,9,10}`  ✋ verdict(0,1,2,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
+> ✋ 人工裁决():maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -45032,7 +45032,7 @@
 
 ## Q-F-X-G-A  `{3,5,6,7,9}`  ✋ verdict(0,1,2,4,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
+> ✋ 人工裁决():dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -45090,7 +45090,7 @@
 
 ## Q-F-G-Y-A  `{3,5,7,8,9}`  ✋ verdict(0,1,2,8,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
+> ✋ 人工裁决():双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -45129,7 +45129,7 @@
 
 ## Q-F-A-Z-B  `{3,5,9,10,11}`  ✋ verdict(0,1,2,6,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
+> ✋ 人工裁决():dom7b5(add4) 为唯一解释(硬规则):♭5 公式本体在场,♯11 等音名不副实,大公式绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -45181,7 +45181,7 @@
 
 ## Q-X-G-A-Z  `{3,6,7,9,10}`  ✋ verdict(0,1,3,4,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -45238,7 +45238,7 @@
 
 ## Q-G-Y-A-B  `{3,7,8,9,11}`  ✋ verdict(0,1,2,4,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
+> ✋ 人工裁决():dom7#5(add6) 为唯一解释(硬规则):全音阶家族标准扩展,绕路记法全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -45290,7 +45290,7 @@
 
 ## E-F-X-Y-B  `{4,5,6,8,11}`  ✋ verdict(0,1,2,4,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
+> ✋ 人工裁决():min7#5(add6) 为唯一解释(硬规则):♯5 顶替五度位本质读法,唯一 add 是 6 度,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -45360,7 +45360,7 @@
 
 ## E-F-X-A-Z  `{4,5,6,9,10}`  ✋ verdict(0,1,2,5,6) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
+> ✋ 人工裁决():maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -45399,7 +45399,7 @@
 
 ## E-F-Y-Z-B  `{4,5,8,10,11}`  ✋ verdict(0,1,4,6,7) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
+> ✋ 人工裁决():minmaj7b5(add4) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add4,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -45464,7 +45464,7 @@
 
 ## E-F-A-Z-B  `{4,5,9,10,11}`  ✋ verdict(0,1,2,7,8) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
+> ✋ 人工裁决():maj7b5(add4) 为唯一解释(硬规则):无五度支撑 ♭5 本质读法(♯11 名不副实),绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -45502,7 +45502,7 @@
 
 ## E-X-G-Y-Z  `{4,6,7,8,10}`  ✋ verdict(0,1,2,4,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
+> ✋ 人工裁决():dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -45560,7 +45560,7 @@
 
 ## E-X-Y-A-Z  `{4,6,8,9,10}`  ✋ verdict(0,1,2,8,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
+> ✋ 人工裁决():双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -45599,7 +45599,7 @@
 
 ## E-G-Y-Z-B  `{4,7,8,10,11}`  ✋ verdict(0,1,3,4,9) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
+> ✋ 人工裁决():minmaj7#5(add2) 为唯一解释(硬规则):公式本体全在场+唯一外挂 add2,♯5 本质读法,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -45656,7 +45656,7 @@
 
 ## F-X-G-Z-B  `{5,6,7,10,11}`  ✋ verdict(0,1,2,5,6) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
+> ✋ 人工裁决():maj7b9(omit5 add4) 为唯一解释(硬规则):正式公式+标准省略扩展,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -45695,7 +45695,7 @@
 
 ## F-G-Y-A-B  `{5,7,8,9,11}`  ✋ verdict(0,1,2,4,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
+> ✋ 人工裁决():dom7b9(omit5 add2) 为唯一解释(硬规则):变化属核心公式,♭9♮9 并存如实记,绕路全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -45752,7 +45752,7 @@
 
 ## F-G-A-Z-B  `{5,7,9,10,11}`  ✋ verdict(0,1,2,8,10) ⚙ lone-natural-add-exclusive
 
-> ✋ 人工裁决(2026-09-07):双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
+> ✋ 人工裁决():双根音双视角:dom7#9(omit5 add2)(A 根)+ maj3b5(add4 add2)(G 根),其余全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|

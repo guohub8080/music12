@@ -1,6 +1,6 @@
 // @ts-nocheck
 // 证明:JSON 里「消失」的 5 个音集字段,在运行时对象上原样存在(加载器 enrich 算回)
-import ALL from "../../src/Chord/static/ALL_CHORD_INSTANCE_META"
+import ALL from "../../typescript/Chord/static/ALL_CHORD_INSTANCE_META"
 import { execSync } from "child_process"
 
 // 从 git 取瘦身前的旧 JSON 作为基准

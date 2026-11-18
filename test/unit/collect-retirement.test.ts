@@ -9,7 +9,7 @@ import { CircleOfFifths, getFifthCircleByAlter } from "@circle-of-fifths/index"
 import { randomOf } from "@common/utils/randomOf"
 
 /**
- * collect.js 退役回归测试(2026-09-12,d54d1b3)
+ * collect.js 退役回归测试(2,d54d1b3)
  *
  * 目的:17 文件 28 处 collect 管线迁到 es-toolkit/原生后,逐函数验证行为
  * 与迁移前语义等价——这是迁移的验收测试,不是新功能测试。

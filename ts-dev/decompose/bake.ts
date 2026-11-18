@@ -382,6 +382,16 @@ const bakeMain = (K: number) => {
           const hit = chordEntries.find(e => e.formulaId === k.formula && e.pianoKeyIdRoot === root)
           if (isNotNil(hit)) kept.push(hit)
           else console.warn(`⚠ verdict "${pf}"(${key}):keep ${k.formula} 未匹配(人工数据过期?)`)
+        } else if (k.type === "set") {
+          // set 条目钦定:锚二选一不够用的桶(一个键集两条 set 读法并行,
+          // 如 CXY 桶 tone_tritone(锚) + italian_sixth 双 set 并行)。
+          // 位移语义与 chord 分支一致:有锚用 rootShift,无锚用 rootRel。
+          const root = isNotNil(anchored)
+            ? (anchored.pianoKeyIdRoot + defaultTo(k.rootShift, 0)) % 12
+            : (primeStart + defaultTo(k.rootRel, 0)) % 12
+          const hit = setEntries.find(e => e.formulaId === k.formula && e.pianoKeyIdRoot === root)
+          if (isNotNil(hit)) kept.push(hit)
+          else console.warn(`⚠ verdict "${pf}"(${key}):keep set ${k.formula} 未匹配(人工数据过期?)`)
         }
       }
       // keep 全部未匹配 = 人工数据过期到完全失配 → 致命(否则 filterRest:true

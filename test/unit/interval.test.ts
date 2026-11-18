@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { Interval } from '@interval/index';
+import { Interval, getIntervalBySemitoneGap } from '@interval/index';
 import { Note } from '@note/index';
 
 /**
@@ -12,7 +12,7 @@ import { Note } from '@note/index';
  */
 
 describe('Interval 基础验证', () => {
-  describe('自然音程（大、小、纯）的半音数', () => {
+  describe('自然音程（大、小、纯主体；三全音 aug4/dim5 亦属自然）的半音数', () => {
     it('纯音程（1, 4, 5度）的半音数', () => {
       // 纯一度 = 0 半音
       expect(new Interval('p', 1).semitoneGap).toBe(0);
@@ -53,6 +53,11 @@ describe('Interval 基础验证', () => {
 
       // 小七度 = 10 半音
       expect(new Interval('min', 7).semitoneGap).toBe(10);
+    });
+
+    it('三全音的两种自然拼写：6 半音 = [aug4, dim5]', () => {
+      // 用户裁决：增四/减五是自然音程（表内 isNatural=true）
+      expect(getIntervalBySemitoneGap(6).map(i => i.type + i.num)).toEqual(['aug4', 'dim5']);
     });
   });
 

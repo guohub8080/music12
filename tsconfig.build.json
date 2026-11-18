@@ -3,7 +3,7 @@
   // 开发期类型检查用根 tsconfig.json（noEmit）
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "rootDir": "src",
+    "rootDir": "typescript",
     "declaration": true,
     "declarationMap": true,
     "declarationDir": "dist/types",
@@ -12,8 +12,8 @@
     "outDir": "dist/types"
   },
   "include": [
-    "src/**/*.ts",
-    "src/**/*.tsx"
+    "typescript/**/*.ts",
+    "typescript/**/*.tsx"
   ],
   "exclude": [
     "node_modules",

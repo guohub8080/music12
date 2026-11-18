@@ -336,7 +336,7 @@ findByHash([0, 1, 2])   // C-P-D → [{ t:1, f:"spset-chromatic_cluster", set:tr
 
 详细的乐理规则、参考来源(Mark Levine/Berklee/Jazz Piano Site)见 [theory.md](./theory.md)。
 
-## 经验教训(三表全谱审核实录,2026-09-04 ~ 09-07)
+## 经验教训(三表全谱审核实录 ~ 09-07)
 
 三音(220 键集)→ 四音(495)→ 五音(792)全谱人工审核中,以下教训被
 真实踩过、被机制抓住、或被用户直觉点破——新音层审核(K=6+)与管线

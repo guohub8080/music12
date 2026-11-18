@@ -6,7 +6,7 @@
 /**
  * 音阶数据交叉验证器
  *
- * 裁判:src/ 的基本音程乐理(Note.getNoteByInterval + Interval),
+ * 裁判:typescript/ 的基本音程乐理(Note.getNoteByInterval + Interval),
  *      只依赖 notes.json / intervals.json 两张基础表。
  * 被验证方:static-data/ 的派生数据(scale-instances.json / fifth.json)。
  *
@@ -20,9 +20,9 @@ import { isNil, isNotNil } from 'es-toolkit/predicate'
 import { readFileSync } from "fs";
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
-import { Note } from "../../src/Note";
-import { Interval } from "../../src/Interval";
-import type { T_IntervalType } from "../../src/common/static/INTERVAL_TYPES";
+import { Note } from "../../typescript/Note";
+import { Interval } from "../../typescript/Interval";
+import type { T_IntervalType } from "../../typescript/common/static/INTERVAL_TYPES";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "../..");
@@ -106,7 +106,7 @@ for (const inst of scaleInstances) {
     }
 }
 
-// ==================== 2. fifth.json × 大小调切片 全字段对齐(七维,2026-09-12 固化) ====================
+// ==================== 2. fifth.json × 大小调切片 全字段对齐(七维,固化) ====================
 // 维度:①行双向覆盖 ②调号三方(alterSum=音集变音和=rawStaveAlters) ③isTonicNormal 两侧
 //      ④actualNote=同键兄弟拼写(替换行)/自身(未替换行)——等音性由此蕴含
 //      ⑤isDoubleAlterIncluded=含|alter|≥2的音 ⑥circleID=调号席位(|sig|≥8 哨兵-1;

@@ -102,7 +102,7 @@ const cMajor = new Scale(0, "NATURAL_MAJOR")  // C 大调
 ```ts
 import { findChord } from "music12"
 
-// 输入 MIDI 音符列表（如 60=C4, 64=E4, 67=G4）
+// 输入 MIDI 音符列表（如 60、64、67 → 键 0/4/7，八度不影响结果）
 const results = findChord([60, 64, 67, 70])   // C-E-G-Bb = C7
 console.log(results[0].formulaId)        // "dom7"
 ```
@@ -116,9 +116,9 @@ findChord([60, 64, 67])  // → C 大三（完全匹配）
 // 严格模式：只返回音集完全相等的和弦
 findChord([60, 64, 67], { isStrict: true })
 
-// 指定根音：区分等和弦（C6 vs Am7）
-findChord([60, 64, 67, 69], { rootNoteLocation: 0 }) // → 只返回 C6
-findChord([60, 64, 67, 69], { rootNoteLocation: 9 }) // → 只返回 Am7
+// 指定根音：区分等和弦（Cmaj3add6 vs Amin7，即 C6/Am7）
+findChord([60, 64, 67, 69], { rootNoteLocation: 0 }) // → 只返回 Cmaj3add6（C6 读法）
+findChord([60, 64, 67, 69], { rootNoteLocation: 9 }) // → 只返回 Amin7
 ```
 
 详见 [Find 文档](./08-find.md)。

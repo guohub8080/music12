@@ -7,14 +7,14 @@ import { isNil, isNotNil } from "es-toolkit/predicate";
  */
 import { defaultTo, range } from "es-toolkit/compat";
 import { toPairs, keys, values } from "es-toolkit/compat";
-import { SCALE_MODE_META_MAP } from "../src/ScaleMode/static/SCALE_MODE_META_MAP";
-import type { I_ScaleModeMeta } from "../src/ScaleMode/static/types";
-import type { t_scaleMode } from "../src/Scale/static/types";
-import type { T_IntervalType } from "../src/common/static/INTERVAL_TYPES";
-import { Note } from "../src/Note";
-import { Interval } from "../src/Interval";
-import { PianoKey } from "../src/PianoKey";
-import { Scale } from "../src/Scale";
+import { SCALE_MODE_META_MAP } from "../typescript/ScaleMode/static/SCALE_MODE_META_MAP";
+import type { I_ScaleModeMeta } from "../typescript/ScaleMode/static/types";
+import type { t_scaleMode } from "../typescript/Scale/static/types";
+import type { T_IntervalType } from "../typescript/common/static/INTERVAL_TYPES";
+import { Note } from "../typescript/Note";
+import { Interval } from "../typescript/Interval";
+import { PianoKey } from "../typescript/PianoKey";
+import { Scale } from "../typescript/Scale";
 
 type I_ScaleInstance = {
     pianoKeyIdRoot: number;
@@ -70,12 +70,12 @@ function generateModeData(modeMeta: I_ScaleModeMeta): I_ScaleInstance[] {
             }
         }
 
-        // 拼写生成(2026-09-12 用户裁决):全部可能都展示——不做实用/理论调之分,
+        // 拼写生成(2 用户裁决):全部可能都展示——不做实用/理论调之分,
         // 消费端用 alterSum 等字段自行取舍;唯一排除规则:产生 ≥3 重升降的拼写
         // 报错删除(必有等音根音可代,与 scale-hash 的拼写上限裁决一致)
         const scales = pianoKey.getNotes({ alterAbsLte: 1 }).map((n: Note) => {
             const rootNoteSpelling = new Note(n.step, n.alter, 4);
-            // octaveOffset 不入产物(2026-09-12 用户裁决:运行时零消费,死数据)
+            // octaveOffset 不入产物(2 用户裁决:运行时零消费,死数据)
             const notesMap: Record<number, { step: string; alter: number } | null> = {
                 1: { step: n.step, alter: n.alter },
             };
@@ -160,7 +160,7 @@ export function exportScaleInstances(): I_ScaleInstance[] {
 /**
  * 大小调实例切片(24 条 = NATURAL_MAJOR/NATURAL_MINOR × 12 移调)。
  *
- * 用户需求(2026-09-12):大小调最常用,单独成表让只要大小调的消费端
+ * 用户需求(2):大小调最常用,单独成表让只要大小调的消费端
  * import KB 级小表,避开 720 条全量表的加载/解析/打包(查询速度本身
  * 不是瓶颈——键集查询走 findByScaleHash O(1),此处优化的是加载面)。
  * 别名键(IONIAN/AEOLIAN)同形不重复收录,canonical 双调为准。

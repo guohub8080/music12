@@ -1,0 +1,8 @@
+[workspace]
+resolver = "2"
+members = ["rust"]
+
+# 根清单的唯一职责：让 cargo 的 git 依赖能发现 rust/ 子目录的 crate：
+#   [dependencies]
+#   music12 = { git = "https://github.com/guohub8080/music12", tag = "v5.0.0" }
+# 仓库本身不是 crate，禁止在根目录放 [package]。

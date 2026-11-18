@@ -3,7 +3,7 @@
 > 按 tier 分大区:Tier 1(完全命中)在最前 → Tier 6(极端)在最后。
 > tier 语义:1=零变换 / 2=纯省略 / 3=自然扩展 / 4=组合变换 / 5=avoid note / 6=双变化
 > 来源标注:✋ = 人工裁决钦定(bake-rules.verdicts) / ⚙ = 类型化规则
-> set 条目方括号 = Forte 音级集合编号(2026-09-11 全 114 形逐一查证:素数形匹配 + 音程向量双校验 100%)
+> set 条目方括号 = Forte 音级集合编号(1 全 114 形逐一查证:素数形匹配 + 音程向量双校验 100%)
 > 🗑 每组下方完整列出被保留管线过滤的条目(tier/变换/cost)——想捞回某条就改 bake-rules.json5
 > 审核流:看完报告 → 改 ts-dev/raw-static/bake-rules.json5 → 重新 bake
 > 生成:`npx tsx ts-dev/decompose/hash3-report.ts 3`
@@ -21,7 +21,7 @@
 
 ## C-P-D  `{0,1,2}`  ✋ verdict(0,1,2) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
+> ✋ 人工裁决():半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -36,7 +36,7 @@
 
 ## C-P-Q  `{0,1,3}`  ✋ verdict(0,1,3) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
+> ✋ 人工裁决():Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -75,7 +75,7 @@
 
 ## C-P-F  `{0,1,5}`  ✋ verdict(0,1,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
+> ✋ 人工裁决():Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -96,7 +96,7 @@
 
 ## C-P-X  `{0,1,6}`  ✋ verdict(0,1,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
+> ✋ 人工裁决():Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -116,7 +116,7 @@
 
 ## C-P-G  `{0,1,7}`  ✋ verdict(0,1,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
+> ✋ 人工裁决():Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -135,7 +135,7 @@
 
 ## C-P-A  `{0,1,9}`  ✋ verdict(0,1,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
+> ✋ 人工裁决():分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -153,7 +153,7 @@
 
 ## C-P-B  `{0,1,11}`  ✋ verdict(0,1,2) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
+> ✋ 人工裁决():半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -168,7 +168,7 @@
 
 ## C-D-F  `{0,2,5}`  ✋ verdict(0,2,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -196,7 +196,7 @@
 
 ## C-D-X  `{0,2,6}`  ✋ verdict(0,2,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -256,7 +256,7 @@
 
 ## C-D-B  `{0,2,11}`  ✋ verdict(0,1,3) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
+> ✋ 人工裁决():Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -275,7 +275,7 @@
 
 ## C-Q-E  `{0,3,4}`  ✋ verdict(0,1,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
+> ✋ 人工裁决():分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -293,7 +293,7 @@
 
 ## C-Q-X  `{0,3,6}`  ✋ verdict(0,3,6) ⚙ zero-cost-exclusive ⚙ same-root-exact-preferred
 
-> ✋ 人工裁决(2026-09-05):减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
+> ✋ 人工裁决():减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -356,7 +356,7 @@
 
 ## C-Q-A  `{0,3,9}`  ✋ verdict(0,3,6) ⚙ zero-cost-exclusive ⚙ same-root-exact-preferred
 
-> ✋ 人工裁决(2026-09-05):减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
+> ✋ 人工裁决():减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -382,7 +382,7 @@
 
 ## C-Q-Z  `{0,3,10}`  ✋ verdict(0,2,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -506,7 +506,7 @@
 
 ## C-E-Z  `{0,4,10}`  ✋ verdict(0,2,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -529,7 +529,7 @@
 
 ## C-E-B  `{0,4,11}`  ✋ verdict(0,1,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
+> ✋ 人工裁决():Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -550,7 +550,7 @@
 
 ## C-F-X  `{0,5,6}`  ✋ verdict(0,1,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
+> ✋ 人工裁决():Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -645,7 +645,7 @@
 
 ## C-F-B  `{0,5,11}`  ✋ verdict(0,1,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
+> ✋ 人工裁决():Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -665,7 +665,7 @@
 
 ## C-X-G  `{0,6,7}`  ✋ verdict(0,1,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
+> ✋ 人工裁决():Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -684,7 +684,7 @@
 
 ## C-X-Y  `{0,6,8}`  ✋ verdict(0,2,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -706,7 +706,7 @@
 
 ## C-X-A  `{0,6,9}`  ✋ verdict(0,3,6) ⚙ zero-cost-exclusive ⚙ same-root-exact-preferred
 
-> ✋ 人工裁决(2026-09-05):减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
+> ✋ 人工裁决():减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -746,7 +746,7 @@
 
 ## C-X-B  `{0,6,11}`  ✋ verdict(0,1,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
+> ✋ 人工裁决():Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -765,7 +765,7 @@
 
 ## C-G-Y  `{0,7,8}`  ✋ verdict(0,1,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
+> ✋ 人工裁决():Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -786,7 +786,7 @@
 
 ## C-G-A  `{0,7,9}`  ✋ verdict(0,2,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -834,7 +834,7 @@
 
 ## C-Y-B  `{0,8,11}`  ✋ verdict(0,1,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
+> ✋ 人工裁决():分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -852,7 +852,7 @@
 
 ## C-A-Z  `{0,9,10}`  ✋ verdict(0,1,3) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
+> ✋ 人工裁决():Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -871,7 +871,7 @@
 
 ## C-Z-B  `{0,10,11}`  ✋ verdict(0,1,2) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
+> ✋ 人工裁决():半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -886,7 +886,7 @@
 
 ## P-D-Q  `{1,2,3}`  ✋ verdict(0,1,2) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
+> ✋ 人工裁决():半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -901,7 +901,7 @@
 
 ## P-D-E  `{1,2,4}`  ✋ verdict(0,1,3) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
+> ✋ 人工裁决():Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -940,7 +940,7 @@
 
 ## P-D-X  `{1,2,6}`  ✋ verdict(0,1,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
+> ✋ 人工裁决():Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -961,7 +961,7 @@
 
 ## P-D-G  `{1,2,7}`  ✋ verdict(0,1,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
+> ✋ 人工裁决():Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -981,7 +981,7 @@
 
 ## P-D-Y  `{1,2,8}`  ✋ verdict(0,1,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
+> ✋ 人工裁决():Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1000,7 +1000,7 @@
 
 ## P-D-Z  `{1,2,10}`  ✋ verdict(0,1,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
+> ✋ 人工裁决():分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1018,7 +1018,7 @@
 
 ## P-Q-X  `{1,3,6}`  ✋ verdict(0,2,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1046,7 +1046,7 @@
 
 ## P-Q-G  `{1,3,7}`  ✋ verdict(0,2,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1107,7 +1107,7 @@
 
 ## P-E-F  `{1,4,5}`  ✋ verdict(0,1,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
+> ✋ 人工裁决():分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1125,7 +1125,7 @@
 
 ## P-E-G  `{1,4,7}`  ✋ verdict(0,3,6) ⚙ zero-cost-exclusive ⚙ same-root-exact-preferred
 
-> ✋ 人工裁决(2026-09-05):减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
+> ✋ 人工裁决():减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1189,7 +1189,7 @@
 
 ## P-E-Z  `{1,4,10}`  ✋ verdict(0,3,6) ⚙ zero-cost-exclusive ⚙ same-root-exact-preferred
 
-> ✋ 人工裁决(2026-09-05):减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
+> ✋ 人工裁决():减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1215,7 +1215,7 @@
 
 ## P-E-B  `{1,4,11}`  ✋ verdict(0,2,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1318,7 +1318,7 @@
 
 ## P-F-B  `{1,5,11}`  ✋ verdict(0,2,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1341,7 +1341,7 @@
 
 ## P-X-G  `{1,6,7}`  ✋ verdict(0,1,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
+> ✋ 人工裁决():Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1438,7 +1438,7 @@
 
 ## P-G-Y  `{1,7,8}`  ✋ verdict(0,1,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
+> ✋ 人工裁决():Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1458,7 +1458,7 @@
 
 ## P-G-A  `{1,7,9}`  ✋ verdict(0,2,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1481,7 +1481,7 @@
 
 ## P-G-Z  `{1,7,10}`  ✋ verdict(0,3,6) ⚙ zero-cost-exclusive ⚙ same-root-exact-preferred
 
-> ✋ 人工裁决(2026-09-05):减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
+> ✋ 人工裁决():减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1524,7 +1524,7 @@
 
 ## P-Y-A  `{1,8,9}`  ✋ verdict(0,1,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
+> ✋ 人工裁决():Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1545,7 +1545,7 @@
 
 ## P-Y-Z  `{1,8,10}`  ✋ verdict(0,2,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1593,7 +1593,7 @@
 
 ## P-Z-B  `{1,10,11}`  ✋ verdict(0,1,3) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
+> ✋ 人工裁决():Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1611,7 +1611,7 @@
 
 ## D-Q-E  `{2,3,4}`  ✋ verdict(0,1,2) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
+> ✋ 人工裁决():半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1626,7 +1626,7 @@
 
 ## D-Q-F  `{2,3,5}`  ✋ verdict(0,1,3) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
+> ✋ 人工裁决():Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1665,7 +1665,7 @@
 
 ## D-Q-G  `{2,3,7}`  ✋ verdict(0,1,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
+> ✋ 人工裁决():Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1686,7 +1686,7 @@
 
 ## D-Q-Y  `{2,3,8}`  ✋ verdict(0,1,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
+> ✋ 人工裁决():Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1706,7 +1706,7 @@
 
 ## D-Q-A  `{2,3,9}`  ✋ verdict(0,1,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
+> ✋ 人工裁决():Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1725,7 +1725,7 @@
 
 ## D-Q-B  `{2,3,11}`  ✋ verdict(0,1,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
+> ✋ 人工裁决():分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1743,7 +1743,7 @@
 
 ## D-E-G  `{2,4,7}`  ✋ verdict(0,2,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1771,7 +1771,7 @@
 
 ## D-E-Y  `{2,4,8}`  ✋ verdict(0,2,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1832,7 +1832,7 @@
 
 ## D-F-X  `{2,5,6}`  ✋ verdict(0,1,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
+> ✋ 人工裁决():分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1850,7 +1850,7 @@
 
 ## D-F-Y  `{2,5,8}`  ✋ verdict(0,3,6) ⚙ zero-cost-exclusive ⚙ same-root-exact-preferred
 
-> ✋ 人工裁决(2026-09-05):减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
+> ✋ 人工裁决():减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -1914,7 +1914,7 @@
 
 ## D-F-B  `{2,5,11}`  ✋ verdict(0,3,6) ⚙ zero-cost-exclusive ⚙ same-root-exact-preferred
 
-> ✋ 人工裁决(2026-09-05):减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
+> ✋ 人工裁决():减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2014,7 +2014,7 @@
 
 ## D-G-Y  `{2,7,8}`  ✋ verdict(0,1,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
+> ✋ 人工裁决():Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2091,7 +2091,7 @@
 
 ## D-Y-A  `{2,8,9}`  ✋ verdict(0,1,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
+> ✋ 人工裁决():Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2111,7 +2111,7 @@
 
 ## D-Y-Z  `{2,8,10}`  ✋ verdict(0,2,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2134,7 +2134,7 @@
 
 ## D-Y-B  `{2,8,11}`  ✋ verdict(0,3,6) ⚙ zero-cost-exclusive ⚙ same-root-exact-preferred
 
-> ✋ 人工裁决(2026-09-05):减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
+> ✋ 人工裁决():减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2160,7 +2160,7 @@
 
 ## D-A-Z  `{2,9,10}`  ✋ verdict(0,1,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
+> ✋ 人工裁决():Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2181,7 +2181,7 @@
 
 ## D-A-B  `{2,9,11}`  ✋ verdict(0,2,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2229,7 +2229,7 @@
 
 ## Q-E-F  `{3,4,5}`  ✋ verdict(0,1,2) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
+> ✋ 人工裁决():半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2244,7 +2244,7 @@
 
 ## Q-E-X  `{3,4,6}`  ✋ verdict(0,1,3) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
+> ✋ 人工裁决():Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2283,7 +2283,7 @@
 
 ## Q-E-Y  `{3,4,8}`  ✋ verdict(0,1,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
+> ✋ 人工裁决():Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2304,7 +2304,7 @@
 
 ## Q-E-A  `{3,4,9}`  ✋ verdict(0,1,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
+> ✋ 人工裁决():Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2324,7 +2324,7 @@
 
 ## Q-E-Z  `{3,4,10}`  ✋ verdict(0,1,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
+> ✋ 人工裁决():Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2343,7 +2343,7 @@
 
 ## Q-F-Y  `{3,5,8}`  ✋ verdict(0,2,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2371,7 +2371,7 @@
 
 ## Q-F-A  `{3,5,9}`  ✋ verdict(0,2,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2429,7 +2429,7 @@
 
 ## Q-X-G  `{3,6,7}`  ✋ verdict(0,1,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
+> ✋ 人工裁决():分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2447,7 +2447,7 @@
 
 ## Q-X-A  `{3,6,9}`  ✋ verdict(0,3,6) ⚙ zero-cost-exclusive ⚙ same-root-exact-preferred
 
-> ✋ 人工裁决(2026-09-05):减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
+> ✋ 人工裁决():减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2570,7 +2570,7 @@
 
 ## Q-Y-A  `{3,8,9}`  ✋ verdict(0,1,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
+> ✋ 人工裁决():Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2629,7 +2629,7 @@
 
 ## Q-A-Z  `{3,9,10}`  ✋ verdict(0,1,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
+> ✋ 人工裁决():Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2649,7 +2649,7 @@
 
 ## Q-A-B  `{3,9,11}`  ✋ verdict(0,2,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2672,7 +2672,7 @@
 
 ## Q-Z-B  `{3,10,11}`  ✋ verdict(0,1,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
+> ✋ 人工裁决():Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2693,7 +2693,7 @@
 
 ## E-F-X  `{4,5,6}`  ✋ verdict(0,1,2) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
+> ✋ 人工裁决():半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2708,7 +2708,7 @@
 
 ## E-F-G  `{4,5,7}`  ✋ verdict(0,1,3) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
+> ✋ 人工裁决():Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2747,7 +2747,7 @@
 
 ## E-F-A  `{4,5,9}`  ✋ verdict(0,1,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
+> ✋ 人工裁决():Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2768,7 +2768,7 @@
 
 ## E-F-Z  `{4,5,10}`  ✋ verdict(0,1,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
+> ✋ 人工裁决():Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2788,7 +2788,7 @@
 
 ## E-F-B  `{4,5,11}`  ✋ verdict(0,1,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
+> ✋ 人工裁决():Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2805,7 +2805,7 @@
 
 ## E-X-A  `{4,6,9}`  ✋ verdict(0,2,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2833,7 +2833,7 @@
 
 ## E-X-Z  `{4,6,10}`  ✋ verdict(0,2,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2876,7 +2876,7 @@
 
 ## E-G-Y  `{4,7,8}`  ✋ verdict(0,1,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
+> ✋ 人工裁决():分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2894,7 +2894,7 @@
 
 ## E-G-Z  `{4,7,10}`  ✋ verdict(0,3,6) ⚙ zero-cost-exclusive ⚙ same-root-exact-preferred
 
-> ✋ 人工裁决(2026-09-05):减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
+> ✋ 人工裁决():减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -2976,7 +2976,7 @@
 
 ## E-A-Z  `{4,9,10}`  ✋ verdict(0,1,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
+> ✋ 人工裁决():Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3015,7 +3015,7 @@
 
 ## E-Z-B  `{4,10,11}`  ✋ verdict(0,1,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
+> ✋ 人工裁决():Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3035,7 +3035,7 @@
 
 ## F-X-G  `{5,6,7}`  ✋ verdict(0,1,2) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
+> ✋ 人工裁决():半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3050,7 +3050,7 @@
 
 ## F-X-Y  `{5,6,8}`  ✋ verdict(0,1,3) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
+> ✋ 人工裁决():Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3089,7 +3089,7 @@
 
 ## F-X-Z  `{5,6,10}`  ✋ verdict(0,1,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
+> ✋ 人工裁决():Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3110,7 +3110,7 @@
 
 ## F-X-B  `{5,6,11}`  ✋ verdict(0,1,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
+> ✋ 人工裁决():Viennese三音(C 根,集合身份)+ maj7sus4(omit5)(P 根,爵士壳)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3129,7 +3129,7 @@
 
 ## F-G-Z  `{5,7,10}`  ✋ verdict(0,2,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3157,7 +3157,7 @@
 
 ## F-G-B  `{5,7,11}`  ✋ verdict(0,2,6) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():全音叠三全音(二度对低音根)+ dom7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3179,7 +3179,7 @@
 
 ## F-Y-A  `{5,8,9}`  ✋ verdict(0,1,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
+> ✋ 人工裁决():分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3197,7 +3197,7 @@
 
 ## F-Y-B  `{5,8,11}`  ✋ verdict(0,3,6) ⚙ zero-cost-exclusive ⚙ same-root-exact-preferred
 
-> ✋ 人工裁决(2026-09-05):减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
+> ✋ 人工裁决():减三和弦完全命中即唯一解释:dim7 对称性副产品与换根音凑数解释全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3237,7 +3237,7 @@
 
 ## F-Z-B  `{5,10,11}`  ✋ verdict(0,1,7) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
+> ✋ 人工裁决():Phrygian五度为唯一解释(硬规则):R+♭2+纯五 pedal 声响,chord 解释全扭曲,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3256,7 +3256,7 @@
 
 ## X-G-Y  `{6,7,8}`  ✋ verdict(0,1,2) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
+> ✋ 人工裁决():半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3271,7 +3271,7 @@
 
 ## X-G-A  `{6,7,9}`  ✋ verdict(0,1,3) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
+> ✋ 人工裁决():Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3310,7 +3310,7 @@
 
 ## X-G-B  `{6,7,11}`  ✋ verdict(0,1,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
+> ✋ 人工裁决():Phrygian挂留三音(半音对低音根,♭2+纯四)+ maj7(omit5)(半音对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3331,7 +3331,7 @@
 
 ## X-Y-B  `{6,8,11}`  ✋ verdict(0,2,5) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
+> ✋ 人工裁决():四度碎片(二度对低音根)+ min7(omit5)(二度对高音根)双保留
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3359,7 +3359,7 @@
 
 ## X-A-Z  `{6,9,10}`  ✋ verdict(0,1,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
+> ✋ 人工裁决():分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3377,7 +3377,7 @@
 
 ## G-Y-A  `{7,8,9}`  ✋ verdict(0,1,2) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
+> ✋ 人工裁决():半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3392,7 +3392,7 @@
 
 ## G-Y-Z  `{7,8,10}`  ✋ verdict(0,1,3) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
+> ✋ 人工裁决():Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3431,7 +3431,7 @@
 
 ## G-Z-B  `{7,10,11}`  ✋ verdict(0,1,9) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
+> ✋ 人工裁决():分叉三和弦为唯一解释(硬规则):大/小三度并存本质不可 tertian 表达,任何 chord 解释都是扭曲,全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3449,7 +3449,7 @@
 
 ## Y-A-Z  `{8,9,10}`  ✋ verdict(0,1,2) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
+> ✋ 人工裁决():半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3464,7 +3464,7 @@
 
 ## Y-A-B  `{8,9,11}`  ✋ verdict(0,1,3) ⚙ zero-cost-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-04):Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
+> ✋ 人工裁决():Phrygian 三音为主解释(弗拉门戈/安达卢西亚终止核心音响);maj7sus2(omit5) 为数学恒等(cost=0),保留供记谱参考
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3483,7 +3483,7 @@
 
 ## A-Z-B  `{9,10,11}`  ✋ verdict(0,1,2) ⚙ lone-natural-add-exclusive ⚙ set-exclusive
 
-> ✋ 人工裁决(2026-09-05):半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
+> ✋ 人工裁决():半音簇为唯一解释(硬规则):maj7sus2(♭2 omit5) 是 cost=1.5 凑数非恒等,改判不保留,纯 set
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3500,7 +3500,7 @@
 
 ## C-P-Y  `{0,1,8}`  ✋ verdict(0,1,8) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
+> ✋ 人工裁决():maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3515,7 +3515,7 @@
 
 ## C-P-Z  `{0,1,10}`  ✋ verdict(0,1,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
+> ✋ 人工裁决():min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3534,7 +3534,7 @@
 
 ## C-D-Q  `{0,2,3}`  ✋ verdict(0,1,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
+> ✋ 人工裁决():min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3553,7 +3553,7 @@
 
 ## C-D-E  `{0,2,4}`  ✋ verdict(0,2,4) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
+> ✋ 人工裁决():双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3571,7 +3571,7 @@
 
 ## C-D-A  `{0,2,9}`  ✋ verdict(0,2,9) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
+> ✋ 人工裁决():min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3590,7 +3590,7 @@
 
 ## C-D-Z  `{0,2,10}`  ✋ verdict(0,2,4) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
+> ✋ 人工裁决():双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3608,7 +3608,7 @@
 
 ## C-Q-F  `{0,3,5}`  ✋ verdict(0,2,9) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
+> ✋ 人工裁决():min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3628,7 +3628,7 @@
 
 ## C-E-F  `{0,4,5}`  ✋ verdict(0,1,8) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
+> ✋ 人工裁决():maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3643,7 +3643,7 @@
 
 ## C-G-Z  `{0,7,10}`  ✋ verdict(0,2,9) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
+> ✋ 人工裁决():min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3663,7 +3663,7 @@
 
 ## C-G-B  `{0,7,11}`  ✋ verdict(0,1,8) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
+> ✋ 人工裁决():maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3678,7 +3678,7 @@
 
 ## C-Y-Z  `{0,8,10}`  ✋ verdict(0,2,4) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
+> ✋ 人工裁决():双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3696,7 +3696,7 @@
 
 ## C-A-B  `{0,9,11}`  ✋ verdict(0,1,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
+> ✋ 人工裁决():min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3715,7 +3715,7 @@
 
 ## P-D-A  `{1,2,9}`  ✋ verdict(0,1,8) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
+> ✋ 人工裁决():maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3730,7 +3730,7 @@
 
 ## P-D-B  `{1,2,11}`  ✋ verdict(0,1,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
+> ✋ 人工裁决():min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3749,7 +3749,7 @@
 
 ## P-Q-E  `{1,3,4}`  ✋ verdict(0,1,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
+> ✋ 人工裁决():min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3768,7 +3768,7 @@
 
 ## P-Q-F  `{1,3,5}`  ✋ verdict(0,2,4) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
+> ✋ 人工裁决():双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3786,7 +3786,7 @@
 
 ## P-Q-Z  `{1,3,10}`  ✋ verdict(0,2,9) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
+> ✋ 人工裁决():min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3806,7 +3806,7 @@
 
 ## P-Q-B  `{1,3,11}`  ✋ verdict(0,2,4) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
+> ✋ 人工裁决():双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3824,7 +3824,7 @@
 
 ## P-E-X  `{1,4,6}`  ✋ verdict(0,2,9) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
+> ✋ 人工裁决():min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3844,7 +3844,7 @@
 
 ## P-F-X  `{1,5,6}`  ✋ verdict(0,1,8) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
+> ✋ 人工裁决():maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3859,7 +3859,7 @@
 
 ## P-Y-B  `{1,8,11}`  ✋ verdict(0,2,9) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
+> ✋ 人工裁决():min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3879,7 +3879,7 @@
 
 ## P-A-B  `{1,9,11}`  ✋ verdict(0,2,4) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
+> ✋ 人工裁决():双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3897,7 +3897,7 @@
 
 ## D-Q-Z  `{2,3,10}`  ✋ verdict(0,1,8) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
+> ✋ 人工裁决():maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3912,7 +3912,7 @@
 
 ## D-E-F  `{2,4,5}`  ✋ verdict(0,1,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
+> ✋ 人工裁决():min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3931,7 +3931,7 @@
 
 ## D-E-X  `{2,4,6}`  ✋ verdict(0,2,4) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
+> ✋ 人工裁决():双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3949,7 +3949,7 @@
 
 ## D-E-B  `{2,4,11}`  ✋ verdict(0,2,9) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
+> ✋ 人工裁决():min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3969,7 +3969,7 @@
 
 ## D-F-G  `{2,5,7}`  ✋ verdict(0,2,9) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
+> ✋ 人工裁决():min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -3989,7 +3989,7 @@
 
 ## D-X-G  `{2,6,7}`  ✋ verdict(0,1,8) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
+> ✋ 人工裁决():maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -4004,7 +4004,7 @@
 
 ## Q-E-B  `{3,4,11}`  ✋ verdict(0,1,8) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
+> ✋ 人工裁决():maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -4019,7 +4019,7 @@
 
 ## Q-F-X  `{3,5,6}`  ✋ verdict(0,1,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
+> ✋ 人工裁决():min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -4038,7 +4038,7 @@
 
 ## Q-F-G  `{3,5,7}`  ✋ verdict(0,2,4) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
+> ✋ 人工裁决():双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -4056,7 +4056,7 @@
 
 ## Q-X-Y  `{3,6,8}`  ✋ verdict(0,2,9) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
+> ✋ 人工裁决():min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -4076,7 +4076,7 @@
 
 ## Q-G-Y  `{3,7,8}`  ✋ verdict(0,1,8) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
+> ✋ 人工裁决():maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -4091,7 +4091,7 @@
 
 ## E-X-G  `{4,6,7}`  ✋ verdict(0,1,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
+> ✋ 人工裁决():min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -4110,7 +4110,7 @@
 
 ## E-X-Y  `{4,6,8}`  ✋ verdict(0,2,4) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
+> ✋ 人工裁决():双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -4128,7 +4128,7 @@
 
 ## E-G-A  `{4,7,9}`  ✋ verdict(0,2,9) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
+> ✋ 人工裁决():min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -4148,7 +4148,7 @@
 
 ## E-Y-A  `{4,8,9}`  ✋ verdict(0,1,8) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
+> ✋ 人工裁决():maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -4163,7 +4163,7 @@
 
 ## F-G-Y  `{5,7,8}`  ✋ verdict(0,1,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
+> ✋ 人工裁决():min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -4182,7 +4182,7 @@
 
 ## F-G-A  `{5,7,9}`  ✋ verdict(0,2,4) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
+> ✋ 人工裁决():双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -4200,7 +4200,7 @@
 
 ## F-Y-Z  `{5,8,10}`  ✋ verdict(0,2,9) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
+> ✋ 人工裁决():min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -4220,7 +4220,7 @@
 
 ## F-A-Z  `{5,9,10}`  ✋ verdict(0,1,8) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
+> ✋ 人工裁决():maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -4235,7 +4235,7 @@
 
 ## X-Y-A  `{6,8,9}`  ✋ verdict(0,1,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
+> ✋ 人工裁决():min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -4254,7 +4254,7 @@
 
 ## X-Y-Z  `{6,8,10}`  ✋ verdict(0,2,4) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
+> ✋ 人工裁决():双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -4272,7 +4272,7 @@
 
 ## X-A-B  `{6,9,11}`  ✋ verdict(0,2,9) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
+> ✋ 人工裁决():min3add11(omit5) 为唯一解释(硬规则):小三+纯四五声碎片,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -4292,7 +4292,7 @@
 
 ## X-Z-B  `{6,10,11}`  ✋ verdict(0,1,8) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
+> ✋ 人工裁决():maj3add11(omit5) 为唯一解释(硬规则):大三+纯四壳,与正形半边 maj7 壳对称,挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -4307,7 +4307,7 @@
 
 ## G-A-Z  `{7,9,10}`  ✋ verdict(0,1,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
+> ✋ 人工裁决():min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -4326,7 +4326,7 @@
 
 ## G-A-B  `{7,9,11}`  ✋ verdict(0,2,4) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
+> ✋ 人工裁决():双根音双保留:C 根 maj3(omit5 add2)(add2 记法诚实于三音语境)+ D 根 dom7sus2(omit5);add9 记法与挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|
@@ -4344,7 +4344,7 @@
 
 ## Y-Z-B  `{8,10,11}`  ✋ verdict(0,1,10) ⚙ zero-cost-exclusive
 
-> ✋ 人工裁决(2026-09-05):min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
+> ✋ 人工裁决():min3add9(omit5) 为唯一解释(硬规则):小三+九壳(Phrygian 倒影紧凑),挂尾全滤
 
 | tier | 和弦 | 变换 | cost |
 |---|---|---|---|

@@ -29,7 +29,7 @@ import { readFileSync, writeFileSync, existsSync } from "fs";
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
 import JSON5 from "json5";
-import { deriveTags } from "../src/ChordFormula/static/deriveTags";
+import { deriveTags } from "../typescript/ChordFormula/static/deriveTags";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -100,7 +100,7 @@ function compilePassThrough(name: string): unknown {
 }
 
 // ==================== chord-formulas(展开 + 回填) ====================
-// 惰性读取(2026-09-13 引导 bug 修复):static-data 移出版本控制后,fresh
+// 惰性读取(3 引导 bug 修复):static-data 移出版本控制后,fresh
 // checkout 时 intervals.json 尚未编译出来——若在模块加载时就读会 ENOENT。
 // 首次 gap() 调用发生在 compileChordFormulas 内,此时 interval 透传目标
 // 已写盘(targets 顺序: interval 在 chord-formulas 之前),鸡生蛋解除。
@@ -200,7 +200,7 @@ function compileScaleModes(): Record<string, unknown> {
         };
     }
 
-    // ── 度数↔音 1:1 铁律(2026-09-12 用户原则)─────────────────────
+    // ── 度数↔音 1:1 铁律(2 用户原则)─────────────────────
     // 普通 scale 一个度数只有一个音:五度要么纯五要么增五,不允许并存;
     // 布鲁斯 ♭2+♮2 类同度双音不属于 scale 体系(走 special-sets 或不实现)。
     // 结构上 intervalList 槽 = [type, num] | null;本断言拒绝任何未来的
@@ -216,7 +216,7 @@ function compileScaleModes(): Record<string, unknown> {
         }
     }
 
-    // ── B 项防线/派生(2026-09-11 用户批准)─────────────────────────
+    // ── B 项防线/派生(1 用户批准)─────────────────────────
     // 1) type 断言:七声(无 null 槽)必须有 3 度且 type 与主和弦结构一致
     //    (dim7=♭3♭5♭♭7 / halfdim7=♭3♭5♭7 / major=♮3 / minor=♭3)。
     //    五声缺 3 度者(商/徵)是手写约定,放行——七声可机器判定,不让手写漂移静默通过。

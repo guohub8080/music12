@@ -1,6 +1,6 @@
 # 11 · v4 和弦算法升级全记录
 
-> **2026-09-12 后记**:本文第 3 章描述的运行时查找方案已被终版取代——
+> **后记**:本文第 3 章描述的运行时查找方案已被终版取代——
 > findChord 主路径现为哈希直查(chord-hash-3~7 五张烘焙表,C(12,3)~C(12,7)
 > 3223 键集全量,每次查询 O(1)),省略音/特征音/等和弦/set 的全部裁决由
 > ts-dev/decompose 烘焙管线(三层保留管线)固化进表。本文保留作为
@@ -124,7 +124,7 @@ v4 的手术：JSON 只保留记谱层 + 两个标识字段（pianoKeyIdRoot、c
 
 ### 2.2 加载器 enrich：接口零变更的关键
 
-字段删了，功能不能少。`src/Chord/static/chord-instance-data.ts` 的加载器在读入 JSON 后立即做 enrich——用公式表把 5 个音集字段当场算回，挂到运行时对象上：
+字段删了，功能不能少。`typescript/Chord/static/chord-instance-data.ts` 的加载器在读入 JSON 后立即做 enrich——用公式表把 5 个音集字段当场算回，挂到运行时对象上：
 
 ```ts
 const pianoKeyIds = [root, ...formula.semitonesList.map(s => (root + s) % 12)]
@@ -231,7 +231,7 @@ findChord([60, 61, 62], { fallback: "pcset" })
 //                transformString: "omit1 extraP", maskDistance: 2 } }
 ```
 
-- **prime form**：移调+反转等价类的规范代表（`src/common/keyMask` 的 `primeFormMask`），三音全集 220 种恰收敛为 Forte 3-1~3-12 十二类
+- **prime form**：移调+反转等价类的规范代表（`typescript/common/keyMask` 的 `primeFormMask`），三音全集 220 种恰收敛为 Forte 3-1~3-12 十二类
 - **类档案表**：`ts-dev/raw-static/pcset-formulas.json5`（手编源，三音 12 类齐全，四音 29 类可续编；缺键降级为「未命名 + prime form」照常可用）
 - **nearest**：`maskDistance`（对称差位运算）扫 1056 实例取最近，距离 ≤4 才给参考
 - **记号约定**：`omit{度数}`（候选和弦里该度的音没弹到）与 `extra{键 symbol}`（多弹了 PQXYZ 哪个键）——两种数字语义严格区分
@@ -274,23 +274,23 @@ findChord([60, 61, 62], { fallback: "pcset" })
 
 三个层次的共同点是：**同一事实只在源头存一遍**。公式表存 intervalList，semiTones 从它算；实例表存记谱层，音集从公式算；查找引擎存引用，桶从实例建。每一层的「消失的数据」都有等价校验背书，每一次提速都没有用体积去换。
 
-这条原则的下一个台阶已经**部分落地**：`src/common/keyMask/` 模块实现了 12-bit 音集位模式——`rotate`（循环移位=移调）、`isSubsetOf`（`(sub & ~sup) === 0`）、`maskDistance`（对称差）、`canonicalForm`（移调等价类指纹）、`primeFormMask`（移调+反转等价类/Forte 键），以及 88 个公式的根归一化 pattern 表和 `transposeFamily` 转位族查询（输入音集循环移位 12 次查 pattern 表，双向对拍与哈希桶完全一致）。余下的展望：第二层匹配的数组 intersection 换成位运算内核，与 pcset 的 nearest 扫描共用同一次位掩码循环。
+这条原则的下一个台阶已经**部分落地**：`typescript/common/keyMask/` 模块实现了 12-bit 音集位模式——`rotate`（循环移位=移调）、`isSubsetOf`（`(sub & ~sup) === 0`）、`maskDistance`（对称差）、`canonicalForm`（移调等价类指纹）、`primeFormMask`（移调+反转等价类/Forte 键），以及 88 个公式的根归一化 pattern 表和 `transposeFamily` 转位族查询（输入音集循环移位 12 次查 pattern 表，双向对拍与哈希桶完全一致）。余下的展望：第二层匹配的数组 intersection 换成位运算内核，与 pcset 的 nearest 扫描共用同一次位掩码循环。
 
 均分八度的对称家族在这个体系里有漂亮的位置：增三=三等分（4+4+4，一组键三个名字）、减七=四等分（3+3+3+3，四个名字）、三全音=二等分（G7 与 D♭7 共享 3-7 那对三全音=三全音代理的数学根基）。`transposeFamily` 一查便见：`[C,E♭,G♭,B♭♭]` 一次返回 dim7@C/E♭/G♭/A 四个根。
 
 ## 附：文件地图与常用命令
 
 ```
-ts-dev/raw-static/chord-formulas.json5   公式极简源(88 个,基座 DSL,手改这里)
+ts-dev/raw-static/chord-formulas.json5   公式极简源(97 个,基座 DSL,手改这里)
 ts-dev/raw-static/pcset-formulas.json5     集合类档案源(Forte 分类,手编)
 ts-dev/compileStaticData.ts              编译器(json5 → static-data,展开+回填)
 ts-dev/generateChordInstances.ts         实例生成器(只产记谱层)
 static-data/chord-formulas.json          公式产物(编译产物,勿手改)
 static-data/chord-instances.json         实例产物(1.1MB,记谱层)
 static-data/pcset-formulas.json            集合类档案产物
-src/Chord/static/chord-instance-data.ts  加载器(enrich + 音集哈希桶)
-src/common/keyMask/                      12-bit 位模式引擎(pattern 表/转位族/prime form)
-src/Find/findChord/                      两层匹配引擎 + pcset 降级层
+typescript/Chord/static/chord-instance-data.ts  加载器(enrich + 音集哈希桶)
+typescript/common/keyMask/                      12-bit 位模式引擎(pattern 表/转位族/prime form)
+typescript/Find/findChord/                      两层匹配引擎 + pcset 降级层
 ts-dev/verify/                           验证器家族(本章各表所列)
 ts-dev/find-report-220.md                C(12,3) 全量查找报告(可重跑刷新)
 ```
@@ -301,3 +301,8 @@ npx tsx ts-dev/verify/verifyChordFormulas.ts   # 733 项
 npx tsx ts-dev/verify/proveNoDataLoss.ts       # 5280 项
 npx tsx ts-dev/verify/benchFindChord.ts        # 900x 基准
 ```
+
+> **P2 批次后记**：公式源已从 88 员扩至 97 员
+> （+add2/madd2/add#11/madd#11/6sus2/6sus4/min7b9/maj7#9/7add13），
+> 实例表相应 97 × 12 = 1164 条。本文描述的烘焙管线（基座 DSL 展开、
+> 三层保留、tier 评分）对新增公式同样适用，五个哈希表已随新公式重新烘焙。

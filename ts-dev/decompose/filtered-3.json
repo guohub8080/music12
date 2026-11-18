@@ -46,6 +46,19 @@
       "pianoKeyIdRoot": 0,
       "pianoKeySymbolRoot": "C",
       "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
       "formulaId": "min3",
       "scoreDisplay": "m",
       "transform": {
@@ -67,6 +80,19 @@
       },
       "cost": 3,
       "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": [2, 3],
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
     },
     {
       "pianoKeyIdRoot": 0,
@@ -135,6 +161,19 @@
       },
       "cost": 2,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 0,
@@ -270,6 +309,20 @@
       },
       "cost": 3,
       "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 2,
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
     },
     {
       "pianoKeyIdRoot": 0,
@@ -436,6 +489,19 @@
       "pianoKeyIdRoot": 7,
       "pianoKeySymbolRoot": "G",
       "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
       "formulaId": "maj3b5",
       "scoreDisplay": "b5",
       "transform": {
@@ -491,6 +557,19 @@
       "pianoKeyIdRoot": 0,
       "pianoKeySymbolRoot": "C",
       "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
       "formulaId": "sus2",
       "scoreDisplay": "sus2",
       "transform": {
@@ -500,6 +579,19 @@
       },
       "cost": 2,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 9,
@@ -560,6 +652,18 @@
       "pianoKeyIdRoot": 10,
       "pianoKeySymbolRoot": "Z",
       "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
       "formulaId": "min3",
       "scoreDisplay": "m",
       "transform": {
@@ -581,6 +685,33 @@
       },
       "cost": 1,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "flat": 2,
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 10,
@@ -671,6 +802,18 @@
       "pianoKeyIdRoot": 0,
       "pianoKeySymbolRoot": "C",
       "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
       "formulaId": "min3",
       "scoreDisplay": "m",
       "transform": {
@@ -692,6 +835,33 @@
       },
       "cost": 1,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 6,
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 0,
@@ -753,6 +923,18 @@
       "pianoKeyIdRoot": 0,
       "pianoKeySymbolRoot": "C",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
       "formulaId": "maj3add9",
       "scoreDisplay": "add9",
       "transform": {
@@ -760,6 +942,19 @@
       },
       "cost": 0,
       "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 2,
@@ -856,6 +1051,32 @@
       "tier": 3
     },
     {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": [6, 2],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 0,
       "pianoKeySymbolRoot": "C",
       "isChordFormula": true,
@@ -900,7 +1121,7 @@
       "pianoKeySymbolRoot": "D",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -967,7 +1188,7 @@
       "pianoKeySymbolRoot": "D",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 6,
         "flat": 3,
@@ -1034,6 +1255,20 @@
       "pianoKeyIdRoot": 2,
       "pianoKeySymbolRoot": "D",
       "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 6,
+        "flat": 4,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -1048,7 +1283,7 @@
       "pianoKeySymbolRoot": "D",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -1115,6 +1350,19 @@
       "pianoKeyIdRoot": 2,
       "pianoKeySymbolRoot": "D",
       "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
       "formulaId": "maj7sus4",
       "scoreDisplay": "maj7sus4",
       "transform": {
@@ -1167,7 +1415,7 @@
       "pianoKeySymbolRoot": "D",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": [6, 3],
         "omit": 5
@@ -1192,6 +1440,18 @@
   ],
   "CDY": [
     {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 2,
       "pianoKeySymbolRoot": "D",
       "isChordFormula": true,
@@ -1215,6 +1475,19 @@
       },
       "cost": 1.5,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": [6, 4],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 8,
@@ -1282,6 +1555,18 @@
     }
   ],
   "ACD": [
+    {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
     {
       "pianoKeyIdRoot": 9,
       "pianoKeySymbolRoot": "A",
@@ -1368,6 +1653,18 @@
       "pianoKeyIdRoot": 10,
       "pianoKeySymbolRoot": "Z",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
       "formulaId": "maj3add9",
       "scoreDisplay": "add9",
       "transform": {
@@ -1375,6 +1672,19 @@
       },
       "cost": 0,
       "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 0,
@@ -1435,6 +1745,19 @@
       "pianoKeyIdRoot": 11,
       "pianoKeySymbolRoot": "B",
       "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
       "formulaId": "min3",
       "scoreDisplay": "m",
       "transform": {
@@ -1456,6 +1779,19 @@
       },
       "cost": 3,
       "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": [2, 3],
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
     },
     {
       "pianoKeyIdRoot": 11,
@@ -1489,6 +1825,19 @@
       "pianoKeyIdRoot": 3,
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
       "formulaId": "sus2",
       "scoreDisplay": "sus2",
       "transform": {
@@ -1498,6 +1847,19 @@
       },
       "cost": 2,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 0,
@@ -1554,6 +1916,18 @@
     }
   ],
   "CFQ": [
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
     {
       "pianoKeyIdRoot": 0,
       "pianoKeySymbolRoot": "C",
@@ -1638,6 +2012,19 @@
       "pianoKeyIdRoot": 0,
       "pianoKeySymbolRoot": "C",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": [2, 3],
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
+    },
+    {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
       "formulaId": "maj3add9",
       "scoreDisplay": "add9",
       "transform": {
@@ -1650,11 +2037,23 @@
   ],
   "CQX": [
     {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
+      "formulaId": "madd#11",
+      "scoreDisplay": "madd#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 3,
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "omit": 5
       },
@@ -1678,6 +2077,19 @@
       "pianoKeyIdRoot": 3,
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
       "formulaId": "sus2",
       "scoreDisplay": "sus2",
       "transform": {
@@ -1689,11 +2101,24 @@
       "tier": 4
     },
     {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 3,
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "flat": 3,
         "omit": 5
@@ -1820,6 +2245,19 @@
       "tier": 3
     },
     {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": 4,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
       "pianoKeyIdRoot": 0,
       "pianoKeySymbolRoot": "C",
       "isChordFormula": true,
@@ -1937,7 +2375,7 @@
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 3,
         "omit": 5
@@ -1999,11 +2437,23 @@
   ],
   "ACQ": [
     {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
+      "formulaId": "madd#11",
+      "scoreDisplay": "madd#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 0,
       "pianoKeySymbolRoot": "C",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "omit": 5
       },
@@ -2022,6 +2472,32 @@
       },
       "cost": 0.5,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 4,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 0,
@@ -2052,11 +2528,24 @@
       "tier": 4
     },
     {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 0,
       "pianoKeySymbolRoot": "C",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "flat": 3,
         "omit": 5
@@ -2222,6 +2711,32 @@
       "tier": 3
     },
     {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": [2, 6],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 10,
       "pianoKeySymbolRoot": "Z",
       "isChordFormula": true,
@@ -2266,7 +2781,7 @@
       "pianoKeySymbolRoot": "C",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -2333,7 +2848,7 @@
       "pianoKeySymbolRoot": "C",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "flat": 3,
         "sharp": 6,
@@ -2396,6 +2911,19 @@
       },
       "cost": 2,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 11,
@@ -2482,6 +3010,19 @@
       "pianoKeyIdRoot": 4,
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "flat": [6, 2],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
       "formulaId": "sus2",
       "scoreDisplay": "sus2",
       "transform": {
@@ -2493,6 +3034,31 @@
     }
   ],
   "CEX": [
+    {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "flat": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
     {
       "pianoKeyIdRoot": 4,
       "pianoKeySymbolRoot": "E",
@@ -2573,6 +3139,20 @@
       "pianoKeyIdRoot": 4,
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "flat": 6,
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
       "formulaId": "aug3",
       "scoreDisplay": "+",
       "transform": {
@@ -2586,7 +3166,7 @@
       "pianoKeySymbolRoot": "G",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 3,
         "omit": 5
@@ -2611,7 +3191,7 @@
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "flat": 6,
         "omit": 5
@@ -2663,7 +3243,7 @@
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "flat": [6, 3],
         "omit": 5
@@ -2673,6 +3253,19 @@
     }
   ],
   "CEY": [
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": [6, 4],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
     {
       "pianoKeyIdRoot": 0,
       "pianoKeySymbolRoot": "C",
@@ -2714,7 +3307,7 @@
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "flat": 6,
         "omit": 5
@@ -2775,6 +3368,32 @@
       },
       "cost": 0.5,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": 4,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 9,
@@ -2855,7 +3474,7 @@
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "flat": 6,
         "sharp": 3,
@@ -2909,6 +3528,34 @@
       "pianoKeyIdRoot": 0,
       "pianoKeySymbolRoot": "C",
       "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": 4,
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": 6,
+        "sharp": 4,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -2923,7 +3570,7 @@
       "pianoKeySymbolRoot": "C",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -3056,6 +3703,20 @@
       "pianoKeyIdRoot": 11,
       "pianoKeySymbolRoot": "B",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 2,
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
+    },
+    {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -3110,6 +3771,19 @@
       "pianoKeyIdRoot": 0,
       "pianoKeySymbolRoot": "C",
       "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
       "formulaId": "maj3b5",
       "scoreDisplay": "b5",
       "transform": {
@@ -3145,6 +3819,19 @@
       },
       "cost": 1,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 7,
@@ -3202,7 +3889,7 @@
       "pianoKeySymbolRoot": "G",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": [3, 6],
         "omit": 5
@@ -3238,6 +3925,19 @@
       },
       "cost": 0.5,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": 4,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 5,
@@ -3357,7 +4057,7 @@
       "pianoKeySymbolRoot": "C",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 3,
         "omit": 5
@@ -3435,6 +4135,19 @@
       "pianoKeyIdRoot": 0,
       "pianoKeySymbolRoot": "C",
       "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
       "formulaId": "maj7sus4",
       "scoreDisplay": "maj7sus4",
       "transform": {
@@ -3487,7 +4200,7 @@
       "pianoKeySymbolRoot": "C",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": [3, 6],
         "omit": 5
@@ -3686,6 +4399,20 @@
       "pianoKeyIdRoot": 8,
       "pianoKeySymbolRoot": "Y",
       "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": 4,
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -3700,7 +4427,7 @@
       "pianoKeySymbolRoot": "Y",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -3763,11 +4490,23 @@
   ],
   "ACX": [
     {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
+      "formulaId": "madd#11",
+      "scoreDisplay": "madd#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 9,
       "pianoKeySymbolRoot": "A",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "omit": 5
       },
@@ -3786,6 +4525,32 @@
       },
       "cost": 0.5,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 4,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 9,
@@ -3816,11 +4581,24 @@
       "tier": 4
     },
     {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 9,
       "pianoKeySymbolRoot": "A",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "flat": 3,
         "omit": 5
@@ -3894,6 +4672,18 @@
   ],
   "CXZ": [
     {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 0,
       "pianoKeySymbolRoot": "C",
       "isChordFormula": true,
@@ -3917,6 +4707,19 @@
       },
       "cost": 1.5,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 0,
+      "pianoKeySymbolRoot": "C",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": [4, 6],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 6,
@@ -4026,6 +4829,19 @@
       "pianoKeyIdRoot": 6,
       "pianoKeySymbolRoot": "X",
       "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
       "formulaId": "maj3b5",
       "scoreDisplay": "b5",
       "transform": {
@@ -4120,6 +4936,20 @@
       "pianoKeyIdRoot": 7,
       "pianoKeySymbolRoot": "G",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 3,
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
+    },
+    {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -4199,6 +5029,32 @@
       "tier": 3
     },
     {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": [2, 6],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 7,
       "pianoKeySymbolRoot": "G",
       "isChordFormula": true,
@@ -4243,7 +5099,7 @@
       "pianoKeySymbolRoot": "A",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -4310,7 +5166,7 @@
       "pianoKeySymbolRoot": "A",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "flat": 3,
         "sharp": 6,
@@ -4334,6 +5190,18 @@
     }
   ],
   "CGZ": [
+    {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
     {
       "pianoKeyIdRoot": 7,
       "pianoKeySymbolRoot": "G",
@@ -4399,6 +5267,19 @@
       },
       "cost": 3,
       "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": [3, 2],
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
     },
     {
       "pianoKeyIdRoot": 7,
@@ -4500,6 +5381,19 @@
       "pianoKeyIdRoot": 8,
       "pianoKeySymbolRoot": "Y",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -4568,6 +5462,18 @@
       "pianoKeyIdRoot": 8,
       "pianoKeySymbolRoot": "Y",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
       "formulaId": "maj3add9",
       "scoreDisplay": "add9",
       "transform": {
@@ -4575,6 +5481,19 @@
       },
       "cost": 0,
       "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 10,
@@ -4622,6 +5541,19 @@
       "pianoKeyIdRoot": 11,
       "pianoKeySymbolRoot": "B",
       "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
       "formulaId": "sus2",
       "scoreDisplay": "sus2",
       "transform": {
@@ -4631,6 +5563,19 @@
       },
       "cost": 2,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 8,
@@ -4704,6 +5649,19 @@
       "pianoKeyIdRoot": 9,
       "pianoKeySymbolRoot": "A",
       "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
       "formulaId": "min3",
       "scoreDisplay": "m",
       "transform": {
@@ -4725,6 +5683,19 @@
       },
       "cost": 3,
       "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": [3, 2],
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
     },
     {
       "pianoKeyIdRoot": 9,
@@ -4758,6 +5729,18 @@
       "pianoKeyIdRoot": 9,
       "pianoKeySymbolRoot": "A",
       "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
       "formulaId": "min3",
       "scoreDisplay": "m",
       "transform": {
@@ -4779,6 +5762,33 @@
       },
       "cost": 1,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "flat": 2,
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 9,
@@ -4911,6 +5921,19 @@
       "pianoKeyIdRoot": 1,
       "pianoKeySymbolRoot": "P",
       "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
       "formulaId": "min3",
       "scoreDisplay": "m",
       "transform": {
@@ -4932,6 +5955,19 @@
       },
       "cost": 3,
       "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": [2, 3],
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
     },
     {
       "pianoKeyIdRoot": 1,
@@ -5000,6 +6036,19 @@
       },
       "cost": 2,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 1,
@@ -5135,6 +6184,20 @@
       },
       "cost": 3,
       "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 2,
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
     },
     {
       "pianoKeyIdRoot": 1,
@@ -5301,6 +6364,19 @@
       "pianoKeyIdRoot": 8,
       "pianoKeySymbolRoot": "Y",
       "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
       "formulaId": "maj3b5",
       "scoreDisplay": "b5",
       "transform": {
@@ -5356,6 +6432,19 @@
       "pianoKeyIdRoot": 1,
       "pianoKeySymbolRoot": "P",
       "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
       "formulaId": "sus2",
       "scoreDisplay": "sus2",
       "transform": {
@@ -5365,6 +6454,19 @@
       },
       "cost": 2,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 10,
@@ -5425,6 +6527,18 @@
       "pianoKeyIdRoot": 11,
       "pianoKeySymbolRoot": "B",
       "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
       "formulaId": "min3",
       "scoreDisplay": "m",
       "transform": {
@@ -5446,6 +6560,33 @@
       },
       "cost": 1,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "flat": 2,
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 11,
@@ -5507,6 +6648,18 @@
       "pianoKeyIdRoot": 1,
       "pianoKeySymbolRoot": "P",
       "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
       "formulaId": "min3",
       "scoreDisplay": "m",
       "transform": {
@@ -5528,6 +6681,33 @@
       },
       "cost": 1,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 6,
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 1,
@@ -5589,6 +6769,18 @@
       "pianoKeyIdRoot": 1,
       "pianoKeySymbolRoot": "P",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
       "formulaId": "maj3add9",
       "scoreDisplay": "add9",
       "transform": {
@@ -5596,6 +6788,19 @@
       },
       "cost": 0,
       "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 3,
@@ -5692,6 +6897,32 @@
       "tier": 3
     },
     {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": [6, 2],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 1,
       "pianoKeySymbolRoot": "P",
       "isChordFormula": true,
@@ -5736,7 +6967,7 @@
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -5803,7 +7034,7 @@
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 6,
         "flat": 3,
@@ -5870,6 +7101,20 @@
       "pianoKeyIdRoot": 3,
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 6,
+        "flat": 4,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -5884,7 +7129,7 @@
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -5963,6 +7208,19 @@
       "pianoKeyIdRoot": 3,
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
       "formulaId": "maj7sus4",
       "scoreDisplay": "maj7sus4",
       "transform": {
@@ -6015,7 +7273,7 @@
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": [6, 3],
         "omit": 5
@@ -6040,6 +7298,18 @@
   ],
   "APQ": [
     {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 3,
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
@@ -6063,6 +7333,19 @@
       },
       "cost": 1.5,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": [6, 4],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 9,
@@ -6131,6 +7414,18 @@
   ],
   "PQZ": [
     {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 10,
       "pianoKeySymbolRoot": "Z",
       "isChordFormula": true,
@@ -6214,6 +7509,19 @@
       "pianoKeyIdRoot": 10,
       "pianoKeySymbolRoot": "Z",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": [2, 3],
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
+    },
+    {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
       "formulaId": "maj3add9",
       "scoreDisplay": "add9",
       "transform": {
@@ -6229,6 +7537,18 @@
       "pianoKeyIdRoot": 11,
       "pianoKeySymbolRoot": "B",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
       "formulaId": "maj3add9",
       "scoreDisplay": "add9",
       "transform": {
@@ -6236,6 +7556,19 @@
       },
       "cost": 0,
       "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 1,
@@ -6283,6 +7616,19 @@
       "pianoKeyIdRoot": 4,
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
       "formulaId": "sus2",
       "scoreDisplay": "sus2",
       "transform": {
@@ -6292,6 +7638,19 @@
       },
       "cost": 2,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 1,
@@ -6349,6 +7708,18 @@
   ],
   "EPX": [
     {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 1,
       "pianoKeySymbolRoot": "P",
       "isChordFormula": true,
@@ -6432,6 +7803,19 @@
       "pianoKeyIdRoot": 1,
       "pianoKeySymbolRoot": "P",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": [2, 3],
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
+    },
+    {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
       "formulaId": "maj3add9",
       "scoreDisplay": "add9",
       "transform": {
@@ -6444,11 +7828,23 @@
   ],
   "EGP": [
     {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
+      "formulaId": "madd#11",
+      "scoreDisplay": "madd#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 4,
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "omit": 5
       },
@@ -6467,6 +7863,32 @@
       },
       "cost": 0.5,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 4,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 4,
@@ -6497,11 +7919,24 @@
       "tier": 4
     },
     {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 4,
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "flat": 3,
         "omit": 5
@@ -6628,6 +8063,19 @@
       "tier": 3
     },
     {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": 4,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
       "pianoKeyIdRoot": 1,
       "pianoKeySymbolRoot": "P",
       "isChordFormula": true,
@@ -6745,7 +8193,7 @@
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 3,
         "omit": 5
@@ -6807,11 +8255,23 @@
   ],
   "EPZ": [
     {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
+      "formulaId": "madd#11",
+      "scoreDisplay": "madd#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 1,
       "pianoKeySymbolRoot": "P",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "omit": 5
       },
@@ -6830,6 +8290,32 @@
       },
       "cost": 0.5,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 4,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 1,
@@ -6860,11 +8346,24 @@
       "tier": 4
     },
     {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 1,
       "pianoKeySymbolRoot": "P",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "flat": 3,
         "omit": 5
@@ -7030,6 +8529,32 @@
       "tier": 3
     },
     {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": [2, 6],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 11,
       "pianoKeySymbolRoot": "B",
       "isChordFormula": true,
@@ -7074,7 +8599,7 @@
       "pianoKeySymbolRoot": "P",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -7141,7 +8666,7 @@
       "pianoKeySymbolRoot": "P",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "flat": 3,
         "sharp": 6,
@@ -7194,6 +8719,18 @@
   ],
   "FGP": [
     {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 7,
       "pianoKeySymbolRoot": "G",
       "isChordFormula": true,
@@ -7217,6 +8754,19 @@
       },
       "cost": 1.5,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": [4, 6],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 1,
@@ -7326,7 +8876,7 @@
       "pianoKeySymbolRoot": "Y",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 3,
         "omit": 5
@@ -7478,6 +9028,19 @@
       "tier": 3
     },
     {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": 4,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
       "pianoKeyIdRoot": 10,
       "pianoKeySymbolRoot": "Z",
       "isChordFormula": true,
@@ -7596,6 +9159,20 @@
       "pianoKeyIdRoot": 1,
       "pianoKeySymbolRoot": "P",
       "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": 4,
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -7610,7 +9187,7 @@
       "pianoKeySymbolRoot": "P",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -7727,6 +9304,19 @@
       "pianoKeyIdRoot": 1,
       "pianoKeySymbolRoot": "P",
       "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
       "formulaId": "maj3b5",
       "scoreDisplay": "b5",
       "transform": {
@@ -7762,6 +9352,19 @@
       },
       "cost": 1,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 8,
@@ -7819,7 +9422,7 @@
       "pianoKeySymbolRoot": "Y",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": [3, 6],
         "omit": 5
@@ -7855,6 +9458,19 @@
       },
       "cost": 0.5,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": 4,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 6,
@@ -7974,7 +9590,7 @@
       "pianoKeySymbolRoot": "P",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 3,
         "omit": 5
@@ -8052,6 +9668,19 @@
       "pianoKeyIdRoot": 1,
       "pianoKeySymbolRoot": "P",
       "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
       "formulaId": "maj7sus4",
       "scoreDisplay": "maj7sus4",
       "transform": {
@@ -8104,7 +9733,7 @@
       "pianoKeySymbolRoot": "P",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": [3, 6],
         "omit": 5
@@ -8251,6 +9880,20 @@
       "pianoKeyIdRoot": 9,
       "pianoKeySymbolRoot": "A",
       "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": 4,
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -8265,7 +9908,7 @@
       "pianoKeySymbolRoot": "A",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -8328,11 +9971,23 @@
   ],
   "GPZ": [
     {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
+      "formulaId": "madd#11",
+      "scoreDisplay": "madd#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 10,
       "pianoKeySymbolRoot": "Z",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "omit": 5
       },
@@ -8351,6 +10006,32 @@
       },
       "cost": 0.5,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 4,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 10,
@@ -8381,11 +10062,24 @@
       "tier": 4
     },
     {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 10,
       "pianoKeySymbolRoot": "Z",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "flat": 3,
         "omit": 5
@@ -8499,6 +10193,18 @@
   ],
   "BGP": [
     {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 1,
       "pianoKeySymbolRoot": "P",
       "isChordFormula": true,
@@ -8522,6 +10228,19 @@
       },
       "cost": 1.5,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 1,
+      "pianoKeySymbolRoot": "P",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": [4, 6],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 7,
@@ -8648,6 +10367,20 @@
       "pianoKeyIdRoot": 8,
       "pianoKeySymbolRoot": "Y",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 3,
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
+    },
+    {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -8727,6 +10460,32 @@
       "tier": 3
     },
     {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": [2, 6],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 8,
       "pianoKeySymbolRoot": "Y",
       "isChordFormula": true,
@@ -8771,7 +10530,7 @@
       "pianoKeySymbolRoot": "Z",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -8838,7 +10597,7 @@
       "pianoKeySymbolRoot": "Z",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "flat": 3,
         "sharp": 6,
@@ -8862,6 +10621,18 @@
     }
   ],
   "BPY": [
+    {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
     {
       "pianoKeyIdRoot": 8,
       "pianoKeySymbolRoot": "Y",
@@ -8927,6 +10698,19 @@
       },
       "cost": 3,
       "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": [3, 2],
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
     },
     {
       "pianoKeyIdRoot": 8,
@@ -9000,6 +10784,19 @@
       "pianoKeyIdRoot": 9,
       "pianoKeySymbolRoot": "A",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -9068,6 +10865,18 @@
       "pianoKeyIdRoot": 9,
       "pianoKeySymbolRoot": "A",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
       "formulaId": "maj3add9",
       "scoreDisplay": "add9",
       "transform": {
@@ -9075,6 +10884,19 @@
       },
       "cost": 0,
       "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 11,
@@ -9130,6 +10952,19 @@
       },
       "cost": 0.5,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 10,
@@ -9218,6 +11053,19 @@
       "pianoKeyIdRoot": 2,
       "pianoKeySymbolRoot": "D",
       "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
       "formulaId": "min3",
       "scoreDisplay": "m",
       "transform": {
@@ -9239,6 +11087,19 @@
       },
       "cost": 3,
       "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": [2, 3],
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
     },
     {
       "pianoKeyIdRoot": 2,
@@ -9307,6 +11168,19 @@
       },
       "cost": 2,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 2,
@@ -9442,6 +11316,20 @@
       },
       "cost": 3,
       "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 2,
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
     },
     {
       "pianoKeyIdRoot": 2,
@@ -9608,6 +11496,19 @@
       "pianoKeyIdRoot": 9,
       "pianoKeySymbolRoot": "A",
       "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
       "formulaId": "maj3b5",
       "scoreDisplay": "b5",
       "transform": {
@@ -9663,6 +11564,19 @@
       "pianoKeyIdRoot": 2,
       "pianoKeySymbolRoot": "D",
       "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
       "formulaId": "sus2",
       "scoreDisplay": "sus2",
       "transform": {
@@ -9672,6 +11586,19 @@
       },
       "cost": 2,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 11,
@@ -9732,6 +11659,18 @@
       "pianoKeyIdRoot": 2,
       "pianoKeySymbolRoot": "D",
       "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
       "formulaId": "min3",
       "scoreDisplay": "m",
       "transform": {
@@ -9753,6 +11692,33 @@
       },
       "cost": 1,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 6,
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 2,
@@ -9814,6 +11780,18 @@
       "pianoKeyIdRoot": 2,
       "pianoKeySymbolRoot": "D",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
       "formulaId": "maj3add9",
       "scoreDisplay": "add9",
       "transform": {
@@ -9821,6 +11799,19 @@
       },
       "cost": 0,
       "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 4,
@@ -9917,6 +11908,32 @@
       "tier": 3
     },
     {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": [6, 2],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 2,
       "pianoKeySymbolRoot": "D",
       "isChordFormula": true,
@@ -9961,7 +11978,7 @@
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -10028,7 +12045,7 @@
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 6,
         "flat": 3,
@@ -10095,6 +12112,20 @@
       "pianoKeyIdRoot": 4,
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 6,
+        "flat": 4,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -10109,7 +12140,7 @@
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -10188,6 +12219,19 @@
       "pianoKeyIdRoot": 4,
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
       "formulaId": "maj7sus4",
       "scoreDisplay": "maj7sus4",
       "transform": {
@@ -10240,7 +12284,7 @@
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": [6, 3],
         "omit": 5
@@ -10265,6 +12309,18 @@
   ],
   "DEZ": [
     {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 4,
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
@@ -10288,6 +12344,19 @@
       },
       "cost": 1.5,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": [6, 4],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 10,
@@ -10356,6 +12425,18 @@
   ],
   "BDE": [
     {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 11,
       "pianoKeySymbolRoot": "B",
       "isChordFormula": true,
@@ -10439,6 +12520,19 @@
       "pianoKeyIdRoot": 11,
       "pianoKeySymbolRoot": "B",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": [2, 3],
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
+    },
+    {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
       "formulaId": "maj3add9",
       "scoreDisplay": "add9",
       "transform": {
@@ -10454,6 +12548,19 @@
       "pianoKeyIdRoot": 5,
       "pianoKeySymbolRoot": "F",
       "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
       "formulaId": "sus2",
       "scoreDisplay": "sus2",
       "transform": {
@@ -10463,6 +12570,19 @@
       },
       "cost": 2,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 2,
@@ -10520,6 +12640,18 @@
   ],
   "DFG": [
     {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 2,
       "pianoKeySymbolRoot": "D",
       "isChordFormula": true,
@@ -10603,6 +12735,19 @@
       "pianoKeyIdRoot": 2,
       "pianoKeySymbolRoot": "D",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": [2, 3],
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
+    },
+    {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
       "formulaId": "maj3add9",
       "scoreDisplay": "add9",
       "transform": {
@@ -10615,11 +12760,23 @@
   ],
   "DFY": [
     {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
+      "formulaId": "madd#11",
+      "scoreDisplay": "madd#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 5,
       "pianoKeySymbolRoot": "F",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "omit": 5
       },
@@ -10638,6 +12795,32 @@
       },
       "cost": 0.5,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 4,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 5,
@@ -10668,11 +12851,24 @@
       "tier": 4
     },
     {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 5,
       "pianoKeySymbolRoot": "F",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "flat": 3,
         "omit": 5
@@ -10799,6 +12995,19 @@
       "tier": 3
     },
     {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": 4,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
       "pianoKeyIdRoot": 2,
       "pianoKeySymbolRoot": "D",
       "isChordFormula": true,
@@ -10916,7 +13125,7 @@
       "pianoKeySymbolRoot": "F",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 3,
         "omit": 5
@@ -10978,11 +13187,23 @@
   ],
   "BDF": [
     {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
+      "formulaId": "madd#11",
+      "scoreDisplay": "madd#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 2,
       "pianoKeySymbolRoot": "D",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "omit": 5
       },
@@ -11006,6 +13227,19 @@
       "pianoKeyIdRoot": 2,
       "pianoKeySymbolRoot": "D",
       "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
       "formulaId": "sus2",
       "scoreDisplay": "sus2",
       "transform": {
@@ -11017,11 +13251,24 @@
       "tier": 4
     },
     {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 2,
       "pianoKeySymbolRoot": "D",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "flat": 3,
         "omit": 5
@@ -11163,6 +13410,18 @@
   ],
   "DXY": [
     {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 8,
       "pianoKeySymbolRoot": "Y",
       "isChordFormula": true,
@@ -11186,6 +13445,19 @@
       },
       "cost": 1.5,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": [4, 6],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 2,
@@ -11295,7 +13567,7 @@
       "pianoKeySymbolRoot": "A",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 3,
         "omit": 5
@@ -11447,6 +13719,19 @@
       "tier": 3
     },
     {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": 4,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
       "pianoKeyIdRoot": 11,
       "pianoKeySymbolRoot": "B",
       "isChordFormula": true,
@@ -11577,6 +13862,19 @@
       "pianoKeyIdRoot": 2,
       "pianoKeySymbolRoot": "D",
       "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
       "formulaId": "maj3b5",
       "scoreDisplay": "b5",
       "transform": {
@@ -11612,6 +13910,19 @@
       },
       "cost": 1,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 9,
@@ -11669,7 +13980,7 @@
       "pianoKeySymbolRoot": "A",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": [3, 6],
         "omit": 5
@@ -11705,6 +14016,19 @@
       },
       "cost": 0.5,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": 4,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 7,
@@ -11824,7 +14148,7 @@
       "pianoKeySymbolRoot": "D",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 3,
         "omit": 5
@@ -12008,6 +14332,20 @@
       "pianoKeyIdRoot": 10,
       "pianoKeySymbolRoot": "Z",
       "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": 4,
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -12022,7 +14360,7 @@
       "pianoKeySymbolRoot": "Z",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -12085,11 +14423,23 @@
   ],
   "BDY": [
     {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
+      "formulaId": "madd#11",
+      "scoreDisplay": "madd#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 11,
       "pianoKeySymbolRoot": "B",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "omit": 5
       },
@@ -12108,6 +14458,32 @@
       },
       "cost": 0.5,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 2,
+      "pianoKeySymbolRoot": "D",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 4,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 11,
@@ -12138,11 +14514,24 @@
       "tier": 4
     },
     {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 11,
       "pianoKeySymbolRoot": "B",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "flat": 3,
         "omit": 5
@@ -12326,6 +14715,20 @@
       "pianoKeyIdRoot": 9,
       "pianoKeySymbolRoot": "A",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 3,
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
+    },
+    {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -12405,6 +14808,32 @@
       "tier": 3
     },
     {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": [2, 6],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 9,
       "pianoKeySymbolRoot": "A",
       "isChordFormula": true,
@@ -12449,7 +14878,7 @@
       "pianoKeySymbolRoot": "B",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -12516,7 +14945,7 @@
       "pianoKeySymbolRoot": "B",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "flat": 3,
         "sharp": 6,
@@ -12579,6 +15008,19 @@
       },
       "cost": 2,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 10,
@@ -12694,6 +15136,19 @@
       "pianoKeyIdRoot": 3,
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
       "formulaId": "min3",
       "scoreDisplay": "m",
       "transform": {
@@ -12715,6 +15170,19 @@
       },
       "cost": 3,
       "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": [2, 3],
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
     },
     {
       "pianoKeyIdRoot": 3,
@@ -12783,6 +15251,19 @@
       },
       "cost": 2,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 3,
@@ -12918,6 +15399,20 @@
       },
       "cost": 3,
       "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 2,
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
     },
     {
       "pianoKeyIdRoot": 3,
@@ -13084,6 +15579,19 @@
       "pianoKeyIdRoot": 10,
       "pianoKeySymbolRoot": "Z",
       "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
       "formulaId": "maj3b5",
       "scoreDisplay": "b5",
       "transform": {
@@ -13124,6 +15632,19 @@
       "pianoKeyIdRoot": 3,
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "flat": [2, 6],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
       "formulaId": "sus2",
       "scoreDisplay": "sus2",
       "transform": {
@@ -13135,6 +15656,18 @@
     }
   ],
   "FQX": [
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
     {
       "pianoKeyIdRoot": 3,
       "pianoKeySymbolRoot": "Q",
@@ -13160,6 +15693,33 @@
       },
       "cost": 1,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 6,
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 3,
@@ -13221,6 +15781,18 @@
       "pianoKeyIdRoot": 3,
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
       "formulaId": "maj3add9",
       "scoreDisplay": "add9",
       "transform": {
@@ -13228,6 +15800,19 @@
       },
       "cost": 0,
       "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 5,
@@ -13324,6 +15909,32 @@
       "tier": 3
     },
     {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": [6, 2],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 3,
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
@@ -13368,7 +15979,7 @@
       "pianoKeySymbolRoot": "F",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -13435,7 +16046,7 @@
       "pianoKeySymbolRoot": "F",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 6,
         "flat": 3,
@@ -13502,6 +16113,20 @@
       "pianoKeyIdRoot": 5,
       "pianoKeySymbolRoot": "F",
       "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 6,
+        "flat": 4,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -13516,7 +16141,7 @@
       "pianoKeySymbolRoot": "F",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -13595,6 +16220,19 @@
       "pianoKeyIdRoot": 5,
       "pianoKeySymbolRoot": "F",
       "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
       "formulaId": "maj7sus4",
       "scoreDisplay": "maj7sus4",
       "transform": {
@@ -13647,7 +16285,7 @@
       "pianoKeySymbolRoot": "F",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": [6, 3],
         "omit": 5
@@ -13671,6 +16309,31 @@
     }
   ],
   "BFQ": [
+    {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "flat": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
     {
       "pianoKeyIdRoot": 3,
       "pianoKeySymbolRoot": "Q",
@@ -13726,6 +16389,19 @@
       "pianoKeyIdRoot": 6,
       "pianoKeySymbolRoot": "X",
       "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
       "formulaId": "sus2",
       "scoreDisplay": "sus2",
       "transform": {
@@ -13735,6 +16411,19 @@
       },
       "cost": 2,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 3,
@@ -13791,6 +16480,18 @@
     }
   ],
   "QXY": [
+    {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
     {
       "pianoKeyIdRoot": 3,
       "pianoKeySymbolRoot": "Q",
@@ -13875,6 +16576,19 @@
       "pianoKeyIdRoot": 3,
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": [2, 3],
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
       "formulaId": "maj3add9",
       "scoreDisplay": "add9",
       "transform": {
@@ -13887,11 +16601,23 @@
   ],
   "AQX": [
     {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
+      "formulaId": "madd#11",
+      "scoreDisplay": "madd#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 6,
       "pianoKeySymbolRoot": "X",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "omit": 5
       },
@@ -13910,6 +16636,32 @@
       },
       "cost": 0.5,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 4,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 6,
@@ -13940,11 +16692,24 @@
       "tier": 4
     },
     {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 6,
       "pianoKeySymbolRoot": "X",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "flat": 3,
         "omit": 5
@@ -14071,6 +16836,19 @@
       "tier": 3
     },
     {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": 4,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
       "pianoKeyIdRoot": 3,
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
@@ -14175,6 +16953,20 @@
       "pianoKeyIdRoot": 3,
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 2,
+        "flat": 6,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
       "formulaId": "aug3",
       "scoreDisplay": "+",
       "transform": {
@@ -14188,7 +16980,7 @@
       "pianoKeySymbolRoot": "X",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 3,
         "omit": 5
@@ -14213,7 +17005,7 @@
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "flat": 6,
         "omit": 5
@@ -14265,7 +17057,7 @@
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "flat": [3, 6],
         "omit": 5
@@ -14304,6 +17096,18 @@
   ],
   "AGQ": [
     {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 9,
       "pianoKeySymbolRoot": "A",
       "isChordFormula": true,
@@ -14327,6 +17131,19 @@
       },
       "cost": 1.5,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": [4, 6],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 3,
@@ -14436,7 +17253,7 @@
       "pianoKeySymbolRoot": "Z",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 3,
         "omit": 5
@@ -14501,6 +17318,19 @@
       "pianoKeyIdRoot": 3,
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": [4, 6],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -14538,7 +17368,7 @@
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "flat": 6,
         "omit": 5
@@ -14642,6 +17472,19 @@
       "pianoKeyIdRoot": 3,
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
       "formulaId": "maj3b5",
       "scoreDisplay": "b5",
       "transform": {
@@ -14677,6 +17520,19 @@
       },
       "cost": 1,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 10,
@@ -14734,7 +17590,7 @@
       "pianoKeySymbolRoot": "Z",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": [3, 6],
         "omit": 5
@@ -14770,6 +17626,32 @@
       },
       "cost": 0.5,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": 4,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 8,
@@ -14850,7 +17732,7 @@
       "pianoKeySymbolRoot": "Q",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 3,
         "flat": 6,
@@ -14981,6 +17863,34 @@
       "tier": 4
     },
     {
+      "pianoKeyIdRoot": 3,
+      "pianoKeySymbolRoot": "Q",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 4,
+        "flat": 6,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": 4,
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 11,
       "pianoKeySymbolRoot": "B",
       "isChordFormula": true,
@@ -14998,7 +17908,7 @@
       "pianoKeySymbolRoot": "B",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -15131,6 +18041,20 @@
       "pianoKeyIdRoot": 10,
       "pianoKeySymbolRoot": "Z",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 3,
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
+    },
+    {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -15203,6 +18127,19 @@
       "pianoKeyIdRoot": 4,
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
       "formulaId": "min3",
       "scoreDisplay": "m",
       "transform": {
@@ -15224,6 +18161,19 @@
       },
       "cost": 3,
       "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": [2, 3],
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
     },
     {
       "pianoKeyIdRoot": 4,
@@ -15292,6 +18242,19 @@
       },
       "cost": 2,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 4,
@@ -15432,6 +18395,20 @@
       "pianoKeyIdRoot": 4,
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 2,
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -15566,6 +18543,19 @@
       "pianoKeyIdRoot": 11,
       "pianoKeySymbolRoot": "B",
       "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
       "formulaId": "maj3b5",
       "scoreDisplay": "b5",
       "transform": {
@@ -15593,6 +18583,18 @@
       "pianoKeyIdRoot": 4,
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
       "formulaId": "min3",
       "scoreDisplay": "m",
       "transform": {
@@ -15614,6 +18616,33 @@
       },
       "cost": 1,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 6,
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 4,
@@ -15675,6 +18704,18 @@
       "pianoKeyIdRoot": 4,
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
       "formulaId": "maj3add9",
       "scoreDisplay": "add9",
       "transform": {
@@ -15682,6 +18723,19 @@
       },
       "cost": 0,
       "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 6,
@@ -15778,6 +18832,32 @@
       "tier": 3
     },
     {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": [6, 2],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 4,
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
@@ -15822,7 +18902,7 @@
       "pianoKeySymbolRoot": "X",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -15889,7 +18969,7 @@
       "pianoKeySymbolRoot": "X",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 6,
         "flat": 3,
@@ -15956,6 +19036,20 @@
       "pianoKeyIdRoot": 6,
       "pianoKeySymbolRoot": "X",
       "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 6,
+        "flat": 4,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -15970,7 +19064,7 @@
       "pianoKeySymbolRoot": "X",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -16049,6 +19143,19 @@
       "pianoKeyIdRoot": 6,
       "pianoKeySymbolRoot": "X",
       "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
       "formulaId": "maj7sus4",
       "scoreDisplay": "maj7sus4",
       "transform": {
@@ -16101,7 +19208,7 @@
       "pianoKeySymbolRoot": "X",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": [6, 3],
         "omit": 5
@@ -16129,6 +19236,19 @@
       "pianoKeyIdRoot": 7,
       "pianoKeySymbolRoot": "G",
       "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
       "formulaId": "sus2",
       "scoreDisplay": "sus2",
       "transform": {
@@ -16138,6 +19258,19 @@
       },
       "cost": 2,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 4,
@@ -16194,6 +19327,18 @@
     }
   ],
   "AEG": [
+    {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
     {
       "pianoKeyIdRoot": 4,
       "pianoKeySymbolRoot": "E",
@@ -16278,6 +19423,19 @@
       "pianoKeyIdRoot": 4,
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": [2, 3],
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
       "formulaId": "maj3add9",
       "scoreDisplay": "add9",
       "transform": {
@@ -16290,11 +19448,23 @@
   ],
   "EGZ": [
     {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
+      "formulaId": "madd#11",
+      "scoreDisplay": "madd#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 7,
       "pianoKeySymbolRoot": "G",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "omit": 5
       },
@@ -16313,6 +19483,32 @@
       },
       "cost": 0.5,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 4,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 7,
@@ -16343,11 +19539,24 @@
       "tier": 4
     },
     {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 7,
       "pianoKeySymbolRoot": "G",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "flat": 3,
         "omit": 5
@@ -16474,6 +19683,19 @@
       "tier": 3
     },
     {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "flat": 4,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
       "pianoKeyIdRoot": 4,
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
@@ -16578,6 +19800,18 @@
   ],
   "EYZ": [
     {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 10,
       "pianoKeySymbolRoot": "Z",
       "isChordFormula": true,
@@ -16601,6 +19835,19 @@
       },
       "cost": 1.5,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": [4, 6],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 4,
@@ -16710,7 +19957,7 @@
       "pianoKeySymbolRoot": "B",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 3,
         "omit": 5
@@ -16826,6 +20073,19 @@
       "pianoKeyIdRoot": 4,
       "pianoKeySymbolRoot": "E",
       "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 4,
+      "pianoKeySymbolRoot": "E",
+      "isChordFormula": true,
       "formulaId": "maj3b5",
       "scoreDisplay": "b5",
       "transform": {
@@ -16861,6 +20121,19 @@
       },
       "cost": 1,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 11,
@@ -16918,7 +20191,7 @@
       "pianoKeySymbolRoot": "B",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": [3, 6],
         "omit": 5
@@ -17068,6 +20341,19 @@
       "pianoKeyIdRoot": 5,
       "pianoKeySymbolRoot": "F",
       "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
       "formulaId": "min3",
       "scoreDisplay": "m",
       "transform": {
@@ -17089,6 +20375,19 @@
       },
       "cost": 3,
       "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": [2, 3],
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
     },
     {
       "pianoKeyIdRoot": 5,
@@ -17157,6 +20456,19 @@
       },
       "cost": 2,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 5,
@@ -17297,6 +20609,20 @@
       "pianoKeyIdRoot": 5,
       "pianoKeySymbolRoot": "F",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 2,
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
+    },
+    {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -17393,6 +20719,18 @@
       "pianoKeyIdRoot": 5,
       "pianoKeySymbolRoot": "F",
       "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
       "formulaId": "min3",
       "scoreDisplay": "m",
       "transform": {
@@ -17414,6 +20752,33 @@
       },
       "cost": 1,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 6,
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 5,
@@ -17475,6 +20840,18 @@
       "pianoKeyIdRoot": 5,
       "pianoKeySymbolRoot": "F",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
       "formulaId": "maj3add9",
       "scoreDisplay": "add9",
       "transform": {
@@ -17482,6 +20859,19 @@
       },
       "cost": 0,
       "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 7,
@@ -17578,6 +20968,32 @@
       "tier": 3
     },
     {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": [6, 2],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 5,
       "pianoKeySymbolRoot": "F",
       "isChordFormula": true,
@@ -17622,7 +21038,7 @@
       "pianoKeySymbolRoot": "G",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -17689,7 +21105,7 @@
       "pianoKeySymbolRoot": "G",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 6,
         "flat": 3,
@@ -17742,6 +21158,20 @@
       "pianoKeyIdRoot": 7,
       "pianoKeySymbolRoot": "G",
       "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 6,
+        "flat": 4,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -17756,7 +21186,7 @@
       "pianoKeySymbolRoot": "G",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -17822,6 +21252,19 @@
       "pianoKeyIdRoot": 8,
       "pianoKeySymbolRoot": "Y",
       "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
       "formulaId": "sus2",
       "scoreDisplay": "sus2",
       "transform": {
@@ -17831,6 +21274,19 @@
       },
       "cost": 2,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 5,
@@ -17887,6 +21343,18 @@
     }
   ],
   "FYZ": [
+    {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
     {
       "pianoKeyIdRoot": 5,
       "pianoKeySymbolRoot": "F",
@@ -17971,6 +21439,19 @@
       "pianoKeyIdRoot": 5,
       "pianoKeySymbolRoot": "F",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": [2, 3],
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
+    },
+    {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
       "formulaId": "maj3add9",
       "scoreDisplay": "add9",
       "transform": {
@@ -17983,11 +21464,23 @@
   ],
   "BFY": [
     {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
+      "formulaId": "madd#11",
+      "scoreDisplay": "madd#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 8,
       "pianoKeySymbolRoot": "Y",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "omit": 5
       },
@@ -18006,6 +21499,32 @@
       },
       "cost": 0.5,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": 4,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 8,
@@ -18036,11 +21555,24 @@
       "tier": 4
     },
     {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 8,
       "pianoKeySymbolRoot": "Y",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "flat": 3,
         "omit": 5
@@ -18142,6 +21674,18 @@
   ],
   "ABF": [
     {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
       "pianoKeyIdRoot": 11,
       "pianoKeySymbolRoot": "B",
       "isChordFormula": true,
@@ -18165,6 +21709,19 @@
       },
       "cost": 1.5,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 11,
+      "pianoKeySymbolRoot": "B",
+      "isChordFormula": true,
+      "formulaId": "6sus4",
+      "scoreDisplay": "6sus4",
+      "transform": {
+        "sharp": [4, 6],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 5,
@@ -18274,6 +21831,19 @@
       "pianoKeyIdRoot": 5,
       "pianoKeySymbolRoot": "F",
       "isChordFormula": true,
+      "formulaId": "add#11",
+      "scoreDisplay": "add#11",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 5,
+      "pianoKeySymbolRoot": "F",
+      "isChordFormula": true,
       "formulaId": "maj3b5",
       "scoreDisplay": "b5",
       "transform": {
@@ -18343,6 +21913,19 @@
       "pianoKeyIdRoot": 6,
       "pianoKeySymbolRoot": "X",
       "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
       "formulaId": "min3",
       "scoreDisplay": "m",
       "transform": {
@@ -18364,6 +21947,19 @@
       },
       "cost": 3,
       "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": [2, 3],
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
     },
     {
       "pianoKeyIdRoot": 6,
@@ -18432,6 +22028,19 @@
       },
       "cost": 2,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 6,
@@ -18572,6 +22181,20 @@
       "pianoKeyIdRoot": 6,
       "pianoKeySymbolRoot": "X",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 2,
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
+    },
+    {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -18602,6 +22225,18 @@
       "pianoKeyIdRoot": 6,
       "pianoKeySymbolRoot": "X",
       "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
       "formulaId": "min3",
       "scoreDisplay": "m",
       "transform": {
@@ -18623,6 +22258,33 @@
       },
       "cost": 1,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 6,
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 6,
@@ -18684,6 +22346,18 @@
       "pianoKeyIdRoot": 6,
       "pianoKeySymbolRoot": "X",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
       "formulaId": "maj3add9",
       "scoreDisplay": "add9",
       "transform": {
@@ -18691,6 +22365,19 @@
       },
       "cost": 0,
       "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 8,
@@ -18787,6 +22474,32 @@
       "tier": 3
     },
     {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": [6, 2],
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
       "pianoKeyIdRoot": 6,
       "pianoKeySymbolRoot": "X",
       "isChordFormula": true,
@@ -18831,7 +22544,7 @@
       "pianoKeySymbolRoot": "Y",
       "isChordFormula": true,
       "formulaId": "min3add6",
-      "scoreDisplay": "madd6",
+      "scoreDisplay": "m6",
       "transform": {
         "sharp": 6,
         "omit": 5
@@ -18898,7 +22611,7 @@
       "pianoKeySymbolRoot": "Y",
       "isChordFormula": true,
       "formulaId": "maj3add6",
-      "scoreDisplay": "add6",
+      "scoreDisplay": "6",
       "transform": {
         "sharp": 6,
         "flat": 3,
@@ -18926,6 +22639,19 @@
       "pianoKeyIdRoot": 9,
       "pianoKeySymbolRoot": "A",
       "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
       "formulaId": "sus2",
       "scoreDisplay": "sus2",
       "transform": {
@@ -18935,6 +22661,19 @@
       },
       "cost": 2,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 6,
@@ -18991,6 +22730,18 @@
     }
   ],
   "ABX": [
+    {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
     {
       "pianoKeyIdRoot": 6,
       "pianoKeySymbolRoot": "X",
@@ -19069,6 +22820,19 @@
         "add": 4
       },
       "cost": 3.5,
+      "tier": 6
+    },
+    {
+      "pianoKeyIdRoot": 6,
+      "pianoKeySymbolRoot": "X",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": [2, 3],
+        "omit": 5
+      },
+      "cost": 6,
       "tier": 6
     },
     {
@@ -19160,6 +22924,19 @@
       "pianoKeyIdRoot": 7,
       "pianoKeySymbolRoot": "G",
       "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
       "formulaId": "min3",
       "scoreDisplay": "m",
       "transform": {
@@ -19181,6 +22958,19 @@
       },
       "cost": 3,
       "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": [2, 3],
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
     },
     {
       "pianoKeyIdRoot": 7,
@@ -19254,6 +23044,19 @@
       "pianoKeyIdRoot": 7,
       "pianoKeySymbolRoot": "G",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
       "formulaId": "maj3",
       "scoreDisplay": "",
       "transform": {
@@ -19322,6 +23125,18 @@
       "pianoKeyIdRoot": 7,
       "pianoKeySymbolRoot": "G",
       "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
       "formulaId": "min3",
       "scoreDisplay": "m",
       "transform": {
@@ -19343,6 +23158,33 @@
       },
       "cost": 1,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 6,
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 7,
@@ -19404,6 +23246,18 @@
       "pianoKeyIdRoot": 7,
       "pianoKeySymbolRoot": "G",
       "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
       "formulaId": "maj3add9",
       "scoreDisplay": "add9",
       "transform": {
@@ -19411,6 +23265,19 @@
       },
       "cost": 0,
       "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 9,
+      "pianoKeySymbolRoot": "A",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 6,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
     },
     {
       "pianoKeyIdRoot": 9,
@@ -19458,6 +23325,19 @@
       "pianoKeyIdRoot": 10,
       "pianoKeySymbolRoot": "Z",
       "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 1.5,
+      "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
       "formulaId": "sus2",
       "scoreDisplay": "sus2",
       "transform": {
@@ -19467,6 +23347,19 @@
       },
       "cost": 2,
       "tier": 4
+    },
+    {
+      "pianoKeyIdRoot": 7,
+      "pianoKeySymbolRoot": "G",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "sharp": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 7,
@@ -19569,6 +23462,19 @@
       "pianoKeyIdRoot": 8,
       "pianoKeySymbolRoot": "Y",
       "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
       "formulaId": "min3",
       "scoreDisplay": "m",
       "transform": {
@@ -19590,6 +23496,19 @@
       },
       "cost": 3,
       "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": [2, 3],
+        "omit": 5
+      },
+      "cost": 6,
+      "tier": 6
     },
     {
       "pianoKeyIdRoot": 8,
@@ -19623,6 +23542,18 @@
       "pianoKeyIdRoot": 8,
       "pianoKeySymbolRoot": "Y",
       "isChordFormula": true,
+      "formulaId": "madd2",
+      "scoreDisplay": "madd2",
+      "transform": {
+        "omit": 5
+      },
+      "cost": 0,
+      "tier": 2
+    },
+    {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
       "formulaId": "min3",
       "scoreDisplay": "m",
       "transform": {
@@ -19644,6 +23575,33 @@
       },
       "cost": 1,
       "tier": 3
+    },
+    {
+      "pianoKeyIdRoot": 10,
+      "pianoKeySymbolRoot": "Z",
+      "isChordFormula": true,
+      "formulaId": "6sus2",
+      "scoreDisplay": "6sus2",
+      "transform": {
+        "sharp": 6,
+        "flat": 2,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
+    },
+    {
+      "pianoKeyIdRoot": 8,
+      "pianoKeySymbolRoot": "Y",
+      "isChordFormula": true,
+      "formulaId": "add2",
+      "scoreDisplay": "add2",
+      "transform": {
+        "flat": 3,
+        "omit": 5
+      },
+      "cost": 3,
+      "tier": 5
     },
     {
       "pianoKeyIdRoot": 8,

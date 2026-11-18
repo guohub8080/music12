@@ -1,0 +1,9 @@
+[package]
+name = "music12"
+version = "5.0.0"
+edition = "2024"
+description = "music12 Rust 移植——以钢琴键（pianoKeyId）为一等公民的乐理库（纯计算零依赖）"
+license = "MIT"
+
+[lib]
+name = "music12"

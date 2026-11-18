@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { getNoteByPianoKeyId } from "../../src/index"
+import { getNoteByPianoKeyId } from "../../typescript/index"
 
 /**
  * Note 模块函数测试

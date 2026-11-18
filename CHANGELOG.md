@@ -2,6 +2,31 @@
 
 本文件记录 music12 的所有显著变更。版本号遵循 [语义化版本](https://semver.org/)。
 
+## [5.0.0] - 2026-11-17
+
+v5 是一次**多语言同构发布**：核心乐理计算以 TypeScript 实现为最高裁决基准，完整移植到 Go 与 Rust，并配套 CLI 与技能分发体系。
+
+### BREAKING CHANGES
+
+- `findChord` 返回形状换代：`chordFormulaId` 改为 `formulaId`，新增 `tier`（6 级裁决层级）、`transform`（分组变换对象）、`isChordFormula`、`isRootPosition`、惰性 `chord`/`setEntity` getter
+- 目录重命名：`src_ts/` → `typescript/`，短路径别名与四份构建配置同步
+
+### 特性
+
+- **Go 移植**（`go/`）：15 包纯 std 零依赖，乐理计算与 TS 对拍一致
+- **Rust 移植**（`rust/`）：cargo test 全绿，同一份 static-data 基准
+- **CLI**（`go/cmd/music12`）：40 个动词，覆盖 note/interval/chord/scale/keysig/radix/find 全域，JSON 输出，负数参数三写法支持
+- **技能分发**（`skills/music12`）：SKILL.md 路由层 + install.sh 五平台预编译二进制（sha256 校验）
+- **公式批次**：88 → 97（P2 批次 +9：add2/madd2/add#11/madd#11/6sus2/6sus4/min7b9/maj7#9/7add13），实例表 1164 条，哈希表重新烘焙
+- **调式批次**：60 → 63（对称六声三员：WHOLE_TONE/PROMETHEUS/AUGMENTED；octatonic 经鸽笼论证永久出局 scale 体系）
+- **bassUtils**：getBassPianoKeyId/isInversion/slashDisplay——转位与低音标注（身份层与 voicing 层两段式设计）
+- **spec/ 规范文档**：12 分册，三语言移植契约（纯计算零依赖/基准=spec+static-data/分歧以 TS 实测为最高裁决）
+- **CI/CD**：go-test workflow + goreleaser v2 发布管线（四平台交叉编译）
+
+### 验证
+
+pnpm test 339/339；go test 15 包全绿；cargo test 全绿；gen:static-data 幂等（重跑零差异）。
+
 ## [4.0.0] - 2026-09-12
 
 v4 是一次**代际重构**：查询从「运行时计算」翻到「预烘焙裁决直查」，全部乐理裁决经数月人机协作审核后固化进哈希表，运行时零计算、纯 O(1)。

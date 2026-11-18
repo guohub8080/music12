@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest"
 import { findChord as findChordRaw, findByHash, findNotesInScales, findNoteDegreeInAllScales, findNoteDegreeInScale, SCALE_MODE } from "@find/index"
 
 /**
- * Find 模块测试(2026-09-12 大修后:findChord 主路径 = 哈希直查)
+ * Find 模块测试(2 大修后:findChord 主路径 = 哈希直查)
  *
  * 注意输入域差异:
  * - findChord 接收 MIDI 数(如 [60,64,67])
@@ -52,12 +52,17 @@ describe("findChord(哈希直查,MIDI 输入)", () => {
     expect(results.every(r => r.isRootPosition === false)).toBe(true)
   })
 
-  it("G-B-D-F [67,71,74,65] 四音表路由:G7 完全命中", () => {
+  it("G-B-D-F [67,71,74,65] 四音表路由:G7 完全命中(Ger+6 功能读法并列)", () => {
     const results = findChord([67, 71, 74, 65])
-    const full = results.find(r => r.isExact)
+    // P2 增六和声入册:german_sixth@11(B 调性根功能读法)与
+    // dom7@7 同键集并列 t1——「Ger+6 ≡ 属七」经典等价的表内落地
+    const full = results.find(r => r.isExact && r.isChordFormula)
     expect(full).toBeDefined()
     expect(full!.pianoKeyIdRoot).toBe(7)
     expect(full!.formulaId).toBe("dom7")
+    const ger = results.find(r => r.formulaId === "spset-german_sixth")
+    expect(ger).toBeDefined()
+    expect(ger!.pianoKeyIdRoot).toBe(11)
   })
 })
 

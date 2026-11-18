@@ -6,7 +6,7 @@ import { findByScaleHash } from "@find/notes/findByScaleHash"
  *
  * 覆盖:别名收编 / 黑键双拼写 / 读法级理论调 / 选项语义 / Scale 惰性实例
  *
- * filterBySpelling 已按用户裁决移除(2026-09-11):输入永远走 symbol,拼写只是输出层
+ * filterBySpelling 已按用户裁决移除(1):输入永远走 symbol,拼写只是输出层
  */
 describe("findByScaleHash", () => {
   it("C 大调音集 → 7 条 modal 读法,同形别名收编不展开", () => {

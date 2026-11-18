@@ -6,6 +6,9 @@ node_modules/
 dist/
 static-data/
 
+# === Go 构建产物 ===
+go/music12
+
 # === AI 工具本地状态（不进仓库）===
 .claude/
 .mimosa/
@@ -18,3 +21,7 @@ out/
 # === C++ build ===
 mono-repo/cpp/build/
 _deps/
+
+# Rust 构建产物（cargo test/build）
+rust/target/
+/target/

@@ -1,7 +1,7 @@
 /**
  * 生成音阶哈希表 static-data/scale-hash.json(键集 → 调式读法 + 等音拼写层)
  *
- * 设计(2026-09-11 用户批准「你试一下弄scale-hash」,吸收 Find/notes 旧实现优点):
+ * 设计(1 用户批准「你试一下弄scale-hash」,吸收 Find/notes 旧实现优点):
  *
  * ── 键 ─────────────────────────────────────────────────────
  * 字母序符号串(与 chord-hash 同构:C P D Q E F X G Y A Z B 去重排序拼接)。
@@ -21,7 +21,7 @@
  *   (平手优先根音自身大调的调号);accidentals 为偏离临时记号
  * - isTheoretical: 任何音需要重升降(♯♯/♭♭)即理论调,附 enharmonicRoot
  *   等音建议——第五圈哨兵 bug 的教训铸进 schema:显式标记,绝不静默。
- *   用户裁决(2026-09-11):超过重升/重降(≥3 重)的拼写变体整条排除,
+ *   用户裁决(1):超过重升/重降(≥3 重)的拼写变体整条排除,
  *   必有等音根音可代——拼写变体的变音上限就是 ♯♯/♭♭
  *
  * 关键乐理事实(读法级理论性):C♯ 大调实用(7♯)但 C♯ Lydian 理论(F♯♯,8♯ 位)——
@@ -65,7 +65,7 @@ const sigLetterAlters = (n: number): Record<string, number> => {
  * 等音拼写变体:根音 (step, alter) + 调式各度半音 → 原子拼写数据 + 最佳调号。
  * 度数 d 的目标字母 = 根字母 + (d-1) 个字母位;变电 = 根变音 + 半音 - 字母自然距离。
  *
- * 原子约定(2026-09-11 用户指出):拼写一律 step/alter 对,不用 "C♯" 展示串——
+ * 原子约定(1 用户指出):拼写一律 step/alter 对,不用 "C♯" 展示串——
  * 与 notes.json / fifth.json(rawNoteStep+rawNoteAlter) / intervalList([type,num]) 同族。
  * notes = [[step, alter], ...] 度数序(根音起);accidentals 多个偏离音即多对。
  */
@@ -93,7 +93,7 @@ const buildSpelling = (
         const target = LETTERS[(stepIdx + deg - 1) % 7];
         const naturalDist = (LETTER_SEMI[target] - LETTER_SEMI[step] + 12) % 12;
         const targetAlter = alter + semi - naturalDist;
-        // 用户裁决(2026-09-11):超过重升/重降(≥3 重)的拼写变体整条排除——
+        // 用户裁决(1):超过重升/重降(≥3 重)的拼写变体整条排除——
         // 它一定可被等音根音代替,保留上限就是 ♯♯/♭♭(落在双重的标理论调)
         if (Math.abs(targetAlter) > 2) return null;
         if (Math.abs(targetAlter) >= 2) doubleAccidental = true;

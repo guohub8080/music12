@@ -16,7 +16,7 @@
 | omit9 / omit13 | **0.5** | 扩展音本就是色彩音，省掉减少色彩但不改变身份 |
 | omit3 / omit7 | **排除** | guide tones 定义和弦身份（大/小、属/大七），不可省 |
 | omit 命名数字度数 | **排除** | id 里的数字是命名音：maj13 omit13、dom9 omit9 名不副实，退化的简单和弦已独立存在 |
-| omit 变音度数（aug/dim） | **排除** | 文字前缀编码的身份度数：augmaj7 的 ♯5、halfdim7/dim7 的 ♭5、dom7#11 的 ♯11——省掉即名不副实（augmaj7(omit5) 实为 maj7(omit5)，后者已独立存在）。数字提取抓不到文字前缀，判据用 degreeToIntervalMap 的 interval type ∈ {aug, dim}。审定：用户 2026-09-05（C-P-F {0,1,5} 案例：Pmaj7(omit5) 对、Paugmaj7(omit5) 假解释） |
+| omit 变音度数（aug/dim） | **排除** | 文字前缀编码的身份度数：augmaj7 的 ♯5、halfdim7/dim7 的 ♭5、dom7#11 的 ♯11——省掉即名不副实（augmaj7(omit5) 实为 maj7(omit5)，后者已独立存在）。数字提取抓不到文字前缀，判据用 degreeToIntervalMap 的 interval type ∈ {aug, dim}。审定：用户（C-P-F {0,1,5} 案例：Pmaj7(omit5) 对、Paugmaj7(omit5) 假解释） |
 
 ### 2. 变化（♯/♭）的简单度——取决于和弦性质
 
@@ -88,7 +88,7 @@ addCost(degree, offset, formulaFamily): 同 alterCost
 
 > 来源：Wikipedia "Diminished seventh chord"、Reddit r/musictheory、
 > Hoffman Academy、Milne Publishing《Fundamentals, Function, and Form》。
-> 发现于用户审核 hash3-report 时(2024-09-04)。
+> 发现于用户审核 hash3-report 时()。
 
 ### 核心事实
 
@@ -136,7 +136,7 @@ Cdim7 = E♭dim7 = G♭dim7 = Adim7 = {0, 3, 6, 9}
 
 > 来源：Wikipedia "Tone cluster"、Kostka & Payne 教科书、
 > Reddit r/edmproduction / r/classicalmusic 共识。
-> 发现于用户审核 hash3-report 的 tier4 键集(2024-09-04)。
+> 发现于用户审核 hash3-report 的 tier4 键集()。
 
 ### 定义
 

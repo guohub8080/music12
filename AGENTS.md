@@ -8,6 +8,7 @@ music12 以**钢琴键（pianoKeyId，0-11）**为基础抽象，而非音名（
 
 所有乐理概念都建立在 pianoKeyId 之上：
 - **音符**：step（音名）+ alter（升降号）→ pianoKeyId（0-11）
+- **绝对音高**：正向 `pitchValue = 逻辑八度 × 12 + 原始半音数`（C5=60，非单射——等音拼写同高）；反向 `pitchValue → (实际八度, pianoKeyId)`（floor/mod 分解，双射）。原始半音数域 [-2,13]：C♭=-1、B♯=12 是减二度/增七度语义拼写。octave 是**逻辑八度**（归属不带升降的字母 CDEFGAB），跨 C 界拼写时**实际八度**与之差 1——减一度这类「逻辑在某八度、实质降一个八度」必须区分两层；**禁止**拿 (逻辑八度, pianoKeyId) 组合求 pitchValue（同逻辑八度同键下 C♭4=47、B4=59 不定）（详见 spec/01 §3）
 - **和弦**：rootPianoKeyId + chordFormulaId → pianoKeyIds 数组
 - **调式**：rootPianoKeyId + scaleModeId → pianoKeyIds 数组
 - **等音/等和弦**：pianoKeyId 相同 = 同一个键，只是记法不同
@@ -72,15 +73,15 @@ chord.clearTransform() // 回到原始和弦
 ```ts
 import { findChord } from "music12"
 
-// 输入 MIDI 音符列表（60=C4, 64=E4, 67=G4...），直查烘焙哈希表 O(1)
+// 输入 MIDI 音符列表（60/64/67 → 键 0/4/7，只取音高类，八度不影响结果），直查烘焙哈希表 O(1)
 findChord([60, 64, 67, 70]) // → [{ formulaId: "dom7", isExact: true, transform: {}, cost: 0, tier: 1, ... }]
 
 // 严格模式：只返回完全匹配（isExact）
 findChord([60, 64, 67], { isStrict: true })
 
-// 指定根音：区分等和弦 C6 vs Am7
-findChord([60, 64, 67, 69], { rootNoteLocation: 0 }) // → C6
-findChord([60, 64, 67, 69], { rootNoteLocation: 9 }) // → Am7
+// 指定根音：区分等和弦 Cmaj3add6 vs Amin7（即 C6/Am7 读法）
+findChord([60, 64, 67, 69], { rootNoteLocation: 0 }) // → Cmaj3add6
+findChord([60, 64, 67, 69], { rootNoteLocation: 9 }) // → Amin7
 
 // 省略音读法：C-E-B → maj7(omit5)，transform 原子化分组对象
 findChord([60, 64, 71]) // → [{ formulaId: "maj7", isExact: false, transform: { omit: 5 }, ... }]
@@ -92,7 +93,7 @@ findChord([60, 63, 64]) // → C·分叉三和弦（isChordFormula: false, setEn
 findChord 的匹配裁决（已由烘焙管线固化进表，运行时零计算）：
 - 3~7 音五张哈希表（C(12,3)~C(12,7)=3223 键集全量），每键集 1~4 条零噪音答案
 - 完全匹配优先；省略音匹配带 transform 说明（五度/九度可省，特征音不可省）
-- 等和弦并列（C6/Am7）、对称家族（dim7 四重名）、special-set 都是表内读法
+- 等和弦并列（Cmaj3add6/Amin7，即 C6/Am7）、对称家族（dim7 四重名）、special-set 都是表内读法
 - 结果带惰性 `chord`（Chord 实例）与 `setEntity`（set 实体）getter，不用实例零开销
 - 少于 3 个不同音抛错；>7 音返回空（可 `fallback: "pcset"` 降级集合论身份）
 
@@ -104,7 +105,7 @@ const cMajor = new Scale(0, "NATURAL_MAJOR")
 cMajor.pianoKeyIds           // [0,2,4,5,7,9,11]
 cMajor.hasPianoKeyId(0)      // true（C 在 C 大调里）
 cMajor.getDegreeByPianoKeyId(4) // 3（E 是 3 度）
-cMajor.getScaleDegreeChord7(5)  // G7（5 级七和弦）
+cMajor.getScaleDegreeChord7(5)  // Gdom7（5 级七和弦）
 cMajor.getScaleDegreeChord7(1)  // Cmaj7（1 级）
 ```
 
@@ -135,34 +136,36 @@ getChordFormulaByTags(["dim"])            // 所有减和弦 [dim3, dim7]
 
 1. **findChord/findByHash 的输入域不同**：findChord 接收 MIDI 数（如 60），findByHash 接收 pianoKeyId（如 0）直查表。findNotesInScales 等也接收 pianoKeyId。
 2. **pianoKeyId 不带八度**。C4/C5/C3 的 pianoKeyId 都是 0。要绝对音高用 `pitchValue`（MIDI 编号）。
-3. **等和弦**：C6（C-E-G-A）和 Am7（A-C-E-G）是同一组键 `[0,4,7,9]`，findChord 会同时返回两者。
+3. **等和弦**：C6（C-E-G-A）和 Am7（A-C-E-G）是同一组键 `[0,4,7,9]`，findChord 会同时返回两者（v4 表内命名 Cmaj3add6 / Amin7）。
 4. **五声调式缺 4 度和 7 度**：`getNoteByIntervalNum(4)` 返回 null（不崩溃）。
-4b. **临时记号概念不存在（2026-09-12 用户裁决）**：音符永远是 (step, alter)，alter 0 就是还原——不存在「调内某音要不要升降」的判定问题；拼写是输出层信息,调号域只管调号本身（关系调/等音调/相邻调/调号距离,见 key-signature 模块）。
+4b. **临时记号概念不存在(2 用户裁决）**：音符永远是 (step, alter)，alter 0 就是还原——不存在「调内某音要不要升降」的判定问题；拼写是输出层信息,调号域只管调号本身（关系调/等音调/相邻调/调号距离,见 key-signature 模块）。
 5. **黑键有两个名字**：pianoKeyId=1 既是 C# 也是 Db。`getNoteByPianoKeyId(1)` 返回两者。
 
-## 88 个和弦公式 ID
+## 97 个和弦公式 ID
 
 常用公式：`maj3` `min3` `dim3` `aug3` `sus2` `sus4` `maj7` `dom7` `min7` `dim7` `halfdim7` `minmaj7` `dom9` `maj9` `min9` `dom11` `maj11` `min11` `dom13` `maj13` `min13`
 
 变音和弦：`dom7#5` `dom7b5` `dom7b9` `dom7#9` `dom7#11` `dom9#5` `dom9#11` `maj7b5` `maj7#11` `min7b5` 等。
 
-完整列表用 `getChordFormulaByTags([])` 查询（返回全部 88 个）。
+完整列表用 `getChordFormulaByTags([])` 查询（返回全部 97 个；P2 批次 +9：`add2` `madd2` `add#11` `madd#11` `6sus2` `6sus4` `min7b9` `maj7#9` `7add13`）。
 
-## 60 个调式 ID（含 IONIAN/AEOLIAN 等别名键）
+## 63 个调式 ID（含 IONIAN/AEOLIAN 等别名键）
 
 自然调式：`NATURAL_MAJOR` `DORIAN` `PHRYGIAN` `LYDIAN` `MIXOLYDIAN` `NATURAL_MINOR` `LOCRIAN`
 
-和声/旋律（七调式制补全 2026-09-11）：`HARMONIC_MINOR` 全 7（含 `ULTRA_LOCRIAN`）、`HARMONIC_MAJOR` 全 7（`DORIAN_FLAT5` `PHRYGIAN_FLAT4` `LYDIAN_FLAT3` `MIXOLYDIAN_FLAT2` `LYDIAN_AUGMENTED_SHARP2` `LOCRIAN_DOUBLE_FLAT7`）、`MELODIC_MINOR_ASCENDING` 全 7（含爵士关键的 `ALTERED` 与 `MIXOLYDIAN_FLAT6`）、`MELODIC_MAJOR_DESCENDING`（I 级）
+和声/旋律（七调式制补全）：`HARMONIC_MINOR` 全 7（含 `ULTRA_LOCRIAN`）、`HARMONIC_MAJOR` 全 7（`DORIAN_FLAT5` `PHRYGIAN_FLAT4` `LYDIAN_FLAT3` `MIXOLYDIAN_FLAT2` `LYDIAN_AUGMENTED_SHARP2` `LOCRIAN_DOUBLE_FLAT7`）、`MELODIC_MINOR_ASCENDING` 全 7（含爵士关键的 `ALTERED` 与 `MIXOLYDIAN_FLAT6`）、`MELODIC_MAJOR_DESCENDING`（I 级）
 
 双重和声：`DOUBLE_HARMONIC_MAJOR` 等 6 个（含 `LYDIAN_SHARP2_SHARP6` `ULTRAPHRYGIAN`）
 
 其他常用：`NEAPOLITAN_MAJOR` `NEAPOLITAN_MINOR` `HUNGARIAN_MAJOR`
 
+对称六声(7 P3 批次 +3）：`WHOLE_TONE` `PROMETHEUS` `AUGMENTED`（编译 60→63，`SYMMETRIC_HEXATONIC` 组）。octatonic 八音破坏度数↔音 1:1 铁律（鸽笼论证见 spec/05 §10），永久属 special-sets 通道，不入 scale 体系。
+
 中国调式：`GONG` `SHANG` `JUE` `ZHI` `YU`（五声）；`YA_YUE_GONG` `QING_YUE_GONG` `YAN_YUE_GONG` 等（七声）
 
 调式元数据带 `tags`（家族 + 编译派生变音/缺度特征,查询用 `getScaleModeByTags`）、`forte`（Forte 音级集合编号）、`sameShapeAs`（同形别名键指向）。注意 dim4/dim7/aug6 音程记法（♭4/♭♭7/♯6 系调式）已入表。
 
-**度数↔音 1:1 铁律（2026-09-12 用户原则）**：普通 scale 里一个度数只有一个音——五度要么纯五要么增五，不允许同一音阶并存纯五与增五；布鲁斯的 ♭2+♮2（两个二度）这类同度双音**不属于 scale 体系**（编译器有防线断言拒绝数组槽）。双音对象按需走 special-sets 通道（分叉三和弦 ♭3·♮3 先例）,甚至可以不实现——先弄基本的。
+**度数↔音 1:1 铁律(2 用户原则）**：普通 scale 里一个度数只有一个音——五度要么纯五要么增五，不允许同一音阶并存纯五与增五；布鲁斯的 ♭2+♮2（两个二度）这类同度双音**不属于 scale 体系**（编译器有防线断言拒绝数组槽）。双音对象按需走 special-sets 通道（分叉三和弦 ♭3·♮3 先例）,甚至可以不实现——先弄基本的。
 
 ## 开发规范
 
@@ -171,12 +174,21 @@ getChordFormulaByTags(["dim"])            // 所有减和弦 [dim3, dim7]
 ### 目录结构（按语言归类，禁止无意义嵌套）
 
 ```
-src/           TS 库本体（发布 npm 的就是它）
+typescript/         TS 库本体（发布 npm 的就是它；由 src/ 改名，为 go/rust 移植腾位）
+go/            Go 移植（module github.com/guohub8080/music12/go，import 即 …/music12/go/chord；data 烘焙表 + 运行时包；go test ./...）
+rust/          Rust 移植（Cargo.toml 零依赖 + data 模块 + 运行时；cargo test）
 static-data/   编译产物：JSON（只读这份，永不手改；已移出版本控制，构建时生成）
 ts-dev/        TS 开发工具：数据生成器脚本 + raw-static/ 数据源头（手改、带注释）
 test/          单元测试（test/unit）+ 黄金向量（test/vectors）
 documents/     人类可读的分章文档
+spec/          严格规范分册（两语言移植的最高裁决基准）
+skills/        agent skill 分发层（skills/music12/：SKILL.md 声明层 + install.sh；执行层是 go/cmd/music12 CLI）
+.github/       CI/CD（go-test.yml：gofmt/vet/test；release.yml：tag v* 触发 goreleaser 五平台构建）
 ```
+
+语言归类约定：每个实现语言一个顶层目录（`typescript` / `go` / `rust`）——目录名是 import 路径的一部分，Go/Rust 用短名（src_go 太丑且进路径）。
+移植契约见 spec/README「定位与长期目标」：**纯计算零第三方依赖（std 可用）；基准=spec+static-data；行为分歧以 TS 实测为最高裁决**。
+`go/data` 与 `rust/src/data` 的 gen_* 表由 `ts-dev/port/generatePortData.ts` 生成（读 static-data，幂等，永不手改）；运行时模块数据驱动、零重复逻辑。历史提交与旧文档中的 `src/` 前缀即今 `typescript/`。
 
 原则：顶层目录必须装实际内容；只有一个模块时不许再套 `xxx/src/` 之类的空架子（ts-dev 曾因此拍平）。
 
@@ -198,7 +210,7 @@ ts-dev/raw-static/*.json5   ← 手改的数据源头：JSON5 格式，带 // �
       │  pnpm gen:static-data 第 0 步：JSON5 → 标准 JSON 编译
       ▼
 static-data/*.json   ← 编译/生成产物（gitignore，构建时生成；只读，永不手改）
-      ├── src/ 各 data.ts 用 @static-data/xxx.json 导入
+      ├── typescript/ 各 data.ts 用 @static-data/xxx.json 导入
 
 chord-instances / scale-instances 无 json5 源：生成器用乐理类实时计算产出
 ```
@@ -314,10 +326,10 @@ this._cache = void 0
 - **默认每次对话/任务完成后 commit 当前未提交的所有改动**：`git add -A`，提交信息遵循 [Conventional Commits](https://www.conventionalcommits.org/) 规范（中文，正文写清动机与验证结果）
 - **完成后绝对禁止执行 `git push` 或任何推送远程的命令**。推送是极为谨慎的事情——只允许在用户明确说「push」时执行，任何情况下都不得自动推送、不得顺带推送、不得推完 main 顺手推别的分支
 
-### 验证两件套（结构/数据改动后必跑；C++ 双实现 2026-09-12 用户裁决暂缓,存档 git 历史,恢复即 revert 摘除提交）
+### 验证两件套（结构/数据改动后必跑；C++ 双实现 用户裁决暂缓,存档 git 历史,恢复即 revert 摘除提交）
 
 ```bash
-pnpm test                 # TS 单元测试（当前 261 个）
+pnpm test                 # TS 单元测试（当前 339 个）
 ```
 
 任何一个红了就不许提交。改动涉及数据或目录时，额外确认生成器重跑零差异。

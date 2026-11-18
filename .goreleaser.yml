@@ -1,0 +1,52 @@
+version: 2
+
+project_name: music12
+
+builds:
+  - id: music12
+    main: ./cmd/music12
+    dir: go
+    binary: music12
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - darwin
+      - linux
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w -X main.cliVersion={{.Version}}
+
+archives:
+  - id: binaries
+    formats: [tar.gz]
+    name_template: >-
+      {{ .ProjectName }}_{{ .Version }}_
+      {{- title .Os }}_{{- if eq .Arch "amd64" }}amd64{{- else if eq .Arch "arm64" }}arm64{{- end }}
+    files:
+      - LICENSE*
+      - README.md
+
+checksum:
+  name_template: "checksums.txt"
+  algorithm: sha256
+
+release:
+  github:
+    owner: guohub8080
+    name: music12
+  draft: false
+  prerelease: auto
+  mode: keep-existing
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^style:"
+      - Merge pull request
+      - Merge branch

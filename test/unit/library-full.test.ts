@@ -18,7 +18,7 @@ import { SemitoneRadix } from "@common/radix"
 import { getNote, getChord, getScale, getInterval } from "@factory/index"
 
 /**
- * 全库覆盖测试(2026-09-12,用户指令「全部函数、全部乐理测一遍」)
+ * 全库覆盖测试(2,用户指令「全部函数、全部乐理测一遍」)
  *
  * 补齐出口扫描发现的 20 个盲区(ChordFormula×4 / ScaleMode×4 / Interval×4 /
  * Scale×4 / Find×2 / Note×1 / Chord×1),外加 factory 四件套的行为断言。
@@ -38,8 +38,9 @@ describe("ChordFormula 模块(公式元数据与标签查询)", () => {
     expect(dims.map(m => m.chordFormulaId)).toEqual(expect.arrayContaining(["dim3", "dim7"]))
   })
 
-  it("getChordFormulaByTags:空标签数组 = 全量 88 个公式", () => {
-    expect(getChordFormulaByTags([])).toHaveLength(88)
+  it("getChordFormulaByTags:空标签数组 = 全量 97 个公式", () => {
+    // P2 批次 +9:88 → 97
+    expect(getChordFormulaByTags([])).toHaveLength(97)
   })
 
   it("getChordFormulaMetaById:maj3 的半音列表 [4,7]", () => {
@@ -48,9 +49,9 @@ describe("ChordFormula 模块(公式元数据与标签查询)", () => {
     expect(maj3.notesNum).toBe(3)
   })
 
-  it("getAllChordFormulaMetaList:88 条,每条带 tags 与度数映射", () => {
+  it("getAllChordFormulaMetaList:97 条,每条带 tags 与度数映射", () => {
     const all = getAllChordFormulaMetaList()
-    expect(all).toHaveLength(88)
+    expect(all).toHaveLength(97)
     expect(all.every(m => Array.isArray(m.tags) && m.tags.length > 0)).toBe(true)
   })
 
@@ -59,7 +60,7 @@ describe("ChordFormula 模块(公式元数据与标签查询)", () => {
     const ids = CHORD_FORMULA_ID as Record<string, string>
     expect(ids["maj3"]).toBe("maj3")
     expect(ids["maj3b5"]).toBe("maj3b5")
-    expect(Object.keys(ids)).toHaveLength(88)
+    expect(Object.keys(ids)).toHaveLength(97)
   })
 })
 
@@ -93,9 +94,10 @@ describe("ScaleMode 模块(调式元数据与标签查询)", () => {
     expect(altered.forte).toBe("7-34")
   })
 
-  it("getAllScaleModeMetaList:60 条,forte/sameShapeAs 全带", () => {
+  it("getAllScaleModeMetaList:63 条,forte/sameShapeAs 全带", () => {
     const all = getAllScaleModeMetaList()
-    expect(all).toHaveLength(60)
+    // P3 批次 +3:WHOLE_TONE/PROMETHEUS/AUGMENTED,60 → 63
+    expect(all).toHaveLength(63)
     expect(all.every(m => typeof m.forte === "string")).toBe(true)
     expect(all.every(m => "sameShapeAs" in m)).toBe(true)
   })

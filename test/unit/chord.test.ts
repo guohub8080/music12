@@ -154,12 +154,17 @@ describe("Chord find 反查", () => {
     expect(fullMatch!.pianoKeyIdRoot).toBe(0)
   })
 
-  it("G7 反查应找到 dom7@G", () => {
+  it("G7 反查应找到 dom7@G(Ger+6 功能读法并列)", () => {
     const g7 = new Chord(7, "dom7")
     const results = g7.find().filter((r): r is Extract<typeof r, { type: "chord" }> => r.type === "chord")
-    const fullMatch = results.find(r => r.isExact)
+    // P2 增六和声入册:B 调性根的 german_sixth 读法与 dom7@G
+    // 同键集并列 t1(「Ger+6 ≡ 属七」经典等价)——先排 set 读法定位 chord
+    const fullMatch = results.find(r => r.isExact && r.isChordFormula)
     expect(fullMatch).toBeDefined()
     expect(fullMatch!.pianoKeyIdRoot).toBe(7)
+    const ger = results.find(r => r.formulaId === "spset-german_sixth")
+    expect(ger).toBeDefined()
+    expect(ger!.pianoKeyIdRoot).toBe(11)
   })
 })
 

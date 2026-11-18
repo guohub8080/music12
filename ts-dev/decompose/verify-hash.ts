@@ -21,8 +21,8 @@ import { readFileSync } from "fs"
 import { resolve, dirname } from "path"
 import { fileURLToPath } from "url"
 import { isNil } from "es-toolkit/predicate"
-import { restoreChord } from "../../src/Find/findChord/methods/restoreChord"
-import { restoreSet } from "../../src/Find/findChord/methods/restoreSet"
+import { restoreChord } from "../../typescript/Find/findChord/methods/restoreChord"
+import { restoreSet } from "../../typescript/Find/findChord/methods/restoreSet"
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, "../..")
@@ -106,7 +106,7 @@ const verifyScaleHash = (): void => {
 /**
  * special-sets 语义防线:scoreDisplay 度数原子换算半音后与 offsets 多重集相等。
  *
- * 历史病灶(2026-09-11 用户发现「♯2 与 ♭3 同键却并列」揪出,共 16 处):
+ * 历史病灶(用户发现「♯2 与 ♭3 同键却并列」揪出,共 16 处):
  *   幽灵原子(♯2+♭3 双计同一琴键)、错位拼写(8半音记成 6 度=9半音)、
  *   计数对但拼写错(♭7 写成 7)——atom 计数校验抓不到,必须换算半音比对。
  */

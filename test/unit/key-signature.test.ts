@@ -243,7 +243,7 @@ describe('Stave - getStaveAlterByNote', () => {
 	});
 });
 
-describe('五度圈导航(2026-09-12 第一批四函数)', () => {
+describe('五度圈导航(2 第一批四函数)', () => {
 	it('关系大小调互查,共享调号', () => {
 		const am = getRelativeMinor('C', 0)
 		expect(`${am.step}${am.alter}`).toBe('A0')

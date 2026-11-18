@@ -3,7 +3,7 @@ import { findChord } from "@find/index"
 import { findPcset } from "@find/findChord/methods/findPcset"
 
 /**
- * pcset 降级与 set 读法的分工(2026-09-12 大修后)
+ * pcset 降级与 set 读法的分工(2 大修后)
  *
  * 架构变化:旧契约「无和弦匹配时降级 pcset」已被 set 读法取代——
  * 命名键集(半音簇/分叉三和弦等)在烘焙表里就是一等公民读法(isChordFormula:false),

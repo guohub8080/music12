@@ -1,5 +1,5 @@
 /**
- * chord-formulas — 和弦公式定义表(88 个,极简源 + 基座引用)
+ * chord-formulas — 和弦公式定义表(97 个,极简源 + 基座引用)
  *
  * 本文件是 JSON5 源头,编译产物为 static-data/chord-formulas.json(gen:static-data 展开)。
  * 手改只改这里;产物永不手改。展开正确性由 ts-dev/verify/verifyChordFormulas.ts 兜底。
@@ -21,7 +21,7 @@
  *   $add   [[性质, 度数],...] 追加扩展音(dom9 = dom7 + $add[[maj,9]])
  * 展开顺序:递归展开 $base → 应用 $set → 应用 $add → 按度数升序。
  * 全表 6 个完整定义(树根,基础三和弦/挂留):
- *   maj3 min3 dim3 aug3 sus2 sus4;其余 82 个基座化,
+ *   maj3 min3 dim3 aug3 sus2 sus4;其余 91 个基座化,
  * intervalList 音数 359 → 94(压缩 74%)。
  *
  * 基座规则(无环 + 乐理双重保证,编译器必须遵守):
@@ -101,7 +101,7 @@
   "$add": [["maj", 6]],
   "cnName": "大三加六",
   "name": "Major Add 6",
-  "scoreDisplay": "add6"
+  "scoreDisplay": "6"
   },
 
 
@@ -112,7 +112,7 @@
   "$add": [["maj", 6]],
   "cnName": "小三加六",
   "name": "Minor Add 6",
-  "scoreDisplay": "madd6"
+  "scoreDisplay": "m6"
   },
 
 
@@ -123,7 +123,7 @@
   "$add": [["maj", 9]],
   "cnName": "大三加六加九",
   "name": "Major Add 6 Add 9",
-  "scoreDisplay": "add6add9"
+  "scoreDisplay": "69"
   },
 
 
@@ -134,7 +134,7 @@
   "$add": [["maj", 9]],
   "cnName": "小三加六加九",
   "name": "Minor Add 6 Add 9",
-  "scoreDisplay": "madd6add9"
+  "scoreDisplay": "m69"
   },
 
 
@@ -179,6 +179,50 @@
   "cnName": "小三加十一",
   "name": "Minor Add 11",
   "scoreDisplay": "madd11"
+  },
+
+
+  // add2 · 大三加二 · C-D-E-G · maj2=2 maj3=4 p5=7
+  //   大三加二和弦，在大三和弦基础上增加大二度音;与 add9 同键集异记法(2 度近位 vs 9 度远位,八度摆放不同)
+  "add2": {
+  "$base": "maj3",
+  "$add": [["maj", 2]],
+  "cnName": "大三加二",
+  "name": "Major Add 2",
+  "scoreDisplay": "add2"
+  },
+
+
+  // madd2 · 小三加二 · C-D-E♭-G · maj2=2 min3=3 p5=7
+  //   小三加二和弦，在小三和弦基础上增加大二度音;与 madd9 同键集异记法
+  "madd2": {
+  "$base": "min3",
+  "$add": [["maj", 2]],
+  "cnName": "小三加二",
+  "name": "Minor Add 2",
+  "scoreDisplay": "madd2"
+  },
+
+
+  // add#11 · 大三升十一 · C-E-F♯-G · maj3=4 p5=7 aug11=18
+  //   大三升十一和弦，大三和弦增加升十一度(三全音扩展)——Lydian 色彩的非七和弦版本
+  "add#11": {
+  "$base": "maj3",
+  "$add": [["aug", 11]],
+  "cnName": "大三升十一",
+  "name": "Major Add Sharp 11",
+  "scoreDisplay": "add#11"
+  },
+
+
+  // madd#11 · 小三升十一 · C-E♭-F♯-G · min3=3 p5=7 aug11=18
+  //   小三升十一和弦，小三和弦增加升十一度——Dorian ♯11 色彩的非七和弦版本
+  "madd#11": {
+  "$base": "min3",
+  "$add": [["aug", 11]],
+  "cnName": "小三升十一",
+  "name": "Minor Add Sharp 11",
+  "scoreDisplay": "madd#11"
   },
 
 
@@ -287,6 +331,28 @@
   "cnName": "挂四",
   "name": "Suspended 4th",
   "scoreDisplay": "sus4"
+  },
+
+
+  // 6sus2 · 六挂二 · C-D-G-A · maj2=2 p5=7 maj6=9
+  //   六挂二和弦，挂二和弦增加大六度音——sus2 的六和弦版本(ChordAI A6sus2)
+  "6sus2": {
+  "$base": "sus2",
+  "$add": [["maj", 6]],
+  "cnName": "六挂二",
+  "name": "Six Suspended 2nd",
+  "scoreDisplay": "6sus2"
+  },
+
+
+  // 6sus4 · 六挂四 · C-F-G-A · p4=5 p5=7 maj6=9
+  //   六挂四和弦，挂四和弦增加大六度音——sus4 的六和弦版本(ChordAI A6sus4)
+  "6sus4": {
+  "$base": "sus4",
+  "$add": [["maj", 6]],
+  "cnName": "六挂四",
+  "name": "Six Suspended 4th",
+  "scoreDisplay": "6sus4"
   },
 
 
@@ -433,6 +499,17 @@
   },
 
 
+  // min7b9 · 小七降九 · C-E♭-G-B♭-D♭ · min3=3 p5=7 min7=10 min9=13
+  //   小七降九和弦，小七和弦增加小九度音——和声小调 ii 级标准形(半减色彩的小七侧)
+  "min7b9": {
+  "$base": "min7",
+  "$add": [["min", 9]],
+  "cnName": "小七降九",
+  "name": "Minor 7th Flat 9",
+  "scoreDisplay": "m7b9"
+  },
+
+
   // minmaj9 · 小大九 · C-E♭-G-B-D · min3=3 p5=7 maj7=11 maj9=14
   //   小大九和弦，在小大七和弦基础上增加大九度音，音响神秘而独特
   "minmaj9": {
@@ -496,6 +573,17 @@
   "cnName": "属九加十三",
   "name": "Dominant 9th Add 13",
   "scoreDisplay": "9add13"
+  },
+
+
+  // 7add13 · 属七加十三 · C-E-G-A-B♭ · maj3=4 p5=7 maj6=9 min7=10
+  //   属七加十三和弦，属七和弦增加大十三度(无九度)——13 度拉丁记法;与 7add6 同键集异记法(13 vs 6)
+  "7add13": {
+  "$base": "dom7",
+  "$add": [["maj", 13]],
+  "cnName": "属七加十三",
+  "name": "Dominant 7th Add 13",
+  "scoreDisplay": "7add13"
   },
 
 
@@ -947,6 +1035,17 @@
   "cnName": "大七减十三",
   "name": "Major 7th Flat 13",
   "scoreDisplay": "maj7b13"
+  },
+
+
+  // maj7#9 · 大七升九 · C-E-G-B-D♯ · maj3=4 p5=7 maj7=11 aug9=15
+  //   大七升九和弦，大七和弦增加升九度音——Hendrix ♯9 的大七版本(Suggester maj7#9 槽位)
+  "maj7#9": {
+  "$base": "maj7",
+  "$add": [["aug", 9]],
+  "cnName": "大七升九",
+  "name": "Major 7th Sharp 9",
+  "scoreDisplay": "maj7#9"
   },
 
 

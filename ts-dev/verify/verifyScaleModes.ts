@@ -20,7 +20,7 @@ let pass = 0, fail = 0;
 const errors = [];
 const check = (ok, msg) => { if (ok) pass++; else { fail++; errors.push(msg); } };
 
-// 计数不硬编码(2026-09-12 教训:46→60 时此检查哑火)——只断言源产物对等且非空
+// 计数不硬编码(教训:46→60 时此检查哑火)——只断言源产物对等且非空
 check(Object.keys(src).length > 0 && Object.keys(src).length === Object.keys(dst).length,
     `源/产物调式数不对等: ${Object.keys(src).length} vs ${Object.keys(dst).length}`);
 

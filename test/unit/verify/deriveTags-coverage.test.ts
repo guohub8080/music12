@@ -27,16 +27,23 @@ describe("deriveTags 全量覆盖率", () => {
     expect(missing).toEqual([])
   })
 
-  it("家族分布符合预期（6 个家族，chord3 最少 13 个，dom7 相关最多）", () => {
+  it("家族分布符合预期（6 个家族，chord11 最少 11 个，chord9 最多 21 个）", () => {
     const families: Record<string, number> = {}
     for (const [, meta] of allFormulas) {
       const tags = deriveTags(meta.intervalList)
       const family = tags[0]
       families[family] = (families[family] || 0) + 1
     }
-    // 总数必须是 88
+    // 总数必须是 97(7 P2 批次:88 + 9 新公式)
+    // 分布:chord3 17 / chord7 20 / sus 14 / chord9 21 / chord11 11 / chord13 14
     const total = Object.values(families).reduce((a, b) => a + b, 0)
-    expect(total).toBe(88)
+    expect(total).toBe(97)
+    expect(families["chord3"]).toBe(17)
+    expect(families["chord7"]).toBe(20)
+    expect(families["sus"]).toBe(14)
+    expect(families["chord9"]).toBe(21)
+    expect(families["chord11"]).toBe(11)
+    expect(families["chord13"]).toBe(14)
     // 应该正好 6 个家族
     expect(Object.keys(families).sort()).toEqual(
       ["chord11", "chord13", "chord3", "chord7", "chord9", "sus"],

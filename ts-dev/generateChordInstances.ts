@@ -1,18 +1,18 @@
 /**
  * 生成和弦实例表(1056 条 = 88 公式 × 12 根音)
  *
- * 核心算法移植自 src/Chord/__helper__/generateChordInstanceMeta.ts,
+ * 核心算法移植自 typescript/Chord/__helper__/generateChordInstanceMeta.ts,
  * 但输出 JSON 数组(而非写 .ts 文件)。
  *
  * 每条实例含:pianoKeyIdRoot, chordFormulaId, pianoKeyIds, pianoKeyIdsSorted,
  *            notesNum, pianoKeyIdToInterval, intervalToPianoKeyId, notes
  */
 import { values } from "es-toolkit/compat";
-import { CHORD_FORMULA_META_MAP } from "../src/ChordFormula/static/CHORD_FORMULA_META_MAP";
-import type { I_ChordFormulaMeta } from "../src/ChordFormula/static/types";
-import { Note } from "../src/Note";
-import { Interval } from "../src/Interval";
-import { getNoteByPianoKeyId } from "../src/Note";
+import { CHORD_FORMULA_META_MAP } from "../typescript/ChordFormula/static/CHORD_FORMULA_META_MAP";
+import type { I_ChordFormulaMeta } from "../typescript/ChordFormula/static/types";
+import { Note } from "../typescript/Note";
+import { Interval } from "../typescript/Interval";
+import { getNoteByPianoKeyId } from "../typescript/Note";
 
 type I_Interval = [string, number];
 type I_NoteMeta = { step: string; alter: number; octaveGapToRoot: number };
@@ -93,7 +93,7 @@ function generateChordInstances(formulaMeta: I_ChordFormulaMeta): I_ChordInstanc
 
         const rootNote = rootNotes[0];
         // 音集层字段(pianoKeyIds/sorted/双映射/notesNum)不落盘——
-        // 由 src/Chord/static/chord-instance-data.ts 加载器实时 enrich(已验证逐字段等价)
+        // 由 typescript/Chord/static/chord-instance-data.ts 加载器实时 enrich(已验证逐字段等价)
         const pianoKeyIdToInterval: Record<number, { intervalType: string; intervalNum: number }> = {};
         for (const [intervalType, degree] of formulaMeta.intervalList) {
             const interval = new Interval(intervalType as any, degree);

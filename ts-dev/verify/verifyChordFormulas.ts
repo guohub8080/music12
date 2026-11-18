@@ -17,8 +17,8 @@ import { readFileSync } from "fs";
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
 import JSON5 from "json5";
-import { deriveTags } from "../../src/ChordFormula/static/deriveTags";
-import type { T_IntervalType } from "../../src/common/static/INTERVAL_TYPES";
+import { deriveTags } from "../../typescript/ChordFormula/static/deriveTags";
+import type { T_IntervalType } from "../../typescript/common/static/INTERVAL_TYPES";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "../..");

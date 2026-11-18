@@ -1,0 +1,89 @@
+# music12 规范（spec）
+
+> 本目录是 music12 库的**行为规范**（specification）：以当前代码为准绳，规定库的公共契约、
+> 数据不变量、错误行为与乐理裁决。规范是 normative 的——每一条都用规范用语陈述约束。
+
+## 定位与长期目标
+
+- 本 spec 的第一职责是**钉死当前 TS 实现的行为契约**；第二职责是**移植契约**。
+- 长期目标（用户裁决）：TS 版打磨至乐理无误后，移植 **Golang 版与
+  Rust 版**——纯计算、零第三方依赖（不引用其他库）。
+- 移植基准（必须）：Go/Rust 实现以本 spec + 烘焙数据（`static-data/`）为准；
+  行为分歧时以 **TS 版实测**为最高裁决，其次才是 spec 文本（维护规则 5 同理）。
+- 因此 spec 的每条实测结论**应**附复现方式（探针/测试/验证脚本可重跑），
+  数值结论**必须**可由验证脚本复现（维护规则 7）。
+
+## 规范用语
+
+| 用语 | 含义（RFC 2119 对应） |
+|---|---|
+| **必须**（MUST） | 绝对要求，违反即为 bug |
+| **禁止**（MUST NOT） | 绝对禁止，违反即为 bug |
+| **应**（SHOULD） | 强烈建议；偏离需有充分理由并记录 |
+| **不应**（SHOULD NOT） | 强烈不建议；偏离需有充分理由并记录 |
+| **可以**（MAY） | 纯可选行为 |
+
+## 文档地图
+
+| 分册 | 内容 |
+|---|---|
+| [01-core-concepts.md](./01-core-concepts.md) | 核心概念：pianoKeyId、符号体系、双层架构、乐理裁决、错误体系 |
+| [02-note-pianokey.md](./02-note-pianokey.md) | Note / PianoKey 规范 |
+| [03-interval.md](./03-interval.md) | Interval 规范 |
+| [04-chord.md](./04-chord.md) | Chord 运行时规范 + 和弦公式数据规范（含基座 DSL） |
+| [05-scale.md](./05-scale.md) | Scale / ScaleMode 规范 |
+| [06-find.md](./06-find.md) | 反向查找族：findChord / findByHash / findByScaleHash / notes 查询 |
+| [07-key-signature.md](./07-key-signature.md) | 调号模块与五度圈规范 |
+| [08-data-pipeline.md](./08-data-pipeline.md) | 数据管线与烘焙规范（json5 源 → 编译 → 哈希表） |
+| [09-engineering.md](./09-engineering.md) | 工程规范（目录、别名、代码纪律、验证、提交） |
+| [10-industrial-gaps.md](./10-industrial-gaps.md) | 工业对拍缺口登记（穷举裁决链、四款 App 词表、P1–P5 缺口台账、实施流程） |
+| [11-theory-reference.md](./11-theory-reference.md) | 乐理对账基准（根音基准硬规范、音程半音总表、和弦组成表、增六专节） |
+
+## 基线
+
+- 版本：music12 v4.0.0（package.json）
+- 分支/提交：main @ 49dab92
+- 本规范描述的是**当前代码的实际行为**；与代码注释、其他文档冲突时，以本规范为准，
+  并在下面「已知文档偏差」中登记。
+
+## 维护规则（normative）
+
+spec 是活文档，与代码**同寿命**。以下规则即时生效：
+
+1. **同提交原则（必须）**：任何改变公共行为/数据/错误语义的提交，**必须在同一提交内**
+   更新对应 spec 分册——先改 spec 再改代码、或同 commit 双改均可；只改代码不改 spec
+   视为未完成，**禁止**提交。
+2. **纯文档改动例外**：不触碰行为的注释/教程/README 修正，无需动 spec；但若发现
+   spec 与代码不一致，**必须**当场修正并把偏差登记进「文档偏差记录」。
+3. **基线推进（必须）**：基线只在发布时推进（`git merge --squash` → tag `vX.Y.Z`
+   之时），把「分支/提交」更新为 tag 对应提交并附日期；开发期间的 docs(spec)
+   提交**不**推进基线，只在分册内以「（裁决日期）」标注增量。
+4. **裁决标注（必须）**：涉及乐理/命名的行为裁决写入分册时，**必须**带
+   「（用户裁决 YYYY-MM-DD）」标注（先例：spec/01 §6、§3.1，spec/05 §10，
+   spec/10 §0.1b）——没有日期的裁决不可追溯，等于没裁决。
+5. **偏差登记责任制（必须）**：谁发现文档（源注释/AGENTS/documents/其他文档）
+   与实测行为不符，谁负责当天登记进「文档偏差记录」并附实测证据；登记后
+   **应**在一个提交周期内修正源文档。spec 自身与代码不符时同理，以实测为准。
+6. **新增分册（应）**：新主题分册命名 `NN-slug.md`（两位序号 + 短横线），
+   落地时同步在「文档地图」加行；分册内规范用语与本 README 表格一致。
+7. **不可手改产物（禁止）**：spec 引用 `static-data/*.json`、`filtered-*.json`、
+   `hash*-report.md` 等生成物时只引用不转录——生成物以重新生成结果为准，
+   spec 中的数值结论**必须**可由验证脚本复现。
+
+## 与其他文档的关系
+
+- `AGENTS.md`：开发者操作指南（怎么改、怎么验证、提交纪律）——spec/09 摘录其 normative 部分
+- `documents/`：面向使用者的教程式文档（怎么用）
+- `spec/`（本目录）：面向实现与消费端的**规范**（行为是什么、约束是什么）
+- `ts-dev/decompose/README.md`：烘焙管线操作手册——spec/08 摘录其 normative 不变量
+
+## 文档偏差记录（三处均已修正6）
+
+以下源注释/文档曾与实际行为不符，规范以代码实测为准；三处源文件已于同日修正（fix(docs) 提交）：
+
+1. `typescript/Note/cls/NoteClass.ts` 的 `pitchValue` 注释曾声称「C4=60」，实际行为是
+   `pitchValue = octave × 12 + semitoneWithinOctave`，即 **C5 = 60**（见 spec/01）。已修正。
+2. `typescript/PianoKey/cls/PianoKeyClass.ts` 的 `getNotes` 注释曾声称默认 `isNormal: true`，
+   实际默认 `isNormal: false`（返回全部拼写，含重升降；见 spec/02）。已修正（含 @example）。
+3. `AGENTS.md` 中 findChord 示例「C6 vs Am7」的实际条目命名为 `Cmaj3add6` / `Amin7`
+   （公式 id 体系；见 spec/06）。已修正。

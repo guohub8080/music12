@@ -2,7 +2,7 @@
 /**
  * 基座数据生成器 —— 烘焙管线的第 3 步(本地版)
  *
- * 从 static-data/chord-formulas.json 出发,展开为 88 公式 × 12 根 = 1056 个实例,
+ * 从 static-data/chord-formulas.json 出发,展开为 全部公式 × 12 根 实例,
  * **包含 pianoKeyIds 等全部音集字段**(与 static-data/chord-instances.json 不同——
  * 那份只存记谱层,音集由 src 加载器 enrich)。
  *
@@ -26,7 +26,7 @@ for (const i of intervals) GAP[`${i.type}/${i.num}`] = i.semitoneGap
 
 const SYMBOLS = ["C","P","D","Q","E","F","X","G","Y","A","Z","B"]
 
-// ===== 展开:88 公式 × 12 根 = 1056 实例(含音集字段) =====
+// ===== 展开:全部公式 × 12 根 实例(含音集字段) =====
 
 const instances = []
 for (const [formulaId, formula] of Object.entries(formulas)) {
@@ -80,7 +80,7 @@ function pretty(value, indent = 0) {
 const outPath = resolve(__dirname, "base-instances.json")
 writeFileSync(outPath, pretty(instances) + "\n", "utf-8")
 
-console.log(`基座数据生成完成:${instances.length} 个实例(88 × 12)`)
+console.log(`基座数据生成完成:${instances.length} 个实例(${Object.keys(formulas).length} × 12)`)
 console.log(`输出:${outPath}`)
 console.log(`文件大小:${(require("fs").statSync(outPath).size / 1024).toFixed(1)}KB`)
 console.log(`字段:pianoKeyIdRoot/rootSymbol/chordFormulaId/pianoKeyIds/pianoKeySymbols/pianoKeyIdsSorted/notesNum/pianoKeyIdToInterval/intervalToPianoKeyId`)

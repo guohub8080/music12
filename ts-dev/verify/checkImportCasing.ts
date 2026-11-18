@@ -11,10 +11,10 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "../..");
 
 const alias: Record<string, string> = {
-    "@music12": "src", "@note": "src/Note", "@interval": "src/Interval", "@scale": "src/Scale",
-    "@chord": "src/Chord", "@chord-formula": "src/ChordFormula", "@scale-mode": "src/ScaleMode",
-    "@circle-of-fifths": "src/CircleOfFifths", "@find": "src/Find", "@pianokey": "src/PianoKey",
-    "@stave": "src/Stave", "@common": "src/common", "@factory": "src/factory",
+    "@music12": "typescript", "@note": "typescript/Note", "@interval": "typescript/Interval", "@scale": "typescript/Scale",
+    "@chord": "typescript/Chord", "@chord-formula": "typescript/ChordFormula", "@scale-mode": "typescript/ScaleMode",
+    "@circle-of-fifths": "typescript/CircleOfFifths", "@find": "typescript/Find", "@pianokey": "typescript/PianoKey",
+    "@stave": "typescript/Stave", "@common": "typescript/common", "@factory": "typescript/factory",
     "@static-data": "static-data", "@web": "test/playground",
 };
 
@@ -37,7 +37,7 @@ const walk = (dir: string, out: string[] = []): string[] => {
 };
 
 const files = [
-    ...walk(resolve(ROOT, "src")),
+    ...walk(resolve(ROOT, "typescript")),
     ...walk(resolve(ROOT, "test")),
     ...walk(resolve(ROOT, "ts-dev")),
 ];

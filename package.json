@@ -1,6 +1,6 @@
 {
   "name": "music12",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "description": "TypeScript library for music theory calculations - notes, intervals, chords, scales",
   "author": "guohub8080",
   "license": "MIT",

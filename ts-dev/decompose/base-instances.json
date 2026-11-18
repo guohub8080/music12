@@ -6734,6 +6734,2166 @@
   {
     "pianoKeyIdRoot": 0,
     "rootSymbol": "C",
+    "chordFormulaId": "add2",
+    "pianoKeyIds": [0, 2, 4, 7],
+    "pianoKeySymbols": ["C", "D", "E", "G"],
+    "pianoKeyIdsSorted": [0, 2, 4, 7],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "2": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "4": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "7": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 0
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 2
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 4
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 7
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 1,
+    "rootSymbol": "P",
+    "chordFormulaId": "add2",
+    "pianoKeyIds": [1, 3, 5, 8],
+    "pianoKeySymbols": ["P", "Q", "F", "Y"],
+    "pianoKeyIdsSorted": [1, 3, 5, 8],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "3": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "5": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "8": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 1
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 3
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 5
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 8
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 2,
+    "rootSymbol": "D",
+    "chordFormulaId": "add2",
+    "pianoKeyIds": [2, 4, 6, 9],
+    "pianoKeySymbols": ["D", "E", "X", "A"],
+    "pianoKeyIdsSorted": [2, 4, 6, 9],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "2": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "4": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "6": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "9": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 2
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 4
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 6
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 9
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 3,
+    "rootSymbol": "Q",
+    "chordFormulaId": "add2",
+    "pianoKeyIds": [3, 5, 7, 10],
+    "pianoKeySymbols": ["Q", "F", "G", "Z"],
+    "pianoKeyIdsSorted": [3, 5, 7, 10],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "3": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "5": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "7": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "10": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 3
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 5
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 7
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 10
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 4,
+    "rootSymbol": "E",
+    "chordFormulaId": "add2",
+    "pianoKeyIds": [4, 6, 8, 11],
+    "pianoKeySymbols": ["E", "X", "Y", "B"],
+    "pianoKeyIdsSorted": [4, 6, 8, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "4": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "6": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "8": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "11": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 4
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 6
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 8
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 11
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 5,
+    "rootSymbol": "F",
+    "chordFormulaId": "add2",
+    "pianoKeyIds": [5, 7, 9, 0],
+    "pianoKeySymbols": ["F", "G", "A", "C"],
+    "pianoKeyIdsSorted": [0, 5, 7, 9],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "5": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "7": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "9": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 5
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 7
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 9
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 0
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 6,
+    "rootSymbol": "X",
+    "chordFormulaId": "add2",
+    "pianoKeyIds": [6, 8, 10, 1],
+    "pianoKeySymbols": ["X", "Y", "Z", "P"],
+    "pianoKeyIdsSorted": [1, 6, 8, 10],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "6": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "8": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "10": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 6
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 8
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 10
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 1
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 7,
+    "rootSymbol": "G",
+    "chordFormulaId": "add2",
+    "pianoKeyIds": [7, 9, 11, 2],
+    "pianoKeySymbols": ["G", "A", "B", "D"],
+    "pianoKeyIdsSorted": [2, 7, 9, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "2": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "7": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "9": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "11": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 7
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 9
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 11
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 2
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 8,
+    "rootSymbol": "Y",
+    "chordFormulaId": "add2",
+    "pianoKeyIds": [8, 10, 0, 3],
+    "pianoKeySymbols": ["Y", "Z", "C", "Q"],
+    "pianoKeyIdsSorted": [0, 3, 8, 10],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "3": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "8": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "10": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 8
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 10
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 0
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 3
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 9,
+    "rootSymbol": "A",
+    "chordFormulaId": "add2",
+    "pianoKeyIds": [9, 11, 1, 4],
+    "pianoKeySymbols": ["A", "B", "P", "E"],
+    "pianoKeyIdsSorted": [1, 4, 9, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "4": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "9": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "11": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 9
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 11
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 1
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 4
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 10,
+    "rootSymbol": "Z",
+    "chordFormulaId": "add2",
+    "pianoKeyIds": [10, 0, 2, 5],
+    "pianoKeySymbols": ["Z", "C", "D", "F"],
+    "pianoKeyIdsSorted": [0, 2, 5, 10],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "2": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "5": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "10": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 10
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 0
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 2
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 5
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 11,
+    "rootSymbol": "B",
+    "chordFormulaId": "add2",
+    "pianoKeyIds": [11, 1, 3, 6],
+    "pianoKeySymbols": ["B", "P", "Q", "X"],
+    "pianoKeyIdsSorted": [1, 3, 6, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "3": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "6": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "11": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 11
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 1
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 3
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 6
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 0,
+    "rootSymbol": "C",
+    "chordFormulaId": "madd2",
+    "pianoKeyIds": [0, 2, 3, 7],
+    "pianoKeySymbols": ["C", "D", "Q", "G"],
+    "pianoKeyIdsSorted": [0, 2, 3, 7],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "2": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "3": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "7": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 0
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 2
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 3
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 7
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 1,
+    "rootSymbol": "P",
+    "chordFormulaId": "madd2",
+    "pianoKeyIds": [1, 3, 4, 8],
+    "pianoKeySymbols": ["P", "Q", "E", "Y"],
+    "pianoKeyIdsSorted": [1, 3, 4, 8],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "3": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "4": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "8": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 1
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 3
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 4
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 8
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 2,
+    "rootSymbol": "D",
+    "chordFormulaId": "madd2",
+    "pianoKeyIds": [2, 4, 5, 9],
+    "pianoKeySymbols": ["D", "E", "F", "A"],
+    "pianoKeyIdsSorted": [2, 4, 5, 9],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "2": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "4": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "5": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "9": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 2
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 4
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 5
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 9
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 3,
+    "rootSymbol": "Q",
+    "chordFormulaId": "madd2",
+    "pianoKeyIds": [3, 5, 6, 10],
+    "pianoKeySymbols": ["Q", "F", "X", "Z"],
+    "pianoKeyIdsSorted": [3, 5, 6, 10],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "3": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "5": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "6": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "10": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 3
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 5
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 6
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 10
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 4,
+    "rootSymbol": "E",
+    "chordFormulaId": "madd2",
+    "pianoKeyIds": [4, 6, 7, 11],
+    "pianoKeySymbols": ["E", "X", "G", "B"],
+    "pianoKeyIdsSorted": [4, 6, 7, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "4": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "6": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "7": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "11": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 4
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 6
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 7
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 11
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 5,
+    "rootSymbol": "F",
+    "chordFormulaId": "madd2",
+    "pianoKeyIds": [5, 7, 8, 0],
+    "pianoKeySymbols": ["F", "G", "Y", "C"],
+    "pianoKeyIdsSorted": [0, 5, 7, 8],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "5": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "7": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "8": {
+        "intervalType": "min",
+        "intervalNum": 3
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 5
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 7
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 8
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 0
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 6,
+    "rootSymbol": "X",
+    "chordFormulaId": "madd2",
+    "pianoKeyIds": [6, 8, 9, 1],
+    "pianoKeySymbols": ["X", "Y", "A", "P"],
+    "pianoKeyIdsSorted": [1, 6, 8, 9],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "6": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "8": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "9": {
+        "intervalType": "min",
+        "intervalNum": 3
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 6
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 8
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 9
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 1
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 7,
+    "rootSymbol": "G",
+    "chordFormulaId": "madd2",
+    "pianoKeyIds": [7, 9, 10, 2],
+    "pianoKeySymbols": ["G", "A", "Z", "D"],
+    "pianoKeyIdsSorted": [2, 7, 9, 10],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "2": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "7": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "9": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "10": {
+        "intervalType": "min",
+        "intervalNum": 3
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 7
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 9
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 10
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 2
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 8,
+    "rootSymbol": "Y",
+    "chordFormulaId": "madd2",
+    "pianoKeyIds": [8, 10, 11, 3],
+    "pianoKeySymbols": ["Y", "Z", "B", "Q"],
+    "pianoKeyIdsSorted": [3, 8, 10, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "3": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "8": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "10": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "11": {
+        "intervalType": "min",
+        "intervalNum": 3
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 8
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 10
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 11
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 3
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 9,
+    "rootSymbol": "A",
+    "chordFormulaId": "madd2",
+    "pianoKeyIds": [9, 11, 0, 4],
+    "pianoKeySymbols": ["A", "B", "C", "E"],
+    "pianoKeyIdsSorted": [0, 4, 9, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "4": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "9": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "11": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 9
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 11
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 0
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 4
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 10,
+    "rootSymbol": "Z",
+    "chordFormulaId": "madd2",
+    "pianoKeyIds": [10, 0, 1, 5],
+    "pianoKeySymbols": ["Z", "C", "P", "F"],
+    "pianoKeyIdsSorted": [0, 1, 5, 10],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "1": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "5": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "10": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 10
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 0
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 1
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 5
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 11,
+    "rootSymbol": "B",
+    "chordFormulaId": "madd2",
+    "pianoKeyIds": [11, 1, 2, 6],
+    "pianoKeySymbols": ["B", "P", "D", "X"],
+    "pianoKeyIdsSorted": [1, 2, 6, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "2": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "6": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "11": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 11
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 1
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 2
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 6
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 0,
+    "rootSymbol": "C",
+    "chordFormulaId": "add#11",
+    "pianoKeyIds": [0, 4, 7, 6],
+    "pianoKeySymbols": ["C", "E", "G", "X"],
+    "pianoKeyIdsSorted": [0, 4, 6, 7],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "4": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "6": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      },
+      "7": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 0
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 4
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 7
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 6
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 1,
+    "rootSymbol": "P",
+    "chordFormulaId": "add#11",
+    "pianoKeyIds": [1, 5, 8, 7],
+    "pianoKeySymbols": ["P", "F", "Y", "G"],
+    "pianoKeyIdsSorted": [1, 5, 7, 8],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "5": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "7": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      },
+      "8": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 1
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 5
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 8
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 7
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 2,
+    "rootSymbol": "D",
+    "chordFormulaId": "add#11",
+    "pianoKeyIds": [2, 6, 9, 8],
+    "pianoKeySymbols": ["D", "X", "A", "Y"],
+    "pianoKeyIdsSorted": [2, 6, 8, 9],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "2": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "6": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "8": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      },
+      "9": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 2
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 6
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 9
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 8
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 3,
+    "rootSymbol": "Q",
+    "chordFormulaId": "add#11",
+    "pianoKeyIds": [3, 7, 10, 9],
+    "pianoKeySymbols": ["Q", "G", "Z", "A"],
+    "pianoKeyIdsSorted": [3, 7, 9, 10],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "3": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "7": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "9": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      },
+      "10": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 3
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 7
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 10
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 9
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 4,
+    "rootSymbol": "E",
+    "chordFormulaId": "add#11",
+    "pianoKeyIds": [4, 8, 11, 10],
+    "pianoKeySymbols": ["E", "Y", "B", "Z"],
+    "pianoKeyIdsSorted": [4, 8, 10, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "4": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "8": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "10": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      },
+      "11": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 4
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 8
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 11
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 10
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 5,
+    "rootSymbol": "F",
+    "chordFormulaId": "add#11",
+    "pianoKeyIds": [5, 9, 0, 11],
+    "pianoKeySymbols": ["F", "A", "C", "B"],
+    "pianoKeyIdsSorted": [0, 5, 9, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "5": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "9": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "11": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 5
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 9
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 0
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 11
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 6,
+    "rootSymbol": "X",
+    "chordFormulaId": "add#11",
+    "pianoKeyIds": [6, 10, 1, 0],
+    "pianoKeySymbols": ["X", "Z", "P", "C"],
+    "pianoKeyIdsSorted": [0, 1, 6, 10],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      },
+      "1": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "6": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "10": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 6
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 10
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 1
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 0
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 7,
+    "rootSymbol": "G",
+    "chordFormulaId": "add#11",
+    "pianoKeyIds": [7, 11, 2, 1],
+    "pianoKeySymbols": ["G", "B", "D", "P"],
+    "pianoKeyIdsSorted": [1, 2, 7, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      },
+      "2": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "7": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "11": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 7
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 11
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 2
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 1
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 8,
+    "rootSymbol": "Y",
+    "chordFormulaId": "add#11",
+    "pianoKeyIds": [8, 0, 3, 2],
+    "pianoKeySymbols": ["Y", "C", "Q", "D"],
+    "pianoKeyIdsSorted": [0, 2, 3, 8],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "2": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      },
+      "3": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "8": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 8
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 0
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 3
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 2
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 9,
+    "rootSymbol": "A",
+    "chordFormulaId": "add#11",
+    "pianoKeyIds": [9, 1, 4, 3],
+    "pianoKeySymbols": ["A", "P", "E", "Q"],
+    "pianoKeyIdsSorted": [1, 3, 4, 9],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "3": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      },
+      "4": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "9": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 9
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 1
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 4
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 3
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 10,
+    "rootSymbol": "Z",
+    "chordFormulaId": "add#11",
+    "pianoKeyIds": [10, 2, 5, 4],
+    "pianoKeySymbols": ["Z", "D", "F", "E"],
+    "pianoKeyIdsSorted": [2, 4, 5, 10],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "2": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "4": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      },
+      "5": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "10": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 10
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 2
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 5
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 4
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 11,
+    "rootSymbol": "B",
+    "chordFormulaId": "add#11",
+    "pianoKeyIds": [11, 3, 6, 5],
+    "pianoKeySymbols": ["B", "Q", "X", "F"],
+    "pianoKeyIdsSorted": [3, 5, 6, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "3": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "5": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      },
+      "6": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "11": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 11
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 3
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 6
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 5
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 0,
+    "rootSymbol": "C",
+    "chordFormulaId": "madd#11",
+    "pianoKeyIds": [0, 3, 7, 6],
+    "pianoKeySymbols": ["C", "Q", "G", "X"],
+    "pianoKeyIdsSorted": [0, 3, 6, 7],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "3": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "6": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      },
+      "7": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 0
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 3
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 7
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 6
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 1,
+    "rootSymbol": "P",
+    "chordFormulaId": "madd#11",
+    "pianoKeyIds": [1, 4, 8, 7],
+    "pianoKeySymbols": ["P", "E", "Y", "G"],
+    "pianoKeyIdsSorted": [1, 4, 7, 8],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "4": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "7": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      },
+      "8": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 1
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 4
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 8
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 7
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 2,
+    "rootSymbol": "D",
+    "chordFormulaId": "madd#11",
+    "pianoKeyIds": [2, 5, 9, 8],
+    "pianoKeySymbols": ["D", "F", "A", "Y"],
+    "pianoKeyIdsSorted": [2, 5, 8, 9],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "2": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "5": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "8": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      },
+      "9": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 2
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 5
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 9
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 8
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 3,
+    "rootSymbol": "Q",
+    "chordFormulaId": "madd#11",
+    "pianoKeyIds": [3, 6, 10, 9],
+    "pianoKeySymbols": ["Q", "X", "Z", "A"],
+    "pianoKeyIdsSorted": [3, 6, 9, 10],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "3": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "6": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "9": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      },
+      "10": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 3
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 6
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 10
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 9
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 4,
+    "rootSymbol": "E",
+    "chordFormulaId": "madd#11",
+    "pianoKeyIds": [4, 7, 11, 10],
+    "pianoKeySymbols": ["E", "G", "B", "Z"],
+    "pianoKeyIdsSorted": [4, 7, 10, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "4": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "7": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "10": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      },
+      "11": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 4
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 7
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 11
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 10
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 5,
+    "rootSymbol": "F",
+    "chordFormulaId": "madd#11",
+    "pianoKeyIds": [5, 8, 0, 11],
+    "pianoKeySymbols": ["F", "Y", "C", "B"],
+    "pianoKeyIdsSorted": [0, 5, 8, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "5": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "8": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "11": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 5
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 8
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 0
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 11
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 6,
+    "rootSymbol": "X",
+    "chordFormulaId": "madd#11",
+    "pianoKeyIds": [6, 9, 1, 0],
+    "pianoKeySymbols": ["X", "A", "P", "C"],
+    "pianoKeyIdsSorted": [0, 1, 6, 9],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      },
+      "1": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "6": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "9": {
+        "intervalType": "min",
+        "intervalNum": 3
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 6
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 9
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 1
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 0
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 7,
+    "rootSymbol": "G",
+    "chordFormulaId": "madd#11",
+    "pianoKeyIds": [7, 10, 2, 1],
+    "pianoKeySymbols": ["G", "Z", "D", "P"],
+    "pianoKeyIdsSorted": [1, 2, 7, 10],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      },
+      "2": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "7": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "10": {
+        "intervalType": "min",
+        "intervalNum": 3
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 7
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 10
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 2
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 1
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 8,
+    "rootSymbol": "Y",
+    "chordFormulaId": "madd#11",
+    "pianoKeyIds": [8, 11, 3, 2],
+    "pianoKeySymbols": ["Y", "B", "Q", "D"],
+    "pianoKeyIdsSorted": [2, 3, 8, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "2": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      },
+      "3": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "8": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "11": {
+        "intervalType": "min",
+        "intervalNum": 3
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 8
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 11
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 3
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 2
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 9,
+    "rootSymbol": "A",
+    "chordFormulaId": "madd#11",
+    "pianoKeyIds": [9, 0, 4, 3],
+    "pianoKeySymbols": ["A", "C", "E", "Q"],
+    "pianoKeyIdsSorted": [0, 3, 4, 9],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "3": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      },
+      "4": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "9": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 9
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 0
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 4
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 3
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 10,
+    "rootSymbol": "Z",
+    "chordFormulaId": "madd#11",
+    "pianoKeyIds": [10, 1, 5, 4],
+    "pianoKeySymbols": ["Z", "P", "F", "E"],
+    "pianoKeyIdsSorted": [1, 4, 5, 10],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "4": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      },
+      "5": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "10": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 10
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 1
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 5
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 4
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 11,
+    "rootSymbol": "B",
+    "chordFormulaId": "madd#11",
+    "pianoKeyIds": [11, 2, 6, 5],
+    "pianoKeySymbols": ["B", "D", "X", "F"],
+    "pianoKeyIdsSorted": [2, 5, 6, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "2": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "5": {
+        "intervalType": "aug",
+        "intervalNum": 11
+      },
+      "6": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "11": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 11
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 2
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 6
+      },
+      "11": {
+        "intervalType": "aug",
+        "pianoKeyId": 5
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 0,
+    "rootSymbol": "C",
     "chordFormulaId": "maj7",
     "pianoKeyIds": [0, 4, 7, 11],
     "pianoKeySymbols": ["C", "E", "G", "B"],
@@ -12128,6 +14288,1086 @@
       "5": {
         "intervalType": "p",
         "pianoKeyId": 6
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 0,
+    "rootSymbol": "C",
+    "chordFormulaId": "6sus2",
+    "pianoKeyIds": [0, 2, 7, 9],
+    "pianoKeySymbols": ["C", "D", "G", "A"],
+    "pianoKeyIdsSorted": [0, 2, 7, 9],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "2": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "7": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "9": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 0
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 2
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 7
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 9
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 1,
+    "rootSymbol": "P",
+    "chordFormulaId": "6sus2",
+    "pianoKeyIds": [1, 3, 8, 10],
+    "pianoKeySymbols": ["P", "Q", "Y", "Z"],
+    "pianoKeyIdsSorted": [1, 3, 8, 10],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "3": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "8": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "10": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 1
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 3
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 8
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 10
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 2,
+    "rootSymbol": "D",
+    "chordFormulaId": "6sus2",
+    "pianoKeyIds": [2, 4, 9, 11],
+    "pianoKeySymbols": ["D", "E", "A", "B"],
+    "pianoKeyIdsSorted": [2, 4, 9, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "2": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "4": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "9": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "11": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 2
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 4
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 9
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 11
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 3,
+    "rootSymbol": "Q",
+    "chordFormulaId": "6sus2",
+    "pianoKeyIds": [3, 5, 10, 0],
+    "pianoKeySymbols": ["Q", "F", "Z", "C"],
+    "pianoKeyIdsSorted": [0, 3, 5, 10],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      },
+      "3": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "5": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "10": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 3
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 5
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 10
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 0
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 4,
+    "rootSymbol": "E",
+    "chordFormulaId": "6sus2",
+    "pianoKeyIds": [4, 6, 11, 1],
+    "pianoKeySymbols": ["E", "X", "B", "P"],
+    "pianoKeyIdsSorted": [1, 4, 6, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      },
+      "4": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "6": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "11": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 4
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 6
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 11
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 1
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 5,
+    "rootSymbol": "F",
+    "chordFormulaId": "6sus2",
+    "pianoKeyIds": [5, 7, 0, 2],
+    "pianoKeySymbols": ["F", "G", "C", "D"],
+    "pianoKeyIdsSorted": [0, 2, 5, 7],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "2": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      },
+      "5": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "7": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 5
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 7
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 0
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 2
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 6,
+    "rootSymbol": "X",
+    "chordFormulaId": "6sus2",
+    "pianoKeyIds": [6, 8, 1, 3],
+    "pianoKeySymbols": ["X", "Y", "P", "Q"],
+    "pianoKeyIdsSorted": [1, 3, 6, 8],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "3": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      },
+      "6": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "8": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 6
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 8
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 1
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 3
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 7,
+    "rootSymbol": "G",
+    "chordFormulaId": "6sus2",
+    "pianoKeyIds": [7, 9, 2, 4],
+    "pianoKeySymbols": ["G", "A", "D", "E"],
+    "pianoKeyIdsSorted": [2, 4, 7, 9],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "2": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "4": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      },
+      "7": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "9": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 7
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 9
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 2
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 4
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 8,
+    "rootSymbol": "Y",
+    "chordFormulaId": "6sus2",
+    "pianoKeyIds": [8, 10, 3, 5],
+    "pianoKeySymbols": ["Y", "Z", "Q", "F"],
+    "pianoKeyIdsSorted": [3, 5, 8, 10],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "3": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "5": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      },
+      "8": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "10": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 8
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 10
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 3
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 5
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 9,
+    "rootSymbol": "A",
+    "chordFormulaId": "6sus2",
+    "pianoKeyIds": [9, 11, 4, 6],
+    "pianoKeySymbols": ["A", "B", "E", "X"],
+    "pianoKeyIdsSorted": [4, 6, 9, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "4": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "6": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      },
+      "9": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "11": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 9
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 11
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 4
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 6
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 10,
+    "rootSymbol": "Z",
+    "chordFormulaId": "6sus2",
+    "pianoKeyIds": [10, 0, 5, 7],
+    "pianoKeySymbols": ["Z", "C", "F", "G"],
+    "pianoKeyIdsSorted": [0, 5, 7, 10],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "5": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "7": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      },
+      "10": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 10
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 0
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 5
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 7
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 11,
+    "rootSymbol": "B",
+    "chordFormulaId": "6sus2",
+    "pianoKeyIds": [11, 1, 6, 8],
+    "pianoKeySymbols": ["B", "P", "X", "Y"],
+    "pianoKeyIdsSorted": [1, 6, 8, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "maj",
+        "intervalNum": 2
+      },
+      "6": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "8": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      },
+      "11": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 11
+      },
+      "2": {
+        "intervalType": "maj",
+        "pianoKeyId": 1
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 6
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 8
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 0,
+    "rootSymbol": "C",
+    "chordFormulaId": "6sus4",
+    "pianoKeyIds": [0, 5, 7, 9],
+    "pianoKeySymbols": ["C", "F", "G", "A"],
+    "pianoKeyIdsSorted": [0, 5, 7, 9],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "5": {
+        "intervalType": "p",
+        "intervalNum": 4
+      },
+      "7": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "9": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 0
+      },
+      "4": {
+        "intervalType": "p",
+        "pianoKeyId": 5
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 7
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 9
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 1,
+    "rootSymbol": "P",
+    "chordFormulaId": "6sus4",
+    "pianoKeyIds": [1, 6, 8, 10],
+    "pianoKeySymbols": ["P", "X", "Y", "Z"],
+    "pianoKeyIdsSorted": [1, 6, 8, 10],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "6": {
+        "intervalType": "p",
+        "intervalNum": 4
+      },
+      "8": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "10": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 1
+      },
+      "4": {
+        "intervalType": "p",
+        "pianoKeyId": 6
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 8
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 10
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 2,
+    "rootSymbol": "D",
+    "chordFormulaId": "6sus4",
+    "pianoKeyIds": [2, 7, 9, 11],
+    "pianoKeySymbols": ["D", "G", "A", "B"],
+    "pianoKeyIdsSorted": [2, 7, 9, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "2": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "7": {
+        "intervalType": "p",
+        "intervalNum": 4
+      },
+      "9": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "11": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 2
+      },
+      "4": {
+        "intervalType": "p",
+        "pianoKeyId": 7
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 9
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 11
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 3,
+    "rootSymbol": "Q",
+    "chordFormulaId": "6sus4",
+    "pianoKeyIds": [3, 8, 10, 0],
+    "pianoKeySymbols": ["Q", "Y", "Z", "C"],
+    "pianoKeyIdsSorted": [0, 3, 8, 10],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      },
+      "3": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "8": {
+        "intervalType": "p",
+        "intervalNum": 4
+      },
+      "10": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 3
+      },
+      "4": {
+        "intervalType": "p",
+        "pianoKeyId": 8
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 10
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 0
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 4,
+    "rootSymbol": "E",
+    "chordFormulaId": "6sus4",
+    "pianoKeyIds": [4, 9, 11, 1],
+    "pianoKeySymbols": ["E", "A", "B", "P"],
+    "pianoKeyIdsSorted": [1, 4, 9, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      },
+      "4": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "9": {
+        "intervalType": "p",
+        "intervalNum": 4
+      },
+      "11": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 4
+      },
+      "4": {
+        "intervalType": "p",
+        "pianoKeyId": 9
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 11
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 1
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 5,
+    "rootSymbol": "F",
+    "chordFormulaId": "6sus4",
+    "pianoKeyIds": [5, 10, 0, 2],
+    "pianoKeySymbols": ["F", "Z", "C", "D"],
+    "pianoKeyIdsSorted": [0, 2, 5, 10],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "2": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      },
+      "5": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "10": {
+        "intervalType": "p",
+        "intervalNum": 4
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 5
+      },
+      "4": {
+        "intervalType": "p",
+        "pianoKeyId": 10
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 0
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 2
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 6,
+    "rootSymbol": "X",
+    "chordFormulaId": "6sus4",
+    "pianoKeyIds": [6, 11, 1, 3],
+    "pianoKeySymbols": ["X", "B", "P", "Q"],
+    "pianoKeyIdsSorted": [1, 3, 6, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "3": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      },
+      "6": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "11": {
+        "intervalType": "p",
+        "intervalNum": 4
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 6
+      },
+      "4": {
+        "intervalType": "p",
+        "pianoKeyId": 11
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 1
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 3
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 7,
+    "rootSymbol": "G",
+    "chordFormulaId": "6sus4",
+    "pianoKeyIds": [7, 0, 2, 4],
+    "pianoKeySymbols": ["G", "C", "D", "E"],
+    "pianoKeyIdsSorted": [0, 2, 4, 7],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "p",
+        "intervalNum": 4
+      },
+      "2": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "4": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      },
+      "7": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 7
+      },
+      "4": {
+        "intervalType": "p",
+        "pianoKeyId": 0
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 2
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 4
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 8,
+    "rootSymbol": "Y",
+    "chordFormulaId": "6sus4",
+    "pianoKeyIds": [8, 1, 3, 5],
+    "pianoKeySymbols": ["Y", "P", "Q", "F"],
+    "pianoKeyIdsSorted": [1, 3, 5, 8],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "p",
+        "intervalNum": 4
+      },
+      "3": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "5": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      },
+      "8": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 8
+      },
+      "4": {
+        "intervalType": "p",
+        "pianoKeyId": 1
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 3
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 5
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 9,
+    "rootSymbol": "A",
+    "chordFormulaId": "6sus4",
+    "pianoKeyIds": [9, 2, 4, 6],
+    "pianoKeySymbols": ["A", "D", "E", "X"],
+    "pianoKeyIdsSorted": [2, 4, 6, 9],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "2": {
+        "intervalType": "p",
+        "intervalNum": 4
+      },
+      "4": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "6": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      },
+      "9": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 9
+      },
+      "4": {
+        "intervalType": "p",
+        "pianoKeyId": 2
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 4
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 6
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 10,
+    "rootSymbol": "Z",
+    "chordFormulaId": "6sus4",
+    "pianoKeyIds": [10, 3, 5, 7],
+    "pianoKeySymbols": ["Z", "Q", "F", "G"],
+    "pianoKeyIdsSorted": [3, 5, 7, 10],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "3": {
+        "intervalType": "p",
+        "intervalNum": 4
+      },
+      "5": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "7": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      },
+      "10": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 10
+      },
+      "4": {
+        "intervalType": "p",
+        "pianoKeyId": 3
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 5
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 7
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 11,
+    "rootSymbol": "B",
+    "chordFormulaId": "6sus4",
+    "pianoKeyIds": [11, 4, 6, 8],
+    "pianoKeySymbols": ["B", "E", "X", "Y"],
+    "pianoKeyIdsSorted": [4, 6, 8, 11],
+    "notesNum": 4,
+    "pianoKeyIdToInterval": {
+      "4": {
+        "intervalType": "p",
+        "intervalNum": 4
+      },
+      "6": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "8": {
+        "intervalType": "maj",
+        "intervalNum": 6
+      },
+      "11": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 11
+      },
+      "4": {
+        "intervalType": "p",
+        "pianoKeyId": 4
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 6
+      },
+      "6": {
+        "intervalType": "maj",
+        "pianoKeyId": 8
       }
     }
   },
@@ -20210,6 +23450,642 @@
   {
     "pianoKeyIdRoot": 0,
     "rootSymbol": "C",
+    "chordFormulaId": "min7b9",
+    "pianoKeyIds": [0, 3, 7, 10, 1],
+    "pianoKeySymbols": ["C", "Q", "G", "Z", "P"],
+    "pianoKeyIdsSorted": [0, 1, 3, 7, 10],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "1": {
+        "intervalType": "min",
+        "intervalNum": 9
+      },
+      "3": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "7": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "10": {
+        "intervalType": "min",
+        "intervalNum": 7
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 0
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 3
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 7
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 10
+      },
+      "9": {
+        "intervalType": "min",
+        "pianoKeyId": 1
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 1,
+    "rootSymbol": "P",
+    "chordFormulaId": "min7b9",
+    "pianoKeyIds": [1, 4, 8, 11, 2],
+    "pianoKeySymbols": ["P", "E", "Y", "B", "D"],
+    "pianoKeyIdsSorted": [1, 2, 4, 8, 11],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "2": {
+        "intervalType": "min",
+        "intervalNum": 9
+      },
+      "4": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "8": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "11": {
+        "intervalType": "min",
+        "intervalNum": 7
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 1
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 4
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 8
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 11
+      },
+      "9": {
+        "intervalType": "min",
+        "pianoKeyId": 2
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 2,
+    "rootSymbol": "D",
+    "chordFormulaId": "min7b9",
+    "pianoKeyIds": [2, 5, 9, 0, 3],
+    "pianoKeySymbols": ["D", "F", "A", "C", "Q"],
+    "pianoKeyIdsSorted": [0, 2, 3, 5, 9],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "min",
+        "intervalNum": 7
+      },
+      "2": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "3": {
+        "intervalType": "min",
+        "intervalNum": 9
+      },
+      "5": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "9": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 2
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 5
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 9
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 0
+      },
+      "9": {
+        "intervalType": "min",
+        "pianoKeyId": 3
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 3,
+    "rootSymbol": "Q",
+    "chordFormulaId": "min7b9",
+    "pianoKeyIds": [3, 6, 10, 1, 4],
+    "pianoKeySymbols": ["Q", "X", "Z", "P", "E"],
+    "pianoKeyIdsSorted": [1, 3, 4, 6, 10],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "min",
+        "intervalNum": 7
+      },
+      "3": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "4": {
+        "intervalType": "min",
+        "intervalNum": 9
+      },
+      "6": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "10": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 3
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 6
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 10
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 1
+      },
+      "9": {
+        "intervalType": "min",
+        "pianoKeyId": 4
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 4,
+    "rootSymbol": "E",
+    "chordFormulaId": "min7b9",
+    "pianoKeyIds": [4, 7, 11, 2, 5],
+    "pianoKeySymbols": ["E", "G", "B", "D", "F"],
+    "pianoKeyIdsSorted": [2, 4, 5, 7, 11],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "2": {
+        "intervalType": "min",
+        "intervalNum": 7
+      },
+      "4": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "5": {
+        "intervalType": "min",
+        "intervalNum": 9
+      },
+      "7": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "11": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 4
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 7
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 11
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 2
+      },
+      "9": {
+        "intervalType": "min",
+        "pianoKeyId": 5
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 5,
+    "rootSymbol": "F",
+    "chordFormulaId": "min7b9",
+    "pianoKeyIds": [5, 8, 0, 3, 6],
+    "pianoKeySymbols": ["F", "Y", "C", "Q", "X"],
+    "pianoKeyIdsSorted": [0, 3, 5, 6, 8],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "3": {
+        "intervalType": "min",
+        "intervalNum": 7
+      },
+      "5": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "6": {
+        "intervalType": "min",
+        "intervalNum": 9
+      },
+      "8": {
+        "intervalType": "min",
+        "intervalNum": 3
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 5
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 8
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 0
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 3
+      },
+      "9": {
+        "intervalType": "min",
+        "pianoKeyId": 6
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 6,
+    "rootSymbol": "X",
+    "chordFormulaId": "min7b9",
+    "pianoKeyIds": [6, 9, 1, 4, 7],
+    "pianoKeySymbols": ["X", "A", "P", "E", "G"],
+    "pianoKeyIdsSorted": [1, 4, 6, 7, 9],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "4": {
+        "intervalType": "min",
+        "intervalNum": 7
+      },
+      "6": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "7": {
+        "intervalType": "min",
+        "intervalNum": 9
+      },
+      "9": {
+        "intervalType": "min",
+        "intervalNum": 3
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 6
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 9
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 1
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 4
+      },
+      "9": {
+        "intervalType": "min",
+        "pianoKeyId": 7
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 7,
+    "rootSymbol": "G",
+    "chordFormulaId": "min7b9",
+    "pianoKeyIds": [7, 10, 2, 5, 8],
+    "pianoKeySymbols": ["G", "Z", "D", "F", "Y"],
+    "pianoKeyIdsSorted": [2, 5, 7, 8, 10],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "2": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "5": {
+        "intervalType": "min",
+        "intervalNum": 7
+      },
+      "7": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "8": {
+        "intervalType": "min",
+        "intervalNum": 9
+      },
+      "10": {
+        "intervalType": "min",
+        "intervalNum": 3
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 7
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 10
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 2
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 5
+      },
+      "9": {
+        "intervalType": "min",
+        "pianoKeyId": 8
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 8,
+    "rootSymbol": "Y",
+    "chordFormulaId": "min7b9",
+    "pianoKeyIds": [8, 11, 3, 6, 9],
+    "pianoKeySymbols": ["Y", "B", "Q", "X", "A"],
+    "pianoKeyIdsSorted": [3, 6, 8, 9, 11],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "3": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "6": {
+        "intervalType": "min",
+        "intervalNum": 7
+      },
+      "8": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "9": {
+        "intervalType": "min",
+        "intervalNum": 9
+      },
+      "11": {
+        "intervalType": "min",
+        "intervalNum": 3
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 8
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 11
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 3
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 6
+      },
+      "9": {
+        "intervalType": "min",
+        "pianoKeyId": 9
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 9,
+    "rootSymbol": "A",
+    "chordFormulaId": "min7b9",
+    "pianoKeyIds": [9, 0, 4, 7, 10],
+    "pianoKeySymbols": ["A", "C", "E", "G", "Z"],
+    "pianoKeyIdsSorted": [0, 4, 7, 9, 10],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "4": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "7": {
+        "intervalType": "min",
+        "intervalNum": 7
+      },
+      "9": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "10": {
+        "intervalType": "min",
+        "intervalNum": 9
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 9
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 0
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 4
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 7
+      },
+      "9": {
+        "intervalType": "min",
+        "pianoKeyId": 10
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 10,
+    "rootSymbol": "Z",
+    "chordFormulaId": "min7b9",
+    "pianoKeyIds": [10, 1, 5, 8, 11],
+    "pianoKeySymbols": ["Z", "P", "F", "Y", "B"],
+    "pianoKeyIdsSorted": [1, 5, 8, 10, 11],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "5": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "8": {
+        "intervalType": "min",
+        "intervalNum": 7
+      },
+      "10": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "11": {
+        "intervalType": "min",
+        "intervalNum": 9
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 10
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 1
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 5
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 8
+      },
+      "9": {
+        "intervalType": "min",
+        "pianoKeyId": 11
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 11,
+    "rootSymbol": "B",
+    "chordFormulaId": "min7b9",
+    "pianoKeyIds": [11, 2, 6, 9, 0],
+    "pianoKeySymbols": ["B", "D", "X", "A", "C"],
+    "pianoKeyIdsSorted": [0, 2, 6, 9, 11],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "min",
+        "intervalNum": 9
+      },
+      "2": {
+        "intervalType": "min",
+        "intervalNum": 3
+      },
+      "6": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "9": {
+        "intervalType": "min",
+        "intervalNum": 7
+      },
+      "11": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 11
+      },
+      "3": {
+        "intervalType": "min",
+        "pianoKeyId": 2
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 6
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 9
+      },
+      "9": {
+        "intervalType": "min",
+        "pianoKeyId": 0
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 0,
+    "rootSymbol": "C",
     "chordFormulaId": "minmaj9",
     "pianoKeyIds": [0, 3, 7, 11, 2],
     "pianoKeySymbols": ["C", "Q", "G", "B", "D"],
@@ -24304,6 +28180,642 @@
       "9": {
         "intervalType": "maj",
         "pianoKeyId": 1
+      },
+      "13": {
+        "intervalType": "maj",
+        "pianoKeyId": 8
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 0,
+    "rootSymbol": "C",
+    "chordFormulaId": "7add13",
+    "pianoKeyIds": [0, 4, 7, 10, 9],
+    "pianoKeySymbols": ["C", "E", "G", "Z", "A"],
+    "pianoKeyIdsSorted": [0, 4, 7, 9, 10],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "4": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "7": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "9": {
+        "intervalType": "maj",
+        "intervalNum": 13
+      },
+      "10": {
+        "intervalType": "min",
+        "intervalNum": 7
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 0
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 4
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 7
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 10
+      },
+      "13": {
+        "intervalType": "maj",
+        "pianoKeyId": 9
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 1,
+    "rootSymbol": "P",
+    "chordFormulaId": "7add13",
+    "pianoKeyIds": [1, 5, 8, 11, 10],
+    "pianoKeySymbols": ["P", "F", "Y", "B", "Z"],
+    "pianoKeyIdsSorted": [1, 5, 8, 10, 11],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "5": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "8": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "10": {
+        "intervalType": "maj",
+        "intervalNum": 13
+      },
+      "11": {
+        "intervalType": "min",
+        "intervalNum": 7
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 1
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 5
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 8
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 11
+      },
+      "13": {
+        "intervalType": "maj",
+        "pianoKeyId": 10
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 2,
+    "rootSymbol": "D",
+    "chordFormulaId": "7add13",
+    "pianoKeyIds": [2, 6, 9, 0, 11],
+    "pianoKeySymbols": ["D", "X", "A", "C", "B"],
+    "pianoKeyIdsSorted": [0, 2, 6, 9, 11],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "min",
+        "intervalNum": 7
+      },
+      "2": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "6": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "9": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "11": {
+        "intervalType": "maj",
+        "intervalNum": 13
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 2
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 6
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 9
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 0
+      },
+      "13": {
+        "intervalType": "maj",
+        "pianoKeyId": 11
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 3,
+    "rootSymbol": "Q",
+    "chordFormulaId": "7add13",
+    "pianoKeyIds": [3, 7, 10, 1, 0],
+    "pianoKeySymbols": ["Q", "G", "Z", "P", "C"],
+    "pianoKeyIdsSorted": [0, 1, 3, 7, 10],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "maj",
+        "intervalNum": 13
+      },
+      "1": {
+        "intervalType": "min",
+        "intervalNum": 7
+      },
+      "3": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "7": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "10": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 3
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 7
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 10
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 1
+      },
+      "13": {
+        "intervalType": "maj",
+        "pianoKeyId": 0
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 4,
+    "rootSymbol": "E",
+    "chordFormulaId": "7add13",
+    "pianoKeyIds": [4, 8, 11, 2, 1],
+    "pianoKeySymbols": ["E", "Y", "B", "D", "P"],
+    "pianoKeyIdsSorted": [1, 2, 4, 8, 11],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "maj",
+        "intervalNum": 13
+      },
+      "2": {
+        "intervalType": "min",
+        "intervalNum": 7
+      },
+      "4": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "8": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "11": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 4
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 8
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 11
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 2
+      },
+      "13": {
+        "intervalType": "maj",
+        "pianoKeyId": 1
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 5,
+    "rootSymbol": "F",
+    "chordFormulaId": "7add13",
+    "pianoKeyIds": [5, 9, 0, 3, 2],
+    "pianoKeySymbols": ["F", "A", "C", "Q", "D"],
+    "pianoKeyIdsSorted": [0, 2, 3, 5, 9],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "2": {
+        "intervalType": "maj",
+        "intervalNum": 13
+      },
+      "3": {
+        "intervalType": "min",
+        "intervalNum": 7
+      },
+      "5": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "9": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 5
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 9
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 0
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 3
+      },
+      "13": {
+        "intervalType": "maj",
+        "pianoKeyId": 2
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 6,
+    "rootSymbol": "X",
+    "chordFormulaId": "7add13",
+    "pianoKeyIds": [6, 10, 1, 4, 3],
+    "pianoKeySymbols": ["X", "Z", "P", "E", "Q"],
+    "pianoKeyIdsSorted": [1, 3, 4, 6, 10],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "3": {
+        "intervalType": "maj",
+        "intervalNum": 13
+      },
+      "4": {
+        "intervalType": "min",
+        "intervalNum": 7
+      },
+      "6": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "10": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 6
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 10
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 1
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 4
+      },
+      "13": {
+        "intervalType": "maj",
+        "pianoKeyId": 3
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 7,
+    "rootSymbol": "G",
+    "chordFormulaId": "7add13",
+    "pianoKeyIds": [7, 11, 2, 5, 4],
+    "pianoKeySymbols": ["G", "B", "D", "F", "E"],
+    "pianoKeyIdsSorted": [2, 4, 5, 7, 11],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "2": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "4": {
+        "intervalType": "maj",
+        "intervalNum": 13
+      },
+      "5": {
+        "intervalType": "min",
+        "intervalNum": 7
+      },
+      "7": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "11": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 7
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 11
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 2
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 5
+      },
+      "13": {
+        "intervalType": "maj",
+        "pianoKeyId": 4
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 8,
+    "rootSymbol": "Y",
+    "chordFormulaId": "7add13",
+    "pianoKeyIds": [8, 0, 3, 6, 5],
+    "pianoKeySymbols": ["Y", "C", "Q", "X", "F"],
+    "pianoKeyIdsSorted": [0, 3, 5, 6, 8],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "3": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "5": {
+        "intervalType": "maj",
+        "intervalNum": 13
+      },
+      "6": {
+        "intervalType": "min",
+        "intervalNum": 7
+      },
+      "8": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 8
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 0
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 3
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 6
+      },
+      "13": {
+        "intervalType": "maj",
+        "pianoKeyId": 5
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 9,
+    "rootSymbol": "A",
+    "chordFormulaId": "7add13",
+    "pianoKeyIds": [9, 1, 4, 7, 6],
+    "pianoKeySymbols": ["A", "P", "E", "G", "X"],
+    "pianoKeyIdsSorted": [1, 4, 6, 7, 9],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "4": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "6": {
+        "intervalType": "maj",
+        "intervalNum": 13
+      },
+      "7": {
+        "intervalType": "min",
+        "intervalNum": 7
+      },
+      "9": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 9
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 1
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 4
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 7
+      },
+      "13": {
+        "intervalType": "maj",
+        "pianoKeyId": 6
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 10,
+    "rootSymbol": "Z",
+    "chordFormulaId": "7add13",
+    "pianoKeyIds": [10, 2, 5, 8, 7],
+    "pianoKeySymbols": ["Z", "D", "F", "Y", "G"],
+    "pianoKeyIdsSorted": [2, 5, 7, 8, 10],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "2": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "5": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "7": {
+        "intervalType": "maj",
+        "intervalNum": 13
+      },
+      "8": {
+        "intervalType": "min",
+        "intervalNum": 7
+      },
+      "10": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 10
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 2
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 5
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 8
+      },
+      "13": {
+        "intervalType": "maj",
+        "pianoKeyId": 7
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 11,
+    "rootSymbol": "B",
+    "chordFormulaId": "7add13",
+    "pianoKeyIds": [11, 3, 6, 9, 8],
+    "pianoKeySymbols": ["B", "Q", "X", "A", "Y"],
+    "pianoKeyIdsSorted": [3, 6, 8, 9, 11],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "3": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "6": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "8": {
+        "intervalType": "maj",
+        "intervalNum": 13
+      },
+      "9": {
+        "intervalType": "min",
+        "intervalNum": 7
+      },
+      "11": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 11
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 3
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 6
+      },
+      "7": {
+        "intervalType": "min",
+        "pianoKeyId": 9
       },
       "13": {
         "intervalType": "maj",
@@ -53840,6 +58352,642 @@
       "13": {
         "intervalType": "min",
         "pianoKeyId": 7
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 0,
+    "rootSymbol": "C",
+    "chordFormulaId": "maj7#9",
+    "pianoKeyIds": [0, 4, 7, 11, 3],
+    "pianoKeySymbols": ["C", "E", "G", "B", "Q"],
+    "pianoKeyIdsSorted": [0, 3, 4, 7, 11],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "3": {
+        "intervalType": "aug",
+        "intervalNum": 9
+      },
+      "4": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "7": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "11": {
+        "intervalType": "maj",
+        "intervalNum": 7
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 0
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 4
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 7
+      },
+      "7": {
+        "intervalType": "maj",
+        "pianoKeyId": 11
+      },
+      "9": {
+        "intervalType": "aug",
+        "pianoKeyId": 3
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 1,
+    "rootSymbol": "P",
+    "chordFormulaId": "maj7#9",
+    "pianoKeyIds": [1, 5, 8, 0, 4],
+    "pianoKeySymbols": ["P", "F", "Y", "C", "E"],
+    "pianoKeyIdsSorted": [0, 1, 4, 5, 8],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "maj",
+        "intervalNum": 7
+      },
+      "1": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "4": {
+        "intervalType": "aug",
+        "intervalNum": 9
+      },
+      "5": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "8": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 1
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 5
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 8
+      },
+      "7": {
+        "intervalType": "maj",
+        "pianoKeyId": 0
+      },
+      "9": {
+        "intervalType": "aug",
+        "pianoKeyId": 4
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 2,
+    "rootSymbol": "D",
+    "chordFormulaId": "maj7#9",
+    "pianoKeyIds": [2, 6, 9, 1, 5],
+    "pianoKeySymbols": ["D", "X", "A", "P", "F"],
+    "pianoKeyIdsSorted": [1, 2, 5, 6, 9],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "maj",
+        "intervalNum": 7
+      },
+      "2": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "5": {
+        "intervalType": "aug",
+        "intervalNum": 9
+      },
+      "6": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "9": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 2
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 6
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 9
+      },
+      "7": {
+        "intervalType": "maj",
+        "pianoKeyId": 1
+      },
+      "9": {
+        "intervalType": "aug",
+        "pianoKeyId": 5
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 3,
+    "rootSymbol": "Q",
+    "chordFormulaId": "maj7#9",
+    "pianoKeyIds": [3, 7, 10, 2, 6],
+    "pianoKeySymbols": ["Q", "G", "Z", "D", "X"],
+    "pianoKeyIdsSorted": [2, 3, 6, 7, 10],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "2": {
+        "intervalType": "maj",
+        "intervalNum": 7
+      },
+      "3": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "6": {
+        "intervalType": "aug",
+        "intervalNum": 9
+      },
+      "7": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "10": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 3
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 7
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 10
+      },
+      "7": {
+        "intervalType": "maj",
+        "pianoKeyId": 2
+      },
+      "9": {
+        "intervalType": "aug",
+        "pianoKeyId": 6
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 4,
+    "rootSymbol": "E",
+    "chordFormulaId": "maj7#9",
+    "pianoKeyIds": [4, 8, 11, 3, 7],
+    "pianoKeySymbols": ["E", "Y", "B", "Q", "G"],
+    "pianoKeyIdsSorted": [3, 4, 7, 8, 11],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "3": {
+        "intervalType": "maj",
+        "intervalNum": 7
+      },
+      "4": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "7": {
+        "intervalType": "aug",
+        "intervalNum": 9
+      },
+      "8": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "11": {
+        "intervalType": "p",
+        "intervalNum": 5
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 4
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 8
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 11
+      },
+      "7": {
+        "intervalType": "maj",
+        "pianoKeyId": 3
+      },
+      "9": {
+        "intervalType": "aug",
+        "pianoKeyId": 7
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 5,
+    "rootSymbol": "F",
+    "chordFormulaId": "maj7#9",
+    "pianoKeyIds": [5, 9, 0, 4, 8],
+    "pianoKeySymbols": ["F", "A", "C", "E", "Y"],
+    "pianoKeyIdsSorted": [0, 4, 5, 8, 9],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "4": {
+        "intervalType": "maj",
+        "intervalNum": 7
+      },
+      "5": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "8": {
+        "intervalType": "aug",
+        "intervalNum": 9
+      },
+      "9": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 5
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 9
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 0
+      },
+      "7": {
+        "intervalType": "maj",
+        "pianoKeyId": 4
+      },
+      "9": {
+        "intervalType": "aug",
+        "pianoKeyId": 8
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 6,
+    "rootSymbol": "X",
+    "chordFormulaId": "maj7#9",
+    "pianoKeyIds": [6, 10, 1, 5, 9],
+    "pianoKeySymbols": ["X", "Z", "P", "F", "A"],
+    "pianoKeyIdsSorted": [1, 5, 6, 9, 10],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "5": {
+        "intervalType": "maj",
+        "intervalNum": 7
+      },
+      "6": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "9": {
+        "intervalType": "aug",
+        "intervalNum": 9
+      },
+      "10": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 6
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 10
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 1
+      },
+      "7": {
+        "intervalType": "maj",
+        "pianoKeyId": 5
+      },
+      "9": {
+        "intervalType": "aug",
+        "pianoKeyId": 9
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 7,
+    "rootSymbol": "G",
+    "chordFormulaId": "maj7#9",
+    "pianoKeyIds": [7, 11, 2, 6, 10],
+    "pianoKeySymbols": ["G", "B", "D", "X", "Z"],
+    "pianoKeyIdsSorted": [2, 6, 7, 10, 11],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "2": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "6": {
+        "intervalType": "maj",
+        "intervalNum": 7
+      },
+      "7": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "10": {
+        "intervalType": "aug",
+        "intervalNum": 9
+      },
+      "11": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 7
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 11
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 2
+      },
+      "7": {
+        "intervalType": "maj",
+        "pianoKeyId": 6
+      },
+      "9": {
+        "intervalType": "aug",
+        "pianoKeyId": 10
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 8,
+    "rootSymbol": "Y",
+    "chordFormulaId": "maj7#9",
+    "pianoKeyIds": [8, 0, 3, 7, 11],
+    "pianoKeySymbols": ["Y", "C", "Q", "G", "B"],
+    "pianoKeyIdsSorted": [0, 3, 7, 8, 11],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "3": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "7": {
+        "intervalType": "maj",
+        "intervalNum": 7
+      },
+      "8": {
+        "intervalType": "p",
+        "intervalNum": 1
+      },
+      "11": {
+        "intervalType": "aug",
+        "intervalNum": 9
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 8
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 0
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 3
+      },
+      "7": {
+        "intervalType": "maj",
+        "pianoKeyId": 7
+      },
+      "9": {
+        "intervalType": "aug",
+        "pianoKeyId": 11
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 9,
+    "rootSymbol": "A",
+    "chordFormulaId": "maj7#9",
+    "pianoKeyIds": [9, 1, 4, 8, 0],
+    "pianoKeySymbols": ["A", "P", "E", "Y", "C"],
+    "pianoKeyIdsSorted": [0, 1, 4, 8, 9],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "0": {
+        "intervalType": "aug",
+        "intervalNum": 9
+      },
+      "1": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "4": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "8": {
+        "intervalType": "maj",
+        "intervalNum": 7
+      },
+      "9": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 9
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 1
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 4
+      },
+      "7": {
+        "intervalType": "maj",
+        "pianoKeyId": 8
+      },
+      "9": {
+        "intervalType": "aug",
+        "pianoKeyId": 0
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 10,
+    "rootSymbol": "Z",
+    "chordFormulaId": "maj7#9",
+    "pianoKeyIds": [10, 2, 5, 9, 1],
+    "pianoKeySymbols": ["Z", "D", "F", "A", "P"],
+    "pianoKeyIdsSorted": [1, 2, 5, 9, 10],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "1": {
+        "intervalType": "aug",
+        "intervalNum": 9
+      },
+      "2": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "5": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "9": {
+        "intervalType": "maj",
+        "intervalNum": 7
+      },
+      "10": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 10
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 2
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 5
+      },
+      "7": {
+        "intervalType": "maj",
+        "pianoKeyId": 9
+      },
+      "9": {
+        "intervalType": "aug",
+        "pianoKeyId": 1
+      }
+    }
+  },
+  {
+    "pianoKeyIdRoot": 11,
+    "rootSymbol": "B",
+    "chordFormulaId": "maj7#9",
+    "pianoKeyIds": [11, 3, 6, 10, 2],
+    "pianoKeySymbols": ["B", "Q", "X", "Z", "D"],
+    "pianoKeyIdsSorted": [2, 3, 6, 10, 11],
+    "notesNum": 5,
+    "pianoKeyIdToInterval": {
+      "2": {
+        "intervalType": "aug",
+        "intervalNum": 9
+      },
+      "3": {
+        "intervalType": "maj",
+        "intervalNum": 3
+      },
+      "6": {
+        "intervalType": "p",
+        "intervalNum": 5
+      },
+      "10": {
+        "intervalType": "maj",
+        "intervalNum": 7
+      },
+      "11": {
+        "intervalType": "p",
+        "intervalNum": 1
+      }
+    },
+    "intervalToPianoKeyId": {
+      "1": {
+        "intervalType": "p",
+        "pianoKeyId": 11
+      },
+      "3": {
+        "intervalType": "maj",
+        "pianoKeyId": 3
+      },
+      "5": {
+        "intervalType": "p",
+        "pianoKeyId": 6
+      },
+      "7": {
+        "intervalType": "maj",
+        "pianoKeyId": 10
+      },
+      "9": {
+        "intervalType": "aug",
+        "pianoKeyId": 2
       }
     }
   },

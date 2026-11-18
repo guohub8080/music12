@@ -10,7 +10,7 @@ Find 模块的函数接收两种不同的输入，搞混了会得到错误结果
 
 | 函数 | 输入 | 说明 |
 |---|---|---|
-| `findChord` | **MIDI 数**（如 `[60, 64, 67]`） | 带八度的绝对音高，60 = C4 |
+| `findChord` | **MIDI 数**（如 `[60, 64, 67]`） | 带八度的绝对音高（只取音高类与最低音，八度基准不影响结果） |
 | `findNotesInScales` 等 | **pianoKeyId**（0-11） | 音高类，不带八度 |
 
 为什么不同？`findChord` 需要知道音的绝对高度来判断转位（哪个音最低），所以用 MIDI。而调式查找只关心音是哪几个键（调式不区分八度），所以用 pianoKeyId。
@@ -65,12 +65,26 @@ findChord([60, 64, 67], { isStrict: true })  // 严格：只完全匹配
 C-E-G-A 可能是 C6 也可能是 Am7——同样的 4 个键，两种完全合法的解释。pianoKeyId 是音高类（0-11），不带八度，findChord 无法仅从音集判断「哪个是根」。用 `rootNoteLocation` 告诉它根音是谁：
 
 ```ts
-findChord([60, 64, 67, 69])                        // 两个都返回：C6 + Am7
-findChord([60, 64, 67, 69], { rootNoteLocation: 0 }) // 只返回 C6（根是 C）
-findChord([60, 64, 67, 69], { rootNoteLocation: 9 }) // 只返回 Am7（根是 A）
+findChord([60, 64, 67, 69])                        // 两个都返回：Cmaj3add6 + Amin7（即 C6/Am7）
+findChord([60, 64, 67, 69], { rootNoteLocation: 0 }) // 只返回 Cmaj3add6（根是 C，即 C6）
+findChord([60, 64, 67, 69], { rootNoteLocation: 9 }) // 只返回 Amin7（根是 A）
 ```
 
 不指定根音时，`isRootPosition` 为 false（信息不足，不猜测）。
+
+### 转位与低音：bassUtils 三函数
+
+键集识别解决「这是哪个和弦」，但实际排列里最低音是谁是另一回事——同一组键 `[C, E, G]`，低音是 C 叫原位，低音是 E 叫第一转位。这是 voicing 层的事实，库把它交给消费端，只提供三个纯函数（两段式设计：库管身份层，转位/bass 归消费端，详见 spec/06 §1.5）：
+
+```ts
+import { getBassPianoKeyId, isInversion, slashDisplay } from "music12"
+
+getBassPianoKeyId([64, 67, 72])      // 4 —— 最低音的 pianoKeyId（E）
+isInversion(reading, [64, 67, 72])   // true —— 低音 pc ≠ 和弦根音 pc
+slashDisplay(reading, [64, 67, 72])  // "C/E" —— 低音不是根音时拼出斜杠记法
+```
+
+`slashDisplay` 的低音符号用 PianoKey 单字母表（C P D Q E F X G Y A Z B——黑键取等音单字母），根音原位时原样返回、不带斜杠。转位不改变和弦身份（键集不变），所以它不进 findChord 的返回值——身份层与 voicing 层各管各的。
 
 ### 返回值长什么样
 
@@ -205,8 +219,8 @@ const scales = findNotesInScales(melody)
 
 ```ts
 // 在 C 大调里分析 → 指定根 C
-findChord([60, 64, 67, 69], { rootNoteLocation: 0 }) // C6
+findChord([60, 64, 67, 69], { rootNoteLocation: 0 }) // Cmaj3add6（即 C6）
 
 // 在 A 小调里分析 → 指定根 A
-findChord([60, 64, 67, 69], { rootNoteLocation: 9 }) // Am7
+findChord([60, 64, 67, 69], { rootNoteLocation: 9 }) // Amin7
 ```
