@@ -148,7 +148,7 @@ m7b5 → dim、mM7 → m、sus 独立——**展示层投影，不改身份**，
   （含 A 低音 Am7 原位/C6 转位同键集对照、Bb 低音 C7/Z 黑键、set 条目、
   自定义 base）。身份层零改动——findChord 结果结构未动。
 
-- **⏳ v5.1 规范草案（`spec-001`，待用户裁决）**：针对 P4 尾部（传统音名+调号拼写格式化 `formatChordSymbol`、Simplify 0–3 简化档 `simplifyChord`、罗马/Nashville 级数 `formatChordDegree`）以及面向开源扒谱/抓和弦 App 的上层解析与打分接口（`parseChordSymbol`、`scoreChroma` / `findChordWeighted`、Rust 工程接口契约），已起草规范见 **spec/04 §9**、**spec/06 §9–§10** 与 **spec/09 §6**；待用户裁决 D1–D7 后再进入 TS/Rust/Go 实施。
+- **📋 v6.0 规范已定稿（用户裁决 2026-12-24，待实施）**：确立「代数 ID（`chordFormulaId`）与展示记谱（`scoreDisplay`）严格分离」（**spec/01 §4.2**、**spec/04 §5.3**，一次性拉齐 8 个非规范 ID + 修复 `maj3b5 → "(b5)"` 与 `deriveTags` `"add"`），并定稿 P4 尾部输出层（`formatChordSymbol` / `simplifyChord` / `formatChordDegree`）、文本解析层（`parseChordSymbol`）、连续权重打分层（`scoreChroma` / `findChordWeighted`）与 Rust/Go 移植契约（见 **spec/04 §9**、**spec/06 §9–§10**、**spec/09 §6**）。
 
 ### P5 边界外（裁决：不并入）
 

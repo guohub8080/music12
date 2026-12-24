@@ -90,6 +90,4 @@ spec 是活文档，与代码**同寿命**。以下规则即时生效：
 4. `spec/04-chord.md` 与 `spec/06-find.md` 在 v5.0.0 P2 合入后仍保留旧计数「88 公式 / 114 special-sets」，
    经 `ts-dev/raw-static/chord-formulas.json5` 与 `rust/src/data/types.rs` 实测现为 **97 公式 / 117 special-sets**。
    已于 `spec-001`（2026-12-24）修正（基线仍留待正式发布时按规则 3 推进）。
-5. `v5.1` 新增能力规范草案（`parseChordSymbol` / `formatChordSymbol` / `simplifyChord` / `formatChordDegree` /
-   `scoreChroma` / `findChordWeighted` / Rust·Go 移植契约）见 `spec/04 §9`、`spec/06 §9–§10`、`spec/09 §6`，
-   当前状态为待用户裁决 D1–D7（见 `handoffs/active/spec-001-v51-api-and-rust-contract.md`）。
+5. `v6.0` 架构升级规范（用户裁决 2026-12-24，不保留旧 ID 兼容）：确立和弦代数 ID 与展示字符串双层分离（`spec/01 §4.2`、`spec/04 §5.3`），并定稿 `parseChordSymbol` / `formatChordSymbol` / `simplifyChord` / `formatChordDegree` / `scoreChroma` / `findChordWeighted` 及 Rust·Go 移植契约（`spec/04 §9`、`spec/06 §9–§10`、`spec/09 §6`），按 `Spec → TypeScript → Rust & Go` 顺序在 `dev` 分支实施。

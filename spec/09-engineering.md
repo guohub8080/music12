@@ -57,9 +57,9 @@ exdevai check         # 治理与内置硬约束
 
 ## 5. 分支、提交与推送纪律
 
-1. 开发在 refactor/vX.Y 分支；提交遵循 Conventional Commits（中文，正文写清动机与验证结果）。
+1. 日常演进在 `dev`（或 `refactor/vX.Y`）分支推进；三端施工顺序遵循 **先定 `spec/` → 再落地 TypeScript 与数据烘焙 → 最后同步 Rust 与 Golang**；提交遵循 Conventional Commits（中文，正文写清动机与验证结果）。
 2. 发布：切 main → git merge --squash 压缩成一个提交（正文按「特性/修复/文档/结构/验证」
-   分组）→ 打注解 tag vX.Y.Z（与 npm 版本一致）→ 开发分支不删，改名存档。
+   分组）→ 打注解 tag vX.Y.Z（与 npm 版本一致）→ 开发分支保留存档。
 3. **默认每次对话/任务完成后 commit 当前未提交的所有改动**：显式 `git add` 写锁内文件，
    提交信息遵循 Conventional Commits（中文，正文写清动机与验证结果）。
 4. **完成后绝对禁止执行 git push 或任何推送远程的命令**——只允许在用户明确说
@@ -67,32 +67,29 @@ exdevai check         # 治理与内置硬约束
 
 ---
 
-## 6. Rust 与 Go 移植工程契约（v5.1 规范草案）
+## 6. Rust 与 Go 移植工程契约（v6.0 定稿，用户裁决 2026-12-24）
 
-> 状态：**规范草案（spec-001）**，含 `[待用户裁决 D7]`；Wave 2 (`rust-001`) 与 Wave 3 (`port-001`)
-> **必须**严格遵循本节契约，不得偏离。
+> 状态：**定稿**；TypeScript 先行落地并产出黄金向量后，Rust 与 Go 移植单**必须**严格遵循本节契约。
 
-### 6.1 零第三方依赖原则与可选 Feature 边界
+### 6.1 零第三方依赖原则与可选 Feature 边界（用户裁决 2026-12-24）
 
 1. **默认零依赖铁律（必须）**：`rust/Cargo.toml` 在默认配置（`default = []`）下**禁止**引入任何第三方依赖
    （`cargo tree --manifest-path rust/Cargo.toml` 仅含 `music12` 自身）；`go/go.mod` 同样**禁止**任何第三方模块依赖。
-2. **Rust 纯可选 `serde` Feature（`[待用户裁决 D7]`）**：
-   - **选项 A（推荐）**：允许在 `rust/Cargo.toml` 增加纯可选 feature：
-     ```toml
-     [features]
-     default = []
-     serde = ["dep:serde"]
+2. **Rust 纯可选 `serde` Feature（必须）**：`rust/Cargo.toml` 提供纯可选序列化支持：
+   ```toml
+   [features]
+   default = []
+   serde = ["dep:serde"]
 
-     [dependencies]
-     serde = { version = "1", features = ["derive"], optional = true }
-     ```
-     仅在消费端显式开启 `features = ["serde"]`（如 Tauri 2 IPC 命令）时才参与编译，默认构筑 100% 零依赖；
-   - **选项 B（绝对零依赖，含 optional）**：`rust/Cargo.toml` 彻底不声明 `serde`，由上层 App 自行编写 DTO 转换。
+   [dependencies]
+   serde = { version = "1", features = ["derive"], optional = true }
+   ```
+   仅在消费端显式开启 `features = ["serde"]`（如 Tauri 2 IPC 命令）时才参与编译。
 
 ### 6.2 Rust Crate 公共接口契约（`rust/src/`）
 
 1. **根模块与 `prelude`（`rust/src/lib.rs`）**：
-   - **必须**保留全部既有 `pub mod *` 声明以保证子模块路径兼容；
+   - **必须**保留全部既有 `pub mod *` 声明以保证子模块路径结构清晰；
    - 新增 `pub mod prelude` 并在根部 `pub use` 高频类型与函数：
      - 核心实体：`Note`, `Interval`, `IntervalType`, `Chord`, `Scale`, `CircleOfFifths`
      - 查找与低音：`find_chord`, `find_by_hash`, `find_by_scale_hash`, `get_bass_piano_key_id`,
@@ -100,7 +97,7 @@ exdevai check         # 治理与内置硬约束
        `ScaleHashOptions`, `ScaleHashReading`, `SetEntity`, `PcsetResult`
      - 错误与工厂：`Music12Error`, `ChordError`, `IntervalError`, `InvalidNote`,
        `factory::{get_note, get_interval, get_chord, get_scale}`
-     - Wave 3 补齐：`parse_chord_symbol`, `ParsedChordSymbol`, `ParsedChordKind`,
+     - v6.0 新 API：`parse_chord_symbol`, `parsed_chord_to_chord`, `ParsedChordSymbol`, `ParsedChordKind`,
        `format_chord_symbol`, `simplify_chord`, `format_chord_degree`,
        `score_chroma`, `find_chord_weighted`, `ChromaScoreConfig`, `ChromaChordCandidate`, `WeightedMidiNote`。
 2. **统一错误类型 `Music12Error`（`rust/src/error.rs`）**：
@@ -117,41 +114,35 @@ exdevai check         # 治理与内置硬约束
    - 将 `find.rs`、`scale.rs`、`keysig.rs`、`fifth.rs` 等公开函数返回值从 `Result<_, String>` 收敛为
      `Result<_, Music12Error>`，同时保持 `Display` 文本与 TS 既有断言消息语义一致。
 3. **公共类型 Derive 清单**：
-   - `rust/src/data/types.rs`（非生成文件，手写类型定义）中全部结构体与枚举（`NoteData`, `IntervalData`,
-     `IntervalRef`, `ScoreDisplay`, `ChordFormulaData`, `ScaleModeData`, `SpecialSetData`,
-     `ScaleDegreeSpelling`, `ScaleSpellingRow`, `ScaleInstance`, `FifthData`, `HashEntry`,
-     `MaskedChordEntries`, `SpellingNote`, `Spelling`, `ScaleHashEntry`, `MaskedScaleEntries`,
-     `PcsetNameEntry`, `NearestChordData`）**必须**派生 `Debug, Clone, Copy, PartialEq`；
+   - `rust/src/data/types.rs`（手写类型定义）中全部结构体与枚举**必须**派生 `Debug, Clone, Copy, PartialEq`；
    - 运行时公开类型（`FindConfig`, `FallbackMode`, `ChordReading`, `FindResult`, `ScaleHashOptions`,
      `ScaleHashReading`, `SetEntity`, `PcsetResult`, `KeyTonic`, `KeyPoint`, `OriginChordInfo`,
      `TransformResult`, `IntervalEntry`, `EqualOptions` 等）**必须**派生 `Debug, Clone, PartialEq`；
-   - 若 D7 采纳可选 `serde` feature：所有拥有所有权的公开类型派生 `Serialize, Deserialize`；
+   - 开启 `feature = "serde"` 时：所有拥有所有权的公开类型派生 `Serialize, Deserialize`；
      含 `&'static` 引用的借用视图类型（`HashEntry`, `ChordReading`, `ScaleHashEntry`, `ScaleHashReading` 等）
      派生 `Serialize`。
 4. **去字符串化枚举 `FallbackMode`**：
    - `FindConfig.fallback` 从 `String` 改为 `#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub enum FallbackMode { #[default] None, Pcset }`；
    - `FindConfig` 提供链式构造器（`FindConfig::new().strict(bool).root(i32).fallback(FallbackMode)`）。
 5. **零 `.unwrap()` 纪律**：
-   - `rust/src/**` 非测试代码**禁止**出现 `.unwrap()`（对齐 `exdevai` `rust-no-unwrap` 规则）；
-   - `rust-001` 必须清零现有 7 处非测试 `.unwrap()`：`rust/src/find.rs:262`、`rust/src/interval.rs:294,312`、
-     `rust/src/keysig.rs:57,63`、`rust/src/chord.rs:138`、`rust/src/fifth.rs:57`。
-6. **热路径性能要求（Wave 3）**：
+   - `rust/src/**` 非测试代码**禁止**出现 `.unwrap()`（对齐 `exdevai` `rust-no-unwrap` 规则），清零现有 7 处非测试 `.unwrap()`。
+6. **热路径性能要求**：
    - `score_chroma(chroma: &[f32; 12], cfg: &ChromaScoreConfig)` 与 `bass_chroma: Option<&[f32; 12]>`
      直接接收定长数组引用，在栈上完成归一化与模板遍历，直接读取静态 `data::CHORD_FORMULAS`，
      **禁止**在单帧循环中构造 `Chord` 实例或临时 `HashMap`。
 
-### 6.3 Go 移植命名契约（Wave 3）
+### 6.3 Go 移植命名契约
 
-- 维持 `go/go.mod` 零第三方依赖；
+- 维持 `go/go.mod` 零第三方依赖（v6 模块路径按版本演进对齐）；
 - `go/chord` 新增：`ParseChordSymbol(symbol string) (ParsedChordSymbol, error)`、
-  `ParsedChordToChord(parsed ParsedChordSymbol) (*Chord, error)`、
-  `FormatChordSymbol(input FormatChordInput, opts *FormatChordOptions) (string, error)`、
+  `ParsedChordToChord(parsed ParsedChordSymbol) (*Chord, error)`；
+- `go/find` 新增：`FormatChordSymbol(input FormatChordInput, opts *FormatChordOptions) (string, error)`、
   `SimplifyChord(input FormatChordInput, level int) (SimplifiedChord, error)`、
-  `FormatChordDegree(input FormatChordInput, key KeyContext, opts *FormatDegreeOptions) (string, error)`；
-- `go/find` 新增：`ScoreChroma(chroma [12]float64, cfg *ChromaScoreConfig) ([]ChromaChordCandidate, error)`、
+  `FormatChordDegree(input FormatChordInput, key KeyContext, opts *FormatDegreeOptions) (string, error)`、
+  `ScoreChroma(chroma [12]float64, cfg *ChromaScoreConfig) ([]ChromaChordCandidate, error)`、
   `FindChordWeighted(notes []WeightedMidiNote, cfg *ChromaScoreConfig) ([]ChromaChordCandidate, error)`。
 
-### 6.4 跨语言黄金测试向量 Schema（`test/vectors/api-v51-vectors.json`）
+### 6.4 跨语言黄金测试向量 Schema（`test/vectors/api-v60-vectors.json`）
 
 沿用现有 `test/vectors/golden-vectors.json` 顶层数组结构，单条记录**必须**遵循以下 Schema：
 
@@ -168,12 +159,7 @@ exdevai check         # 治理与内置硬约束
 }
 ```
 
-- `expectError: true` 时，`output` 省略，三语言**必须**返回错误/抛异常（`errorContains` 仅作语义参考，不强制逐字耦合，除非 spec 显式规定）；
-- `scoreChroma` / `findChordWeighted` 用例携带 `tolerance: 1e-6`，三语言对拍时候选顺序（`rootPianoKeyId`, `formulaId`）**必须** 100% 精确一致，浮点字段（`score`, `matchedEnergy`, `extraEnergy`, `coverage`）绝对误差**必须** `<= tolerance`；
-- Wave 2 (`ts-001`) 产出的 `test/vectors/api-v51-vectors.json` **应**至少覆盖：
-  - `parseChordSymbol` ≥ 40 例（MIREX/Harte、流行/爵士、`music12` 公式名如 `Cmaj3#5`、`6/9`、括号动词继承、`C5`、`N.C.`、非法输入错误用例）；
-  - `formatChordSymbol` ≥ 24 例（大/小调号、升/降/mixed/pianoKeySymbol、转位、ASCII vs score、special-set）；
-  - `simplifyChord` ≥ 16 例（Level 0–3 典型矩阵）；
-  - `formatChordDegree` ≥ 16 例（大/小调、顺阶/离调/三全音、Roman vs Nashville、转位）；
-  - `scoreChroma` / `findChordWeighted` ≥ 24 例（纯三和弦、七和弦、2 音强力和弦、8+ 音带噪声、低音通道转位消歧、全零向量、非法输入错误用例）。
+- `expectError: true` 时，`output` 省略，三语言**必须**返回错误/抛异常；
+- `scoreChroma` / `findChordWeighted` 用例携带 `tolerance: 1e-6`，三语言对拍时候选顺序（`rootPianoKeyId`, `formulaId`）**必须** 100% 精确一致，浮点字段绝对误差**必须** `<= tolerance`；
+- TypeScript 实施单须同步刷新 `test/vectors/golden-vectors.json`（匹配 `v6.0` 规范化后的 97 公式 ID 与 `scoreDisplay`）并生成 `test/vectors/api-v60-vectors.json`（总计 ≥ 120 条跨模块黄金向量），供 Rust 与 Go 测试直接消费。
 

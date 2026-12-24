@@ -84,7 +84,37 @@ set(input: 2|3|4|5|6|7|9|11|13 | degree字符串): this
 
 常用 id：maj3 min3 dim3 aug3 sus2 sus4 maj7 dom7 min7 dim7 halfdim7 minmaj7
 dom9 maj9 min9 dom11 maj11 min11 dom13 maj13 min13；
-变音族：dom7#5 dom7b5 dom7b9 dom7#9 dom7#11 maj7b5 maj7#11 min7b5 等。
+变音族：dom7#5 dom7b5 dom7b9 dom7#9 dom7#11 maj7b5 maj7#5 maj7#11 min7#5 min9b5 等。
+
+### 5.3 v6.0 公式 ID 规范化、展示脱钩与标签修复（用户裁决 2026-12-24，不保留旧 ID 兼容）
+
+依据 `spec/01 §4.2`「代数 ID 与展示字符串严格分离」裁决，`v6.0` 对 97 公式表执行以下一次性规范化（走 `ts-dev/raw-static/` → 全量重烘焙管线）：
+
+#### 1. 8 个非规范 `chordFormulaId` 统一改名（全表 97 个 ID 100% 满足 `^[a-z][a-z0-9#]*$`）
+
+| 原 v5.0 ID | 新 v6.0 规范 ID | `scoreDisplay`（展示层不变） | 规范化依据 |
+|---|---|---|---|
+| `add2` | **`maj3add2`** | `"add2"` | 补齐 `maj3` 基座前缀，对齐 `maj3add6` / `maj3add9` / `maj3add11` |
+| `madd2` | **`min3add2`** | `"madd2"` | 补齐 `min3` 基座前缀，对齐 `min3add6` / `min3add9` / `min3add11` |
+| `add#11` | **`maj3add#11`** | `"add#11"` | 补齐 `maj3` 基座前缀 |
+| `madd#11` | **`min3add#11`** | `"madd#11"` | 补齐 `min3` 基座前缀 |
+| `6sus2` | **`sus2add6`** | `"6sus2"` | 消除数字开头，对齐 `$base: "sus2" + $add[[maj,6]]` 与 `*add6` 命名 |
+| `6sus4` | **`sus4add6`** | `"6sus4"` | 消除数字开头，对齐 `$base: "sus4" + $add[[maj,6]]` 与 `*add6` 命名 |
+| `7add13` | **`dom7add13`** | `"7add13"` | 消除数字开头并补齐 `dom7` 前缀（对齐 `dom7add6` / `dom9add13`，同时修复 `bake.ts` `isDom7Family` `startsWith("dom")` 判定） |
+| `augmaj7` | **`maj7#5`** | `"maj7#5"` | 基座改为 `$base: "maj7", $set: {"5": "aug"}`，对齐 `maj7b5` / `maj9#5` / `maj13#5` / `dom7#5` / `min7#5` / `minmaj7#5` |
+
+> `halfdim7` 作为六大基础七和弦原型之一（且与 `scale-modes.json5` 的 `type: "halfdim7"` 同源）保持 `halfdim7` 不变；外部记法 `Cm7b5` / `Cø` / `Cø7` 在解析层统一收敛至 `halfdim7`。
+
+#### 2. 2 处 `scoreDisplay` 规范化修正
+
+1. **`maj3b5`：`scoreDisplay` 由 `"b5"` 改为 `"(b5)"`**：
+   - 根除 `C` + `"b5"` → `"Cb5"`、`B` + `"b5"` → `"Bb5"` 与降号根音强力和弦（$C\flat 5$ / $B\flat 5$）的记谱碰撞，确保 `format → parse` 往返无歧义（输出 `C(b5)`、`B(b5)`）。
+2. **`maj7`：`scoreDisplay` 由 `"M7"` 改为 `"maj7"`**：
+   - 与同家族 `maj9`、`maj11`、`maj13`、`maj7b5`、`maj7#5`、`maj7#11`、`maj7sus2`、`maj7sus4` 统一为小写 `maj` 基准记谱；需要大写 `CM7/CM9` 或三角 `CΔ7/CΔ9` 时，统一由输出层 `formatChordSymbol` 的 `qualityStyle` 投影，不再在同一家族内部混排大小写。
+
+#### 3. `deriveTags` 结构标签补齐
+
+- `deriveStructureTags(degrees)` **必须**将「含三度（`degrees.has(3)`，排除 `sus2/sus4`）且含 2 度或 4 度附加音（`degrees.has(2) || degrees.has(4)`）」纳入 `"add"` 标签判定，使 `maj3add2` 与 `min3add2` 正确携带 `"add"` 标签（与 `maj3add9` / `min3add9` 一致）。
 
 ## 6. 基座 DSL（数据源层，ts-dev/raw-static/chord-formulas.json5）
 
@@ -124,7 +154,7 @@ getChord(step: string, alter: number, chordFormulaId: string): Chord
 
 - 音名快捷创建：内部换算 pianoKeyId 后 `new Chord(rootPianoKeyId, chordFormulaId)`。
   step 自动 `trim().toUpperCase()`（实测 `"c"` 与 `" c "` 均可）。
-- 实测：`getChord("C", 0, "maj7")` → scoreSymbol `"M7"`、
+- 实测（v6.0）：`getChord("C", 0, "maj7")` → scoreSymbol `"maj7"`、
   pianoKeyIds `[0,4,7,11]`；`getChord("F", 1, "min7")` → `"m7"`（F♯m7）。
 - 校验（均抛 FactoryError）：
   - 非法 step → `"Invalid step."`；|alter| > 2 → `"Invalid alter."`
@@ -135,16 +165,15 @@ getChord(step: string, alter: number, chordFormulaId: string): Chord
 1. pianoKeyIds[0] **必须**是根音键位。
 2. 同一公式同一根音的 pianoKeyIds **必须**与烘焙实例表一致（哈希表 round-trip 校验）。
 3. 变换后 scoreSymbol **必须**能反映全部变换（省略/升降/新增）。
-4. 公式 id 全库（数据源、实例表、哈希表、代码引用）**必须**一致；新增/改名走
+4. 公式 id 全库（数据源、实例表、哈希表、代码引用）**必须**一致且满足 `spec/01 §4.2` 语法铁律；新增/改名走
    数据源重编译（spec/08），**禁止**手改 static-data。
 
 ---
 
-## 9. 和弦符号解析规范（`parseChordSymbol`，v5.1 规范草案）
+## 9. 和弦符号解析规范（`parseChordSymbol`，v6.0 定稿，用户裁决 2026-12-24）
 
-> 状态：**规范草案（spec-001）**，含 `[待用户裁决 D1–D3]`；定案前不进入代码实施。
-> 定位：纯函数输入解析层——把外部文本记谱（AI 识别输出、乐谱标记、`music12` 自身公式名）
-> 解析为结构化音程面板 + 根音/低音 `pianoKeyId`，**禁止**修改 `pianoKeyId` 身份模型或
+> 定位：纯函数输入解析层（N:1 收敛）——把外部文本记谱（AI 识别输出、乐谱标记、`music12` 自身公式名）
+> 解析为结构化音程面板 + 根音/低音 `pianoKeyId` + 规范 `formulaId`，**禁止**修改 `pianoKeyId` 身份模型或
 > 强行把非 3–7 音对象（强力和弦 `C5`、无和弦 `N.C.`）塞入 97 公式表。
 
 ### 9.1 为什么采用「四阶段组合式解析」而非扁平字典
@@ -154,7 +183,7 @@ getChord(step: string, alter: number, chordFormulaId: string): Chord
 
 - 仅靠扁平字典查表（旧版 `tonal` 路线）无法覆盖任意组合修饰（例如 `Cmaj3#5`、`C7(b9,#11,omit5)`）；
 - 引入外部语法生成器（如 `kord` 的 `pest` PEG）违背 `music12` 零第三方依赖契约；
-- 最佳实践是**零依赖手写四阶段组合式管线**：结构切分 → 基座识别 + 修饰词流词法 →
+- **必须**采用**零依赖手写四阶段组合式管线**：结构切分 → 基座识别 + 修饰词流词法 →
   度数面板（`degree → intervalType`）合成与一致性校验 → 规范公式归约（与 `music12`
   既有 `Chord = baseFormula + transformPanel` 同构）。
 
@@ -176,11 +205,11 @@ export interface I_ParsedChordSymbol {
   bassStep: string | null
   bassAlter: number | null
   bassPianoKeyId: number | null
-  /** 归约后的和弦公式 id（如 "aug3"、"dom7"；power/no_chord/unknown 为 null） */
+  /** 归约后的规范和弦公式 id（如 "aug3"、"dom7"；power/no_chord/unknown 为 null） */
   formulaId: string | null
   /** 相对 formulaId 的最小变换原子（omit / sharp / flat / add）；完全命中为 {} */
   transforms: I_HashTransform
-  /** 合成后的最终度数→音程面板（度数 2–13；power 为 { 5: "p" }；no_chord 为 {}） */
+  /** 合成后的最终度数→音程面板（度数 2–13；power 为 { 5: "p" }；no_chord/unknown 为 {}） */
   intervalPanel: I_ChordIntervalPanel
   /** 展开后的钢琴键列表（根音开头去重；若存在且不在和弦内的低音不强制并入，见 §9.4） */
   pianoKeyIds: number[]
@@ -199,9 +228,8 @@ parsedChordToChord(parsed: I_ParsedChordSymbol): Chord | null
 1. 输入**必须**为字符串，先 `trim()`；空串**必须**抛 `ChordError("Empty chord symbol.")`。
 2. **无和弦哨兵**：`N`、`NC`、`N.C.`、`N.C`（忽略大小写）→ 返回 `kind: "no_chord"`,
    `dialect: "sentinel"`, `pianoKeyIds: []`。
-3. **未知哨兵 `[待用户裁决 D1]`**：Harte / Capo 词表中的 `X`（单字符，忽略大小写）：
-   - **选项 A（推荐）**：返回 `kind: "unknown"`, `dialect: "sentinel"`（消费端可区分「模型拒识 `X`」与「合法无和弦 `N`」）；
-   - **选项 B**：按非法和弦抛 `ChordError`。
+3. **未知哨兵（用户裁决 2026-12-24）**：Harte / Capo 词表中的单字符 `X`（忽略大小写）→
+   返回 `kind: "unknown"`, `dialect: "sentinel"`, `pianoKeyIds: []`（供消费端区分「AI 模型拒识 `X`」与「合法无和弦 `N.C.`」）。
 4. **方言分流**：解析完根音后，若紧邻下一字符为 `:`（如 `F#:min7/C#`、`G:maj(6)/5`、`A:(3,5)`），
    进入 **Harte / MIREX 方言**；否则进入 **流行 / 爵士 + `music12` 公式 ID 方言**。
 
@@ -236,7 +264,7 @@ parsedChordToChord(parsed: I_ParsedChordSymbol): Chord | null
 - 括号内逗号分隔度数列表 `(...)`：
   - `*<deg>` 表示省略该度数（映射为 `omit`）；
   - `<alter?><deg>` 表示新增或覆盖该度数（如 `b9`、`#5`、`6`、`11`；度数 `1` 允许作为显式根音确认，不增删面板）；
-  - `1`（单音）或 `5`（强力和弦 `1+5`）：`5` 输出 `kind: "power"`, `intervalPanel: { 5: "p" }`。
+  - `5`（强力和弦 `1+5`）输出 `kind: "power"`, `intervalPanel: { 5: "p" }`；单音 `1`（无其他度数）抛 `ChordError`（单音不属于和弦或强力和弦）。
 
 ##### 2B. 流行 / 爵士 + `music12` 公式 ID 方言
 
@@ -244,7 +272,7 @@ parsedChordToChord(parsed: I_ParsedChordSymbol): Chord | null
    - `♯` → `#`，`♭` → `b`，`Δ`/`∆`/`^` → `maj`（独立 `CΔ` 无后续数字时等价 `Cmaj7`），
      `ø`/`Ø` → `halfdim7`，`°`/`º` → `dim`（`°7` → `dim7`），`−`/`–` → `-`；
    - 括号配对校验：未闭合 `(` / `)` 或空括号 `()` **必须**抛 `ChordError`；
-   - 括号内支持 `,`、`;`（原生兼容 `music12` 自身 `Chord.scoreSymbol` 输出如 `7(add9;#5)`、`M7(add9,11;#5;omit3)`）
+   - 括号内支持 `,`、`;`（原生兼容 `music12` 自身 `Chord.scoreSymbol` 输出如 `7(add9;#5)`、`maj7(add9,11;#5;omit3)`）
      与空白分隔，并支持动词继承：`(add9,11)` → `add9` + `add11`，`(omit3,5)` → `omit3` + `omit5`，`(no3,5)` → `omit3` + `omit5`。
 2. **最长前缀基座识别**（按最长可匹配前缀切分基座，并防止贪心吞并修饰词）：
    - **硬防坑规则**（借鉴 MuseScore 与 `chord-symbol`）：
@@ -252,40 +280,41 @@ parsedChordToChord(parsed: I_ParsedChordSymbol): Chord | null
      - `omit...` / `no...` **必须**识别为省略动词，禁止把 `omit` 首字母 `o` 误判为 `dim`；
      - 后接 `#`/`b`/`+`/`-` + 数字的修饰词（如 `Cmaj3#5`、`Cm7b5b9`）在基座切分时可作为边界；
    - **支持的基座集合**（基座负责写入初始 `intervalPanel`）：
-     - 全部 **97 个 `music12` 公式 ID** 原名（如 `maj3`, `min3`, `dim3`, `aug3`, `dom7`, `halfdim7`, `minmaj7`, `maj3add6`, `dom7#5`, `augmaj7` 等——确保 `Cmaj3`、`Cmaj3#5`、`Cmin3add6` 原生可解析）；
-     - 全部 **97 个 `music12` 公式 `scoreDisplay`** 与主流别名：
+     - 全部 **97 个 `v6.0` 规范 `chordFormulaId`** 原名（如 `maj3`, `min3`, `dim3`, `aug3`, `dom7`, `halfdim7`, `minmaj7`, `maj3add6`, `maj3add2`, `sus2add6`, `dom7add13`, `maj7#5` 等）；
+     - 全部 **97 个 `scoreDisplay`** 与主流乐谱别名：
        - 三和弦：`""` / `M` / `maj` / `major` → `maj3`；`m` / `-` / `min` / `minor` → `min3`；
          `dim` / `o` / `°` → `dim3`；`aug` / `+` → `aug3`；`sus` / `sus4` → `sus4`；`sus2` → `sus2`；
        - 强力和弦：`5`（无三度、无七度延伸时）→ `kind: "power"`, `intervalPanel: { 5: "p" }`；
-       - 六和弦：`6` / `maj6` → `maj3add6`；`m6` / `-6` / `min6` → `min3add6`；
+       - 六和弦与挂留六：`6` / `maj6` → `maj3add6`；`m6` / `-6` / `min6` → `min3add6`；
          `69` / `6/9` / `maj69` → `maj3add6add9`；`m69` / `m6/9` / `min69` → `min3add6add9`；
-       - 七/九/十一/十三和弦：`7` / `9` / `11` / `13`（属系）；`M7`/`maj7`/`Ma7`/`Δ7`/`Δ` 及 `maj9/11/13`（大系）；
-         `m7`/`-7`/`min7` 及 `m9/11/13`（小系）；`mM7`/`m(maj7)`/`minmaj7`/`mΔ7`/`m/maj7` 及 `mM9/11/13`（小大系）；
+         `6sus2` → `sus2add6`；`6sus4` / `6sus` → `sus4add6`；
+       - 七/九/十一/十三和弦：`7` / `9` / `11` / `13`（属系，含 `7add13` → `dom7add13`）；
+         `M7`/`maj7`/`Ma7`/`Maj7`/`Δ7`/`Δ` 及 `M9`/`maj9`/`M11`/`maj11`/`M13`/`maj13`（大系）；
+         `m7`/`-7`/`min7` 及 `m9`/`m11`/`m13`（小系）；
+         `mM7`/`m(maj7)`/`minmaj7`/`mΔ7`/`m/maj7` 及 `mM9`/`mM11`/`mM13`（小大系）；
          `dim7`/`°7`/`o7`（减七）；`ø`/`ø7`/`m7b5`/`-7b5`/`min7b5`/`halfdim7`（半减七）；
-         `aug7`/`+7`/`7+`（增七，即 `dom7#5`）；`+M7`/`augmaj7`/`maj7#5`/`M7#5`（增大小七）。
+         `aug7`/`+7`/`7+`（增七，即 `dom7#5`）；`+M7`/`+maj7`/`augmaj7`/`maj7#5`/`M7#5`（增大七）。
 3. **修饰词流循环解析**（依次消费基座后全部剩余字符，直到空串）：
    - **添加**：`add(b|#)?(2|4|6|9|11|13)` → 写入对应度数；若该度数已由基座声明且与目标性质冲突（如 `Cm(add3)`），抛 `ChordError`；
-   - **省略**：`(omit|no)(3|5|7|9|11|13)` → 从面板移除该度数；`omit1` **必须**抛 `ChordError`（根音不可省）；
+   - **省略**：`(omit|no)(3|5|7|9|11|13)` → 从面板移除该度数；`omit1` **必须**抛 `ChordError`（根音不可省）；若省略后只剩 `{ 5: "p" }`（如 `C(omit3)` / `C(no3)`），归约为 `kind: "power"`；
    - **挂留**：`sus2` / `sus4` / `sus`（默认 `sus4`）→ 移除 3 度并写入 `2: "maj"` 或 `4: "p"`；
    - **变音 / 延伸叠加**：`(#|+|b|-)(5|9|11|13)`、`maj7`/`M7`/`Δ7`、`6`、`9`、`11`、`13`：
      - 若基座已有该度数（如 **`Cmaj3#5`** 中基座 `maj3` 含 `{3: maj, 5: p}`，后接 `#5`），则**替换该度数性质**（`5: p → 5: aug`）；
      - 若基座无该度数（如 `C7b9`），则**写入该度数**（`9: min`）；
-     - 同一修饰词流内部对同一度数重复施加冲突变音（如 `C7(b5,#5)` 或 `C7(b9,#9)`——注意 `7(b9,#9)` 属同度双音，违反 `spec/01 §6.2` 铁律）**必须**抛 `ChordError`；
+     - 同一修饰词流内部对同一度数重复施加冲突变音（如 `C7(b5,#5)` 或 `C7(b9,#9)`——同度双音违反 `spec/01 §6.2` 铁律）**必须**抛 `ChordError`；
+   - **模糊 `alt` 禁令（用户裁决 2026-12-24）**：遇到未指明具体变音度数的 `alt` / `7alt` **必须**显式抛 `ChordError("Ambiguous altered chord 'alt': specify explicit alterations such as 7#5#9 or 7b5b9.")`，**禁止**静默猜测音高集；
    - **残余字符禁令**：词法循环结束后若仍有未消费字符（如 `Cmaj3xyz`），**必须**抛 `ChordError` 并指出未识别片段与偏移位置。
 
-#### Stage 3 · 规范公式归约（Canonical Formula Resolution）
+#### Stage 3 · 规范公式归约（Canonical Formula Folding，用户裁决 2026-12-24）
 
 合成最终 `intervalPanel` 后（非 `power` / `no_chord` / `unknown`）：
 
-- **示例追踪 `Cmaj3#5`**：
-  - Root = `C` (`pianoKeyId = 0`, `step = "C"`, `alter = 0`)；
-  - Base = `maj3` → `{ 3: "maj", 5: "p" }`；
-  - Modifier `#5` → 替换 5 度为 `aug` → 最终 `intervalPanel = { 3: "maj", 5: "aug" }`，`pianoKeyIds = [0, 4, 8]`。
-- **`[待用户裁决 D2]` 归约策略**：当最终 `intervalPanel` 与 97 公式表某条目**完全一致**（例如 `Cmaj3#5` 精确等于 `aug3`、`Cm7b5` 精确等于 `halfdim7`）：
-  - **选项 A（推荐：规范折叠）**：`formulaId` 归约为精确匹配的规范公式（`"aug3"` / `"halfdim7"`），`transforms` 为 `{}`——确保 `C+`、`Caug`、`Cmaj3#5`、`C:aug` 在语义层完全等价；若无精确匹配（如 `Cmaj7(omit5)`、`C7#5#11`），则保留解析得到的基座 `formulaId` 并计算最小 `transforms`；
-  - **选项 B（保留语法基座）**：`formulaId` 始终保留字面基座（`"maj3"`）+ `transforms: { sharp: [5] }`，另附字段 `canonicalFormulaId: "aug3"`。
-- **`[待用户裁决 D3]` `7alt`（属变化和弦）语义**：
-  - **选项 A（推荐）**：暂不静默猜测具体四选二变音，明确支持 `7alt` 映射至约定代表模板（例如 `dom7#5#9` 或 `dom7b5b9`）并在文档声明，或作为独立错误提示消费端显式写明变音；请用户裁决是否映射至具体公式（若映射，指定哪一个公式）。
+1. **精确命中折叠（必须）**：若最终 `intervalPanel` 与 97 公式表中某一条公式的 `degreeToIntervalMap` **完全一致**，**必须**将 `formulaId` 归约为该规范公式 ID，且 `transforms` 置为 `{}`：
+   - 例：`Cmaj3#5`、`C+`、`Caug`、`C:aug` → 最终面板均为 `{ 3: "maj", 5: "aug" }` → 全部收敛为 `formulaId: "aug3"`, `transforms: {}`；
+   - 例：`C(b5)`、`Cmaj3b5` → `formulaId: "maj3b5"`, `transforms: {}`；
+   - 例：`Cm7b5`、`Cø`、`Cø7`、`F#:hdim7` → `formulaId: "halfdim7"`, `transforms: {}`；
+   - （同面板异记法仅在 `maj3add2`/`maj3add9`、`dom7add6`/`dom7add13` 等度数本身不同 `{2 vs 9}`、`{6 vs 13}` 时天然区分，因为它们的 `intervalPanel` 度数键不同，不发生冲突！）
+2. **非精确命中最小变换差（必须）**：若最终 `intervalPanel` 不在 97 公式精确集合内（如 `Cmaj7(omit5)`、`C7(#9,b13)`），则保留最接近的合法基座 `formulaId` 并计算最小 `transforms`（`omit` / `sharp` / `flat` / `add`），保证回放 `new Chord(rootPianoKeyId, formulaId)` + `transforms` 后的 `intervalPanel` 100% 还原。
 
 ### 9.4 `bass` 与 `pianoKeyIds` 关系不变量
 

@@ -102,14 +102,30 @@ C♭4 (4, −1) 与 B3 (3, 11) 同为 47；B♯3 (3, 12) 与 C4 (4, 0) 同为 48
 - findChord 接收的 MIDI 输入仅取 `% 12`（音高类），不受该约定影响；但
   `lowestPianoKeyId = min(list) % 12` 的「最低音」语义以输入数值大小为准。
 
-## 4. 双层架构：输入走 pianoKeyId，拼写是输出层
+## 4. 双层架构：身份（ID）与展示（拼写/记谱）严格分离
+
+### 4.1 音高双层：输入走 `pianoKeyId`，音名拼写是输出层
 
 **必须**遵守以下数据流方向：
 
-1. **输入层**：一切查询入口接收 pianoKeyId（0–11）或 MIDI 数值（取音高类）。
-2. **计算层**：identity/匹配/度数语义全部在 pianoKeyId 域完成（多为 O(1) 哈希直查）。
+1. **输入层**：一切底层查询入口接收 `pianoKeyId`（0–11）或 MIDI 数值（取音高类）。
+2. **计算层**：identity/匹配/度数语义全部在 `pianoKeyId` 域完成（多为 O(1) 哈希直查）。
 3. **输出层**：拼写（C♯ 还是 D♭）是输出信息，由消费端按上下文从 `spellings`/
-   `getNotes()` 中自选；库**禁止**在输入侧做拼写消歧。
+   `getNotes()`/`formatChordSymbol()` 中自选；库**禁止**在底层身份域掺入拼写歧义。
+
+### 4.2 和弦双层：代数 ID（`chordFormulaId`）与展示字符串（`scoreDisplay`）严格分离（用户裁决 2026-12-24）
+
+与 `pianoKeyId` ↔ 音名拼写同构，和弦在 `v6.0` 起**必须**严格区分三层职责：
+
+1. **代数身份层（`chordFormulaId`，1:1 客观唯一）**：
+   - 面向代码、哈希表、序列化与跨语言（TS/Rust/Go）标识符；
+   - **语法铁律（必须）**：满足 `^[a-z][a-z0-9#]*$`——全小写 ASCII 字母开头，**禁止**以数字开头（如禁 `6sus2`、`7add13`），**禁止**包含括号、斜杠、空格或 Unicode 音乐符号（`°`、`ø`、`Δ`、`♯`、`♭`）；
+   - **命名铁律（必须）**：显式携带家族基座前缀（`maj3` / `min3` / `dim3` / `aug3` / `sus2` / `sus4` / `maj7..13` / `dom7..13` / `min7..13` / `minmaj7..13` / `halfdim7` / `dim7`），**禁止**把省略基座的乐谱缩写（如 `add2`、`madd2`、`7add13`）直接当作 `chordFormulaId`。
+2. **输出展示层（`scoreDisplay` + `formatChordSymbol`，1:N 风格投影）**：
+   - 面向人类阅读、乐谱排版与 UI 和弦卡（如 `maj3add6` → `"6"`、`sus2add6` → `"6sus2"`、`maj3b5` → `"(b5)"`、`halfdim7` → `"ø"` 或 `"m7b5"`）；
+   - 同一身份在不同记谱风格下可投影为不同展示串（如 `maj7` 家族可按 `qualityStyle` 统一渲染为 `Cmaj7/Cmaj9`、`CM7/CM9` 或 `CΔ7/CΔ9`），**禁止**为迎合某一种记谱习惯去改动 `chordFormulaId`。
+3. **文本解析层（`parseChordSymbol`，N:1 多对一收敛）**：
+   - 面向外部 AI 模型输出与用户手输和弦名；同时接受各种人类记谱变体（`C+`、`Caug`、`C:aug`、`C6sus2`、`Cm7b5`）与 `music12` 代数公式写法（`Cmaj3#5`、`Csus2add6`），统一收敛到规范 `(rootPianoKeyId, chordFormulaId, transforms, bassPianoKeyId)`。
 
 ## 5. 变化音（alter）域
 
