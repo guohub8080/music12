@@ -2,7 +2,7 @@
 id: spec-001-v51-api-and-rust-contract
 status: OPEN
 owner: planner-spec001
-base_commit: c0d32e6
+base_commit: 2756fd9
 platforms_required:
   - any
 writable_paths:

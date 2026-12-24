@@ -2,7 +2,7 @@
 id: port-001-rust-go-api-parity
 status: DRAFT
 owner: worker-port001
-base_commit: c0d32e6
+base_commit: 2756fd9
 depends_on:
   - ts-001-v51-api-and-vectors
   - rust-001-ergonomics-error-prelude-serde

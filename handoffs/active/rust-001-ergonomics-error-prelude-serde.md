@@ -2,7 +2,7 @@
 id: rust-001-ergonomics-error-prelude-serde
 status: DRAFT
 owner: worker-rust001
-base_commit: c0d32e6
+base_commit: 2756fd9
 depends_on:
   - spec-001-v51-api-and-rust-contract
 platforms_required:
