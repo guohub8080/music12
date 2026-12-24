@@ -1,6 +1,6 @@
 ---
 id: spec-001-v51-api-and-rust-contract
-status: IN_PROGRESS
+status: READY_FOR_REVIEW
 owner: planner-spec001
 base_commit: c0a3310
 platforms_required:
@@ -34,16 +34,16 @@ readonly_specs:
 
 ### 施工规格与任务清单
 
-- [ ] **1. 18 骨架 + 装饰双射模型与隐藏 97 预置词表（`spec/01 §4.2` + `spec/04 §1–§8`）**：
+- [x] **1. 18 骨架 + 装饰双射模型与隐藏 97 预置词表（`spec/01 §4.2` + `spec/04 §1–§8`）**：
   - 钉死 18 个原子功能骨架 `T_SkeletonId`（含 `maj6`/`min6`，对齐 Martin 2023 MTO 与 ISMIR 14 核心类 + 4 挂留七类）与 6 个根基三音骨架 `T_TriadSkeletonId`；
   - 钉死 `new Chord(root, skeletonId)` 与 `getChord(step, alter, skeletonId)` **只收 18 个 `T_SkeletonId`**（隐藏 97 预置词表）、`.set(...inputs)` / `.ext(9|11|13)` / `.setOmit(...)` / `.unset(...)` / `.clearDecorations()` / `.toSkeleton()` / `.toTriadSkeleton()`、`Chord.fromSymbol(symbol)`，以及内部 97 词典 12 个 ID 规范化与 O(1) 逆向命名认亲规则。
-- [ ] **2. 和弦符号解析规范对齐骨架模型（`spec/04 §9`）**：
+- [x] **2. 和弦符号解析规范对齐骨架模型（`spec/04 §9`）**：
   - `parseChordSymbol` 四阶段管线直接收敛至 `(skeletonId, decorations, formulaId)`（表内命中回填 `formulaId`，表外组合 `formulaId: null` 仍保持精确 `(skeletonId, decorations)`）。
-- [ ] **3. 输出层格式化、简化档与级数记谱规范（`spec/06 §9` + `spec/10`）**：
+- [x] **3. 输出层格式化、简化档与级数记谱规范（`spec/06 §9` + `spec/10`）**：
   - 钉死 `formatChordSymbol`、`simplifyChord`（0–3 档，Level 2 对齐 18 功能骨架 `skeletonId`、Level 3 对齐 6 根基骨架 `triadSkeletonId`）与 `formatChordDegree`。
-- [ ] **4. 连续权重 / Chroma 模板打分规范（`spec/06 §10`）**：
-  - 钉死 `scoreChroma` 与 `findChordWeighted` 的输入校验、数学打分公式、并列决胜序与四档精确预设（默认 `"standard51"`）。
-- [ ] **5. Rust / Go 工程移植契约与三语言黄金向量 Schema（`spec/09 §6` + `spec/README.md`）**：
+- [x] **4. 连续权重 / Chroma 模板打分规范（`spec/06 §10`）**：
+  - 钉死 `scoreChroma` 与 `findChordWeighted` 的输入校验、数学打分公式、并列决胜序与五档精确预设（新增 `"skeleton18"`，默认 `"standard51"`）。
+- [x] **5. Rust / Go 工程移植契约与三语言黄金向量 Schema（`spec/09 §6` + `spec/README.md`）**：
   - 钉死 Rust `SkeletonId`（18 项枚举）/ `TriadSkeletonId`（6 项枚举）、`prelude`、`Music12Error`、`FallbackMode`、`serde` feature、零 `.unwrap()`，Go `chord.New(root, skeleton)` 契约，以及 `test/vectors/api-v60-vectors.json` Schema。
 
 ### 明确不做（Non-goals）
@@ -63,14 +63,14 @@ readonly_specs:
 
 ## 2. RECEIPT（仅 Worker 填报）
 
-- **交付提交**：`c95d03e`
+- **交付提交**：`9112329`
 - **跨平台验收矩阵**：
 
 | 平台 | 运行环境 | 验收 commit | 门禁结果 | 结论 |
 |---|---|---|---|---|
-| any | `linux/amd64` | `c95d03e` | `exdevai verify docs` / `exdevai check` / `exdevai scope` → `rc=0` | PASS |
+| any | `linux/amd64` | `9112329` | `exdevai verify docs` / `exdevai check` / `exdevai scope` → `rc=0` | PASS |
 
 - **写锁自检**：`exdevai scope` → `rc=0`（全部变更位于 `spec/**` + 本工单）
-- **待裁决 / 阻塞项**：无（用户已于 2026-12-24 裁决采用路径 B `v6.0` ID/展示双层分离及 D1–D7 推荐方案；确认后即可 `exdevai handoff close spec-001-v51-api-and-rust-contract --unlock-dependents` 进入 Stage 2 TypeScript 施工）。
+- **待裁决 / 阻塞项**：无（用户已于 2026-12-24 确认方案 A 18 骨架及选项 1 新建端隐藏 97 预置词表；确认后执行 `exdevai handoff close spec-001-v51-api-and-rust-contract --unlock-dependents --refresh-dependents` 进入 Stage 2 TypeScript 施工）。
 - **建议上游同步的规则或 Spec 变更**：
-  - Stage 2（`ts-001`）完工后同步修正根 `AGENTS.md` 第 148/150 行旧公式示例（`min7b5` / P2 旧名）。
+  - Stage 2（`ts-001`）完工后同步修正根 `AGENTS.md` 第 148/150 行旧公式示例（`min7b5` / `Cmaj3add6` / P2 旧名）。
