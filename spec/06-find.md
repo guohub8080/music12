@@ -35,8 +35,8 @@ findChord(midiPitchList: number[], config?: {
 | 输入 | 输出 |
 |---|---|
 | [60, 64, 67] | Cmaj3（isExact: true, tier 1, cost 0） |
-| [60, 64, 67, 69] | Cmaj3add6 与 Amin7 双读法并列（等和弦） |
-| [60, 64, 67, 69] + rootNoteLocation: 0 | 只留 Cmaj3add6 |
+| [60, 64, 67, 69] | Cmaj6 与 Amin7 双读法并列（等和弦） |
+| [60, 64, 67, 69] + rootNoteLocation: 0 | 只留 Cmaj6 |
 | [60, 64, 71] | B·Phrygian挂留前三音（set 条目，isExact）+ Cmaj7（transform: {omit: 5}） |
 | [60, 63, 64] | C·分叉三和弦（set 条目，isChordFormula: false） |
 | [60, 64] | 抛 "Input must contain at least 3 notes." |
@@ -194,7 +194,7 @@ pcset 降级路径与移调家族判断**应**基于该工具，**禁止**重复
 
 1. 查询函数除声明的输入校验外**禁止**运行时乐理计算——一切裁决来自烘焙表。
 2. 结果顺序 = 烘焙表内顺序（按 cost/tier 优先级预排序），运行时**禁止**重排。
-3. 等和弦并列读法（Cmaj3add6/Amin7）、对称家族（dim7 四重名）**必须**全部保留。
+3. 等和弦并列读法（Cmaj6/Amin7）、对称家族（dim7 四重名）**必须**全部保留。
 4. transform 与 chord 实例**必须** round-trip 一致（restoreChord(entry).pianoKeyIds
    与该条目键集一致——生成期 verify-hash 全量校验）。
 
@@ -202,7 +202,7 @@ pcset 降级路径与移调家族判断**应**基于该工具，**禁止**重复
 
 ## 9. 输出层格式化、简化档与级数记谱（v6.0 定稿，用户裁决 2026-12-24，承接 spec/10 P4）
 
-> 定位：纯函数输出层（1:N 风格投影），严格落实 `spec/01 §4.2`「代数 ID 与展示字符串分离」，
+> 定位：纯函数输出层（1:N 风格投影），严格落实 `spec/01 §4.2`「18 骨架构造、内部 97 词典与展示字符串分离」，
 > **禁止**改动 `pianoKeyId` 身份层或破坏既有 `getBassPianoKeyId` / `isInversion` / `slashDisplay` 契约。
 
 ### 9.1 `formatChordSymbol`（调号与拼写偏好驱动的标准记谱）
@@ -226,8 +226,10 @@ export interface I_KeyContext {
 
 export interface I_FormatChordInput {
   rootPianoKeyId: number
-  /** 97 规范公式 id，或 "power5" / special-set id */
-  formulaId: string
+  /** 支持直接传 18 骨架 id（配 decorations / transform），或反查返回的内部 97 formulaId / "power5" / special-set id */
+  skeletonId?: T_SkeletonId
+  decorations?: I_TransformPanel
+  formulaId?: string | null
   /** false = special-set 条目 */
   isChordFormula?: boolean
   cnName?: string
@@ -253,7 +255,7 @@ export interface I_FormatChordOptions {
   includeBass?: boolean
 }
 
-formatChordSymbol(input: I_FormatChordInput, options?: I_FormatChordOptions): string
+formatChordSymbol(input: Chord | I_FormatChordInput, options?: I_FormatChordOptions): string
 ```
 
 #### 音名拼写与性质风格规则（必须确定性）
@@ -268,38 +270,39 @@ formatChordSymbol(input: I_FormatChordInput, options?: I_FormatChordOptions): st
    - `"flat"`：`C, D♭, D, E♭, E, F, G♭, G, A♭, A, B♭, B`
    - `"pianoKeySymbol"`：`C, P, D, Q, E, F, X, G, Y, A, Z, B`（与旧 `slashDisplay` 兼容）
 3. **性质、风格投影与变换拼接**：
-   - 公式条目先取 `scoreDisplay`（`maj3` 为空串，`maj3b5` 为 `"(b5)"`，`maj7` 为 `"maj7"`）；
+   - 若传入 `Chord` 实例或 `{ skeletonId, decorations }`，先通过内部双射表匹配 `matchedFormulaId`（命中则取其 `scoreDisplay`，未命中则取 `Chord.scoreSymbol` 动态后缀）；若传入 `{ formulaId }` 则取该词条 `scoreDisplay`（`maj3` 为空串，`maj3b5` 为 `"(b5)"`，`maj6` 为 `"6"`，`maj7` 为 `"maj7"`）；
    - 按 `qualityStyle` 统一大七前缀（`maj7*` / `maj9*` / `maj11*` / `maj13*`）：`"standard"` 保持 `maj`、`"short"` 将前导 `maj` 替换为 `M`（如 `CM7`、`CM9`、`CM7#11`）、`"jazz"` 将前导 `maj` 替换为 `Δ`（`style === "ascii"` 时 `"jazz"` 降级为 `"short"` `M`）；
    - `style === "ascii"` 时映射 `°→dim`、`°7→dim7`、`ø→m7b5`、`♯→#`、`♭→b`；
    - `formulaId === "power5"`：输出 `<Root>5`；
-   - `transform` 非空且 `includeTransform === true`：按 `renderTransform` 输出括号后缀（如 `Cmaj7(omit5)`）；
+   - 附加 `transform` 非空且 `includeTransform === true`：按 `renderTransform` 输出括号后缀（如 `Cmaj7(omit5)`）；
    - `isChordFormula === false`（special-set 条目）：输出 `<Root>·<cnName>`；
    - 转位：`includeBass === true` 且 `bassPianoKeyId !== null && bassPianoKeyId !== rootPianoKeyId` 时，
      按同一拼写规则拼 `/<Bass>`。
 
-### 9.2 `simplifyChord`（和弦简化投影档 Level 0–3）
+### 9.2 `simplifyChord`（和弦简化投影档 Level 0–3，与 18 骨架双层阶梯严格对齐）
 
-纯输出投影函数，不修改原对象身份；基于 `deriveTags` 五维标签与 `v6.0` 规范公式表确定性投影：
+纯输出投影函数，不修改原对象身份；直接建立在 `spec/04 §1.1` 的 **18 功能骨架（`skeletonId`）** 与 **6 根基骨架（`triadSkeletonId`）** 阶梯之上：
 
 ```ts
 export type T_SimplifyLevel = 0 | 1 | 2 | 3
 
 export interface I_SimplifiedChord {
   rootPianoKeyId: number
+  skeletonId: T_SkeletonId | null
   formulaId: string
   transform: I_HashTransform
   bassPianoKeyId: number | null
 }
 
-simplifyChord(input: I_FormatChordInput, level: T_SimplifyLevel): I_SimplifiedChord
+simplifyChord(input: Chord | I_FormatChordInput, level: T_SimplifyLevel): I_SimplifiedChord
 ```
 
-| 档位 | 目标受众 | 低音与变换处理 | 公式投影规则（必须确定性） |
+| 档位 | 目标受众 | 低音与外部变换 | 公式/骨架投影规则（必须确定性） |
 |---|---|---|---|
-| **0** | 专业扒谱/原谱 | 原样保留 `bassPianoKeyId` 与 `transform` | 原样保留 `formulaId` |
-| **1** | 实用弹唱版 | 清除 `bassPianoKeyId` 与 `transform` | `9/11/13` 扩展向七和弦收敛：`dom9/11/13*→dom7*`（含 `dom9sus4/13sus4→dom7sus4`、`dom7add13→dom7`）、`maj9/11/13*→maj7*`（含 `maj9sus4/13sus4→maj7sus4`、`maj13sus2→maj7sus2`）、`min9/11/13*→min7*`（`min9b5/min11b5→halfdim7`）、`minmaj9/11/13→minmaj7`、`maj3add6add9→maj3add6`、`min3add6add9→min3add6`；保留三和弦、`maj3add*`/`min3add*`、`sus2add6`/`sus4add6`、`sus` 与七和弦变音 |
-| **2** | 中级伴奏版 | 清除 `bassPianoKeyId` 与 `transform` | 在 Level 1 基础上剥离七和弦变音与 `add`/`6`：`dom7*→dom7`（`dom7sus2/4` 保留）、`maj7*→maj7`（含 `maj7#5→maj7`；`maj7sus2/4` 保留）、`min7*→min7`、`minmaj7*→minmaj7`、`halfdim7`/`dim7` 保留、`maj3add*/maj3b5→maj3`、`min3add*→min3`、`sus2add6→sus2`、`sus4add6→sus4` |
-| **3** | 新手极简版 | 清除 `bassPianoKeyId` 与 `transform` | 全部投影至基础三和弦 / 挂留 / 强力和弦：`sus2`系→`sus2`、`sus4`系→`sus4`、`dim`/`halfdim`→`dim3`、`aug`（含 `aug3`、`maj7#5`）→`aug3`、`min`/`minmaj7`→`min3`、`maj`/`maj7`/`dom`→`maj3`、`power5`→`power5` |
+| **0** | 专业扒谱/原谱 | 原样保留 `bassPianoKeyId` 与 `transform` | 原样保留当前和弦（不剥离任何装饰） |
+| **1** | 实用弹唱版 | 清除 `bassPianoKeyId` 与 `transform` | 剥离 `9/11/13` 高叠延伸音，保留五度变音（`b5/#5`）与三和弦/挂留附加音：`dom9/11/13*→dom7*`（含 `dom9sus4/13sus4→dom7sus4`、`dom7add13→dom7`）、`maj9/11/13*→maj7*`（含 `maj9#5/13#5→maj7#5`、`maj9b5/13b5→maj7b5`、`maj9sus4/13sus4→maj7sus4`、`maj13sus2→maj7sus2`）、`min9/11/13*→min7*`（`min9b5/min11b5→halfdim7`）、`minmaj9/11/13→minmaj7`、**`maj6add9→maj6`**、**`min6add9→min6`**；保留三和弦、`maj3b5`、`maj3add*`/`min3add*`、`sus2add6`/`sus4add6`、`dom7add6` 与七和弦五度变音 |
+| **2** | 中级伴奏版（**18 功能骨架层**） | 清除 `bassPianoKeyId` 与 `transform` | **直接投影至 `skeletonId`（等价于 `chord.toSkeleton()`，对齐 ISMIR `tetrads`）**：全部 97 词条与表外和弦一键剥离全部 `decorations`，收敛至 18 个原子功能骨架（`Cmaj7#11→Cmaj7`、`C69→C6`、`Cm69→Cm6`、`C(b5)→C`、`C6sus4→Csus4`、`C7#5b9→C7`） |
+| **3** | 新手极简版（**6 根基三音层**） | 清除 `bassPianoKeyId` 与 `transform` | **直接投影至 `triadSkeletonId`（等价于 `chord.toTriadSkeleton()`，对齐 ISMIR `triads`）**：全部收敛至 6 大三音/挂留根基（`maj3, min3, dim3, aug3, sus2, sus4`；`C6/Cmaj7/C7→C`、`Cm6/Cm7/CmM7→Cm`、`Cø/C°7→C°`、`C+→C+`、`C7sus4→Csus4`；`power5` 保持 `power5`） |
 
 - special-set 条目（`isChordFormula === false`）：`level === 0` 原样保留；`level >= 1` 原样返回不强行篡改非和弦身份。
 
@@ -316,7 +319,7 @@ export interface I_FormatDegreeOptions {
 }
 
 formatChordDegree(
-  input: I_FormatChordInput,
+  input: Chord | I_FormatChordInput,
   keyContext: I_KeyContext,
   options?: I_FormatDegreeOptions,
 ): string
@@ -341,7 +344,7 @@ formatChordDegree(
 
 - **三全音级数裁决（用户裁决 2026-12-24）**：`delta = 6` 按和弦性质自动分流——含 `min` / `dim` / `halfdim` 标签（如 `F♯dim7`、`F♯m7b5` 作重属导和弦）用升四级 `♯iv°` / `♯ivø`；大/属/增/挂留/强力（如 `G♭7` 作三全音替代 `subV7`）用降五级 `♭V7`。
 2. **大小写与后缀**：
-   - **Roman**：含 `min` / `dim` / `halfdim` 标签时罗马数字小写（`ii`, `vi`, `vii°`, `viiø`）；其余（`maj` / `dom` / `aug` / `sus` / `power5`）大写（`I`, `V7`, `IVmaj7`, `Vsus4`, `I5`）；后缀复用公式记谱并去掉前导重复的小写 `m`（如 `min7` 在 Roman 中写作 `ii7` 而非 `iim7`，`minmaj7` 写作 `iimaj7` 或 `iiM7`）；
+   - **Roman**：含 `min` / `dim` / `halfdim` 标签时罗马数字小写（`ii`, `vi`, `vii°`, `viiø`）；其余（`maj` / `dom` / `aug` / `sus` / `power5`）大写（`I`, `V7`, `IVmaj7`, `Vsus4`, `I5`）；后缀复用公式记谱并去掉前导重复的小写 `m`（如 `min7` 在 Roman 中写作 `ii7` 而非 `iim7`，`min6` 写作 `ii6`，`minmaj7` 写作 `iimaj7` 或 `iiM7`）；
    - **Nashville**：阿拉伯数字 `1–7` + 变音前缀 + 公式记谱后缀（如 `1`, `2m7`, `57`, `6m`, `b7`）；
    - **转位低音**：`includeBass === true` 且存在转位时，拼 `/<低音相对级数阿拉伯数字>`（如 C 大调 `C/E` → `I/3` 或 `1/3`）。
 
@@ -355,7 +358,7 @@ formatChordDegree(
 ### 10.1 签名与数据结构
 
 ```ts
-export type T_ChromaPreset = "triad" | "pop14" | "standard51" | "all97"
+export type T_ChromaPreset = "triad" | "pop14" | "skeleton18" | "standard51" | "all97"
 
 export interface I_ChromaScoreConfig {
   /** 可选低音通道 12 维非负权重（用于区分转位与根音归属） */
@@ -384,13 +387,14 @@ export interface I_ChromaScoreConfig {
 
 export interface I_ChromaChordCandidate {
   rootPianoKeyId: number
-  formulaId: string          // 97 规范公式 id 或 "power5"
-  score: number              // 综合得分（越大越匹配）
-  matchedEnergy: number      // 模板内归一化能量和 ∈ [0, 1]
-  extraEnergy: number        // 模板外归一化能量和 ∈ [0, 1]
-  coverage: number           // 模板音被激活比例 ∈ [0, 1]
-  notesNum: number           // 模板唯一音高类数（power5 为 2）
-  bassPianoKeyId: number | null // 若提供 bassChroma 且非全零，为 argmax(bassChroma)
+  skeletonId: T_SkeletonId | null // power5 时为 null
+  formulaId: string               // 97 规范公式 id 或 "power5"
+  score: number                   // 综合得分（越大越匹配）
+  matchedEnergy: number           // 模板内归一化能量和 ∈ [0, 1]
+  extraEnergy: number             // 模板外归一化能量和 ∈ [0, 1]
+  coverage: number                // 模板音被激活比例 ∈ [0, 1]
+  notesNum: number                // 模板唯一音高类数（power5 为 2）
+  bassPianoKeyId: number | null   // 若提供 bassChroma 且非全零，为 argmax(bassChroma)
 }
 
 export interface I_WeightedMidiNote {
@@ -442,10 +446,11 @@ findChordWeighted(notes: readonly I_WeightedMidiNote[], config?: I_ChromaScoreCo
 #### 候选词表预设（默认 `"standard51"`，用户裁决 2026-12-24）
 
 所有预设均以 `v6.0` 规范公式 ID 精确枚举（三语言禁止自行增删；`includePowerChord: true` 时额外并入 `power5`）：
-- `triad`（6 公式）：`maj3, min3, dim3, aug3, sus2, sus4`
-- `pop14`（14 公式，对齐 Capo 14 性质）：`triad` + `maj7, dom7, min7, dim7, halfdim7, maj3add6, min3add6, maj3add9`
+- `triad`（6 根基骨架）：`maj3, min3, dim3, aug3, sus2, sus4`
+- `pop14`（14 公式，对齐 Capo 14 性质）：`triad` + `maj7, dom7, min7, dim7, halfdim7, maj6, min6, maj3add9`
+- `skeleton18`（18 原子功能骨架，对齐 ISMIR 14 核心类 + 4 挂留七类）：`triad` + `maj6, min6, maj7, dom7, min7, halfdim7, dim7, minmaj7, dom7sus2, dom7sus4, maj7sus2, maj7sus4`
 - `standard51`（默认，51 公式，覆盖流行/摇滚/爵士高频全集）：`pop14` +
-  `minmaj7, maj7#5, maj3b5, maj3add11, min3add9, min3add11, maj3add6add9, min3add6add9, maj3add2, min3add2, maj3add#11, min3add#11` +
+  `minmaj7, maj7#5, maj3b5, maj3add11, min3add9, min3add11, maj6add9, min6add9, maj3add2, min3add2, maj3add#11, min3add#11` +
   `sus2add6, sus4add6, dom7sus2, dom7sus4, maj7sus2, maj7sus4, dom9sus4, dom13sus4` +
   `maj9, dom9, min9, maj11, dom11, min11, maj13, dom13, min13` +
   `dom7#5, dom7b5, dom7b9, dom7#9, dom7#11, dom7b13, maj7#11, min7b9`

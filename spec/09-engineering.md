@@ -91,7 +91,7 @@ exdevai check         # 治理与内置硬约束
 1. **根模块与 `prelude`（`rust/src/lib.rs`）**：
    - **必须**保留全部既有 `pub mod *` 声明以保证子模块路径结构清晰；
    - 新增 `pub mod prelude` 并在根部 `pub use` 高频类型与函数：
-     - 核心实体：`Note`, `Interval`, `IntervalType`, `Chord`, `Scale`, `CircleOfFifths`
+     - 核心实体：`Note`, `Interval`, `IntervalType`, `Chord`, `SkeletonId`, `TriadSkeletonId`, `Scale`, `CircleOfFifths`
      - 查找与低音：`find_chord`, `find_by_hash`, `find_by_scale_hash`, `get_bass_piano_key_id`,
        `is_inversion`, `slash_display`, `FindConfig`, `FallbackMode`, `ChordReading`, `FindResult`,
        `ScaleHashOptions`, `ScaleHashReading`, `SetEntity`, `PcsetResult`
@@ -100,6 +100,9 @@ exdevai check         # 治理与内置硬约束
      - v6.0 新 API：`parse_chord_symbol`, `parsed_chord_to_chord`, `ParsedChordSymbol`, `ParsedChordKind`,
        `format_chord_symbol`, `simplify_chord`, `format_chord_degree`,
        `score_chroma`, `find_chord_weighted`, `ChromaScoreConfig`, `ChromaChordCandidate`, `WeightedMidiNote`。
+   - **18 骨架强类型构造契约（必须，对齐 `spec/04 §1–§3`）**：
+     - 公开 `#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)] pub enum SkeletonId`（18 项：`Maj3, Min3, Dim3, Aug3, Sus2, Sus4, Maj6, Min6, Maj7, Dom7, Min7, HalfDim7, Dim7, MinMaj7, Dom7Sus2, Dom7Sus4, Maj7Sus2, Maj7Sus4`）与 `TriadSkeletonId`（6 项）；
+     - `Chord::new(root_piano_key_id: u8, skeleton: SkeletonId) -> Result<Self, Music12Error>` 与 `factory::get_chord(step, alter, skeleton: SkeletonId)` **只接收 18 项 `SkeletonId`**，将内部 97 预置词表对新建入口隐藏；提供 `Chord::from_symbol(symbol: &str) -> Result<Self, Music12Error>`、`.set(...)`、`.ext(9|11|13)`、`.to_skeleton()`、`.to_triad_skeleton()`。
 2. **统一错误类型 `Music12Error`（`rust/src/error.rs`）**：
    - **必须**定义 `#[derive(Debug, Clone, PartialEq, Eq)] #[non_exhaustive] pub enum Music12Error`，
      实现 `std::fmt::Display` 与 `std::error::Error`：
@@ -134,8 +137,7 @@ exdevai check         # 治理与内置硬约束
 ### 6.3 Go 移植命名契约
 
 - 维持 `go/go.mod` 零第三方依赖（v6 模块路径按版本演进对齐）；
-- `go/chord` 新增：`ParseChordSymbol(symbol string) (ParsedChordSymbol, error)`、
-  `ParsedChordToChord(parsed ParsedChordSymbol) (*Chord, error)`；
+- `go/chord` 公开 18 个 `SkeletonId` 与 6 个 `TriadSkeletonId` 类型常量：`chord.New(root int, skeleton SkeletonId) (*Chord, error)`（对新建入口隐藏 97 预置词表）、`FromSymbol(symbol string) (*Chord, error)`、`Set`、`Ext`、`ToSkeleton`、`ToTriadSkeleton`、`ParseChordSymbol(symbol string) (ParsedChordSymbol, error)`、`ParsedChordToChord(parsed ParsedChordSymbol) (*Chord, error)`；
 - `go/find` 新增：`FormatChordSymbol(input FormatChordInput, opts *FormatChordOptions) (string, error)`、
   `SimplifyChord(input FormatChordInput, level int) (SimplifiedChord, error)`、
   `FormatChordDegree(input FormatChordInput, key KeyContext, opts *FormatDegreeOptions) (string, error)`、
@@ -150,7 +152,7 @@ exdevai check         # 治理与内置硬约束
 {
   "id": "parseChordSymbol-001",
   "module": "Chord | Find",
-  "fn": "parseChordSymbol | formatChordSymbol | simplifyChord | formatChordDegree | scoreChroma | findChordWeighted",
+  "fn": "chordSkeleton | parseChordSymbol | formatChordSymbol | simplifyChord | formatChordDegree | scoreChroma | findChordWeighted",
   "input": {},
   "output": {},
   "expectError": false,
@@ -161,5 +163,5 @@ exdevai check         # 治理与内置硬约束
 
 - `expectError: true` 时，`output` 省略，三语言**必须**返回错误/抛异常；
 - `scoreChroma` / `findChordWeighted` 用例携带 `tolerance: 1e-6`，三语言对拍时候选顺序（`rootPianoKeyId`, `formulaId`）**必须** 100% 精确一致，浮点字段绝对误差**必须** `<= tolerance`；
-- TypeScript 实施单须同步刷新 `test/vectors/golden-vectors.json`（匹配 `v6.0` 规范化后的 97 公式 ID 与 `scoreDisplay`）并生成 `test/vectors/api-v60-vectors.json`（总计 ≥ 120 条跨模块黄金向量），供 Rust 与 Go 测试直接消费。
+- TypeScript 实施单须同步刷新 `test/vectors/golden-vectors.json`（匹配 `v6.0` 18 骨架模型与规范化后的 97 内部词典 ID / `scoreDisplay`）并生成 `test/vectors/api-v60-vectors.json`（总计 ≥ 120 条跨模块黄金向量，含骨架构建、叠置、双层剥离与表外组合），供 Rust 与 Go 测试直接消费。
 

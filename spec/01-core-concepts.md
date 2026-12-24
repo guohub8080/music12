@@ -18,7 +18,7 @@ ID:  0   1        2   3        4   5   6        7   8        9   10       11
 - 音名（step）**禁止**单独作为身份标识——音名有记谱歧义。
 - 库内一切乐理概念（音符、和弦、调式、查找）**必须**建立在 pianoKeyId 之上：
   - 音符：step + alter → pianoKeyId
-  - 和弦：rootPianoKeyId + chordFormulaId → pianoKeyIds
+  - 和弦：rootPianoKeyId + skeletonId（18 原子骨架）+ decorations → pianoKeyIds
   - 调式：rootPianoKeyId + scaleModeId → pianoKeyIds
 - pianoKeyId **不携带八度信息**：C3/C4/C5 的 pianoKeyId 均为 0。绝对音高用
   `pitchValue`（见 §3）。
@@ -113,19 +113,19 @@ C♭4 (4, −1) 与 B3 (3, 11) 同为 47；B♯3 (3, 12) 与 C4 (4, 0) 同为 48
 3. **输出层**：拼写（C♯ 还是 D♭）是输出信息，由消费端按上下文从 `spellings`/
    `getNotes()`/`formatChordSymbol()` 中自选；库**禁止**在底层身份域掺入拼写歧义。
 
-### 4.2 和弦双层：代数 ID（`chordFormulaId`）与展示字符串（`scoreDisplay`）严格分离（用户裁决 2026-12-24）
+### 4.2 和弦三层分离：18 原子骨架构造、内部 97 预置词典与展示/解析严格分离（用户裁决 2026-12-24）
 
-与 `pianoKeyId` ↔ 音名拼写同构，和弦在 `v6.0` 起**必须**严格区分三层职责：
+与 `pianoKeyId` ↔ 音名拼写同构，和弦在 `v6.0` 起**必须**严格区分三层职责，彻底解除「97 个预置和弦」对使用端新建和弦的束缚：
 
-1. **代数身份层（`chordFormulaId`，1:1 客观唯一）**：
-   - 面向代码、哈希表、序列化与跨语言（TS/Rust/Go）标识符；
-   - **语法铁律（必须）**：满足 `^[a-z][a-z0-9#]*$`——全小写 ASCII 字母开头，**禁止**以数字开头（如禁 `6sus2`、`7add13`），**禁止**包含括号、斜杠、空格或 Unicode 音乐符号（`°`、`ø`、`Δ`、`♯`、`♭`）；
-   - **命名铁律（必须）**：显式携带家族基座前缀（`maj3` / `min3` / `dim3` / `aug3` / `sus2` / `sus4` / `maj7..13` / `dom7..13` / `min7..13` / `minmaj7..13` / `halfdim7` / `dim7`），**禁止**把省略基座的乐谱缩写（如 `add2`、`madd2`、`7add13`）直接当作 `chordFormulaId`。
-2. **输出展示层（`scoreDisplay` + `formatChordSymbol`，1:N 风格投影）**：
-   - 面向人类阅读、乐谱排版与 UI 和弦卡（如 `maj3add6` → `"6"`、`sus2add6` → `"6sus2"`、`maj3b5` → `"(b5)"`、`halfdim7` → `"ø"` 或 `"m7b5"`）；
-   - 同一身份在不同记谱风格下可投影为不同展示串（如 `maj7` 家族可按 `qualityStyle` 统一渲染为 `Cmaj7/Cmaj9`、`CM7/CM9` 或 `CΔ7/CΔ9`），**禁止**为迎合某一种记谱习惯去改动 `chordFormulaId`。
-3. **文本解析层（`parseChordSymbol`，N:1 多对一收敛）**：
-   - 面向外部 AI 模型输出与用户手输和弦名；同时接受各种人类记谱变体（`C+`、`Caug`、`C:aug`、`C6sus2`、`Cm7b5`）与 `music12` 代数公式写法（`Cmaj3#5`、`Csus2add6`），统一收敛到规范 `(rootPianoKeyId, chordFormulaId, transforms, bassPianoKeyId)`。
+1. **使用端代数构造层（18 个 `T_SkeletonId` + `decorations`，对新建入口隐藏 97 预置词表）**：
+   - 面向业务调用者手搭和弦的唯一代数入口：`new Chord(rootPianoKeyId, skeletonId)` 与 `getChord(step, alter, skeletonId)` **严格只接收 18 个原子功能骨架 ID（`T_SkeletonId`）**（6 个三音/挂留 + 2 个四音六度 `maj6`/`min6` + 6 个四音七度 + 4 个挂留七度）；
+   - 一切变音、附加音、三度高叠延伸（9/11/13）与省略均作为可变装饰面板（`.set(...)` / `.ext(9|11|13)` / `.setOmit(...)`）叠加在骨架之上，随时可通过 `.toSkeleton()`（退回 18 功能骨架）或 `.toTriadSkeleton()`（退回 6 三音/挂留根基）无损剥离，且天然支持 97 预置表之外的任意合法装饰组合。
+2. **内部预置反查与命名词典层（97 个 `T_ChordFormulaId`，退居幕后）**：
+   - 97 个规范 `chordFormulaId` **不再**暴露为 `new Chord` / `getChord` 的新建参数，仅承担三项内部/只读职责：① `findChord` / `chord-hash-3..7` / `scoreChroma` 的编译期 O(1) 哈希种子；② `Chord` 计算 `cnName` / `scoreSymbol` / `matchedFormulaId` 时的 `(skeletonId, decorations) ↔ formulaId` O(1) 逆向命名词典；③ `getChordFormulaByTags` 只读和弦图鉴元数据；
+   - **语法铁律（必须）**：全部 97 个 `chordFormulaId` 满足 `^[a-z][a-z0-9#]*$`——全小写 ASCII 字母开头，**禁止**数字开头，**禁止**括号、斜杠、空格或 Unicode 音乐符号（`°`、`ø`、`Δ`、`♯`、`♭`），并显式携带家族前缀（如 `maj6`、`maj3add2`、`sus2add6`、`dom7add13`、`maj7#5`）。
+3. **展示输出与文本解析层（`scoreDisplay` / `formatChordSymbol` / `parseChordSymbol` / `Chord.fromSymbol`）**：
+   - **输出层（1:N 风格投影）**：面向人类阅读与乐谱渲染（如 `maj6` → `"6"`、`maj6add9` → `"69"`、`sus2add6` → `"6sus2"`、`maj3b5` → `"(b5)"`、`maj7` 家族按 `qualityStyle` 统一投影为 `Cmaj7` / `CM7` / `CΔ7`）；
+   - **解析层（N:1 多对一收敛）**：同时接受流行/爵士记谱、Harte 记谱与内部公式名（`C+`、`C:aug`、`Cmaj3#5`、`C(b5)`、`Cm7b5`），统一收敛到规范 `(rootPianoKeyId, skeletonId, decorations, bassPianoKeyId)`。
 
 ## 5. 变化音（alter）域
 
