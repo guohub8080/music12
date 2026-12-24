@@ -31,8 +31,6 @@ rules = [
 
 [rules.ts-no-nil-compare]
 include = ["typescript/**"]
-# 历史遗留 2 处，待后续 TS 工单顺手清零后移除此排除
-exclude = ["typescript/Find/findChord/methods/findByHash.ts"]
 
 [rules.ts-no-typeof]
 include = ["typescript/**"]
@@ -42,8 +40,6 @@ include = ["typescript/**"]
 
 [rules.ts-no-nullish]
 include = ["typescript/**"]
-# 历史遗留 1 处，待后续 TS 工单顺手清零后移除此排除
-exclude = ["typescript/Find/findChord/methods/findPcset.ts"]
 
 [rules.ts-no-undefined-assign]
 include = ["typescript/**"]

@@ -12,7 +12,10 @@ describe("Chord 构造与基础 getter", () => {
   it("构造大三和弦 C", () => {
     const c = new Chord(0, "maj3")
     expect(c.rootPianoKeyId).toBe(0)
-    expect(c.chordFormulaId).toBe("maj3")
+    expect(c.skeletonId).toBe("maj3")
+    expect(c.triadSkeletonId).toBe("maj3")
+    expect(c.isSkeleton).toBe(true)
+    expect(c.matchedFormulaId).toBe("maj3")
     expect(c.pianoKeyIds).toEqual([0, 4, 7])
     expect(c.pianoKeyIdsSorted).toEqual([0, 4, 7])
     expect(c.notesNum).toBe(3)
@@ -49,8 +52,11 @@ describe("Chord 错误边界", () => {
     expect(() => new Chord(12, "maj3")).toThrow(RangeError)
   })
 
-  it("无效 chordFormulaId 抛错", () => {
-    expect(() => new Chord(0, "not_a_formula")).toThrow()
+  it("无效骨架 ID 或隐藏的 79 条非骨架预置 ID 均抛错", () => {
+    expect(() => new Chord(0, "not_a_formula" as never)).toThrow()
+    expect(() => new Chord(0, "maj3b5" as never)).toThrow()
+    expect(() => new Chord(0, "dom13" as never)).toThrow()
+    expect(() => getChord("C", 0, "maj7#11" as never)).toThrow()
   })
 })
 

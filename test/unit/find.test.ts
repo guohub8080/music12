@@ -36,13 +36,13 @@ describe("findChord(哈希直查,MIDI 输入)", () => {
 
   it("等和弦双解:C-E-G-A 不指定根音时 C6 与 Am7 同时返回", () => {
     const results = findChord([60, 64, 67, 69])
-    expect(results.some(r => r.formulaId === "maj3add6" && r.pianoKeyIdRoot === 0)).toBe(true)
+    expect(results.some(r => r.formulaId === "maj6" && r.pianoKeyIdRoot === 0)).toBe(true)
     expect(results.some(r => r.formulaId === "min7" && r.pianoKeyIdRoot === 9)).toBe(true)
   })
 
   it("rootNoteLocation 过滤:C-E-G-A 指定根音 C 只返回 C6(等和弦消歧)", () => {
     const c6 = findChord([60, 64, 67, 69], { rootNoteLocation: 0 })
-    expect(c6.some(r => r.formulaId === "maj3add6")).toBe(true)
+    expect(c6.some(r => r.formulaId === "maj6")).toBe(true)
     expect(c6.some(r => r.formulaId === "min7")).toBe(false)
     expect(c6.every(r => r.isRootPosition)).toBe(true)
   })

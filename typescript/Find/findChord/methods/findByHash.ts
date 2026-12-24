@@ -3,7 +3,7 @@ import chordHash4 from "@static-data/chord-hash-4.json"
 import chordHash5 from "@static-data/chord-hash-5.json"
 import chordHash6 from "@static-data/chord-hash-6.json"
 import chordHash7 from "@static-data/chord-hash-7.json"
-import { isNil } from "es-toolkit/predicate"
+import { isNil, isUndefined } from "es-toolkit/predicate"
 import { PianoKey } from "@pianokey"
 import { Chord } from "@chord"
 import { restoreChord, type I_HashTransform } from "./restoreChord"
@@ -97,11 +97,11 @@ export const findByHash = (ids: number[]): I_HashResult[] => {
       chordName: e.isChordFormula === false ? `${e.pianoKeySymbolRoot}·${e.cnName}` : `${e.pianoKeySymbolRoot}${e.formulaId}`,
       isExact: e.cost === 0 && Object.keys(e.transform).length === 0,
       get chord(): Chord | null {
-        if (isNil(cachedChord) && cachedChord !== null) cachedChord = restoreChord(e)
+        if (isUndefined(cachedChord)) cachedChord = restoreChord(e)
         return cachedChord
       },
       get setEntity(): I_SetEntity | null {
-        if (isNil(cachedSet) && cachedSet !== null) cachedSet = restoreSet(e)
+        if (isUndefined(cachedSet)) cachedSet = restoreSet(e)
         return cachedSet
       },
     }

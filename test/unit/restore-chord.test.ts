@@ -15,7 +15,8 @@ describe("restoreChord 哈希条目反推", () => {
     const [entry] = findByHash([0, 4, 7])
     const chord = restoreChord(entry)
     expect(isNil(chord)).toBe(false)
-    expect(chord!.chordFormulaId).toBe("maj3")
+    expect(chord!.skeletonId).toBe("maj3")
+    expect(chord!.matchedFormulaId).toBe("maj3")
     expect(chord!.pianoKeyIds).toEqual([0, 4, 7])
   })
 
@@ -24,7 +25,7 @@ describe("restoreChord 哈希条目反推", () => {
     const chordEntry = findByHash([0, 7, 8]).find(e => e.isChordFormula)
     const chord = restoreChord(chordEntry!)
     expect(isNil(chord)).toBe(false)
-    expect(chord!.scoreSymbol).toContain("M7")
+    expect(chord!.scoreSymbol).toContain("maj7")
     // round-trip:反推实例的音集 = 哈希键集
     expect([...chord!.pianoKeyIds].sort((a, b) => a - b)).toEqual([0, 7, 8])
   })

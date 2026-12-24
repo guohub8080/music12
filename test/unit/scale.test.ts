@@ -146,7 +146,7 @@ describe("Scale 调式和弦", () => {
     expect(first.formulaId).toBe("halfdim7")
     expect(first.chord!.pianoKeyIdsSorted).toEqual([2, 5, 9, 11])
     // Dm6 作为等和弦仍在结果里（排在后面）
-    const dm6 = chord.find(r => r.formulaId === "min3add6")
+    const dm6 = chord.find(r => r.formulaId === "min6")
     expect(dm6).toBeDefined()
   })
 

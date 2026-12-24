@@ -398,9 +398,9 @@
     //
     // 审核:用户(四音 C-E-G-Y 案例,钉死特殊:只要 1)
     "0,1,5,9": {
-      "comment": "augmaj7 为唯一解释(硬规则):无纯五度支撑时 ♯5 是本质读法,♭13(omit5) 等音噪音全滤",
+      "comment": "maj7#5 为唯一解释(硬规则):无纯五度支撑时 ♯5 是本质读法,♭13(omit5) 等音噪音全滤",
       "keep": [
-        { "type": "chord", "formula": "augmaj7", "rootRel": 1 },
+        { "type": "chord", "formula": "maj7#5", "rootRel": 1 },
       ],
       "filterRest": true,
     },
@@ -478,17 +478,17 @@
     //
     // 审核:用户
     //
-    // 升格双保留(7,P2 公式入册):madd#11(小加增十一)
+    // 升格双保留(7,P2 公式入册):min3add#11(小加增十一)
     // 以根音 C 精确覆盖本形 {0,3,6,7}(锚根 3 → rootShift 9 = 根 0),
     // cost 0 零变换 t1。原裁决滤的是 dom7#9 类 t3+ 变形解释;
     // 官方公式精确命中按「完全匹配优先 + 同桶并行」(hijaz 先例)并留。
     // 审核:用户7(P2 公式批次)
     "0,1,6,9": {
-      "comment": "双保留:分叉加六(锚,blues 身份)+ madd#11(官方公式精确命中,rootShift 9)",
+      "comment": "双保留:分叉加六(锚,blues 身份)+ min3add#11(官方公式精确命中,rootShift 9)",
       "anchor": "spset-split_sixth",
       "keep": [
         { "type": "anchor" },
-        { "type": "chord", "formula": "madd#11", "rootShift": 9 },
+        { "type": "chord", "formula": "min3add#11", "rootShift": 9 },
       ],
       "filterRest": true,
     },
@@ -501,15 +501,15 @@
     //
     // 审核:用户(四音 Tier3 区)
     //
-    // 升格双保留(7,P2 公式入册):add#11(大加增十一)
+    // 升格双保留(7,P2 公式入册):maj3add#11(大加增十一)
     // 以根音 C 精确覆盖本形 {0,4,6,7}(primeStart 6 → rootRel 6 = 根 0),
     // cost 0 零变换 t1,优于原唯一解 maj13sus4 t3(双重省略凑形)。
     // 精确命中优先,maj13sus4 quartal 读法保留为并列视角。
     // 审核:用户7(P2 公式批次)
     "0,1,6,10": {
-      "comment": "双保留:add#11(官方公式精确命中 t1)+ maj13sus4(omit9 omit5)(quartal 骨架并列)",
+      "comment": "双保留:maj3add#11(官方公式精确命中 t1)+ maj13sus4(omit9 omit5)(quartal 骨架并列)",
       "keep": [
-        { "type": "chord", "formula": "add#11", "rootRel": 6 },
+        { "type": "chord", "formula": "maj3add#11", "rootRel": 6 },
         { "type": "chord", "formula": "maj13sus4", "rootRel": 1 },
       ],
       "filterRest": true,
@@ -768,9 +768,9 @@
     //
     // 审核:用户(「有道理吗」确认后钉死)
     "0,1,4,7,8": {
-      "comment": "augmaj7(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤",
+      "comment": "maj7#5(add4) 为唯一解释(硬规则):无五度支撑 ♯5 本质读法,唯一外挂 add4,绕路全滤",
       "keep": [
-        { "type": "chord", "formula": "augmaj7", "rootRel": 8 },
+        { "type": "chord", "formula": "maj7#5", "rootRel": 8 },
       ],
       "filterRest": true,
     },

@@ -2,7 +2,7 @@
  * 和弦度数省略设置
  */
 
-import type { I_TransformPanel, I_ChordIntervalNum } from "../../static/types";
+import type { I_TransformPanel, T_ChordIntervalNum } from "../../static/types";
 
 /**
  * 省略指定度数的音
@@ -13,7 +13,7 @@ import type { I_TransformPanel, I_ChordIntervalNum } from "../../static/types";
  */
 export const cls_setChordOmit = (
   transformPanel: I_TransformPanel,
-  degree: I_ChordIntervalNum
+  degree: T_ChordIntervalNum
 ): I_TransformPanel => {
   return {
     ...transformPanel,

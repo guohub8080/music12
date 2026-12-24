@@ -1,18 +1,26 @@
-import {FactoryError} from "@common/processError/errorTypes";
-import {getNote} from "./getNote";
-import {Chord} from "@chord";
+import { FactoryError } from "@common/processError/errorTypes"
+import type { T_SkeletonId } from "@chord-formula/static/deriveSkeleton"
+import { isSkeletonId } from "@chord-formula/static/deriveSkeleton"
+import { getNote } from "./getNote"
+import { Chord } from "@chord"
 
 /**
- * 快捷创建 Chord 实例
- *
- * Chord 构造函数接受 pianoKeyId，此函数提供更直观的音名+变音快捷方式。
- * octave 参数无意义（Chord 只用 pianoKeyId 0-11），已移除。
+ * 快捷创建 Chord 实例（音名 + 变音 + 18 原子骨架 ID，对新建入口隐藏 97 预置词表）
  */
-export const getChord = (step: string, alter: number, chordFormulaId: string) => {
+export const getChord = (
+  step: string,
+  alter: number,
+  skeletonId: T_SkeletonId,
+): Chord => {
+  let rootPianoKeyId: number
   try {
-    const rootNote = getNote(step, alter)
-    return new Chord(rootNote.pianoKeyId, chordFormulaId)
+    rootPianoKeyId = getNote(step, alter).pianoKeyId
   } catch (e) {
     throw new FactoryError((e as Error).message)
   }
+  if (!isSkeletonId(skeletonId)) {
+    // 委托 Chord 构造器抛出明确的 ChordError（spec/04 §7）
+    return new Chord(rootPianoKeyId, skeletonId)
+  }
+  return new Chord(rootPianoKeyId, skeletonId)
 }

@@ -90,50 +90,50 @@
   "$set": {"5": "dim"},
   "cnName": "大三减五",
   "name": "Major Flat Five",
-  "scoreDisplay": "b5"
+  "scoreDisplay": "(b5)"
   },
 
 
-  // maj3add6 · 大三加六 · C-E-G-A · maj3=4 p5=7 maj6=9
-  //   大三加六和弦，在大三和弦基础上增加大六度音
-  "maj3add6": {
+  // maj6 · 大六 · C-E-G-A · maj3=4 p5=7 maj6=9
+  //   大六和弦（四音功能骨架），由大三和弦与大六度音构成
+  "maj6": {
   "$base": "maj3",
   "$add": [["maj", 6]],
-  "cnName": "大三加六",
-  "name": "Major Add 6",
+  "cnName": "大六",
+  "name": "Major Sixth",
   "scoreDisplay": "6"
   },
 
 
-  // min3add6 · 小三加六 · C-E♭-G-A · min3=3 p5=7 maj6=9
-  //   小三加六和弦，在小三和弦基础上增加大六度音
-  "min3add6": {
+  // min6 · 小六 · C-E♭-G-A · min3=3 p5=7 maj6=9
+  //   小六和弦（四音功能骨架），由小三和弦与大六度音构成
+  "min6": {
   "$base": "min3",
   "$add": [["maj", 6]],
-  "cnName": "小三加六",
-  "name": "Minor Add 6",
+  "cnName": "小六",
+  "name": "Minor Sixth",
   "scoreDisplay": "m6"
   },
 
 
-  // maj3add6add9 · 大三加六加九 · C-E-G-A-D · maj3=4 p5=7 maj6=9 maj9=14
-  //   大三加六加九和弦，在大三和弦基础上增加大六度和大九度音
-  "maj3add6add9": {
-  "$base": "maj3add6",
+  // maj6add9 · 大六加九 · C-E-G-A-D · maj3=4 p5=7 maj6=9 maj9=14
+  //   大六加九和弦，在大六骨架基础上增加大九度音
+  "maj6add9": {
+  "$base": "maj6",
   "$add": [["maj", 9]],
-  "cnName": "大三加六加九",
-  "name": "Major Add 6 Add 9",
+  "cnName": "大六加九",
+  "name": "Major Six Nine",
   "scoreDisplay": "69"
   },
 
 
-  // min3add6add9 · 小三加六加九 · C-E♭-G-A-D · min3=3 p5=7 maj6=9 maj9=14
-  //   小三加六加九和弦，在小三和弦基础上增加大六度和大九度音
-  "min3add6add9": {
-  "$base": "min3add6",
+  // min6add9 · 小六加九 · C-E♭-G-A-D · min3=3 p5=7 maj6=9 maj9=14
+  //   小六加九和弦，在小六骨架基础上增加大九度音
+  "min6add9": {
+  "$base": "min6",
   "$add": [["maj", 9]],
-  "cnName": "小三加六加九",
-  "name": "Minor Add 6 Add 9",
+  "cnName": "小六加九",
+  "name": "Minor Six Nine",
   "scoreDisplay": "m69"
   },
 
@@ -182,9 +182,9 @@
   },
 
 
-  // add2 · 大三加二 · C-D-E-G · maj2=2 maj3=4 p5=7
+  // maj3add2 · 大三加二 · C-D-E-G · maj2=2 maj3=4 p5=7
   //   大三加二和弦，在大三和弦基础上增加大二度音;与 add9 同键集异记法(2 度近位 vs 9 度远位,八度摆放不同)
-  "add2": {
+  "maj3add2": {
   "$base": "maj3",
   "$add": [["maj", 2]],
   "cnName": "大三加二",
@@ -193,9 +193,9 @@
   },
 
 
-  // madd2 · 小三加二 · C-D-E♭-G · maj2=2 min3=3 p5=7
+  // min3add2 · 小三加二 · C-D-E♭-G · maj2=2 min3=3 p5=7
   //   小三加二和弦，在小三和弦基础上增加大二度音;与 madd9 同键集异记法
-  "madd2": {
+  "min3add2": {
   "$base": "min3",
   "$add": [["maj", 2]],
   "cnName": "小三加二",
@@ -204,9 +204,9 @@
   },
 
 
-  // add#11 · 大三升十一 · C-E-F♯-G · maj3=4 p5=7 aug11=18
+  // maj3add#11 · 大三升十一 · C-E-F♯-G · maj3=4 p5=7 aug11=18
   //   大三升十一和弦，大三和弦增加升十一度(三全音扩展)——Lydian 色彩的非七和弦版本
-  "add#11": {
+  "maj3add#11": {
   "$base": "maj3",
   "$add": [["aug", 11]],
   "cnName": "大三升十一",
@@ -215,9 +215,9 @@
   },
 
 
-  // madd#11 · 小三升十一 · C-E♭-F♯-G · min3=3 p5=7 aug11=18
+  // min3add#11 · 小三升十一 · C-E♭-F♯-G · min3=3 p5=7 aug11=18
   //   小三升十一和弦，小三和弦增加升十一度——Dorian ♯11 色彩的非七和弦版本
-  "madd#11": {
+  "min3add#11": {
   "$base": "min3",
   "$add": [["aug", 11]],
   "cnName": "小三升十一",
@@ -233,7 +233,7 @@
   "$add": [["maj", 7]],
   "cnName": "大七",
   "name": "Major Seventh",
-  "scoreDisplay": "M7"
+  "scoreDisplay": "maj7"
   },
 
 
@@ -306,8 +306,8 @@
   // dom7add6 · 属七加六 · C-E-G-A-B♭ · maj3=4 p5=7 maj6=9 min7=10
   //   属七加六和弦，在属七和弦基础上增加大六度音
   "dom7add6": {
-  "$base": "maj3add6",
-  "$add": [["min", 7]],
+  "$base": "dom7",
+  "$add": [["maj", 6]],
   "cnName": "属七加六",
   "name": "Dominant 7th Add 6",
   "scoreDisplay": "7add6"
@@ -334,9 +334,9 @@
   },
 
 
-  // 6sus2 · 六挂二 · C-D-G-A · maj2=2 p5=7 maj6=9
+  // sus2add6 · 六挂二 · C-D-G-A · maj2=2 p5=7 maj6=9
   //   六挂二和弦，挂二和弦增加大六度音——sus2 的六和弦版本(ChordAI A6sus2)
-  "6sus2": {
+  "sus2add6": {
   "$base": "sus2",
   "$add": [["maj", 6]],
   "cnName": "六挂二",
@@ -345,9 +345,9 @@
   },
 
 
-  // 6sus4 · 六挂四 · C-F-G-A · p4=5 p5=7 maj6=9
+  // sus4add6 · 六挂四 · C-F-G-A · p4=5 p5=7 maj6=9
   //   六挂四和弦，挂四和弦增加大六度音——sus4 的六和弦版本(ChordAI A6sus4)
-  "6sus4": {
+  "sus4add6": {
   "$base": "sus4",
   "$add": [["maj", 6]],
   "cnName": "六挂四",
@@ -576,9 +576,9 @@
   },
 
 
-  // 7add13 · 属七加十三 · C-E-G-A-B♭ · maj3=4 p5=7 maj6=9 min7=10
+  // dom7add13 · 属七加十三 · C-E-G-A-B♭ · maj3=4 p5=7 maj6=9 min7=10
   //   属七加十三和弦，属七和弦增加大十三度(无九度)——13 度拉丁记法;与 7add6 同键集异记法(13 vs 6)
-  "7add13": {
+  "dom7add13": {
   "$base": "dom7",
   "$add": [["maj", 13]],
   "cnName": "属七加十三",
@@ -1060,13 +1060,13 @@
   },
 
 
-  // augmaj7 · 增大七 · C-E-G♯-B · maj3=4 aug5=8 maj7=11
-  //   增大七和弦，由增三和弦加大七度音构成。此和弦也称为大七增五和弦(maj7#5)，两者为同一和弦的不同命名
-  "augmaj7": {
-  "$base": "aug3",
-  "$add": [["maj", 7]],
-  "cnName": "增大七",
-  "name": "Augmented Major Seventh",
+  // maj7#5 · 大七增五 · C-E-G♯-B · maj3=4 aug5=8 maj7=11
+  //   大七增五和弦（亦称增大七和弦），在大七和弦基础上将五度音升高半音
+  "maj7#5": {
+  "$base": "maj7",
+  "$set": {"5": "aug"},
+  "cnName": "大七增五",
+  "name": "Major 7th Sharp 5",
   "scoreDisplay": "maj7#5"
   },
 

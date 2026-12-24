@@ -1,5 +1,6 @@
 import pcsetFormulasJson from "@static-data/pcset-formulas.json"
 import { isNumber } from "es-toolkit/predicate"
+import { defaultTo } from "es-toolkit/compat"
 import { keyMaskFromIds, idsFromKeyMask, primeFormMask, maskDistance } from "@common/keyMask"
 import { PianoKey } from "@pianokey"
 import ALL_CHORD_INSTANCE_META from "@chord/static/ALL_CHORD_INSTANCE_META"
@@ -103,11 +104,11 @@ export const findPcset = (sortedIds: number[]): I_PcsetResult => {
     type: "pcset",
     level: 3,
     primeFormIds,
-    ...(named ?? {}),
+    ...defaultTo(named, {}),
     pianoKeyIdsSorted: sortedIds,
     isRootPosition: false,
     nearestDistance: bestDist,
-    nearests: bestDist <= 4 ? nearests : undefined,  // 距离太远的参考无信息量,不给
+    nearests: bestDist <= 4 ? nearests : void 0,  // 距离太远的参考无信息量,不给
   }
 }
 

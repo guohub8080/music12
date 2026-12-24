@@ -1,8 +1,8 @@
 /**
- * 和弦公式 ID
+ * 内部 97 和弦预置词典 ID 常量表
  *
- * 此文件定义所有可用的和弦公式 ID
- * 与 CHORD_FORMULA_META_MAP 的键保持一致
+ * 与 CHORD_FORMULA_META_MAP 的键严格 1:1 对齐（全部满足 ^[a-z][a-z0-9#]*$）。
+ * 注意：此表仅用于内部反查词典与只读图鉴，使用端新建 Chord 请使用 18 骨架 T_SkeletonId。
  */
 
 // ========== 三和弦 ==========
@@ -12,26 +12,26 @@ export const DIM3 = "dim3"
 export const AUG3 = "aug3"
 export const MAJ3_FLAT5 = "maj3b5"
 
-// ========== 三和弦扩展 ==========
-export const MAJ3_ADD6 = "maj3add6"
-export const MIN3_ADD6 = "min3add6"
-export const MAJ3_ADD6_ADD9 = "maj3add6add9"
-export const MIN3_ADD6_ADD9 = "min3add6add9"
+// ========== 四音六和弦与六九扩展 ==========
+export const MAJ6 = "maj6"
+export const MIN6 = "min6"
+export const MAJ6_ADD9 = "maj6add9"
+export const MIN6_ADD9 = "min6add9"
+
+// ========== 三和弦 add 扩展 ==========
 export const MAJ3_ADD9 = "maj3add9"
 export const MAJ3_ADD11 = "maj3add11"
 export const MIN3_ADD9 = "min3add9"
 export const MIN3_ADD11 = "min3add11"
-
-// ========== 三和弦加音(P2 批次) ==========
-export const MAJ3_ADD2 = "add2"
-export const MIN3_ADD2 = "madd2"
-export const MAJ3_ADD_SHARP11 = "add#11"
-export const MIN3_ADD_SHARP11 = "madd#11"
+export const MAJ3_ADD2 = "maj3add2"
+export const MIN3_ADD2 = "min3add2"
+export const MAJ3_ADD_SHARP11 = "maj3add#11"
+export const MIN3_ADD_SHARP11 = "min3add#11"
 
 // ========== 七和弦 add 扩展 ==========
 export const MAJ7_ADD11 = "maj7add11"
 export const DOM7_ADD6 = "dom7add6"
-export const DOM7_ADD13 = "7add13"
+export const DOM7_ADD13 = "dom7add13"
 
 // ========== 基础七和弦 ==========
 export const MAJ7 = "maj7"
@@ -54,8 +54,8 @@ export const MAJ9_SUS4 = "maj9sus4"
 export const DOM13_SUS4 = "dom13sus4"
 export const MAJ13_SUS4 = "maj13sus4"
 export const MAJ13_SUS2 = "maj13sus2"
-export const SUS2_ADD6 = "6sus2"
-export const SUS4_ADD6 = "6sus4"
+export const SUS2_ADD6 = "sus2add6"
+export const SUS4_ADD6 = "sus4add6"
 
 // ========== 基础九和弦 ==========
 export const MAJ9 = "maj9"
@@ -64,7 +64,7 @@ export const MIN9 = "min9"
 export const MIN_MAJ9 = "minmaj9"
 
 // ========== 属九变音 ==========
-export const DOM9_FLAT5 = "dom9b5"  // 全库测试补缺(2):公式表有而字典漏
+export const DOM9_FLAT5 = "dom9b5"
 export const DOM9_SHARP5 = "dom9#5"
 export const DOM9_SHARP11 = "dom9#11"
 export const DOM9_FLAT13 = "dom9b13"
@@ -116,7 +116,6 @@ export const MAJ13_SHARP11 = "maj13#11"
 
 // ========== 属七变音 ==========
 export const DOM7_SHARP5 = "dom7#5"
-export const AUG7 = "augmaj7"
 export const DOM7_FLAT5 = "dom7b5"
 export const DOM7_FLAT9 = "dom7b9"
 export const DOM7_SHARP9 = "dom7#9"
@@ -129,6 +128,7 @@ export const DOM7_SHARP5_SHARP9 = "dom7#5#9"
 
 // ========== 大七变音 ==========
 export const MAJ7_FLAT5 = "maj7b5"
+export const MAJ7_SHARP5 = "maj7#5"
 export const MAJ7_FLAT9 = "maj7b9"
 export const MAJ7_FLAT13 = "maj7b13"
 export const MAJ7_SHARP11 = "maj7#11"
@@ -140,20 +140,16 @@ export const MIN_MAJ7_FLAT5 = "minmaj7b5"
 export const MIN_MAJ7_SHARP5 = "minmaj7#5"
 export const MIN7_FLAT9 = "min7b9"
 
-/**
- * 和弦公式 ID 映射表
- * 提供 chordFormulaId -> chordFormulaId 的恒等映射
- */
 export const CHORD_FORMULA_ID = {
   [MAJ3]: MAJ3,
   [MIN3]: MIN3,
   [DIM3]: DIM3,
   [AUG3]: AUG3,
   [MAJ3_FLAT5]: MAJ3_FLAT5,
-  [MAJ3_ADD6]: MAJ3_ADD6,
-  [MIN3_ADD6]: MIN3_ADD6,
-  [MAJ3_ADD6_ADD9]: MAJ3_ADD6_ADD9,
-  [MIN3_ADD6_ADD9]: MIN3_ADD6_ADD9,
+  [MAJ6]: MAJ6,
+  [MIN6]: MIN6,
+  [MAJ6_ADD9]: MAJ6_ADD9,
+  [MIN6_ADD9]: MIN6_ADD9,
   [MAJ3_ADD9]: MAJ3_ADD9,
   [MAJ3_ADD11]: MAJ3_ADD11,
   [MIN3_ADD9]: MIN3_ADD9,
@@ -223,7 +219,6 @@ export const CHORD_FORMULA_ID = {
   [MAJ13_FLAT9]: MAJ13_FLAT9,
   [MAJ13_SHARP11]: MAJ13_SHARP11,
   [DOM7_SHARP5]: DOM7_SHARP5,
-  [AUG7]: AUG7,
   [DOM7_FLAT5]: DOM7_FLAT5,
   [DOM7_FLAT9]: DOM7_FLAT9,
   [DOM7_SHARP9]: DOM7_SHARP9,
@@ -234,6 +229,7 @@ export const CHORD_FORMULA_ID = {
   [DOM7_SHARP5_FLAT9]: DOM7_SHARP5_FLAT9,
   [DOM7_SHARP5_SHARP9]: DOM7_SHARP5_SHARP9,
   [MAJ7_FLAT5]: MAJ7_FLAT5,
+  [MAJ7_SHARP5]: MAJ7_SHARP5,
   [MAJ7_FLAT9]: MAJ7_FLAT9,
   [MAJ7_FLAT13]: MAJ7_FLAT13,
   [MAJ7_SHARP11]: MAJ7_SHARP11,
@@ -242,8 +238,8 @@ export const CHORD_FORMULA_ID = {
   [MIN_MAJ7_FLAT5]: MIN_MAJ7_FLAT5,
   [MIN_MAJ7_SHARP5]: MIN_MAJ7_SHARP5,
   [MIN7_FLAT9]: MIN7_FLAT9,
-}
+} as const
 
-export type T_ChordFormulaID = keyof typeof CHORD_FORMULA_ID
+export type T_ChordFormulaId = keyof typeof CHORD_FORMULA_ID
 
 export default CHORD_FORMULA_ID

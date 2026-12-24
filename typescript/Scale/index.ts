@@ -2,7 +2,14 @@
 export {Scale} from "./cls/ScaleClass"
 
 // 类型
-export type {t_scaleMode, t_scaleIntervalPanel, t_scaleNotesPanel, t_modeMetaObj, t_NotesListItem} from "./static/types"
+export type {
+  T_ScaleMode,
+  I_ScaleModeObj,
+  I_ScaleIntervalPanel,
+  I_ScaleNotesPanel,
+  I_ModeMetaObj,
+  I_NotesListItem,
+} from "./static/types"
 
 // 预设常量
 export {default as SCALE_MODE_ID} from "@scale-mode/static/SCALE_MODE_ID"

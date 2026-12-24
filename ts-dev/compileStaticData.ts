@@ -23,13 +23,17 @@
  *   npx tsx ts-dev/compileStaticData.ts            # dry-run:编译并对比现有产物,不写盘
  *   npx tsx ts-dev/compileStaticData.ts --write    # 写盘覆盖 static-data/
  */
-import { uniq } from "es-toolkit/compat";
+import { uniq, defaultTo, isObject } from "es-toolkit/compat";
 import { isNil, isNotNil } from 'es-toolkit/predicate'
 import { readFileSync, writeFileSync, existsSync } from "fs";
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
 import JSON5 from "json5";
 import { deriveTags } from "../typescript/ChordFormula/static/deriveTags";
+import {
+    deriveSkeleton,
+    serializeSkeletonDecorationKey,
+} from "../typescript/ChordFormula/static/deriveSkeleton";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -58,7 +62,7 @@ export function pretty(value: unknown, indent: number): string {
         const pad = " ".repeat(indent + 2);
         return `[\n${pad}${items.join(`,\n${pad}`)}\n${" ".repeat(indent)}]`;
     }
-    if (isNotNil(value) && typeof value === "object") {
+    if (isNotNil(value) && isObject(value)) {
         const pad = " ".repeat(indent + 2);
         const entries = Object.entries(value as Record<string, unknown>)
             .map(([k, v]) => `${pad}${JSON.stringify(k)}: ${pretty(v, indent + 2)}`);
@@ -71,11 +75,11 @@ export const serialize = (data: unknown) => pretty(data, 0) + "\n";
 
 // ==================== pianokey → notes ====================
 // 回填 artName(step + 升降符号)与 mathName(step + ("+"|"-"|"") + |alter|)
-const SIGN = { 1: "♯", "-1": "♭", 2: "♯♯", "-2": "♭♭" };
+const SIGN: Record<string, string> = { "1": "♯", "-1": "♭", "2": "♯♯", "-2": "♭♭" };
 function compilePianokey(): unknown[] {
     const src = readSrc("pianokey.json5") as any[];
     return src.map(r => {
-        const sign = SIGN[String(r.alter)] ?? "";
+        const sign = defaultTo(SIGN[String(r.alter)], "");
         const mathSign = r.alter > 0 ? `+${r.alter}` : r.alter < 0 ? `${r.alter}` : "";
         // 字段顺序对齐产物:artName 在 step/alter 之后(仅影响可读性,JSON 对象序)
         return {
@@ -100,10 +104,6 @@ function compilePassThrough(name: string): unknown {
 }
 
 // ==================== chord-formulas(展开 + 回填) ====================
-// 惰性读取(3 引导 bug 修复):static-data 移出版本控制后,fresh
-// checkout 时 intervals.json 尚未编译出来——若在模块加载时就读会 ENOENT。
-// 首次 gap() 调用发生在 compileChordFormulas 内,此时 interval 透传目标
-// 已写盘(targets 顺序: interval 在 chord-formulas 之前),鸡生蛋解除。
 let SIMPLE_GAP_CACHE: Record<string, number> | null = null;
 const simpleGap = (): Record<string, number> => {
     if (isNil(SIMPLE_GAP_CACHE)) {
@@ -117,31 +117,56 @@ const simpleGap = (): Record<string, number> => {
 const gap = (t: string, N: number) =>
     simpleGap()[`${t}/${((N - 1) % 7) + 1}`] + 12 * Math.floor((N - 1) / 7);
 
+const FORMULA_ID_RE = /^[a-z][a-z0-9#]*$/;
+
 function compileChordFormulas(): Record<string, unknown> {
     const src = readSrc("chord-formulas.json5") as Record<string, any>;
     const out: Record<string, any> = {};
+    const bijectionSeen = new Map<string, string>();
 
     const expand = (cid: string, trail: string[] = []): [string, number][] => {
         if (trail.includes(cid)) throw new Error(`基座环: ${[...trail, cid].join(" → ")}`);
         const f = src[cid];
         if (isNil(f.$base)) return f.intervalList;
         let list = expand(f.$base, [...trail, cid]);
-        if (f.$set) list = list.map(([t, n]) => [f.$set[String(n)] ?? t, n]);
+        if (f.$set) list = list.map(([t, n]) => [defaultTo(f.$set[String(n)], t), n]);
         if (f.$add) list = [...list, ...f.$add];
         return [...list].sort((a, b) => a[1] - b[1]);
     };
 
     for (const cid of Object.keys(src)) {
+        if (!FORMULA_ID_RE.test(cid)) {
+            throw new Error(`[chord-formulas] "${cid}" 违反 spec/01 §4.2 ID 语法铁律`);
+        }
         const f = src[cid];
         const intervalList = expand(cid);
         const degreeToIntervalMap: Record<string, string> = {};
         for (const [t, n] of intervalList) degreeToIntervalMap[String(n)] = t;
+
+        const skel = deriveSkeleton(intervalList as any);
+        const bKey = serializeSkeletonDecorationKey(skel.skeletonId, skel.decorations);
+        const prev = bijectionSeen.get(bKey);
+        if (isNotNil(prev)) {
+            throw new Error(`[chord-formulas] 骨架+装饰双射碰撞: "${prev}" 与 "${cid}" 同为 ${bKey}`);
+        }
+        bijectionSeen.set(bKey, cid);
+
+        for (const decVal of Object.values(skel.decorations)) {
+            if (decVal === "omit") {
+                throw new Error(`[chord-formulas] "${cid}" 预置词典不得含 omit 装饰 (${bKey})`);
+            }
+        }
+
         out[cid] = {
             chordFormulaId: cid,
+            skeletonId: skel.skeletonId,
+            triadSkeletonId: skel.triadSkeletonId,
+            isSkeleton: skel.isSkeleton,
+            decorations: skel.decorations,
             cnName: f.cnName,
-            scoreDisplay: f.scoreDisplay ?? "",
+            scoreDisplay: defaultTo(f.scoreDisplay, ""),
             intervalList,
-            tags: deriveTags(intervalList),
+            tags: deriveTags(intervalList as any),
             degreeToIntervalMap,
             notesNum: intervalList.length + 1,
             semitonesList: intervalList.map(([t, n]) => gap(t, n)),

@@ -51,7 +51,7 @@ describe("isInversion", () => {
     // A 低音的 C6/Am7 等和弦:对 Am7 读法是原位,对 C6 读法是转位
     const readings = findChord([69, 72, 76, 79])
     const am7 = readings.find(r => r.formulaId === "min7" && r.pianoKeyIdRoot === 9)
-    const c6 = readings.find(r => r.formulaId === "maj3add6" && r.pianoKeyIdRoot === 0)
+    const c6 = readings.find(r => r.formulaId === "maj6" && r.pianoKeyIdRoot === 0)
     expect(isInversion(am7!, [69, 72, 76, 79])).toBe(false)
     expect(isInversion(c6!, [69, 72, 76, 79])).toBe(true)
   })

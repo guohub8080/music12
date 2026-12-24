@@ -9,7 +9,6 @@ import { defaultTo, range } from "es-toolkit/compat";
 import { toPairs, keys, values } from "es-toolkit/compat";
 import { SCALE_MODE_META_MAP } from "../typescript/ScaleMode/static/SCALE_MODE_META_MAP";
 import type { I_ScaleModeMeta } from "../typescript/ScaleMode/static/types";
-import type { t_scaleMode } from "../typescript/Scale/static/types";
 import type { T_IntervalType } from "../typescript/common/static/INTERVAL_TYPES";
 import { Note } from "../typescript/Note";
 import { Interval } from "../typescript/Interval";

@@ -1,0 +1,4687 @@
+[
+  {
+    "id": "chordSkeleton-001",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj3",
+      "ops": []
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj3",
+      "triadSkeletonId": "maj3",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "maj3",
+      "scoreSymbol": "",
+      "pianoKeyIds": [
+        0,
+        4,
+        7
+      ],
+      "pianoKeyIdsSorted": [
+        0,
+        4,
+        7
+      ],
+      "notesNum": 3
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-002",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 7,
+      "skeletonId": "min3",
+      "ops": []
+    },
+    "output": {
+      "rootPianoKeyId": 7,
+      "skeletonId": "min3",
+      "triadSkeletonId": "min3",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "min3",
+      "scoreSymbol": "m",
+      "pianoKeyIds": [
+        7,
+        10,
+        2
+      ],
+      "pianoKeyIdsSorted": [
+        2,
+        7,
+        10
+      ],
+      "notesNum": 3
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-003",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 2,
+      "skeletonId": "dim3",
+      "ops": []
+    },
+    "output": {
+      "rootPianoKeyId": 2,
+      "skeletonId": "dim3",
+      "triadSkeletonId": "dim3",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "dim3",
+      "scoreSymbol": "°",
+      "pianoKeyIds": [
+        2,
+        5,
+        8
+      ],
+      "pianoKeyIdsSorted": [
+        2,
+        5,
+        8
+      ],
+      "notesNum": 3
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-004",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 9,
+      "skeletonId": "aug3",
+      "ops": []
+    },
+    "output": {
+      "rootPianoKeyId": 9,
+      "skeletonId": "aug3",
+      "triadSkeletonId": "aug3",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "aug3",
+      "scoreSymbol": "+",
+      "pianoKeyIds": [
+        9,
+        1,
+        5
+      ],
+      "pianoKeyIdsSorted": [
+        1,
+        5,
+        9
+      ],
+      "notesNum": 3
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-005",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 4,
+      "skeletonId": "sus2",
+      "ops": []
+    },
+    "output": {
+      "rootPianoKeyId": 4,
+      "skeletonId": "sus2",
+      "triadSkeletonId": "sus2",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "sus2",
+      "scoreSymbol": "sus2",
+      "pianoKeyIds": [
+        4,
+        6,
+        11
+      ],
+      "pianoKeyIdsSorted": [
+        4,
+        6,
+        11
+      ],
+      "notesNum": 3
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-006",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 11,
+      "skeletonId": "sus4",
+      "ops": []
+    },
+    "output": {
+      "rootPianoKeyId": 11,
+      "skeletonId": "sus4",
+      "triadSkeletonId": "sus4",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "sus4",
+      "scoreSymbol": "sus4",
+      "pianoKeyIds": [
+        11,
+        4,
+        6
+      ],
+      "pianoKeyIdsSorted": [
+        4,
+        6,
+        11
+      ],
+      "notesNum": 3
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-007",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 6,
+      "skeletonId": "maj6",
+      "ops": []
+    },
+    "output": {
+      "rootPianoKeyId": 6,
+      "skeletonId": "maj6",
+      "triadSkeletonId": "maj3",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "maj6",
+      "scoreSymbol": "6",
+      "pianoKeyIds": [
+        6,
+        10,
+        1,
+        3
+      ],
+      "pianoKeyIdsSorted": [
+        1,
+        3,
+        6,
+        10
+      ],
+      "notesNum": 4
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-008",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 1,
+      "skeletonId": "min6",
+      "ops": []
+    },
+    "output": {
+      "rootPianoKeyId": 1,
+      "skeletonId": "min6",
+      "triadSkeletonId": "min3",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "min6",
+      "scoreSymbol": "m6",
+      "pianoKeyIds": [
+        1,
+        4,
+        8,
+        10
+      ],
+      "pianoKeyIdsSorted": [
+        1,
+        4,
+        8,
+        10
+      ],
+      "notesNum": 4
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-009",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 8,
+      "skeletonId": "maj7",
+      "ops": []
+    },
+    "output": {
+      "rootPianoKeyId": 8,
+      "skeletonId": "maj7",
+      "triadSkeletonId": "maj3",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "maj7",
+      "scoreSymbol": "maj7",
+      "pianoKeyIds": [
+        8,
+        0,
+        3,
+        7
+      ],
+      "pianoKeyIdsSorted": [
+        0,
+        3,
+        7,
+        8
+      ],
+      "notesNum": 4
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-010",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 3,
+      "skeletonId": "dom7",
+      "ops": []
+    },
+    "output": {
+      "rootPianoKeyId": 3,
+      "skeletonId": "dom7",
+      "triadSkeletonId": "maj3",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "dom7",
+      "scoreSymbol": "7",
+      "pianoKeyIds": [
+        3,
+        7,
+        10,
+        1
+      ],
+      "pianoKeyIdsSorted": [
+        1,
+        3,
+        7,
+        10
+      ],
+      "notesNum": 4
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-011",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 10,
+      "skeletonId": "min7",
+      "ops": []
+    },
+    "output": {
+      "rootPianoKeyId": 10,
+      "skeletonId": "min7",
+      "triadSkeletonId": "min3",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "min7",
+      "scoreSymbol": "m7",
+      "pianoKeyIds": [
+        10,
+        1,
+        5,
+        8
+      ],
+      "pianoKeyIdsSorted": [
+        1,
+        5,
+        8,
+        10
+      ],
+      "notesNum": 4
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-012",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 5,
+      "skeletonId": "halfdim7",
+      "ops": []
+    },
+    "output": {
+      "rootPianoKeyId": 5,
+      "skeletonId": "halfdim7",
+      "triadSkeletonId": "dim3",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "halfdim7",
+      "scoreSymbol": "ø",
+      "pianoKeyIds": [
+        5,
+        8,
+        11,
+        3
+      ],
+      "pianoKeyIdsSorted": [
+        3,
+        5,
+        8,
+        11
+      ],
+      "notesNum": 4
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-013",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "dim7",
+      "ops": []
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "dim7",
+      "triadSkeletonId": "dim3",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "dim7",
+      "scoreSymbol": "°7",
+      "pianoKeyIds": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "pianoKeyIdsSorted": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "notesNum": 4
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-014",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 7,
+      "skeletonId": "minmaj7",
+      "ops": []
+    },
+    "output": {
+      "rootPianoKeyId": 7,
+      "skeletonId": "minmaj7",
+      "triadSkeletonId": "min3",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "minmaj7",
+      "scoreSymbol": "mM7",
+      "pianoKeyIds": [
+        7,
+        10,
+        2,
+        6
+      ],
+      "pianoKeyIdsSorted": [
+        2,
+        6,
+        7,
+        10
+      ],
+      "notesNum": 4
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-015",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 2,
+      "skeletonId": "dom7sus2",
+      "ops": []
+    },
+    "output": {
+      "rootPianoKeyId": 2,
+      "skeletonId": "dom7sus2",
+      "triadSkeletonId": "sus2",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "dom7sus2",
+      "scoreSymbol": "7sus2",
+      "pianoKeyIds": [
+        2,
+        4,
+        9,
+        0
+      ],
+      "pianoKeyIdsSorted": [
+        0,
+        2,
+        4,
+        9
+      ],
+      "notesNum": 4
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-016",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 9,
+      "skeletonId": "dom7sus4",
+      "ops": []
+    },
+    "output": {
+      "rootPianoKeyId": 9,
+      "skeletonId": "dom7sus4",
+      "triadSkeletonId": "sus4",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "dom7sus4",
+      "scoreSymbol": "7sus4",
+      "pianoKeyIds": [
+        9,
+        2,
+        4,
+        7
+      ],
+      "pianoKeyIdsSorted": [
+        2,
+        4,
+        7,
+        9
+      ],
+      "notesNum": 4
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-017",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 4,
+      "skeletonId": "maj7sus2",
+      "ops": []
+    },
+    "output": {
+      "rootPianoKeyId": 4,
+      "skeletonId": "maj7sus2",
+      "triadSkeletonId": "sus2",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "maj7sus2",
+      "scoreSymbol": "maj7sus2",
+      "pianoKeyIds": [
+        4,
+        6,
+        11,
+        3
+      ],
+      "pianoKeyIdsSorted": [
+        3,
+        4,
+        6,
+        11
+      ],
+      "notesNum": 4
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-018",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 11,
+      "skeletonId": "maj7sus4",
+      "ops": []
+    },
+    "output": {
+      "rootPianoKeyId": 11,
+      "skeletonId": "maj7sus4",
+      "triadSkeletonId": "sus4",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "maj7sus4",
+      "scoreSymbol": "maj7sus4",
+      "pianoKeyIds": [
+        11,
+        4,
+        6,
+        10
+      ],
+      "pianoKeyIdsSorted": [
+        4,
+        6,
+        10,
+        11
+      ],
+      "notesNum": 4
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-019",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj3",
+      "ops": [
+        {
+          "op": "set",
+          "args": [
+            "b5"
+          ]
+        }
+      ]
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj3",
+      "triadSkeletonId": "maj3",
+      "isSkeleton": false,
+      "hasDecorations": true,
+      "matchedFormulaId": "maj3b5",
+      "scoreSymbol": "(b5)",
+      "pianoKeyIds": [
+        0,
+        4,
+        6
+      ],
+      "pianoKeyIdsSorted": [
+        0,
+        4,
+        6
+      ],
+      "notesNum": 3
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-020",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj3",
+      "ops": [
+        {
+          "op": "set",
+          "args": [
+            "b5"
+          ]
+        },
+        {
+          "op": "toSkeleton"
+        }
+      ]
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj3",
+      "triadSkeletonId": "maj3",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "maj3",
+      "scoreSymbol": "",
+      "pianoKeyIds": [
+        0,
+        4,
+        7
+      ],
+      "pianoKeyIdsSorted": [
+        0,
+        4,
+        7
+      ],
+      "notesNum": 3
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-021",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj3",
+      "ops": [
+        {
+          "op": "set",
+          "args": [
+            6,
+            9
+          ]
+        }
+      ]
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj6",
+      "triadSkeletonId": "maj3",
+      "isSkeleton": false,
+      "hasDecorations": true,
+      "matchedFormulaId": "maj6add9",
+      "scoreSymbol": "69",
+      "pianoKeyIds": [
+        0,
+        4,
+        7,
+        9,
+        2
+      ],
+      "pianoKeyIdsSorted": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ],
+      "notesNum": 5
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-022",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj6",
+      "ops": [
+        {
+          "op": "set",
+          "args": [
+            9
+          ]
+        },
+        {
+          "op": "toSkeleton"
+        }
+      ]
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj6",
+      "triadSkeletonId": "maj3",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "maj6",
+      "scoreSymbol": "6",
+      "pianoKeyIds": [
+        0,
+        4,
+        7,
+        9
+      ],
+      "pianoKeyIdsSorted": [
+        0,
+        4,
+        7,
+        9
+      ],
+      "notesNum": 4
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-023",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj6",
+      "ops": [
+        {
+          "op": "set",
+          "args": [
+            9
+          ]
+        },
+        {
+          "op": "toTriadSkeleton"
+        }
+      ]
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj3",
+      "triadSkeletonId": "maj3",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "maj3",
+      "scoreSymbol": "",
+      "pianoKeyIds": [
+        0,
+        4,
+        7
+      ],
+      "pianoKeyIdsSorted": [
+        0,
+        4,
+        7
+      ],
+      "notesNum": 3
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-024",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj7",
+      "ops": [
+        {
+          "op": "set",
+          "args": [
+            "#11"
+          ]
+        }
+      ]
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj7",
+      "triadSkeletonId": "maj3",
+      "isSkeleton": false,
+      "hasDecorations": true,
+      "matchedFormulaId": "maj7#11",
+      "scoreSymbol": "maj7#11",
+      "pianoKeyIds": [
+        0,
+        4,
+        7,
+        11,
+        6
+      ],
+      "pianoKeyIdsSorted": [
+        0,
+        4,
+        6,
+        7,
+        11
+      ],
+      "notesNum": 5
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-025",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj7",
+      "ops": [
+        {
+          "op": "ext",
+          "arg": 13
+        },
+        {
+          "op": "set",
+          "args": [
+            "#11"
+          ]
+        }
+      ]
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj7",
+      "triadSkeletonId": "maj3",
+      "isSkeleton": false,
+      "hasDecorations": true,
+      "matchedFormulaId": "maj13#11",
+      "scoreSymbol": "maj13#11",
+      "pianoKeyIds": [
+        0,
+        4,
+        7,
+        11,
+        2,
+        6,
+        9
+      ],
+      "pianoKeyIdsSorted": [
+        0,
+        2,
+        4,
+        6,
+        7,
+        9,
+        11
+      ],
+      "notesNum": 7
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-026",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj7",
+      "ops": [
+        {
+          "op": "ext",
+          "arg": 13
+        },
+        {
+          "op": "set",
+          "args": [
+            "#11"
+          ]
+        },
+        {
+          "op": "toSkeleton"
+        }
+      ]
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj7",
+      "triadSkeletonId": "maj3",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "maj7",
+      "scoreSymbol": "maj7",
+      "pianoKeyIds": [
+        0,
+        4,
+        7,
+        11
+      ],
+      "pianoKeyIdsSorted": [
+        0,
+        4,
+        7,
+        11
+      ],
+      "notesNum": 4
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-027",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj7",
+      "ops": [
+        {
+          "op": "ext",
+          "arg": 13
+        },
+        {
+          "op": "set",
+          "args": [
+            "#11"
+          ]
+        },
+        {
+          "op": "toTriadSkeleton"
+        }
+      ]
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj3",
+      "triadSkeletonId": "maj3",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "maj3",
+      "scoreSymbol": "",
+      "pianoKeyIds": [
+        0,
+        4,
+        7
+      ],
+      "pianoKeyIdsSorted": [
+        0,
+        4,
+        7
+      ],
+      "notesNum": 3
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-028",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 7,
+      "skeletonId": "dom7sus4",
+      "ops": [
+        {
+          "op": "ext",
+          "arg": 13
+        }
+      ]
+    },
+    "output": {
+      "rootPianoKeyId": 7,
+      "skeletonId": "dom7sus4",
+      "triadSkeletonId": "sus4",
+      "isSkeleton": false,
+      "hasDecorations": true,
+      "matchedFormulaId": "dom13sus4",
+      "scoreSymbol": "13sus4",
+      "pianoKeyIds": [
+        7,
+        0,
+        2,
+        5,
+        9,
+        4
+      ],
+      "pianoKeyIdsSorted": [
+        0,
+        2,
+        4,
+        5,
+        7,
+        9
+      ],
+      "notesNum": 6
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-029",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 5,
+      "skeletonId": "maj7sus2",
+      "ops": [
+        {
+          "op": "ext",
+          "arg": 13
+        }
+      ]
+    },
+    "output": {
+      "rootPianoKeyId": 5,
+      "skeletonId": "maj7sus2",
+      "triadSkeletonId": "sus2",
+      "isSkeleton": false,
+      "hasDecorations": true,
+      "matchedFormulaId": "maj13sus2",
+      "scoreSymbol": "maj13sus2",
+      "pianoKeyIds": [
+        5,
+        7,
+        0,
+        4,
+        2
+      ],
+      "pianoKeyIdsSorted": [
+        0,
+        2,
+        4,
+        5,
+        7
+      ],
+      "notesNum": 5
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-030",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 2,
+      "skeletonId": "halfdim7",
+      "ops": [
+        {
+          "op": "ext",
+          "arg": 9
+        },
+        {
+          "op": "toTriadSkeleton"
+        }
+      ]
+    },
+    "output": {
+      "rootPianoKeyId": 2,
+      "skeletonId": "dim3",
+      "triadSkeletonId": "dim3",
+      "isSkeleton": true,
+      "hasDecorations": false,
+      "matchedFormulaId": "dim3",
+      "scoreSymbol": "°",
+      "pianoKeyIds": [
+        2,
+        5,
+        8
+      ],
+      "pianoKeyIdsSorted": [
+        2,
+        5,
+        8
+      ],
+      "notesNum": 3
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-031",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "min7",
+      "ops": [
+        {
+          "op": "set",
+          "args": [
+            9,
+            "b13"
+          ]
+        }
+      ]
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "min7",
+      "triadSkeletonId": "min3",
+      "isSkeleton": false,
+      "hasDecorations": true,
+      "matchedFormulaId": null,
+      "scoreSymbol": "m7(add9;b13)",
+      "pianoKeyIds": [
+        0,
+        3,
+        7,
+        10,
+        2,
+        8
+      ],
+      "pianoKeyIdsSorted": [
+        0,
+        2,
+        3,
+        7,
+        8,
+        10
+      ],
+      "notesNum": 6
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-032",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "min7",
+      "ops": [
+        {
+          "op": "set",
+          "args": [
+            9,
+            "b13"
+          ]
+        },
+        {
+          "op": "unset",
+          "args": [
+            13
+          ]
+        }
+      ]
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "min7",
+      "triadSkeletonId": "min3",
+      "isSkeleton": false,
+      "hasDecorations": true,
+      "matchedFormulaId": "min9",
+      "scoreSymbol": "m9",
+      "pianoKeyIds": [
+        0,
+        3,
+        7,
+        10,
+        2
+      ],
+      "pianoKeyIdsSorted": [
+        0,
+        2,
+        3,
+        7,
+        10
+      ],
+      "notesNum": 5
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-033",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "dom7",
+      "ops": [
+        {
+          "op": "setOmit",
+          "args": [
+            5
+          ]
+        },
+        {
+          "op": "set",
+          "args": [
+            "b9"
+          ]
+        }
+      ]
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "dom7",
+      "triadSkeletonId": "maj3",
+      "isSkeleton": false,
+      "hasDecorations": true,
+      "matchedFormulaId": null,
+      "scoreSymbol": "7(b9;omit5)",
+      "pianoKeyIds": [
+        0,
+        4,
+        10,
+        1
+      ],
+      "pianoKeyIdsSorted": [
+        0,
+        1,
+        4,
+        10
+      ],
+      "notesNum": 4
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSkeleton-034",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj3b5",
+      "ops": []
+    },
+    "expectError": true,
+    "errorContains": "18 atomic chord skeletons"
+  },
+  {
+    "id": "chordSkeleton-035",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "dom13",
+      "ops": []
+    },
+    "expectError": true,
+    "errorContains": "18 atomic chord skeletons"
+  },
+  {
+    "id": "chordSkeleton-036",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj3",
+      "ops": [
+        {
+          "op": "ext",
+          "arg": 9
+        }
+      ]
+    },
+    "expectError": true,
+    "errorContains": "6th or 7th skeleton"
+  },
+  {
+    "id": "chordSkeleton-037",
+    "module": "Chord",
+    "fn": "chordSkeleton",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "dom7",
+      "ops": [
+        {
+          "op": "set",
+          "args": [
+            "b9",
+            "#9"
+          ]
+        }
+      ]
+    },
+    "expectError": true,
+    "errorContains": "Conflicting"
+  },
+  {
+    "id": "parseChordSymbol-001",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "N.C."
+    },
+    "output": {
+      "raw": "N.C.",
+      "kind": "no_chord",
+      "rootStep": null,
+      "rootAlter": null,
+      "rootPianoKeyId": null,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": null,
+      "formulaId": null,
+      "pianoKeyIds": [],
+      "dialect": "sentinel"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-002",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "N"
+    },
+    "output": {
+      "raw": "N",
+      "kind": "no_chord",
+      "rootStep": null,
+      "rootAlter": null,
+      "rootPianoKeyId": null,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": null,
+      "formulaId": null,
+      "pianoKeyIds": [],
+      "dialect": "sentinel"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-003",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "X"
+    },
+    "output": {
+      "raw": "X",
+      "kind": "unknown",
+      "rootStep": null,
+      "rootAlter": null,
+      "rootPianoKeyId": null,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": null,
+      "formulaId": null,
+      "pianoKeyIds": [],
+      "dialect": "sentinel"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-004",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "C5"
+    },
+    "output": {
+      "raw": "C5",
+      "kind": "power",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": null,
+      "formulaId": null,
+      "pianoKeyIds": [
+        0,
+        7
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-005",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "Bb5"
+    },
+    "output": {
+      "raw": "Bb5",
+      "kind": "power",
+      "rootStep": "B",
+      "rootAlter": -1,
+      "rootPianoKeyId": 10,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": null,
+      "formulaId": null,
+      "pianoKeyIds": [
+        10,
+        5
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-006",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "B(b5)"
+    },
+    "output": {
+      "raw": "B(b5)",
+      "kind": "chord",
+      "rootStep": "B",
+      "rootAlter": 0,
+      "rootPianoKeyId": 11,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "maj3",
+      "formulaId": "maj3b5",
+      "pianoKeyIds": [
+        11,
+        3,
+        5
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-007",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "C"
+    },
+    "output": {
+      "raw": "C",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "maj3",
+      "formulaId": "maj3",
+      "pianoKeyIds": [
+        0,
+        4,
+        7
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-008",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "Cm"
+    },
+    "output": {
+      "raw": "Cm",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "min3",
+      "formulaId": "min3",
+      "pianoKeyIds": [
+        0,
+        3,
+        7
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-009",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "Cdim"
+    },
+    "output": {
+      "raw": "Cdim",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "dim3",
+      "formulaId": "dim3",
+      "pianoKeyIds": [
+        0,
+        3,
+        6
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-010",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "C°"
+    },
+    "output": {
+      "raw": "C°",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "dim3",
+      "formulaId": "dim3",
+      "pianoKeyIds": [
+        0,
+        3,
+        6
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-011",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "Caug"
+    },
+    "output": {
+      "raw": "Caug",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "aug3",
+      "formulaId": "aug3",
+      "pianoKeyIds": [
+        0,
+        4,
+        8
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-012",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "C+"
+    },
+    "output": {
+      "raw": "C+",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "aug3",
+      "formulaId": "aug3",
+      "pianoKeyIds": [
+        0,
+        4,
+        8
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-013",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "Csus2"
+    },
+    "output": {
+      "raw": "Csus2",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "sus2",
+      "formulaId": "sus2",
+      "pianoKeyIds": [
+        0,
+        2,
+        7
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-014",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "Csus4"
+    },
+    "output": {
+      "raw": "Csus4",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "sus4",
+      "formulaId": "sus4",
+      "pianoKeyIds": [
+        0,
+        5,
+        7
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-015",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "C6"
+    },
+    "output": {
+      "raw": "C6",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "maj6",
+      "formulaId": "maj6",
+      "pianoKeyIds": [
+        0,
+        4,
+        7,
+        9
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-016",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "Cm6"
+    },
+    "output": {
+      "raw": "Cm6",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "min6",
+      "formulaId": "min6",
+      "pianoKeyIds": [
+        0,
+        3,
+        7,
+        9
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-017",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "C6/9"
+    },
+    "output": {
+      "raw": "C6/9",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "maj6",
+      "formulaId": "maj6add9",
+      "pianoKeyIds": [
+        0,
+        4,
+        7,
+        9,
+        2
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-018",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "Cm6/9"
+    },
+    "output": {
+      "raw": "Cm6/9",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "min6",
+      "formulaId": "min6add9",
+      "pianoKeyIds": [
+        0,
+        3,
+        7,
+        9,
+        2
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-019",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "C6sus2"
+    },
+    "output": {
+      "raw": "C6sus2",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "sus2",
+      "formulaId": "sus2add6",
+      "pianoKeyIds": [
+        0,
+        2,
+        7,
+        9
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-020",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "C6sus4"
+    },
+    "output": {
+      "raw": "C6sus4",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "sus4",
+      "formulaId": "sus4add6",
+      "pianoKeyIds": [
+        0,
+        5,
+        7,
+        9
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-021",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "Cadd2"
+    },
+    "output": {
+      "raw": "Cadd2",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "maj3",
+      "formulaId": "maj3add2",
+      "pianoKeyIds": [
+        0,
+        2,
+        4,
+        7
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-022",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "Cmadd2"
+    },
+    "output": {
+      "raw": "Cmadd2",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "min3",
+      "formulaId": "min3add2",
+      "pianoKeyIds": [
+        0,
+        2,
+        3,
+        7
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-023",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "Cadd9"
+    },
+    "output": {
+      "raw": "Cadd9",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "maj3",
+      "formulaId": "maj3add9",
+      "pianoKeyIds": [
+        0,
+        4,
+        7,
+        2
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-024",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "Cadd#11"
+    },
+    "output": {
+      "raw": "Cadd#11",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "maj3",
+      "formulaId": "maj3add#11",
+      "pianoKeyIds": [
+        0,
+        4,
+        7,
+        6
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-025",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "Cmaj7"
+    },
+    "output": {
+      "raw": "Cmaj7",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "maj7",
+      "formulaId": "maj7",
+      "pianoKeyIds": [
+        0,
+        4,
+        7,
+        11
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-026",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "CM7"
+    },
+    "output": {
+      "raw": "CM7",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "maj7",
+      "formulaId": "maj7",
+      "pianoKeyIds": [
+        0,
+        4,
+        7,
+        11
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-027",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "CΔ7"
+    },
+    "output": {
+      "raw": "CΔ7",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "maj7",
+      "formulaId": "maj7",
+      "pianoKeyIds": [
+        0,
+        4,
+        7,
+        11
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-028",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "C7"
+    },
+    "output": {
+      "raw": "C7",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "dom7",
+      "formulaId": "dom7",
+      "pianoKeyIds": [
+        0,
+        4,
+        7,
+        10
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-029",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "Cm7"
+    },
+    "output": {
+      "raw": "Cm7",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "min7",
+      "formulaId": "min7",
+      "pianoKeyIds": [
+        0,
+        3,
+        7,
+        10
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-030",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "Cm7b5"
+    },
+    "output": {
+      "raw": "Cm7b5",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "halfdim7",
+      "formulaId": "halfdim7",
+      "pianoKeyIds": [
+        0,
+        3,
+        6,
+        10
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-031",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "Cø"
+    },
+    "output": {
+      "raw": "Cø",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "halfdim7",
+      "formulaId": "halfdim7",
+      "pianoKeyIds": [
+        0,
+        3,
+        6,
+        10
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-032",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "Cdim7"
+    },
+    "output": {
+      "raw": "Cdim7",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "dim7",
+      "formulaId": "dim7",
+      "pianoKeyIds": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-033",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "C°7"
+    },
+    "output": {
+      "raw": "C°7",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "dim7",
+      "formulaId": "dim7",
+      "pianoKeyIds": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-034",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "Cm(maj7)"
+    },
+    "output": {
+      "raw": "Cm(maj7)",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "minmaj7",
+      "formulaId": "minmaj7",
+      "pianoKeyIds": [
+        0,
+        3,
+        7,
+        11
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-035",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "Cm/maj7"
+    },
+    "output": {
+      "raw": "Cm/maj7",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "minmaj7",
+      "formulaId": "minmaj7",
+      "pianoKeyIds": [
+        0,
+        3,
+        7,
+        11
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-036",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "Cmaj7#5"
+    },
+    "output": {
+      "raw": "Cmaj7#5",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "maj7",
+      "formulaId": "maj7#5",
+      "pianoKeyIds": [
+        0,
+        4,
+        8,
+        11
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-037",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "C7sus4"
+    },
+    "output": {
+      "raw": "C7sus4",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "dom7sus4",
+      "formulaId": "dom7sus4",
+      "pianoKeyIds": [
+        0,
+        5,
+        7,
+        10
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-038",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "C9sus4"
+    },
+    "output": {
+      "raw": "C9sus4",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "dom7sus4",
+      "formulaId": "dom9sus4",
+      "pianoKeyIds": [
+        0,
+        5,
+        7,
+        10,
+        2
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-039",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "C13"
+    },
+    "output": {
+      "raw": "C13",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "dom7",
+      "formulaId": "dom13",
+      "pianoKeyIds": [
+        0,
+        4,
+        7,
+        10,
+        2,
+        5,
+        9
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-040",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "Cmaj7#11"
+    },
+    "output": {
+      "raw": "Cmaj7#11",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "maj7",
+      "formulaId": "maj7#11",
+      "pianoKeyIds": [
+        0,
+        4,
+        7,
+        11,
+        6
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-041",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "C7(b9,#11,omit5)"
+    },
+    "output": {
+      "raw": "C7(b9,#11,omit5)",
+      "kind": "chord",
+      "rootStep": "C",
+      "rootAlter": 0,
+      "rootPianoKeyId": 0,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "dom7",
+      "formulaId": null,
+      "pianoKeyIds": [
+        0,
+        4,
+        10,
+        1,
+        6
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-042",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "G7/B"
+    },
+    "output": {
+      "raw": "G7/B",
+      "kind": "chord",
+      "rootStep": "G",
+      "rootAlter": 0,
+      "rootPianoKeyId": 7,
+      "bassStep": "B",
+      "bassAlter": 0,
+      "bassPianoKeyId": 11,
+      "skeletonId": "dom7",
+      "formulaId": "dom7",
+      "pianoKeyIds": [
+        7,
+        11,
+        2,
+        5
+      ],
+      "dialect": "pop"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-043",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "F#:min7/C#"
+    },
+    "output": {
+      "raw": "F#:min7/C#",
+      "kind": "chord",
+      "rootStep": "F",
+      "rootAlter": 1,
+      "rootPianoKeyId": 6,
+      "bassStep": "C",
+      "bassAlter": 1,
+      "bassPianoKeyId": 1,
+      "skeletonId": "min7",
+      "formulaId": "min7",
+      "pianoKeyIds": [
+        6,
+        9,
+        1,
+        4
+      ],
+      "dialect": "harte"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-044",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "G:maj(6)/5"
+    },
+    "output": {
+      "raw": "G:maj(6)/5",
+      "kind": "chord",
+      "rootStep": "G",
+      "rootAlter": 0,
+      "rootPianoKeyId": 7,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": 2,
+      "skeletonId": "maj6",
+      "formulaId": "maj6",
+      "pianoKeyIds": [
+        7,
+        11,
+        2,
+        4
+      ],
+      "dialect": "harte"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-045",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "D:hdim7"
+    },
+    "output": {
+      "raw": "D:hdim7",
+      "kind": "chord",
+      "rootStep": "D",
+      "rootAlter": 0,
+      "rootPianoKeyId": 2,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": "halfdim7",
+      "formulaId": "halfdim7",
+      "pianoKeyIds": [
+        2,
+        5,
+        8,
+        0
+      ],
+      "dialect": "harte"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-046",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "A:(1,5)"
+    },
+    "output": {
+      "raw": "A:(1,5)",
+      "kind": "power",
+      "rootStep": "A",
+      "rootAlter": 0,
+      "rootPianoKeyId": 9,
+      "bassStep": null,
+      "bassAlter": null,
+      "bassPianoKeyId": null,
+      "skeletonId": null,
+      "formulaId": null,
+      "pianoKeyIds": [
+        9,
+        4
+      ],
+      "dialect": "harte"
+    },
+    "expectError": false
+  },
+  {
+    "id": "parseChordSymbol-047",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": ""
+    },
+    "expectError": true,
+    "errorContains": "Empty"
+  },
+  {
+    "id": "parseChordSymbol-048",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "C7alt"
+    },
+    "expectError": true,
+    "errorContains": "alt"
+  },
+  {
+    "id": "parseChordSymbol-049",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "C:7(alt)"
+    },
+    "expectError": true,
+    "errorContains": "alt"
+  },
+  {
+    "id": "parseChordSymbol-050",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "H7"
+    },
+    "expectError": true,
+    "errorContains": "Invalid note step"
+  },
+  {
+    "id": "parseChordSymbol-051",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "C###"
+    },
+    "expectError": true,
+    "errorContains": "alter"
+  },
+  {
+    "id": "parseChordSymbol-052",
+    "module": "Chord",
+    "fn": "parseChordSymbol",
+    "input": {
+      "symbol": "C7(b9,#9)"
+    },
+    "expectError": true,
+    "errorContains": "Conflicting"
+  },
+  {
+    "id": "formatChordSymbol-001",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj3"
+      }
+    },
+    "output": "C",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-002",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj3b5"
+      }
+    },
+    "output": "C(b5)",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-003",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj6"
+      }
+    },
+    "output": "C6",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-004",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj6add9"
+      }
+    },
+    "output": "C69",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-005",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj7"
+      }
+    },
+    "output": "Cmaj7",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-006",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj7"
+      },
+      "options": {
+        "qualityStyle": "short"
+      }
+    },
+    "output": "CM7",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-007",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj7"
+      },
+      "options": {
+        "qualityStyle": "jazz"
+      }
+    },
+    "output": "CΔ7",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-008",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj9#11"
+      },
+      "options": {
+        "qualityStyle": "jazz",
+        "style": "ascii"
+      }
+    },
+    "output": "CM9#11",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-009",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 3,
+        "formulaId": "min7"
+      }
+    },
+    "output": "E♭m7",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-010",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 3,
+        "formulaId": "min7"
+      },
+      "options": {
+        "prefer": "sharp"
+      }
+    },
+    "output": "D♯m7",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-011",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 6,
+        "formulaId": "dom7"
+      },
+      "options": {
+        "prefer": "flat"
+      }
+    },
+    "output": "G♭7",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-012",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 10,
+        "formulaId": "dom7",
+        "bassPianoKeyId": 6
+      },
+      "options": {
+        "prefer": "pianoKeySymbol"
+      }
+    },
+    "output": "Z7/X",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-013",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 10,
+        "formulaId": "maj3"
+      },
+      "options": {
+        "keyContext": {
+          "tonicPianoKeyId": 5,
+          "mode": "major"
+        }
+      }
+    },
+    "output": "B♭",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-014",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 6,
+        "formulaId": "halfdim7"
+      },
+      "options": {
+        "keyContext": {
+          "tonicPianoKeyId": 7,
+          "mode": "major"
+        }
+      }
+    },
+    "output": "F♯ø",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-015",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 6,
+        "formulaId": "halfdim7"
+      },
+      "options": {
+        "keyContext": {
+          "tonicPianoKeyId": 7,
+          "mode": "major"
+        },
+        "style": "ascii"
+      }
+    },
+    "output": "F#m7b5",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-016",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 11,
+        "formulaId": "dim7"
+      },
+      "options": {
+        "style": "ascii"
+      }
+    },
+    "output": "Bdim7",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-017",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 6,
+        "formulaId": "maj3"
+      },
+      "options": {
+        "keyContext": {
+          "tonicPianoKeyId": 6,
+          "mode": "major"
+        },
+        "prefer": "flat"
+      }
+    },
+    "output": "G♭",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-018",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 5,
+        "formulaId": "min3"
+      },
+      "options": {
+        "keyContext": {
+          "tonicPianoKeyId": 6,
+          "mode": "major",
+          "staveAlters": 6
+        }
+      }
+    },
+    "output": "E♯m",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-019",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj7",
+        "transform": {
+          "omit": 5
+        },
+        "bassPianoKeyId": 4
+      }
+    },
+    "output": "Cmaj7(omit5)/E",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-020",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj7",
+        "transform": {
+          "omit": 5
+        },
+        "bassPianoKeyId": 4
+      },
+      "options": {
+        "includeTransform": false,
+        "includeBass": false
+      }
+    },
+    "output": "Cmaj7",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-021",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 10,
+        "formulaId": "power5"
+      }
+    },
+    "output": "B♭5",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-022",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "isChordFormula": false,
+        "cnName": "分叉三和弦"
+      }
+    },
+    "output": "C·分叉三和弦",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-023",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "skeletonId": "min7",
+        "decorations": {
+          "9": "maj",
+          "13": "min"
+        }
+      }
+    },
+    "output": "Cm7(add9;b13)",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-024",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "legacy_unknown"
+      }
+    },
+    "expectError": true,
+    "errorContains": "Unknown chord formulaId"
+  },
+  {
+    "id": "simplifyChord-001",
+    "module": "Find",
+    "fn": "simplifyChord",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj13#11",
+        "transform": {
+          "omit": 5
+        },
+        "bassPianoKeyId": 4
+      },
+      "level": 0
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj7",
+      "formulaId": "maj13#11",
+      "transform": {
+        "omit": 5
+      },
+      "bassPianoKeyId": 4
+    },
+    "expectError": false
+  },
+  {
+    "id": "simplifyChord-002",
+    "module": "Find",
+    "fn": "simplifyChord",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj13#11",
+        "transform": {
+          "omit": 5
+        },
+        "bassPianoKeyId": 4
+      },
+      "level": 1
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj7",
+      "formulaId": "maj7",
+      "transform": {},
+      "bassPianoKeyId": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "simplifyChord-003",
+    "module": "Find",
+    "fn": "simplifyChord",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj13#11",
+        "transform": {
+          "omit": 5
+        },
+        "bassPianoKeyId": 4
+      },
+      "level": 2
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj7",
+      "formulaId": "maj7",
+      "transform": {},
+      "bassPianoKeyId": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "simplifyChord-004",
+    "module": "Find",
+    "fn": "simplifyChord",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj13#11",
+        "transform": {
+          "omit": 5
+        },
+        "bassPianoKeyId": 4
+      },
+      "level": 3
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj3",
+      "formulaId": "maj3",
+      "transform": {},
+      "bassPianoKeyId": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "simplifyChord-005",
+    "module": "Find",
+    "fn": "simplifyChord",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 7,
+        "formulaId": "dom13b9"
+      },
+      "level": 1
+    },
+    "output": {
+      "rootPianoKeyId": 7,
+      "skeletonId": "dom7",
+      "formulaId": "dom7",
+      "transform": {},
+      "bassPianoKeyId": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "simplifyChord-006",
+    "module": "Find",
+    "fn": "simplifyChord",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 7,
+        "formulaId": "dom13b9"
+      },
+      "level": 2
+    },
+    "output": {
+      "rootPianoKeyId": 7,
+      "skeletonId": "dom7",
+      "formulaId": "dom7",
+      "transform": {},
+      "bassPianoKeyId": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "simplifyChord-007",
+    "module": "Find",
+    "fn": "simplifyChord",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 7,
+        "formulaId": "dom13b9"
+      },
+      "level": 3
+    },
+    "output": {
+      "rootPianoKeyId": 7,
+      "skeletonId": "maj3",
+      "formulaId": "maj3",
+      "transform": {},
+      "bassPianoKeyId": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "simplifyChord-008",
+    "module": "Find",
+    "fn": "simplifyChord",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj6add9"
+      },
+      "level": 1
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj6",
+      "formulaId": "maj6",
+      "transform": {},
+      "bassPianoKeyId": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "simplifyChord-009",
+    "module": "Find",
+    "fn": "simplifyChord",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj6add9"
+      },
+      "level": 2
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj6",
+      "formulaId": "maj6",
+      "transform": {},
+      "bassPianoKeyId": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "simplifyChord-010",
+    "module": "Find",
+    "fn": "simplifyChord",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj6add9"
+      },
+      "level": 3
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj3",
+      "formulaId": "maj3",
+      "transform": {},
+      "bassPianoKeyId": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "simplifyChord-011",
+    "module": "Find",
+    "fn": "simplifyChord",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 9,
+        "formulaId": "min6add9"
+      },
+      "level": 1
+    },
+    "output": {
+      "rootPianoKeyId": 9,
+      "skeletonId": "min6",
+      "formulaId": "min6",
+      "transform": {},
+      "bassPianoKeyId": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "simplifyChord-012",
+    "module": "Find",
+    "fn": "simplifyChord",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 9,
+        "formulaId": "min6add9"
+      },
+      "level": 3
+    },
+    "output": {
+      "rootPianoKeyId": 9,
+      "skeletonId": "min3",
+      "formulaId": "min3",
+      "transform": {},
+      "bassPianoKeyId": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "simplifyChord-013",
+    "module": "Find",
+    "fn": "simplifyChord",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 2,
+        "formulaId": "min9b5"
+      },
+      "level": 1
+    },
+    "output": {
+      "rootPianoKeyId": 2,
+      "skeletonId": "halfdim7",
+      "formulaId": "halfdim7",
+      "transform": {},
+      "bassPianoKeyId": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "simplifyChord-014",
+    "module": "Find",
+    "fn": "simplifyChord",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 2,
+        "formulaId": "min9b5"
+      },
+      "level": 3
+    },
+    "output": {
+      "rootPianoKeyId": 2,
+      "skeletonId": "dim3",
+      "formulaId": "dim3",
+      "transform": {},
+      "bassPianoKeyId": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "simplifyChord-015",
+    "module": "Find",
+    "fn": "simplifyChord",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj9#5"
+      },
+      "level": 1
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj7",
+      "formulaId": "maj7#5",
+      "transform": {},
+      "bassPianoKeyId": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "simplifyChord-016",
+    "module": "Find",
+    "fn": "simplifyChord",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj9#5"
+      },
+      "level": 2
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj7",
+      "formulaId": "maj7",
+      "transform": {},
+      "bassPianoKeyId": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "simplifyChord-017",
+    "module": "Find",
+    "fn": "simplifyChord",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 7,
+        "formulaId": "dom9sus4"
+      },
+      "level": 1
+    },
+    "output": {
+      "rootPianoKeyId": 7,
+      "skeletonId": "dom7sus4",
+      "formulaId": "dom7sus4",
+      "transform": {},
+      "bassPianoKeyId": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "simplifyChord-018",
+    "module": "Find",
+    "fn": "simplifyChord",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 7,
+        "formulaId": "dom9sus4"
+      },
+      "level": 3
+    },
+    "output": {
+      "rootPianoKeyId": 7,
+      "skeletonId": "sus4",
+      "formulaId": "sus4",
+      "transform": {},
+      "bassPianoKeyId": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "simplifyChord-019",
+    "module": "Find",
+    "fn": "simplifyChord",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj3b5"
+      },
+      "level": 1
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj3",
+      "formulaId": "maj3b5",
+      "transform": {},
+      "bassPianoKeyId": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "simplifyChord-020",
+    "module": "Find",
+    "fn": "simplifyChord",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj3b5"
+      },
+      "level": 2
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj3",
+      "formulaId": "maj3",
+      "transform": {},
+      "bassPianoKeyId": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "simplifyChord-021",
+    "module": "Find",
+    "fn": "simplifyChord",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "power5",
+        "bassPianoKeyId": 7
+      },
+      "level": 3
+    },
+    "output": {
+      "rootPianoKeyId": 0,
+      "skeletonId": null,
+      "formulaId": "power5",
+      "transform": {},
+      "bassPianoKeyId": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "simplifyChord-022",
+    "module": "Find",
+    "fn": "simplifyChord",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj7"
+      },
+      "level": 4
+    },
+    "expectError": true,
+    "errorContains": "level"
+  },
+  {
+    "id": "formatChordDegree-001",
+    "module": "Find",
+    "fn": "formatChordDegree",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj3"
+      },
+      "keyContext": {
+        "tonicPianoKeyId": 0,
+        "mode": "major"
+      }
+    },
+    "output": "I",
+    "expectError": false
+  },
+  {
+    "id": "formatChordDegree-002",
+    "module": "Find",
+    "fn": "formatChordDegree",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj3",
+        "bassPianoKeyId": 4
+      },
+      "keyContext": {
+        "tonicPianoKeyId": 0,
+        "mode": "major"
+      }
+    },
+    "output": "I/3",
+    "expectError": false
+  },
+  {
+    "id": "formatChordDegree-003",
+    "module": "Find",
+    "fn": "formatChordDegree",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj3",
+        "bassPianoKeyId": 4
+      },
+      "keyContext": {
+        "tonicPianoKeyId": 0,
+        "mode": "major"
+      },
+      "options": {
+        "system": "nashville"
+      }
+    },
+    "output": "1/3",
+    "expectError": false
+  },
+  {
+    "id": "formatChordDegree-004",
+    "module": "Find",
+    "fn": "formatChordDegree",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 2,
+        "formulaId": "min7"
+      },
+      "keyContext": {
+        "tonicPianoKeyId": 0,
+        "mode": "major"
+      }
+    },
+    "output": "ii7",
+    "expectError": false
+  },
+  {
+    "id": "formatChordDegree-005",
+    "module": "Find",
+    "fn": "formatChordDegree",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 2,
+        "formulaId": "min7"
+      },
+      "keyContext": {
+        "tonicPianoKeyId": 0,
+        "mode": "major"
+      },
+      "options": {
+        "system": "nashville"
+      }
+    },
+    "output": "2m7",
+    "expectError": false
+  },
+  {
+    "id": "formatChordDegree-006",
+    "module": "Find",
+    "fn": "formatChordDegree",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 2,
+        "formulaId": "min6"
+      },
+      "keyContext": {
+        "tonicPianoKeyId": 0,
+        "mode": "major"
+      }
+    },
+    "output": "ii6",
+    "expectError": false
+  },
+  {
+    "id": "formatChordDegree-007",
+    "module": "Find",
+    "fn": "formatChordDegree",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 2,
+        "formulaId": "minmaj7"
+      },
+      "keyContext": {
+        "tonicPianoKeyId": 0,
+        "mode": "major"
+      }
+    },
+    "output": "iimaj7",
+    "expectError": false
+  },
+  {
+    "id": "formatChordDegree-008",
+    "module": "Find",
+    "fn": "formatChordDegree",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 2,
+        "formulaId": "minmaj7"
+      },
+      "keyContext": {
+        "tonicPianoKeyId": 0,
+        "mode": "major"
+      },
+      "options": {
+        "qualityStyle": "short"
+      }
+    },
+    "output": "iiM7",
+    "expectError": false
+  },
+  {
+    "id": "formatChordDegree-009",
+    "module": "Find",
+    "fn": "formatChordDegree",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 5,
+        "formulaId": "maj7"
+      },
+      "keyContext": {
+        "tonicPianoKeyId": 0,
+        "mode": "major"
+      },
+      "options": {
+        "qualityStyle": "jazz"
+      }
+    },
+    "output": "IVΔ7",
+    "expectError": false
+  },
+  {
+    "id": "formatChordDegree-010",
+    "module": "Find",
+    "fn": "formatChordDegree",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 7,
+        "formulaId": "dom7"
+      },
+      "keyContext": {
+        "tonicPianoKeyId": 0,
+        "mode": "major"
+      }
+    },
+    "output": "V7",
+    "expectError": false
+  },
+  {
+    "id": "formatChordDegree-011",
+    "module": "Find",
+    "fn": "formatChordDegree",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 7,
+        "formulaId": "dom7"
+      },
+      "keyContext": {
+        "tonicPianoKeyId": 0,
+        "mode": "major"
+      },
+      "options": {
+        "system": "nashville"
+      }
+    },
+    "output": "57",
+    "expectError": false
+  },
+  {
+    "id": "formatChordDegree-012",
+    "module": "Find",
+    "fn": "formatChordDegree",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 11,
+        "formulaId": "halfdim7"
+      },
+      "keyContext": {
+        "tonicPianoKeyId": 0,
+        "mode": "major"
+      }
+    },
+    "output": "viiø",
+    "expectError": false
+  },
+  {
+    "id": "formatChordDegree-013",
+    "module": "Find",
+    "fn": "formatChordDegree",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 11,
+        "formulaId": "halfdim7"
+      },
+      "keyContext": {
+        "tonicPianoKeyId": 0,
+        "mode": "major"
+      },
+      "options": {
+        "style": "ascii"
+      }
+    },
+    "output": "vii7b5",
+    "expectError": false
+  },
+  {
+    "id": "formatChordDegree-014",
+    "module": "Find",
+    "fn": "formatChordDegree",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 6,
+        "formulaId": "halfdim7"
+      },
+      "keyContext": {
+        "tonicPianoKeyId": 0,
+        "mode": "major"
+      }
+    },
+    "output": "♯ivø",
+    "expectError": false
+  },
+  {
+    "id": "formatChordDegree-015",
+    "module": "Find",
+    "fn": "formatChordDegree",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 6,
+        "formulaId": "dim7"
+      },
+      "keyContext": {
+        "tonicPianoKeyId": 0,
+        "mode": "major"
+      }
+    },
+    "output": "♯iv°7",
+    "expectError": false
+  },
+  {
+    "id": "formatChordDegree-016",
+    "module": "Find",
+    "fn": "formatChordDegree",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 6,
+        "formulaId": "dom7"
+      },
+      "keyContext": {
+        "tonicPianoKeyId": 0,
+        "mode": "major"
+      }
+    },
+    "output": "♭V7",
+    "expectError": false
+  },
+  {
+    "id": "formatChordDegree-017",
+    "module": "Find",
+    "fn": "formatChordDegree",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 6,
+        "formulaId": "dom7"
+      },
+      "keyContext": {
+        "tonicPianoKeyId": 0,
+        "mode": "major"
+      },
+      "options": {
+        "system": "nashville"
+      }
+    },
+    "output": "b57",
+    "expectError": false
+  },
+  {
+    "id": "formatChordDegree-018",
+    "module": "Find",
+    "fn": "formatChordDegree",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 10,
+        "formulaId": "maj3"
+      },
+      "keyContext": {
+        "tonicPianoKeyId": 0,
+        "mode": "major"
+      }
+    },
+    "output": "♭VII",
+    "expectError": false
+  },
+  {
+    "id": "formatChordDegree-019",
+    "module": "Find",
+    "fn": "formatChordDegree",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 9,
+        "formulaId": "min3"
+      },
+      "keyContext": {
+        "tonicPianoKeyId": 9,
+        "mode": "minor"
+      }
+    },
+    "output": "i",
+    "expectError": false
+  },
+  {
+    "id": "formatChordDegree-020",
+    "module": "Find",
+    "fn": "formatChordDegree",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "formulaId": "maj3"
+      },
+      "keyContext": {
+        "tonicPianoKeyId": 9,
+        "mode": "minor"
+      }
+    },
+    "output": "III",
+    "expectError": false
+  },
+  {
+    "id": "formatChordDegree-021",
+    "module": "Find",
+    "fn": "formatChordDegree",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 4,
+        "formulaId": "dom7"
+      },
+      "keyContext": {
+        "tonicPianoKeyId": 9,
+        "mode": "minor"
+      }
+    },
+    "output": "V7",
+    "expectError": false
+  },
+  {
+    "id": "formatChordDegree-022",
+    "module": "Find",
+    "fn": "formatChordDegree",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 8,
+        "formulaId": "dim7"
+      },
+      "keyContext": {
+        "tonicPianoKeyId": 9,
+        "mode": "minor"
+      }
+    },
+    "output": "♯vii°7",
+    "expectError": false
+  },
+  {
+    "id": "scoreChroma-001",
+    "module": "Find",
+    "fn": "scoreChroma",
+    "input": {
+      "chroma": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "output": [],
+    "expectError": false,
+    "tolerance": 0.000001
+  },
+  {
+    "id": "scoreChroma-002",
+    "module": "Find",
+    "fn": "scoreChroma",
+    "input": {
+      "chroma": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "config": {
+        "topK": 3
+      }
+    },
+    "output": [
+      {
+        "rootPianoKeyId": 0,
+        "skeletonId": "maj3",
+        "formulaId": "maj3",
+        "score": 1.05,
+        "matchedEnergy": 1,
+        "extraEnergy": 0,
+        "coverage": 1,
+        "notesNum": 3,
+        "bassPianoKeyId": null
+      },
+      {
+        "rootPianoKeyId": 0,
+        "skeletonId": "dom7",
+        "formulaId": "dom7",
+        "score": 0.9225,
+        "matchedEnergy": 1,
+        "extraEnergy": 0,
+        "coverage": 0.75,
+        "notesNum": 4,
+        "bassPianoKeyId": null
+      },
+      {
+        "rootPianoKeyId": 0,
+        "skeletonId": "maj3",
+        "formulaId": "maj3add#11",
+        "score": 0.9225,
+        "matchedEnergy": 1,
+        "extraEnergy": 0,
+        "coverage": 0.75,
+        "notesNum": 4,
+        "bassPianoKeyId": null
+      }
+    ],
+    "expectError": false,
+    "tolerance": 0.000001
+  },
+  {
+    "id": "scoreChroma-003",
+    "module": "Find",
+    "fn": "scoreChroma",
+    "input": {
+      "chroma": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "config": {
+        "bassChroma": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "preset": "skeleton18",
+        "topK": 3
+      }
+    },
+    "output": [
+      {
+        "rootPianoKeyId": 0,
+        "skeletonId": "maj6",
+        "formulaId": "maj6",
+        "score": 1.2475,
+        "matchedEnergy": 1,
+        "extraEnergy": 0,
+        "coverage": 1,
+        "notesNum": 4,
+        "bassPianoKeyId": 0
+      },
+      {
+        "rootPianoKeyId": 9,
+        "skeletonId": "min7",
+        "formulaId": "min7",
+        "score": 0.9975,
+        "matchedEnergy": 1,
+        "extraEnergy": 0,
+        "coverage": 1,
+        "notesNum": 4,
+        "bassPianoKeyId": 0
+      },
+      {
+        "rootPianoKeyId": 0,
+        "skeletonId": "maj3",
+        "formulaId": "maj3",
+        "score": 0.9125,
+        "matchedEnergy": 0.75,
+        "extraEnergy": 0.25,
+        "coverage": 1,
+        "notesNum": 3,
+        "bassPianoKeyId": 0
+      }
+    ],
+    "expectError": false,
+    "tolerance": 0.000001
+  },
+  {
+    "id": "scoreChroma-004",
+    "module": "Find",
+    "fn": "scoreChroma",
+    "input": {
+      "chroma": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "config": {
+        "bassChroma": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "preset": "skeleton18",
+        "topK": 3
+      }
+    },
+    "output": [
+      {
+        "rootPianoKeyId": 9,
+        "skeletonId": "min7",
+        "formulaId": "min7",
+        "score": 1.2475,
+        "matchedEnergy": 1,
+        "extraEnergy": 0,
+        "coverage": 1,
+        "notesNum": 4,
+        "bassPianoKeyId": 9
+      },
+      {
+        "rootPianoKeyId": 0,
+        "skeletonId": "maj6",
+        "formulaId": "maj6",
+        "score": 0.9975,
+        "matchedEnergy": 1,
+        "extraEnergy": 0,
+        "coverage": 1,
+        "notesNum": 4,
+        "bassPianoKeyId": 9
+      },
+      {
+        "rootPianoKeyId": 9,
+        "skeletonId": "min3",
+        "formulaId": "min3",
+        "score": 0.9125,
+        "matchedEnergy": 0.75,
+        "extraEnergy": 0.25,
+        "coverage": 1,
+        "notesNum": 3,
+        "bassPianoKeyId": 9
+      }
+    ],
+    "expectError": false,
+    "tolerance": 0.000001
+  },
+  {
+    "id": "scoreChroma-005",
+    "module": "Find",
+    "fn": "scoreChroma",
+    "input": {
+      "chroma": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "config": {
+        "preset": "pop14",
+        "topK": 3
+      }
+    },
+    "output": [
+      {
+        "rootPianoKeyId": 0,
+        "skeletonId": "dom7",
+        "formulaId": "dom7",
+        "score": 0.9975,
+        "matchedEnergy": 1,
+        "extraEnergy": 0,
+        "coverage": 1,
+        "notesNum": 4,
+        "bassPianoKeyId": null
+      },
+      {
+        "rootPianoKeyId": 0,
+        "skeletonId": "maj3",
+        "formulaId": "maj3",
+        "score": 0.6625,
+        "matchedEnergy": 0.75,
+        "extraEnergy": 0.25,
+        "coverage": 1,
+        "notesNum": 3,
+        "bassPianoKeyId": null
+      },
+      {
+        "rootPianoKeyId": 4,
+        "skeletonId": "dim3",
+        "formulaId": "dim3",
+        "score": 0.6625,
+        "matchedEnergy": 0.75,
+        "extraEnergy": 0.25,
+        "coverage": 1,
+        "notesNum": 3,
+        "bassPianoKeyId": null
+      }
+    ],
+    "expectError": false,
+    "tolerance": 0.000001
+  },
+  {
+    "id": "scoreChroma-006",
+    "module": "Find",
+    "fn": "scoreChroma",
+    "input": {
+      "chroma": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "config": {
+        "preset": "triad",
+        "includePowerChord": false,
+        "topK": 3
+      }
+    },
+    "output": [
+      {
+        "rootPianoKeyId": 0,
+        "skeletonId": "maj3",
+        "formulaId": "maj3",
+        "score": 0.6625,
+        "matchedEnergy": 0.75,
+        "extraEnergy": 0.25,
+        "coverage": 1,
+        "notesNum": 3,
+        "bassPianoKeyId": null
+      },
+      {
+        "rootPianoKeyId": 4,
+        "skeletonId": "min3",
+        "formulaId": "min3",
+        "score": 0.6625,
+        "matchedEnergy": 0.75,
+        "extraEnergy": 0.25,
+        "coverage": 1,
+        "notesNum": 3,
+        "bassPianoKeyId": null
+      },
+      {
+        "rootPianoKeyId": 0,
+        "skeletonId": "aug3",
+        "formulaId": "aug3",
+        "score": 0.17083333333333334,
+        "matchedEnergy": 0.5,
+        "extraEnergy": 0.5,
+        "coverage": 0.6666666666666666,
+        "notesNum": 3,
+        "bassPianoKeyId": null
+      }
+    ],
+    "expectError": false,
+    "tolerance": 0.000001
+  },
+  {
+    "id": "scoreChroma-007",
+    "module": "Find",
+    "fn": "scoreChroma",
+    "input": {
+      "chroma": [
+        1,
+        0.8,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "config": {
+        "preset": "all97",
+        "tags": [
+          "dom",
+          "altered"
+        ],
+        "topK": 3
+      }
+    },
+    "output": [
+      {
+        "rootPianoKeyId": 0,
+        "skeletonId": "dom7",
+        "formulaId": "dom7b9",
+        "score": 0.95125,
+        "matchedEnergy": 1,
+        "extraEnergy": 0,
+        "coverage": 1,
+        "notesNum": 5,
+        "bassPianoKeyId": null
+      },
+      {
+        "rootPianoKeyId": 0,
+        "skeletonId": "dom7",
+        "formulaId": "dom11b9",
+        "score": 0.8529166666666667,
+        "matchedEnergy": 1,
+        "extraEnergy": 0,
+        "coverage": 0.8333333333333334,
+        "notesNum": 6,
+        "bassPianoKeyId": null
+      },
+      {
+        "rootPianoKeyId": 0,
+        "skeletonId": "dom7",
+        "formulaId": "dom13b9",
+        "score": 0.77125,
+        "matchedEnergy": 1,
+        "extraEnergy": 0,
+        "coverage": 0.7142857142857143,
+        "notesNum": 7,
+        "bassPianoKeyId": null
+      }
+    ],
+    "expectError": false,
+    "tolerance": 0.000001
+  },
+  {
+    "id": "scoreChroma-008",
+    "module": "Find",
+    "fn": "scoreChroma",
+    "input": {
+      "chroma": [
+        1,
+        0,
+        1
+      ]
+    },
+    "expectError": true,
+    "errorContains": "length 12"
+  },
+  {
+    "id": "scoreChroma-009",
+    "module": "Find",
+    "fn": "scoreChroma",
+    "input": {
+      "chroma": [
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "expectError": true,
+    "errorContains": "non-negative"
+  },
+  {
+    "id": "scoreChroma-010",
+    "module": "Find",
+    "fn": "scoreChroma",
+    "input": {
+      "chroma": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "config": {
+        "topK": 0
+      }
+    },
+    "expectError": true,
+    "errorContains": "positive integer"
+  },
+  {
+    "id": "scoreChroma-011",
+    "module": "Find",
+    "fn": "scoreChroma",
+    "input": {
+      "chroma": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "config": {
+        "formulaIds": [
+          "invalid_formula"
+        ]
+      }
+    },
+    "expectError": true,
+    "errorContains": "Unknown chord formulaId"
+  },
+  {
+    "id": "findChordWeighted-001",
+    "module": "Find",
+    "fn": "findChordWeighted",
+    "input": {
+      "notes": []
+    },
+    "output": [],
+    "expectError": false,
+    "tolerance": 0.000001
+  },
+  {
+    "id": "findChordWeighted-002",
+    "module": "Find",
+    "fn": "findChordWeighted",
+    "input": {
+      "notes": [
+        {
+          "midi": 60
+        },
+        {
+          "midi": 67
+        }
+      ],
+      "config": {
+        "topK": 3
+      }
+    },
+    "output": [
+      {
+        "rootPianoKeyId": 0,
+        "skeletonId": null,
+        "formulaId": "power5",
+        "score": 1.325,
+        "matchedEnergy": 1,
+        "extraEnergy": 0,
+        "coverage": 1,
+        "notesNum": 2,
+        "bassPianoKeyId": 0
+      },
+      {
+        "rootPianoKeyId": 0,
+        "skeletonId": "maj3",
+        "formulaId": "maj3",
+        "score": 1.2083333333333333,
+        "matchedEnergy": 1,
+        "extraEnergy": 0,
+        "coverage": 0.6666666666666666,
+        "notesNum": 3,
+        "bassPianoKeyId": 0
+      },
+      {
+        "rootPianoKeyId": 0,
+        "skeletonId": "min3",
+        "formulaId": "min3",
+        "score": 1.2083333333333333,
+        "matchedEnergy": 1,
+        "extraEnergy": 0,
+        "coverage": 0.6666666666666666,
+        "notesNum": 3,
+        "bassPianoKeyId": 0
+      }
+    ],
+    "expectError": false,
+    "tolerance": 0.000001
+  },
+  {
+    "id": "findChordWeighted-003",
+    "module": "Find",
+    "fn": "findChordWeighted",
+    "input": {
+      "notes": [
+        {
+          "midi": 60,
+          "weight": 1
+        },
+        {
+          "midi": 64,
+          "weight": 1
+        },
+        {
+          "midi": 67,
+          "weight": 1
+        },
+        {
+          "midi": 62,
+          "weight": 0.1
+        },
+        {
+          "midi": 65,
+          "weight": 0.1
+        },
+        {
+          "midi": 69,
+          "weight": 0.1
+        },
+        {
+          "midi": 71,
+          "weight": 0.1
+        },
+        {
+          "midi": 61,
+          "weight": 0.05
+        }
+      ],
+      "config": {
+        "topK": 3
+      }
+    },
+    "output": [
+      {
+        "rootPianoKeyId": 0,
+        "skeletonId": "maj3",
+        "formulaId": "maj3",
+        "score": 1.0652173913043477,
+        "matchedEnergy": 0.8695652173913042,
+        "extraEnergy": 0.1304347826086958,
+        "coverage": 1,
+        "notesNum": 3,
+        "bassPianoKeyId": 0
+      },
+      {
+        "rootPianoKeyId": 0,
+        "skeletonId": "maj7",
+        "formulaId": "maj13",
+        "score": 1.0414492753623188,
+        "matchedEnergy": 0.9855072463768115,
+        "extraEnergy": 0.01449275362318847,
+        "coverage": 0.8923395445134575,
+        "notesNum": 7,
+        "bassPianoKeyId": 0
+      },
+      {
+        "rootPianoKeyId": 0,
+        "skeletonId": "maj7",
+        "formulaId": "maj11",
+        "score": 1.0223913043478259,
+        "matchedEnergy": 0.9565217391304347,
+        "extraEnergy": 0.0434782608695653,
+        "coverage": 0.8478260869565218,
+        "notesNum": 6,
+        "bassPianoKeyId": 0
+      }
+    ],
+    "expectError": false,
+    "tolerance": 0.000001
+  },
+  {
+    "id": "findChordWeighted-004",
+    "module": "Find",
+    "fn": "findChordWeighted",
+    "input": {
+      "notes": [
+        {
+          "midi": 45,
+          "weight": 1.5
+        },
+        {
+          "midi": 60,
+          "weight": 1
+        },
+        {
+          "midi": 64,
+          "weight": 1
+        },
+        {
+          "midi": 67,
+          "weight": 1
+        }
+      ],
+      "config": {
+        "topK": 3
+      }
+    },
+    "output": [
+      {
+        "rootPianoKeyId": 9,
+        "skeletonId": "min7",
+        "formulaId": "min7",
+        "score": 1.26,
+        "matchedEnergy": 1,
+        "extraEnergy": 0,
+        "coverage": 1,
+        "notesNum": 4,
+        "bassPianoKeyId": 9
+      },
+      {
+        "rootPianoKeyId": 9,
+        "skeletonId": "dom7",
+        "formulaId": "dom7#9",
+        "score": 1.15,
+        "matchedEnergy": 1,
+        "extraEnergy": 0,
+        "coverage": 0.8,
+        "notesNum": 5,
+        "bassPianoKeyId": 9
+      },
+      {
+        "rootPianoKeyId": 9,
+        "skeletonId": "min7",
+        "formulaId": "min7b9",
+        "score": 1.15,
+        "matchedEnergy": 1,
+        "extraEnergy": 0,
+        "coverage": 0.8,
+        "notesNum": 5,
+        "bassPianoKeyId": 9
+      }
+    ],
+    "expectError": false,
+    "tolerance": 0.000001
+  },
+  {
+    "id": "findChordWeighted-005",
+    "module": "Find",
+    "fn": "findChordWeighted",
+    "input": {
+      "notes": [
+        {
+          "midi": 48,
+          "weight": 1.5
+        },
+        {
+          "midi": 60,
+          "weight": 1
+        },
+        {
+          "midi": 64,
+          "weight": 1
+        },
+        {
+          "midi": 67,
+          "weight": 1
+        },
+        {
+          "midi": 69,
+          "weight": 1
+        }
+      ],
+      "config": {
+        "topK": 3
+      }
+    },
+    "output": [
+      {
+        "rootPianoKeyId": 0,
+        "skeletonId": "maj6",
+        "formulaId": "maj6",
+        "score": 1.278181818181818,
+        "matchedEnergy": 1,
+        "extraEnergy": 0,
+        "coverage": 1,
+        "notesNum": 4,
+        "bassPianoKeyId": 0
+      },
+      {
+        "rootPianoKeyId": 0,
+        "skeletonId": "maj6",
+        "formulaId": "maj6add9",
+        "score": 1.1681818181818182,
+        "matchedEnergy": 1,
+        "extraEnergy": 0,
+        "coverage": 0.8,
+        "notesNum": 5,
+        "bassPianoKeyId": 0
+      },
+      {
+        "rootPianoKeyId": 0,
+        "skeletonId": "maj3",
+        "formulaId": "maj3",
+        "score": 1.0454545454545454,
+        "matchedEnergy": 0.8181818181818181,
+        "extraEnergy": 0.18181818181818188,
+        "coverage": 1,
+        "notesNum": 3,
+        "bassPianoKeyId": 0
+      }
+    ],
+    "expectError": false,
+    "tolerance": 0.000001
+  },
+  {
+    "id": "findChordWeighted-006",
+    "module": "Find",
+    "fn": "findChordWeighted",
+    "input": {
+      "notes": [
+        {
+          "midi": 60,
+          "weight": -1
+        }
+      ]
+    },
+    "expectError": true,
+    "errorContains": "positive"
+  },
+  {
+    "id": "findChordWeighted-007",
+    "module": "Find",
+    "fn": "findChordWeighted",
+    "input": {
+      "notes": [
+        {
+          "midi": 60.25,
+          "weight": 1
+        }
+      ]
+    },
+    "expectError": true,
+    "errorContains": "integer"
+  }
+]

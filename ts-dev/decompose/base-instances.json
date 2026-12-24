@@ -2222,7 +2222,7 @@
   {
     "pianoKeyIdRoot": 0,
     "rootSymbol": "C",
-    "chordFormulaId": "maj3add6",
+    "chordFormulaId": "maj6",
     "pianoKeyIds": [0, 4, 7, 9],
     "pianoKeySymbols": ["C", "E", "G", "A"],
     "pianoKeyIdsSorted": [0, 4, 7, 9],
@@ -2267,7 +2267,7 @@
   {
     "pianoKeyIdRoot": 1,
     "rootSymbol": "P",
-    "chordFormulaId": "maj3add6",
+    "chordFormulaId": "maj6",
     "pianoKeyIds": [1, 5, 8, 10],
     "pianoKeySymbols": ["P", "F", "Y", "Z"],
     "pianoKeyIdsSorted": [1, 5, 8, 10],
@@ -2312,7 +2312,7 @@
   {
     "pianoKeyIdRoot": 2,
     "rootSymbol": "D",
-    "chordFormulaId": "maj3add6",
+    "chordFormulaId": "maj6",
     "pianoKeyIds": [2, 6, 9, 11],
     "pianoKeySymbols": ["D", "X", "A", "B"],
     "pianoKeyIdsSorted": [2, 6, 9, 11],
@@ -2357,7 +2357,7 @@
   {
     "pianoKeyIdRoot": 3,
     "rootSymbol": "Q",
-    "chordFormulaId": "maj3add6",
+    "chordFormulaId": "maj6",
     "pianoKeyIds": [3, 7, 10, 0],
     "pianoKeySymbols": ["Q", "G", "Z", "C"],
     "pianoKeyIdsSorted": [0, 3, 7, 10],
@@ -2402,7 +2402,7 @@
   {
     "pianoKeyIdRoot": 4,
     "rootSymbol": "E",
-    "chordFormulaId": "maj3add6",
+    "chordFormulaId": "maj6",
     "pianoKeyIds": [4, 8, 11, 1],
     "pianoKeySymbols": ["E", "Y", "B", "P"],
     "pianoKeyIdsSorted": [1, 4, 8, 11],
@@ -2447,7 +2447,7 @@
   {
     "pianoKeyIdRoot": 5,
     "rootSymbol": "F",
-    "chordFormulaId": "maj3add6",
+    "chordFormulaId": "maj6",
     "pianoKeyIds": [5, 9, 0, 2],
     "pianoKeySymbols": ["F", "A", "C", "D"],
     "pianoKeyIdsSorted": [0, 2, 5, 9],
@@ -2492,7 +2492,7 @@
   {
     "pianoKeyIdRoot": 6,
     "rootSymbol": "X",
-    "chordFormulaId": "maj3add6",
+    "chordFormulaId": "maj6",
     "pianoKeyIds": [6, 10, 1, 3],
     "pianoKeySymbols": ["X", "Z", "P", "Q"],
     "pianoKeyIdsSorted": [1, 3, 6, 10],
@@ -2537,7 +2537,7 @@
   {
     "pianoKeyIdRoot": 7,
     "rootSymbol": "G",
-    "chordFormulaId": "maj3add6",
+    "chordFormulaId": "maj6",
     "pianoKeyIds": [7, 11, 2, 4],
     "pianoKeySymbols": ["G", "B", "D", "E"],
     "pianoKeyIdsSorted": [2, 4, 7, 11],
@@ -2582,7 +2582,7 @@
   {
     "pianoKeyIdRoot": 8,
     "rootSymbol": "Y",
-    "chordFormulaId": "maj3add6",
+    "chordFormulaId": "maj6",
     "pianoKeyIds": [8, 0, 3, 5],
     "pianoKeySymbols": ["Y", "C", "Q", "F"],
     "pianoKeyIdsSorted": [0, 3, 5, 8],
@@ -2627,7 +2627,7 @@
   {
     "pianoKeyIdRoot": 9,
     "rootSymbol": "A",
-    "chordFormulaId": "maj3add6",
+    "chordFormulaId": "maj6",
     "pianoKeyIds": [9, 1, 4, 6],
     "pianoKeySymbols": ["A", "P", "E", "X"],
     "pianoKeyIdsSorted": [1, 4, 6, 9],
@@ -2672,7 +2672,7 @@
   {
     "pianoKeyIdRoot": 10,
     "rootSymbol": "Z",
-    "chordFormulaId": "maj3add6",
+    "chordFormulaId": "maj6",
     "pianoKeyIds": [10, 2, 5, 7],
     "pianoKeySymbols": ["Z", "D", "F", "G"],
     "pianoKeyIdsSorted": [2, 5, 7, 10],
@@ -2717,7 +2717,7 @@
   {
     "pianoKeyIdRoot": 11,
     "rootSymbol": "B",
-    "chordFormulaId": "maj3add6",
+    "chordFormulaId": "maj6",
     "pianoKeyIds": [11, 3, 6, 8],
     "pianoKeySymbols": ["B", "Q", "X", "Y"],
     "pianoKeyIdsSorted": [3, 6, 8, 11],
@@ -2762,7 +2762,7 @@
   {
     "pianoKeyIdRoot": 0,
     "rootSymbol": "C",
-    "chordFormulaId": "min3add6",
+    "chordFormulaId": "min6",
     "pianoKeyIds": [0, 3, 7, 9],
     "pianoKeySymbols": ["C", "Q", "G", "A"],
     "pianoKeyIdsSorted": [0, 3, 7, 9],
@@ -2807,7 +2807,7 @@
   {
     "pianoKeyIdRoot": 1,
     "rootSymbol": "P",
-    "chordFormulaId": "min3add6",
+    "chordFormulaId": "min6",
     "pianoKeyIds": [1, 4, 8, 10],
     "pianoKeySymbols": ["P", "E", "Y", "Z"],
     "pianoKeyIdsSorted": [1, 4, 8, 10],
@@ -2852,7 +2852,7 @@
   {
     "pianoKeyIdRoot": 2,
     "rootSymbol": "D",
-    "chordFormulaId": "min3add6",
+    "chordFormulaId": "min6",
     "pianoKeyIds": [2, 5, 9, 11],
     "pianoKeySymbols": ["D", "F", "A", "B"],
     "pianoKeyIdsSorted": [2, 5, 9, 11],
@@ -2897,7 +2897,7 @@
   {
     "pianoKeyIdRoot": 3,
     "rootSymbol": "Q",
-    "chordFormulaId": "min3add6",
+    "chordFormulaId": "min6",
     "pianoKeyIds": [3, 6, 10, 0],
     "pianoKeySymbols": ["Q", "X", "Z", "C"],
     "pianoKeyIdsSorted": [0, 3, 6, 10],
@@ -2942,7 +2942,7 @@
   {
     "pianoKeyIdRoot": 4,
     "rootSymbol": "E",
-    "chordFormulaId": "min3add6",
+    "chordFormulaId": "min6",
     "pianoKeyIds": [4, 7, 11, 1],
     "pianoKeySymbols": ["E", "G", "B", "P"],
     "pianoKeyIdsSorted": [1, 4, 7, 11],
@@ -2987,7 +2987,7 @@
   {
     "pianoKeyIdRoot": 5,
     "rootSymbol": "F",
-    "chordFormulaId": "min3add6",
+    "chordFormulaId": "min6",
     "pianoKeyIds": [5, 8, 0, 2],
     "pianoKeySymbols": ["F", "Y", "C", "D"],
     "pianoKeyIdsSorted": [0, 2, 5, 8],
@@ -3032,7 +3032,7 @@
   {
     "pianoKeyIdRoot": 6,
     "rootSymbol": "X",
-    "chordFormulaId": "min3add6",
+    "chordFormulaId": "min6",
     "pianoKeyIds": [6, 9, 1, 3],
     "pianoKeySymbols": ["X", "A", "P", "Q"],
     "pianoKeyIdsSorted": [1, 3, 6, 9],
@@ -3077,7 +3077,7 @@
   {
     "pianoKeyIdRoot": 7,
     "rootSymbol": "G",
-    "chordFormulaId": "min3add6",
+    "chordFormulaId": "min6",
     "pianoKeyIds": [7, 10, 2, 4],
     "pianoKeySymbols": ["G", "Z", "D", "E"],
     "pianoKeyIdsSorted": [2, 4, 7, 10],
@@ -3122,7 +3122,7 @@
   {
     "pianoKeyIdRoot": 8,
     "rootSymbol": "Y",
-    "chordFormulaId": "min3add6",
+    "chordFormulaId": "min6",
     "pianoKeyIds": [8, 11, 3, 5],
     "pianoKeySymbols": ["Y", "B", "Q", "F"],
     "pianoKeyIdsSorted": [3, 5, 8, 11],
@@ -3167,7 +3167,7 @@
   {
     "pianoKeyIdRoot": 9,
     "rootSymbol": "A",
-    "chordFormulaId": "min3add6",
+    "chordFormulaId": "min6",
     "pianoKeyIds": [9, 0, 4, 6],
     "pianoKeySymbols": ["A", "C", "E", "X"],
     "pianoKeyIdsSorted": [0, 4, 6, 9],
@@ -3212,7 +3212,7 @@
   {
     "pianoKeyIdRoot": 10,
     "rootSymbol": "Z",
-    "chordFormulaId": "min3add6",
+    "chordFormulaId": "min6",
     "pianoKeyIds": [10, 1, 5, 7],
     "pianoKeySymbols": ["Z", "P", "F", "G"],
     "pianoKeyIdsSorted": [1, 5, 7, 10],
@@ -3257,7 +3257,7 @@
   {
     "pianoKeyIdRoot": 11,
     "rootSymbol": "B",
-    "chordFormulaId": "min3add6",
+    "chordFormulaId": "min6",
     "pianoKeyIds": [11, 2, 6, 8],
     "pianoKeySymbols": ["B", "D", "X", "Y"],
     "pianoKeyIdsSorted": [2, 6, 8, 11],
@@ -3302,7 +3302,7 @@
   {
     "pianoKeyIdRoot": 0,
     "rootSymbol": "C",
-    "chordFormulaId": "maj3add6add9",
+    "chordFormulaId": "maj6add9",
     "pianoKeyIds": [0, 4, 7, 9, 2],
     "pianoKeySymbols": ["C", "E", "G", "A", "D"],
     "pianoKeyIdsSorted": [0, 2, 4, 7, 9],
@@ -3355,7 +3355,7 @@
   {
     "pianoKeyIdRoot": 1,
     "rootSymbol": "P",
-    "chordFormulaId": "maj3add6add9",
+    "chordFormulaId": "maj6add9",
     "pianoKeyIds": [1, 5, 8, 10, 3],
     "pianoKeySymbols": ["P", "F", "Y", "Z", "Q"],
     "pianoKeyIdsSorted": [1, 3, 5, 8, 10],
@@ -3408,7 +3408,7 @@
   {
     "pianoKeyIdRoot": 2,
     "rootSymbol": "D",
-    "chordFormulaId": "maj3add6add9",
+    "chordFormulaId": "maj6add9",
     "pianoKeyIds": [2, 6, 9, 11, 4],
     "pianoKeySymbols": ["D", "X", "A", "B", "E"],
     "pianoKeyIdsSorted": [2, 4, 6, 9, 11],
@@ -3461,7 +3461,7 @@
   {
     "pianoKeyIdRoot": 3,
     "rootSymbol": "Q",
-    "chordFormulaId": "maj3add6add9",
+    "chordFormulaId": "maj6add9",
     "pianoKeyIds": [3, 7, 10, 0, 5],
     "pianoKeySymbols": ["Q", "G", "Z", "C", "F"],
     "pianoKeyIdsSorted": [0, 3, 5, 7, 10],
@@ -3514,7 +3514,7 @@
   {
     "pianoKeyIdRoot": 4,
     "rootSymbol": "E",
-    "chordFormulaId": "maj3add6add9",
+    "chordFormulaId": "maj6add9",
     "pianoKeyIds": [4, 8, 11, 1, 6],
     "pianoKeySymbols": ["E", "Y", "B", "P", "X"],
     "pianoKeyIdsSorted": [1, 4, 6, 8, 11],
@@ -3567,7 +3567,7 @@
   {
     "pianoKeyIdRoot": 5,
     "rootSymbol": "F",
-    "chordFormulaId": "maj3add6add9",
+    "chordFormulaId": "maj6add9",
     "pianoKeyIds": [5, 9, 0, 2, 7],
     "pianoKeySymbols": ["F", "A", "C", "D", "G"],
     "pianoKeyIdsSorted": [0, 2, 5, 7, 9],
@@ -3620,7 +3620,7 @@
   {
     "pianoKeyIdRoot": 6,
     "rootSymbol": "X",
-    "chordFormulaId": "maj3add6add9",
+    "chordFormulaId": "maj6add9",
     "pianoKeyIds": [6, 10, 1, 3, 8],
     "pianoKeySymbols": ["X", "Z", "P", "Q", "Y"],
     "pianoKeyIdsSorted": [1, 3, 6, 8, 10],
@@ -3673,7 +3673,7 @@
   {
     "pianoKeyIdRoot": 7,
     "rootSymbol": "G",
-    "chordFormulaId": "maj3add6add9",
+    "chordFormulaId": "maj6add9",
     "pianoKeyIds": [7, 11, 2, 4, 9],
     "pianoKeySymbols": ["G", "B", "D", "E", "A"],
     "pianoKeyIdsSorted": [2, 4, 7, 9, 11],
@@ -3726,7 +3726,7 @@
   {
     "pianoKeyIdRoot": 8,
     "rootSymbol": "Y",
-    "chordFormulaId": "maj3add6add9",
+    "chordFormulaId": "maj6add9",
     "pianoKeyIds": [8, 0, 3, 5, 10],
     "pianoKeySymbols": ["Y", "C", "Q", "F", "Z"],
     "pianoKeyIdsSorted": [0, 3, 5, 8, 10],
@@ -3779,7 +3779,7 @@
   {
     "pianoKeyIdRoot": 9,
     "rootSymbol": "A",
-    "chordFormulaId": "maj3add6add9",
+    "chordFormulaId": "maj6add9",
     "pianoKeyIds": [9, 1, 4, 6, 11],
     "pianoKeySymbols": ["A", "P", "E", "X", "B"],
     "pianoKeyIdsSorted": [1, 4, 6, 9, 11],
@@ -3832,7 +3832,7 @@
   {
     "pianoKeyIdRoot": 10,
     "rootSymbol": "Z",
-    "chordFormulaId": "maj3add6add9",
+    "chordFormulaId": "maj6add9",
     "pianoKeyIds": [10, 2, 5, 7, 0],
     "pianoKeySymbols": ["Z", "D", "F", "G", "C"],
     "pianoKeyIdsSorted": [0, 2, 5, 7, 10],
@@ -3885,7 +3885,7 @@
   {
     "pianoKeyIdRoot": 11,
     "rootSymbol": "B",
-    "chordFormulaId": "maj3add6add9",
+    "chordFormulaId": "maj6add9",
     "pianoKeyIds": [11, 3, 6, 8, 1],
     "pianoKeySymbols": ["B", "Q", "X", "Y", "P"],
     "pianoKeyIdsSorted": [1, 3, 6, 8, 11],
@@ -3938,7 +3938,7 @@
   {
     "pianoKeyIdRoot": 0,
     "rootSymbol": "C",
-    "chordFormulaId": "min3add6add9",
+    "chordFormulaId": "min6add9",
     "pianoKeyIds": [0, 3, 7, 9, 2],
     "pianoKeySymbols": ["C", "Q", "G", "A", "D"],
     "pianoKeyIdsSorted": [0, 2, 3, 7, 9],
@@ -3991,7 +3991,7 @@
   {
     "pianoKeyIdRoot": 1,
     "rootSymbol": "P",
-    "chordFormulaId": "min3add6add9",
+    "chordFormulaId": "min6add9",
     "pianoKeyIds": [1, 4, 8, 10, 3],
     "pianoKeySymbols": ["P", "E", "Y", "Z", "Q"],
     "pianoKeyIdsSorted": [1, 3, 4, 8, 10],
@@ -4044,7 +4044,7 @@
   {
     "pianoKeyIdRoot": 2,
     "rootSymbol": "D",
-    "chordFormulaId": "min3add6add9",
+    "chordFormulaId": "min6add9",
     "pianoKeyIds": [2, 5, 9, 11, 4],
     "pianoKeySymbols": ["D", "F", "A", "B", "E"],
     "pianoKeyIdsSorted": [2, 4, 5, 9, 11],
@@ -4097,7 +4097,7 @@
   {
     "pianoKeyIdRoot": 3,
     "rootSymbol": "Q",
-    "chordFormulaId": "min3add6add9",
+    "chordFormulaId": "min6add9",
     "pianoKeyIds": [3, 6, 10, 0, 5],
     "pianoKeySymbols": ["Q", "X", "Z", "C", "F"],
     "pianoKeyIdsSorted": [0, 3, 5, 6, 10],
@@ -4150,7 +4150,7 @@
   {
     "pianoKeyIdRoot": 4,
     "rootSymbol": "E",
-    "chordFormulaId": "min3add6add9",
+    "chordFormulaId": "min6add9",
     "pianoKeyIds": [4, 7, 11, 1, 6],
     "pianoKeySymbols": ["E", "G", "B", "P", "X"],
     "pianoKeyIdsSorted": [1, 4, 6, 7, 11],
@@ -4203,7 +4203,7 @@
   {
     "pianoKeyIdRoot": 5,
     "rootSymbol": "F",
-    "chordFormulaId": "min3add6add9",
+    "chordFormulaId": "min6add9",
     "pianoKeyIds": [5, 8, 0, 2, 7],
     "pianoKeySymbols": ["F", "Y", "C", "D", "G"],
     "pianoKeyIdsSorted": [0, 2, 5, 7, 8],
@@ -4256,7 +4256,7 @@
   {
     "pianoKeyIdRoot": 6,
     "rootSymbol": "X",
-    "chordFormulaId": "min3add6add9",
+    "chordFormulaId": "min6add9",
     "pianoKeyIds": [6, 9, 1, 3, 8],
     "pianoKeySymbols": ["X", "A", "P", "Q", "Y"],
     "pianoKeyIdsSorted": [1, 3, 6, 8, 9],
@@ -4309,7 +4309,7 @@
   {
     "pianoKeyIdRoot": 7,
     "rootSymbol": "G",
-    "chordFormulaId": "min3add6add9",
+    "chordFormulaId": "min6add9",
     "pianoKeyIds": [7, 10, 2, 4, 9],
     "pianoKeySymbols": ["G", "Z", "D", "E", "A"],
     "pianoKeyIdsSorted": [2, 4, 7, 9, 10],
@@ -4362,7 +4362,7 @@
   {
     "pianoKeyIdRoot": 8,
     "rootSymbol": "Y",
-    "chordFormulaId": "min3add6add9",
+    "chordFormulaId": "min6add9",
     "pianoKeyIds": [8, 11, 3, 5, 10],
     "pianoKeySymbols": ["Y", "B", "Q", "F", "Z"],
     "pianoKeyIdsSorted": [3, 5, 8, 10, 11],
@@ -4415,7 +4415,7 @@
   {
     "pianoKeyIdRoot": 9,
     "rootSymbol": "A",
-    "chordFormulaId": "min3add6add9",
+    "chordFormulaId": "min6add9",
     "pianoKeyIds": [9, 0, 4, 6, 11],
     "pianoKeySymbols": ["A", "C", "E", "X", "B"],
     "pianoKeyIdsSorted": [0, 4, 6, 9, 11],
@@ -4468,7 +4468,7 @@
   {
     "pianoKeyIdRoot": 10,
     "rootSymbol": "Z",
-    "chordFormulaId": "min3add6add9",
+    "chordFormulaId": "min6add9",
     "pianoKeyIds": [10, 1, 5, 7, 0],
     "pianoKeySymbols": ["Z", "P", "F", "G", "C"],
     "pianoKeyIdsSorted": [0, 1, 5, 7, 10],
@@ -4521,7 +4521,7 @@
   {
     "pianoKeyIdRoot": 11,
     "rootSymbol": "B",
-    "chordFormulaId": "min3add6add9",
+    "chordFormulaId": "min6add9",
     "pianoKeyIds": [11, 2, 6, 8, 1],
     "pianoKeySymbols": ["B", "D", "X", "Y", "P"],
     "pianoKeyIdsSorted": [1, 2, 6, 8, 11],
@@ -6734,7 +6734,7 @@
   {
     "pianoKeyIdRoot": 0,
     "rootSymbol": "C",
-    "chordFormulaId": "add2",
+    "chordFormulaId": "maj3add2",
     "pianoKeyIds": [0, 2, 4, 7],
     "pianoKeySymbols": ["C", "D", "E", "G"],
     "pianoKeyIdsSorted": [0, 2, 4, 7],
@@ -6779,7 +6779,7 @@
   {
     "pianoKeyIdRoot": 1,
     "rootSymbol": "P",
-    "chordFormulaId": "add2",
+    "chordFormulaId": "maj3add2",
     "pianoKeyIds": [1, 3, 5, 8],
     "pianoKeySymbols": ["P", "Q", "F", "Y"],
     "pianoKeyIdsSorted": [1, 3, 5, 8],
@@ -6824,7 +6824,7 @@
   {
     "pianoKeyIdRoot": 2,
     "rootSymbol": "D",
-    "chordFormulaId": "add2",
+    "chordFormulaId": "maj3add2",
     "pianoKeyIds": [2, 4, 6, 9],
     "pianoKeySymbols": ["D", "E", "X", "A"],
     "pianoKeyIdsSorted": [2, 4, 6, 9],
@@ -6869,7 +6869,7 @@
   {
     "pianoKeyIdRoot": 3,
     "rootSymbol": "Q",
-    "chordFormulaId": "add2",
+    "chordFormulaId": "maj3add2",
     "pianoKeyIds": [3, 5, 7, 10],
     "pianoKeySymbols": ["Q", "F", "G", "Z"],
     "pianoKeyIdsSorted": [3, 5, 7, 10],
@@ -6914,7 +6914,7 @@
   {
     "pianoKeyIdRoot": 4,
     "rootSymbol": "E",
-    "chordFormulaId": "add2",
+    "chordFormulaId": "maj3add2",
     "pianoKeyIds": [4, 6, 8, 11],
     "pianoKeySymbols": ["E", "X", "Y", "B"],
     "pianoKeyIdsSorted": [4, 6, 8, 11],
@@ -6959,7 +6959,7 @@
   {
     "pianoKeyIdRoot": 5,
     "rootSymbol": "F",
-    "chordFormulaId": "add2",
+    "chordFormulaId": "maj3add2",
     "pianoKeyIds": [5, 7, 9, 0],
     "pianoKeySymbols": ["F", "G", "A", "C"],
     "pianoKeyIdsSorted": [0, 5, 7, 9],
@@ -7004,7 +7004,7 @@
   {
     "pianoKeyIdRoot": 6,
     "rootSymbol": "X",
-    "chordFormulaId": "add2",
+    "chordFormulaId": "maj3add2",
     "pianoKeyIds": [6, 8, 10, 1],
     "pianoKeySymbols": ["X", "Y", "Z", "P"],
     "pianoKeyIdsSorted": [1, 6, 8, 10],
@@ -7049,7 +7049,7 @@
   {
     "pianoKeyIdRoot": 7,
     "rootSymbol": "G",
-    "chordFormulaId": "add2",
+    "chordFormulaId": "maj3add2",
     "pianoKeyIds": [7, 9, 11, 2],
     "pianoKeySymbols": ["G", "A", "B", "D"],
     "pianoKeyIdsSorted": [2, 7, 9, 11],
@@ -7094,7 +7094,7 @@
   {
     "pianoKeyIdRoot": 8,
     "rootSymbol": "Y",
-    "chordFormulaId": "add2",
+    "chordFormulaId": "maj3add2",
     "pianoKeyIds": [8, 10, 0, 3],
     "pianoKeySymbols": ["Y", "Z", "C", "Q"],
     "pianoKeyIdsSorted": [0, 3, 8, 10],
@@ -7139,7 +7139,7 @@
   {
     "pianoKeyIdRoot": 9,
     "rootSymbol": "A",
-    "chordFormulaId": "add2",
+    "chordFormulaId": "maj3add2",
     "pianoKeyIds": [9, 11, 1, 4],
     "pianoKeySymbols": ["A", "B", "P", "E"],
     "pianoKeyIdsSorted": [1, 4, 9, 11],
@@ -7184,7 +7184,7 @@
   {
     "pianoKeyIdRoot": 10,
     "rootSymbol": "Z",
-    "chordFormulaId": "add2",
+    "chordFormulaId": "maj3add2",
     "pianoKeyIds": [10, 0, 2, 5],
     "pianoKeySymbols": ["Z", "C", "D", "F"],
     "pianoKeyIdsSorted": [0, 2, 5, 10],
@@ -7229,7 +7229,7 @@
   {
     "pianoKeyIdRoot": 11,
     "rootSymbol": "B",
-    "chordFormulaId": "add2",
+    "chordFormulaId": "maj3add2",
     "pianoKeyIds": [11, 1, 3, 6],
     "pianoKeySymbols": ["B", "P", "Q", "X"],
     "pianoKeyIdsSorted": [1, 3, 6, 11],
@@ -7274,7 +7274,7 @@
   {
     "pianoKeyIdRoot": 0,
     "rootSymbol": "C",
-    "chordFormulaId": "madd2",
+    "chordFormulaId": "min3add2",
     "pianoKeyIds": [0, 2, 3, 7],
     "pianoKeySymbols": ["C", "D", "Q", "G"],
     "pianoKeyIdsSorted": [0, 2, 3, 7],
@@ -7319,7 +7319,7 @@
   {
     "pianoKeyIdRoot": 1,
     "rootSymbol": "P",
-    "chordFormulaId": "madd2",
+    "chordFormulaId": "min3add2",
     "pianoKeyIds": [1, 3, 4, 8],
     "pianoKeySymbols": ["P", "Q", "E", "Y"],
     "pianoKeyIdsSorted": [1, 3, 4, 8],
@@ -7364,7 +7364,7 @@
   {
     "pianoKeyIdRoot": 2,
     "rootSymbol": "D",
-    "chordFormulaId": "madd2",
+    "chordFormulaId": "min3add2",
     "pianoKeyIds": [2, 4, 5, 9],
     "pianoKeySymbols": ["D", "E", "F", "A"],
     "pianoKeyIdsSorted": [2, 4, 5, 9],
@@ -7409,7 +7409,7 @@
   {
     "pianoKeyIdRoot": 3,
     "rootSymbol": "Q",
-    "chordFormulaId": "madd2",
+    "chordFormulaId": "min3add2",
     "pianoKeyIds": [3, 5, 6, 10],
     "pianoKeySymbols": ["Q", "F", "X", "Z"],
     "pianoKeyIdsSorted": [3, 5, 6, 10],
@@ -7454,7 +7454,7 @@
   {
     "pianoKeyIdRoot": 4,
     "rootSymbol": "E",
-    "chordFormulaId": "madd2",
+    "chordFormulaId": "min3add2",
     "pianoKeyIds": [4, 6, 7, 11],
     "pianoKeySymbols": ["E", "X", "G", "B"],
     "pianoKeyIdsSorted": [4, 6, 7, 11],
@@ -7499,7 +7499,7 @@
   {
     "pianoKeyIdRoot": 5,
     "rootSymbol": "F",
-    "chordFormulaId": "madd2",
+    "chordFormulaId": "min3add2",
     "pianoKeyIds": [5, 7, 8, 0],
     "pianoKeySymbols": ["F", "G", "Y", "C"],
     "pianoKeyIdsSorted": [0, 5, 7, 8],
@@ -7544,7 +7544,7 @@
   {
     "pianoKeyIdRoot": 6,
     "rootSymbol": "X",
-    "chordFormulaId": "madd2",
+    "chordFormulaId": "min3add2",
     "pianoKeyIds": [6, 8, 9, 1],
     "pianoKeySymbols": ["X", "Y", "A", "P"],
     "pianoKeyIdsSorted": [1, 6, 8, 9],
@@ -7589,7 +7589,7 @@
   {
     "pianoKeyIdRoot": 7,
     "rootSymbol": "G",
-    "chordFormulaId": "madd2",
+    "chordFormulaId": "min3add2",
     "pianoKeyIds": [7, 9, 10, 2],
     "pianoKeySymbols": ["G", "A", "Z", "D"],
     "pianoKeyIdsSorted": [2, 7, 9, 10],
@@ -7634,7 +7634,7 @@
   {
     "pianoKeyIdRoot": 8,
     "rootSymbol": "Y",
-    "chordFormulaId": "madd2",
+    "chordFormulaId": "min3add2",
     "pianoKeyIds": [8, 10, 11, 3],
     "pianoKeySymbols": ["Y", "Z", "B", "Q"],
     "pianoKeyIdsSorted": [3, 8, 10, 11],
@@ -7679,7 +7679,7 @@
   {
     "pianoKeyIdRoot": 9,
     "rootSymbol": "A",
-    "chordFormulaId": "madd2",
+    "chordFormulaId": "min3add2",
     "pianoKeyIds": [9, 11, 0, 4],
     "pianoKeySymbols": ["A", "B", "C", "E"],
     "pianoKeyIdsSorted": [0, 4, 9, 11],
@@ -7724,7 +7724,7 @@
   {
     "pianoKeyIdRoot": 10,
     "rootSymbol": "Z",
-    "chordFormulaId": "madd2",
+    "chordFormulaId": "min3add2",
     "pianoKeyIds": [10, 0, 1, 5],
     "pianoKeySymbols": ["Z", "C", "P", "F"],
     "pianoKeyIdsSorted": [0, 1, 5, 10],
@@ -7769,7 +7769,7 @@
   {
     "pianoKeyIdRoot": 11,
     "rootSymbol": "B",
-    "chordFormulaId": "madd2",
+    "chordFormulaId": "min3add2",
     "pianoKeyIds": [11, 1, 2, 6],
     "pianoKeySymbols": ["B", "P", "D", "X"],
     "pianoKeyIdsSorted": [1, 2, 6, 11],
@@ -7814,7 +7814,7 @@
   {
     "pianoKeyIdRoot": 0,
     "rootSymbol": "C",
-    "chordFormulaId": "add#11",
+    "chordFormulaId": "maj3add#11",
     "pianoKeyIds": [0, 4, 7, 6],
     "pianoKeySymbols": ["C", "E", "G", "X"],
     "pianoKeyIdsSorted": [0, 4, 6, 7],
@@ -7859,7 +7859,7 @@
   {
     "pianoKeyIdRoot": 1,
     "rootSymbol": "P",
-    "chordFormulaId": "add#11",
+    "chordFormulaId": "maj3add#11",
     "pianoKeyIds": [1, 5, 8, 7],
     "pianoKeySymbols": ["P", "F", "Y", "G"],
     "pianoKeyIdsSorted": [1, 5, 7, 8],
@@ -7904,7 +7904,7 @@
   {
     "pianoKeyIdRoot": 2,
     "rootSymbol": "D",
-    "chordFormulaId": "add#11",
+    "chordFormulaId": "maj3add#11",
     "pianoKeyIds": [2, 6, 9, 8],
     "pianoKeySymbols": ["D", "X", "A", "Y"],
     "pianoKeyIdsSorted": [2, 6, 8, 9],
@@ -7949,7 +7949,7 @@
   {
     "pianoKeyIdRoot": 3,
     "rootSymbol": "Q",
-    "chordFormulaId": "add#11",
+    "chordFormulaId": "maj3add#11",
     "pianoKeyIds": [3, 7, 10, 9],
     "pianoKeySymbols": ["Q", "G", "Z", "A"],
     "pianoKeyIdsSorted": [3, 7, 9, 10],
@@ -7994,7 +7994,7 @@
   {
     "pianoKeyIdRoot": 4,
     "rootSymbol": "E",
-    "chordFormulaId": "add#11",
+    "chordFormulaId": "maj3add#11",
     "pianoKeyIds": [4, 8, 11, 10],
     "pianoKeySymbols": ["E", "Y", "B", "Z"],
     "pianoKeyIdsSorted": [4, 8, 10, 11],
@@ -8039,7 +8039,7 @@
   {
     "pianoKeyIdRoot": 5,
     "rootSymbol": "F",
-    "chordFormulaId": "add#11",
+    "chordFormulaId": "maj3add#11",
     "pianoKeyIds": [5, 9, 0, 11],
     "pianoKeySymbols": ["F", "A", "C", "B"],
     "pianoKeyIdsSorted": [0, 5, 9, 11],
@@ -8084,7 +8084,7 @@
   {
     "pianoKeyIdRoot": 6,
     "rootSymbol": "X",
-    "chordFormulaId": "add#11",
+    "chordFormulaId": "maj3add#11",
     "pianoKeyIds": [6, 10, 1, 0],
     "pianoKeySymbols": ["X", "Z", "P", "C"],
     "pianoKeyIdsSorted": [0, 1, 6, 10],
@@ -8129,7 +8129,7 @@
   {
     "pianoKeyIdRoot": 7,
     "rootSymbol": "G",
-    "chordFormulaId": "add#11",
+    "chordFormulaId": "maj3add#11",
     "pianoKeyIds": [7, 11, 2, 1],
     "pianoKeySymbols": ["G", "B", "D", "P"],
     "pianoKeyIdsSorted": [1, 2, 7, 11],
@@ -8174,7 +8174,7 @@
   {
     "pianoKeyIdRoot": 8,
     "rootSymbol": "Y",
-    "chordFormulaId": "add#11",
+    "chordFormulaId": "maj3add#11",
     "pianoKeyIds": [8, 0, 3, 2],
     "pianoKeySymbols": ["Y", "C", "Q", "D"],
     "pianoKeyIdsSorted": [0, 2, 3, 8],
@@ -8219,7 +8219,7 @@
   {
     "pianoKeyIdRoot": 9,
     "rootSymbol": "A",
-    "chordFormulaId": "add#11",
+    "chordFormulaId": "maj3add#11",
     "pianoKeyIds": [9, 1, 4, 3],
     "pianoKeySymbols": ["A", "P", "E", "Q"],
     "pianoKeyIdsSorted": [1, 3, 4, 9],
@@ -8264,7 +8264,7 @@
   {
     "pianoKeyIdRoot": 10,
     "rootSymbol": "Z",
-    "chordFormulaId": "add#11",
+    "chordFormulaId": "maj3add#11",
     "pianoKeyIds": [10, 2, 5, 4],
     "pianoKeySymbols": ["Z", "D", "F", "E"],
     "pianoKeyIdsSorted": [2, 4, 5, 10],
@@ -8309,7 +8309,7 @@
   {
     "pianoKeyIdRoot": 11,
     "rootSymbol": "B",
-    "chordFormulaId": "add#11",
+    "chordFormulaId": "maj3add#11",
     "pianoKeyIds": [11, 3, 6, 5],
     "pianoKeySymbols": ["B", "Q", "X", "F"],
     "pianoKeyIdsSorted": [3, 5, 6, 11],
@@ -8354,7 +8354,7 @@
   {
     "pianoKeyIdRoot": 0,
     "rootSymbol": "C",
-    "chordFormulaId": "madd#11",
+    "chordFormulaId": "min3add#11",
     "pianoKeyIds": [0, 3, 7, 6],
     "pianoKeySymbols": ["C", "Q", "G", "X"],
     "pianoKeyIdsSorted": [0, 3, 6, 7],
@@ -8399,7 +8399,7 @@
   {
     "pianoKeyIdRoot": 1,
     "rootSymbol": "P",
-    "chordFormulaId": "madd#11",
+    "chordFormulaId": "min3add#11",
     "pianoKeyIds": [1, 4, 8, 7],
     "pianoKeySymbols": ["P", "E", "Y", "G"],
     "pianoKeyIdsSorted": [1, 4, 7, 8],
@@ -8444,7 +8444,7 @@
   {
     "pianoKeyIdRoot": 2,
     "rootSymbol": "D",
-    "chordFormulaId": "madd#11",
+    "chordFormulaId": "min3add#11",
     "pianoKeyIds": [2, 5, 9, 8],
     "pianoKeySymbols": ["D", "F", "A", "Y"],
     "pianoKeyIdsSorted": [2, 5, 8, 9],
@@ -8489,7 +8489,7 @@
   {
     "pianoKeyIdRoot": 3,
     "rootSymbol": "Q",
-    "chordFormulaId": "madd#11",
+    "chordFormulaId": "min3add#11",
     "pianoKeyIds": [3, 6, 10, 9],
     "pianoKeySymbols": ["Q", "X", "Z", "A"],
     "pianoKeyIdsSorted": [3, 6, 9, 10],
@@ -8534,7 +8534,7 @@
   {
     "pianoKeyIdRoot": 4,
     "rootSymbol": "E",
-    "chordFormulaId": "madd#11",
+    "chordFormulaId": "min3add#11",
     "pianoKeyIds": [4, 7, 11, 10],
     "pianoKeySymbols": ["E", "G", "B", "Z"],
     "pianoKeyIdsSorted": [4, 7, 10, 11],
@@ -8579,7 +8579,7 @@
   {
     "pianoKeyIdRoot": 5,
     "rootSymbol": "F",
-    "chordFormulaId": "madd#11",
+    "chordFormulaId": "min3add#11",
     "pianoKeyIds": [5, 8, 0, 11],
     "pianoKeySymbols": ["F", "Y", "C", "B"],
     "pianoKeyIdsSorted": [0, 5, 8, 11],
@@ -8624,7 +8624,7 @@
   {
     "pianoKeyIdRoot": 6,
     "rootSymbol": "X",
-    "chordFormulaId": "madd#11",
+    "chordFormulaId": "min3add#11",
     "pianoKeyIds": [6, 9, 1, 0],
     "pianoKeySymbols": ["X", "A", "P", "C"],
     "pianoKeyIdsSorted": [0, 1, 6, 9],
@@ -8669,7 +8669,7 @@
   {
     "pianoKeyIdRoot": 7,
     "rootSymbol": "G",
-    "chordFormulaId": "madd#11",
+    "chordFormulaId": "min3add#11",
     "pianoKeyIds": [7, 10, 2, 1],
     "pianoKeySymbols": ["G", "Z", "D", "P"],
     "pianoKeyIdsSorted": [1, 2, 7, 10],
@@ -8714,7 +8714,7 @@
   {
     "pianoKeyIdRoot": 8,
     "rootSymbol": "Y",
-    "chordFormulaId": "madd#11",
+    "chordFormulaId": "min3add#11",
     "pianoKeyIds": [8, 11, 3, 2],
     "pianoKeySymbols": ["Y", "B", "Q", "D"],
     "pianoKeyIdsSorted": [2, 3, 8, 11],
@@ -8759,7 +8759,7 @@
   {
     "pianoKeyIdRoot": 9,
     "rootSymbol": "A",
-    "chordFormulaId": "madd#11",
+    "chordFormulaId": "min3add#11",
     "pianoKeyIds": [9, 0, 4, 3],
     "pianoKeySymbols": ["A", "C", "E", "Q"],
     "pianoKeyIdsSorted": [0, 3, 4, 9],
@@ -8804,7 +8804,7 @@
   {
     "pianoKeyIdRoot": 10,
     "rootSymbol": "Z",
-    "chordFormulaId": "madd#11",
+    "chordFormulaId": "min3add#11",
     "pianoKeyIds": [10, 1, 5, 4],
     "pianoKeySymbols": ["Z", "P", "F", "E"],
     "pianoKeyIdsSorted": [1, 4, 5, 10],
@@ -8849,7 +8849,7 @@
   {
     "pianoKeyIdRoot": 11,
     "rootSymbol": "B",
-    "chordFormulaId": "madd#11",
+    "chordFormulaId": "min3add#11",
     "pianoKeyIds": [11, 2, 6, 5],
     "pianoKeySymbols": ["B", "D", "X", "F"],
     "pianoKeyIdsSorted": [2, 5, 6, 11],
@@ -14294,7 +14294,7 @@
   {
     "pianoKeyIdRoot": 0,
     "rootSymbol": "C",
-    "chordFormulaId": "6sus2",
+    "chordFormulaId": "sus2add6",
     "pianoKeyIds": [0, 2, 7, 9],
     "pianoKeySymbols": ["C", "D", "G", "A"],
     "pianoKeyIdsSorted": [0, 2, 7, 9],
@@ -14339,7 +14339,7 @@
   {
     "pianoKeyIdRoot": 1,
     "rootSymbol": "P",
-    "chordFormulaId": "6sus2",
+    "chordFormulaId": "sus2add6",
     "pianoKeyIds": [1, 3, 8, 10],
     "pianoKeySymbols": ["P", "Q", "Y", "Z"],
     "pianoKeyIdsSorted": [1, 3, 8, 10],
@@ -14384,7 +14384,7 @@
   {
     "pianoKeyIdRoot": 2,
     "rootSymbol": "D",
-    "chordFormulaId": "6sus2",
+    "chordFormulaId": "sus2add6",
     "pianoKeyIds": [2, 4, 9, 11],
     "pianoKeySymbols": ["D", "E", "A", "B"],
     "pianoKeyIdsSorted": [2, 4, 9, 11],
@@ -14429,7 +14429,7 @@
   {
     "pianoKeyIdRoot": 3,
     "rootSymbol": "Q",
-    "chordFormulaId": "6sus2",
+    "chordFormulaId": "sus2add6",
     "pianoKeyIds": [3, 5, 10, 0],
     "pianoKeySymbols": ["Q", "F", "Z", "C"],
     "pianoKeyIdsSorted": [0, 3, 5, 10],
@@ -14474,7 +14474,7 @@
   {
     "pianoKeyIdRoot": 4,
     "rootSymbol": "E",
-    "chordFormulaId": "6sus2",
+    "chordFormulaId": "sus2add6",
     "pianoKeyIds": [4, 6, 11, 1],
     "pianoKeySymbols": ["E", "X", "B", "P"],
     "pianoKeyIdsSorted": [1, 4, 6, 11],
@@ -14519,7 +14519,7 @@
   {
     "pianoKeyIdRoot": 5,
     "rootSymbol": "F",
-    "chordFormulaId": "6sus2",
+    "chordFormulaId": "sus2add6",
     "pianoKeyIds": [5, 7, 0, 2],
     "pianoKeySymbols": ["F", "G", "C", "D"],
     "pianoKeyIdsSorted": [0, 2, 5, 7],
@@ -14564,7 +14564,7 @@
   {
     "pianoKeyIdRoot": 6,
     "rootSymbol": "X",
-    "chordFormulaId": "6sus2",
+    "chordFormulaId": "sus2add6",
     "pianoKeyIds": [6, 8, 1, 3],
     "pianoKeySymbols": ["X", "Y", "P", "Q"],
     "pianoKeyIdsSorted": [1, 3, 6, 8],
@@ -14609,7 +14609,7 @@
   {
     "pianoKeyIdRoot": 7,
     "rootSymbol": "G",
-    "chordFormulaId": "6sus2",
+    "chordFormulaId": "sus2add6",
     "pianoKeyIds": [7, 9, 2, 4],
     "pianoKeySymbols": ["G", "A", "D", "E"],
     "pianoKeyIdsSorted": [2, 4, 7, 9],
@@ -14654,7 +14654,7 @@
   {
     "pianoKeyIdRoot": 8,
     "rootSymbol": "Y",
-    "chordFormulaId": "6sus2",
+    "chordFormulaId": "sus2add6",
     "pianoKeyIds": [8, 10, 3, 5],
     "pianoKeySymbols": ["Y", "Z", "Q", "F"],
     "pianoKeyIdsSorted": [3, 5, 8, 10],
@@ -14699,7 +14699,7 @@
   {
     "pianoKeyIdRoot": 9,
     "rootSymbol": "A",
-    "chordFormulaId": "6sus2",
+    "chordFormulaId": "sus2add6",
     "pianoKeyIds": [9, 11, 4, 6],
     "pianoKeySymbols": ["A", "B", "E", "X"],
     "pianoKeyIdsSorted": [4, 6, 9, 11],
@@ -14744,7 +14744,7 @@
   {
     "pianoKeyIdRoot": 10,
     "rootSymbol": "Z",
-    "chordFormulaId": "6sus2",
+    "chordFormulaId": "sus2add6",
     "pianoKeyIds": [10, 0, 5, 7],
     "pianoKeySymbols": ["Z", "C", "F", "G"],
     "pianoKeyIdsSorted": [0, 5, 7, 10],
@@ -14789,7 +14789,7 @@
   {
     "pianoKeyIdRoot": 11,
     "rootSymbol": "B",
-    "chordFormulaId": "6sus2",
+    "chordFormulaId": "sus2add6",
     "pianoKeyIds": [11, 1, 6, 8],
     "pianoKeySymbols": ["B", "P", "X", "Y"],
     "pianoKeyIdsSorted": [1, 6, 8, 11],
@@ -14834,7 +14834,7 @@
   {
     "pianoKeyIdRoot": 0,
     "rootSymbol": "C",
-    "chordFormulaId": "6sus4",
+    "chordFormulaId": "sus4add6",
     "pianoKeyIds": [0, 5, 7, 9],
     "pianoKeySymbols": ["C", "F", "G", "A"],
     "pianoKeyIdsSorted": [0, 5, 7, 9],
@@ -14879,7 +14879,7 @@
   {
     "pianoKeyIdRoot": 1,
     "rootSymbol": "P",
-    "chordFormulaId": "6sus4",
+    "chordFormulaId": "sus4add6",
     "pianoKeyIds": [1, 6, 8, 10],
     "pianoKeySymbols": ["P", "X", "Y", "Z"],
     "pianoKeyIdsSorted": [1, 6, 8, 10],
@@ -14924,7 +14924,7 @@
   {
     "pianoKeyIdRoot": 2,
     "rootSymbol": "D",
-    "chordFormulaId": "6sus4",
+    "chordFormulaId": "sus4add6",
     "pianoKeyIds": [2, 7, 9, 11],
     "pianoKeySymbols": ["D", "G", "A", "B"],
     "pianoKeyIdsSorted": [2, 7, 9, 11],
@@ -14969,7 +14969,7 @@
   {
     "pianoKeyIdRoot": 3,
     "rootSymbol": "Q",
-    "chordFormulaId": "6sus4",
+    "chordFormulaId": "sus4add6",
     "pianoKeyIds": [3, 8, 10, 0],
     "pianoKeySymbols": ["Q", "Y", "Z", "C"],
     "pianoKeyIdsSorted": [0, 3, 8, 10],
@@ -15014,7 +15014,7 @@
   {
     "pianoKeyIdRoot": 4,
     "rootSymbol": "E",
-    "chordFormulaId": "6sus4",
+    "chordFormulaId": "sus4add6",
     "pianoKeyIds": [4, 9, 11, 1],
     "pianoKeySymbols": ["E", "A", "B", "P"],
     "pianoKeyIdsSorted": [1, 4, 9, 11],
@@ -15059,7 +15059,7 @@
   {
     "pianoKeyIdRoot": 5,
     "rootSymbol": "F",
-    "chordFormulaId": "6sus4",
+    "chordFormulaId": "sus4add6",
     "pianoKeyIds": [5, 10, 0, 2],
     "pianoKeySymbols": ["F", "Z", "C", "D"],
     "pianoKeyIdsSorted": [0, 2, 5, 10],
@@ -15104,7 +15104,7 @@
   {
     "pianoKeyIdRoot": 6,
     "rootSymbol": "X",
-    "chordFormulaId": "6sus4",
+    "chordFormulaId": "sus4add6",
     "pianoKeyIds": [6, 11, 1, 3],
     "pianoKeySymbols": ["X", "B", "P", "Q"],
     "pianoKeyIdsSorted": [1, 3, 6, 11],
@@ -15149,7 +15149,7 @@
   {
     "pianoKeyIdRoot": 7,
     "rootSymbol": "G",
-    "chordFormulaId": "6sus4",
+    "chordFormulaId": "sus4add6",
     "pianoKeyIds": [7, 0, 2, 4],
     "pianoKeySymbols": ["G", "C", "D", "E"],
     "pianoKeyIdsSorted": [0, 2, 4, 7],
@@ -15194,7 +15194,7 @@
   {
     "pianoKeyIdRoot": 8,
     "rootSymbol": "Y",
-    "chordFormulaId": "6sus4",
+    "chordFormulaId": "sus4add6",
     "pianoKeyIds": [8, 1, 3, 5],
     "pianoKeySymbols": ["Y", "P", "Q", "F"],
     "pianoKeyIdsSorted": [1, 3, 5, 8],
@@ -15239,7 +15239,7 @@
   {
     "pianoKeyIdRoot": 9,
     "rootSymbol": "A",
-    "chordFormulaId": "6sus4",
+    "chordFormulaId": "sus4add6",
     "pianoKeyIds": [9, 2, 4, 6],
     "pianoKeySymbols": ["A", "D", "E", "X"],
     "pianoKeyIdsSorted": [2, 4, 6, 9],
@@ -15284,7 +15284,7 @@
   {
     "pianoKeyIdRoot": 10,
     "rootSymbol": "Z",
-    "chordFormulaId": "6sus4",
+    "chordFormulaId": "sus4add6",
     "pianoKeyIds": [10, 3, 5, 7],
     "pianoKeySymbols": ["Z", "Q", "F", "G"],
     "pianoKeyIdsSorted": [3, 5, 7, 10],
@@ -15329,7 +15329,7 @@
   {
     "pianoKeyIdRoot": 11,
     "rootSymbol": "B",
-    "chordFormulaId": "6sus4",
+    "chordFormulaId": "sus4add6",
     "pianoKeyIds": [11, 4, 6, 8],
     "pianoKeySymbols": ["B", "E", "X", "Y"],
     "pianoKeyIdsSorted": [4, 6, 8, 11],
@@ -28190,7 +28190,7 @@
   {
     "pianoKeyIdRoot": 0,
     "rootSymbol": "C",
-    "chordFormulaId": "7add13",
+    "chordFormulaId": "dom7add13",
     "pianoKeyIds": [0, 4, 7, 10, 9],
     "pianoKeySymbols": ["C", "E", "G", "Z", "A"],
     "pianoKeyIdsSorted": [0, 4, 7, 9, 10],
@@ -28243,7 +28243,7 @@
   {
     "pianoKeyIdRoot": 1,
     "rootSymbol": "P",
-    "chordFormulaId": "7add13",
+    "chordFormulaId": "dom7add13",
     "pianoKeyIds": [1, 5, 8, 11, 10],
     "pianoKeySymbols": ["P", "F", "Y", "B", "Z"],
     "pianoKeyIdsSorted": [1, 5, 8, 10, 11],
@@ -28296,7 +28296,7 @@
   {
     "pianoKeyIdRoot": 2,
     "rootSymbol": "D",
-    "chordFormulaId": "7add13",
+    "chordFormulaId": "dom7add13",
     "pianoKeyIds": [2, 6, 9, 0, 11],
     "pianoKeySymbols": ["D", "X", "A", "C", "B"],
     "pianoKeyIdsSorted": [0, 2, 6, 9, 11],
@@ -28349,7 +28349,7 @@
   {
     "pianoKeyIdRoot": 3,
     "rootSymbol": "Q",
-    "chordFormulaId": "7add13",
+    "chordFormulaId": "dom7add13",
     "pianoKeyIds": [3, 7, 10, 1, 0],
     "pianoKeySymbols": ["Q", "G", "Z", "P", "C"],
     "pianoKeyIdsSorted": [0, 1, 3, 7, 10],
@@ -28402,7 +28402,7 @@
   {
     "pianoKeyIdRoot": 4,
     "rootSymbol": "E",
-    "chordFormulaId": "7add13",
+    "chordFormulaId": "dom7add13",
     "pianoKeyIds": [4, 8, 11, 2, 1],
     "pianoKeySymbols": ["E", "Y", "B", "D", "P"],
     "pianoKeyIdsSorted": [1, 2, 4, 8, 11],
@@ -28455,7 +28455,7 @@
   {
     "pianoKeyIdRoot": 5,
     "rootSymbol": "F",
-    "chordFormulaId": "7add13",
+    "chordFormulaId": "dom7add13",
     "pianoKeyIds": [5, 9, 0, 3, 2],
     "pianoKeySymbols": ["F", "A", "C", "Q", "D"],
     "pianoKeyIdsSorted": [0, 2, 3, 5, 9],
@@ -28508,7 +28508,7 @@
   {
     "pianoKeyIdRoot": 6,
     "rootSymbol": "X",
-    "chordFormulaId": "7add13",
+    "chordFormulaId": "dom7add13",
     "pianoKeyIds": [6, 10, 1, 4, 3],
     "pianoKeySymbols": ["X", "Z", "P", "E", "Q"],
     "pianoKeyIdsSorted": [1, 3, 4, 6, 10],
@@ -28561,7 +28561,7 @@
   {
     "pianoKeyIdRoot": 7,
     "rootSymbol": "G",
-    "chordFormulaId": "7add13",
+    "chordFormulaId": "dom7add13",
     "pianoKeyIds": [7, 11, 2, 5, 4],
     "pianoKeySymbols": ["G", "B", "D", "F", "E"],
     "pianoKeyIdsSorted": [2, 4, 5, 7, 11],
@@ -28614,7 +28614,7 @@
   {
     "pianoKeyIdRoot": 8,
     "rootSymbol": "Y",
-    "chordFormulaId": "7add13",
+    "chordFormulaId": "dom7add13",
     "pianoKeyIds": [8, 0, 3, 6, 5],
     "pianoKeySymbols": ["Y", "C", "Q", "X", "F"],
     "pianoKeyIdsSorted": [0, 3, 5, 6, 8],
@@ -28667,7 +28667,7 @@
   {
     "pianoKeyIdRoot": 9,
     "rootSymbol": "A",
-    "chordFormulaId": "7add13",
+    "chordFormulaId": "dom7add13",
     "pianoKeyIds": [9, 1, 4, 7, 6],
     "pianoKeySymbols": ["A", "P", "E", "G", "X"],
     "pianoKeyIdsSorted": [1, 4, 6, 7, 9],
@@ -28720,7 +28720,7 @@
   {
     "pianoKeyIdRoot": 10,
     "rootSymbol": "Z",
-    "chordFormulaId": "7add13",
+    "chordFormulaId": "dom7add13",
     "pianoKeyIds": [10, 2, 5, 8, 7],
     "pianoKeySymbols": ["Z", "D", "F", "Y", "G"],
     "pianoKeyIdsSorted": [2, 5, 7, 8, 10],
@@ -28773,7 +28773,7 @@
   {
     "pianoKeyIdRoot": 11,
     "rootSymbol": "B",
-    "chordFormulaId": "7add13",
+    "chordFormulaId": "dom7add13",
     "pianoKeyIds": [11, 3, 6, 9, 8],
     "pianoKeySymbols": ["B", "Q", "X", "A", "Y"],
     "pianoKeyIdsSorted": [3, 6, 8, 9, 11],
@@ -59630,7 +59630,7 @@
   {
     "pianoKeyIdRoot": 0,
     "rootSymbol": "C",
-    "chordFormulaId": "augmaj7",
+    "chordFormulaId": "maj7#5",
     "pianoKeyIds": [0, 4, 8, 11],
     "pianoKeySymbols": ["C", "E", "Y", "B"],
     "pianoKeyIdsSorted": [0, 4, 8, 11],
@@ -59675,7 +59675,7 @@
   {
     "pianoKeyIdRoot": 1,
     "rootSymbol": "P",
-    "chordFormulaId": "augmaj7",
+    "chordFormulaId": "maj7#5",
     "pianoKeyIds": [1, 5, 9, 0],
     "pianoKeySymbols": ["P", "F", "A", "C"],
     "pianoKeyIdsSorted": [0, 1, 5, 9],
@@ -59720,7 +59720,7 @@
   {
     "pianoKeyIdRoot": 2,
     "rootSymbol": "D",
-    "chordFormulaId": "augmaj7",
+    "chordFormulaId": "maj7#5",
     "pianoKeyIds": [2, 6, 10, 1],
     "pianoKeySymbols": ["D", "X", "Z", "P"],
     "pianoKeyIdsSorted": [1, 2, 6, 10],
@@ -59765,7 +59765,7 @@
   {
     "pianoKeyIdRoot": 3,
     "rootSymbol": "Q",
-    "chordFormulaId": "augmaj7",
+    "chordFormulaId": "maj7#5",
     "pianoKeyIds": [3, 7, 11, 2],
     "pianoKeySymbols": ["Q", "G", "B", "D"],
     "pianoKeyIdsSorted": [2, 3, 7, 11],
@@ -59810,7 +59810,7 @@
   {
     "pianoKeyIdRoot": 4,
     "rootSymbol": "E",
-    "chordFormulaId": "augmaj7",
+    "chordFormulaId": "maj7#5",
     "pianoKeyIds": [4, 8, 0, 3],
     "pianoKeySymbols": ["E", "Y", "C", "Q"],
     "pianoKeyIdsSorted": [0, 3, 4, 8],
@@ -59855,7 +59855,7 @@
   {
     "pianoKeyIdRoot": 5,
     "rootSymbol": "F",
-    "chordFormulaId": "augmaj7",
+    "chordFormulaId": "maj7#5",
     "pianoKeyIds": [5, 9, 1, 4],
     "pianoKeySymbols": ["F", "A", "P", "E"],
     "pianoKeyIdsSorted": [1, 4, 5, 9],
@@ -59900,7 +59900,7 @@
   {
     "pianoKeyIdRoot": 6,
     "rootSymbol": "X",
-    "chordFormulaId": "augmaj7",
+    "chordFormulaId": "maj7#5",
     "pianoKeyIds": [6, 10, 2, 5],
     "pianoKeySymbols": ["X", "Z", "D", "F"],
     "pianoKeyIdsSorted": [2, 5, 6, 10],
@@ -59945,7 +59945,7 @@
   {
     "pianoKeyIdRoot": 7,
     "rootSymbol": "G",
-    "chordFormulaId": "augmaj7",
+    "chordFormulaId": "maj7#5",
     "pianoKeyIds": [7, 11, 3, 6],
     "pianoKeySymbols": ["G", "B", "Q", "X"],
     "pianoKeyIdsSorted": [3, 6, 7, 11],
@@ -59990,7 +59990,7 @@
   {
     "pianoKeyIdRoot": 8,
     "rootSymbol": "Y",
-    "chordFormulaId": "augmaj7",
+    "chordFormulaId": "maj7#5",
     "pianoKeyIds": [8, 0, 4, 7],
     "pianoKeySymbols": ["Y", "C", "E", "G"],
     "pianoKeyIdsSorted": [0, 4, 7, 8],
@@ -60035,7 +60035,7 @@
   {
     "pianoKeyIdRoot": 9,
     "rootSymbol": "A",
-    "chordFormulaId": "augmaj7",
+    "chordFormulaId": "maj7#5",
     "pianoKeyIds": [9, 1, 5, 8],
     "pianoKeySymbols": ["A", "P", "F", "Y"],
     "pianoKeyIdsSorted": [1, 5, 8, 9],
@@ -60080,7 +60080,7 @@
   {
     "pianoKeyIdRoot": 10,
     "rootSymbol": "Z",
-    "chordFormulaId": "augmaj7",
+    "chordFormulaId": "maj7#5",
     "pianoKeyIds": [10, 2, 6, 9],
     "pianoKeySymbols": ["Z", "D", "X", "A"],
     "pianoKeyIdsSorted": [2, 6, 9, 10],
@@ -60125,7 +60125,7 @@
   {
     "pianoKeyIdRoot": 11,
     "rootSymbol": "B",
-    "chordFormulaId": "augmaj7",
+    "chordFormulaId": "maj7#5",
     "pianoKeyIds": [11, 3, 7, 10],
     "pianoKeySymbols": ["B", "Q", "G", "Z"],
     "pianoKeyIdsSorted": [3, 7, 10, 11],

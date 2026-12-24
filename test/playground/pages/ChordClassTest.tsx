@@ -36,15 +36,13 @@ const ADD_PRESETS: TAddPreset[] = [
 
 const DEGREES = [2, 3, 4, 5, 6, 7, 9, 11, 13] as const
 
-// 和弦公式按家族分类
+// v6.0 18 原子骨架按家族分类
 const chordFormulasByFamily = {
-	"三和弦": ["maj3", "min3", "aug3", "dim3"],
-	"七和弦": ["maj7", "min7", "dom7", "dim7", "halfdim7"],
-	"九和弦": ["maj9", "min9", "dom9"],
-	"十一和弦": ["maj11", "min11", "dom11"],
-	"十三和弦": ["maj13", "min13", "dom13"],
-	"SUS和弦": ["sus2", "sus4", "dom7sus2", "dom7sus4"],
-	"扩展和弦": ["add9", "maj7add3", "min7add3"],
+	"三和弦骨架": ["maj3", "min3", "dim3", "aug3"],
+	"挂留三音骨架": ["sus2", "sus4"],
+	"六和弦骨架": ["maj6", "min6"],
+	"七和弦骨架": ["maj7", "dom7", "min7", "halfdim7", "dim7", "minmaj7"],
+	"挂留七骨架": ["dom7sus2", "dom7sus4", "maj7sus2", "maj7sus4"],
 }
 
 // 所有度数的变换选项

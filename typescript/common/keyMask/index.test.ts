@@ -56,7 +56,7 @@ describe("公式 pattern 表与转位族", () => {
 
   it("transposeFamily:C6/Am7 等和弦双命中", () => {
     const f = transposeFamily([0, 4, 7, 9])
-    expect(f).toContainEqual({ chordFormulaId: "maj3add6", root: 0 })
+    expect(f).toContainEqual({ chordFormulaId: "maj6", root: 0 })
     expect(f).toContainEqual({ chordFormulaId: "min7", root: 9 })
   })
 

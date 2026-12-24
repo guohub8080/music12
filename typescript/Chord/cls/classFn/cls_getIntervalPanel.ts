@@ -1,65 +1,40 @@
-import { isNil, isNotNil } from "es-toolkit/predicate";
-/**
- * 获取应用变换后的音程面板
- *
- * init.degreeToIntervalMap + transformPanel = intervalPanel
- */
-
-import { toPairs } from 'es-toolkit/compat'
-import type { T_IntervalType } from "@common/static/INTERVAL_TYPES";
-import type {
-  I_ChordIntervalPanel,
-  I_TransformPanel,
-} from "../../static/types";
-import type { I_ChordInitMeta } from "./cls_initChord";
+import { isNotNil } from "es-toolkit/predicate"
+import {
+  CHORD_DEGREES,
+  SKELETON_DEGREE_MAP,
+  type T_SkeletonId,
+} from "@chord-formula/static/deriveSkeleton"
+import type { T_IntervalType } from "@common/static/INTERVAL_TYPES"
+import {
+  EMPTY_INTERVAL_PANEL,
+  type I_ChordIntervalPanel,
+  type I_TransformPanel,
+} from "../../static/types"
 
 /**
- * 空的音程面板
- */
-const EMPTY_INTERVAL_PANEL: I_ChordIntervalPanel = {
-  2: void 0,
-  3: void 0,
-  4: void 0,
-  5: void 0,
-  6: void 0,
-  7: void 0,
-  9: void 0,
-  11: void 0,
-  13: void 0,
-};
-
-/**
- * 获取应用变换后的音程面板
- *
- * @param initChordFormulaMeta 和弦公式元数据
- * @param transform 变换面板
- * @returns 应用变换后的音程面板
+ * 合成当前骨架 + 装饰面板的有效音程面板
  */
 export const cls_getIntervalPanel = (
-  initChordFormulaMeta: I_ChordInitMeta,
-  transform: I_TransformPanel
+  skeletonId: T_SkeletonId,
+  decorations: I_TransformPanel,
 ): I_ChordIntervalPanel => {
-  const panel: I_ChordIntervalPanel = { ...EMPTY_INTERVAL_PANEL };
+  const panel: I_ChordIntervalPanel = { ...EMPTY_INTERVAL_PANEL }
+  const baseMap = SKELETON_DEGREE_MAP[skeletonId]
 
-  // 先填充基础音程
-  for (const [degree, intervalType] of toPairs(
-    initChordFormulaMeta.degreeToIntervalMap
-  )) {
-    panel[Number(degree) as keyof I_ChordIntervalPanel] = intervalType;
-  }
-
-  // 应用变换
-  for (const [degree, value] of toPairs(transform)) {
-    const degreeNum = Number(degree);
-    if (value === "omit") {
-      panel[degreeNum as keyof I_ChordIntervalPanel] = void 0;
-    } else if (isNotNil(value)) {
-      panel[degreeNum as keyof I_ChordIntervalPanel] =
-        value as T_IntervalType;
+  for (const deg of CHORD_DEGREES) {
+    const baseType = baseMap[deg]
+    if (isNotNil(baseType)) {
+      panel[deg] = baseType
+    }
+    const dec = decorations[deg]
+    if (dec === "omit") {
+      panel[deg] = void 0
+    } else if (isNotNil(dec)) {
+      panel[deg] = dec as T_IntervalType
     }
   }
 
-  return panel;
-};
+  return panel
+}
 
-export default cls_getIntervalPanel;
+export default cls_getIntervalPanel

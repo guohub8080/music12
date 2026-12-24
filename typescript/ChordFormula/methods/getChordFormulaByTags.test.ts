@@ -5,11 +5,11 @@ describe("getChordFormulaByTags", () => {
   // ========== 单标签查询 ==========
   it("查 sus 家族返回 14 个挂留和弦", () => {
     const results = getChordFormulaByTags(["sus"])
-    // P2 批次新增 6sus2/6sus4(sus+大六度),12 → 14
+    // P2 批次新增 sus2add6/sus4add6(sus+大六度),12 → 14
     expect(results.length).toBe(14)
     expect(results.map((r) => r.chordFormulaId)).toEqual(
       expect.arrayContaining([
-        "sus2", "sus4", "dom7sus2", "dom7sus4", "dom13sus4", "maj13sus4", "6sus2", "6sus4",
+        "sus2", "sus4", "dom7sus2", "dom7sus4", "dom13sus4", "maj13sus4", "sus2add6", "sus4add6",
       ]),
     )
   })

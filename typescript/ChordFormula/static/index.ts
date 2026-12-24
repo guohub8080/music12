@@ -1,41 +1,22 @@
-// ========== 和弦公式 ID 定义 ==========
-export { default as CHORD_FORMULA_ID } from './CHORD_FORMULA_ID'
-
-// ========== 类型定义 ==========
-export type { I_ChordFormulaMeta } from './types'
-
-// ========== 三和弦族 ==========
-
-// ========== 三和弦扩展族 ==========
-
-// ========== 基础七和弦族 ==========
-
-// ========== 属七变音族 ==========
-
-// ========== 大七变音族 ==========
-
-// ========== 小七变音族 ==========
-
-// ========== 七和弦add扩展族 ==========
-
-// ========== 挂留和弦族 ==========
-
-// ========== 基础九和弦族 ==========
-
-// ========== 属九变音族 ==========
-
-// ========== 大九变音族 ==========
-
-// ========== 小九变音族 ==========
-
-// ========== 基础十一和弦族 ==========
-
-// ========== 属十一变音族 ==========
-
-// ========== 小十一变音族 ==========
-
-// ========== 基础十三和弦族 ==========
-
-// ========== 属十三变音族 ==========
-
-// ========== 大十三变音族 ==========
+export { default as CHORD_FORMULA_ID } from "./CHORD_FORMULA_ID"
+export type { T_ChordFormulaId, I_ChordFormulaMeta } from "./types"
+export {
+  SKELETON_IDS,
+  TRIAD_SKELETON_IDS,
+  SKELETON_TO_TRIAD_MAP,
+  SKELETON_DEGREE_MAP,
+  CHORD_DEGREES,
+  isSkeletonId,
+  isTriadSkeletonId,
+  deriveSkeleton,
+  decomposeIntervalPanel,
+  serializeSkeletonDecorationKey,
+} from "./deriveSkeleton"
+export type {
+  T_SkeletonId,
+  T_TriadSkeletonId,
+  T_ChordIntervalNum,
+  T_DecorationValue,
+  T_CompactDecorations,
+  I_SkeletonDecomposition,
+} from "./deriveSkeleton"

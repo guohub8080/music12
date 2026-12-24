@@ -1,25 +1,27 @@
-import { T_IntervalType } from "@common/static/INTERVAL_TYPES"
-import CHORD_FORMULA_ID from "./CHORD_FORMULA_ID"
-import type { ChordTag } from "./deriveTags"
+import type { T_IntervalType } from "@common/static/INTERVAL_TYPES"
+import type { T_ChordFormulaId } from "./CHORD_FORMULA_ID"
+import type { T_ChordTag } from "./deriveTags"
+import type {
+  T_SkeletonId,
+  T_TriadSkeletonId,
+  T_CompactDecorations,
+} from "./deriveSkeleton"
 
-// 重新导出和弦公式 ID 类型
-export type T_ChordFormulaID = keyof typeof CHORD_FORMULA_ID
+export type { T_ChordFormulaId }
 
 export interface I_ChordFormulaMeta {
-  chordFormulaId: string
+  chordFormulaId: T_ChordFormulaId
+  skeletonId: T_SkeletonId
+  triadSkeletonId: T_TriadSkeletonId
+  isSkeleton: boolean
+  decorations: T_CompactDecorations
   cnName: string
-  scoreDisplay: string  // 乐谱上的显示，大三和弦是空的，小三是"m"，半减七和弦是"ø"等等
-  intervalList: [T_IntervalType, number][]  // 音程列表,如 [["maj", 3], ["p", 5]]
-  degreeToIntervalMap: { [degree: number]: T_IntervalType }  // 度数到音程类型的映射,如 {3: "maj", 5: "p"}
-  notesNum: number  // 音数（包括根音）
-  semitonesList: number[]  // 半音列表
-  name: string  // 名称
-  description: string  // 描述
-  /**
-   * 和弦标签（自动从 intervalList 推导，由生成器注入）
-   *
-   * 多维度标签：家族(chordN/sus) / 性质(maj/min/dom/...) / 变音(altered/sharp5/...) / 结构(add/add6)
-   * 用于灵活的多维查询，替代旧的单一 family 字段。
-   */
-  tags: ChordTag[]
+  scoreDisplay: string
+  intervalList: [T_IntervalType, number][]
+  degreeToIntervalMap: { [degree: number]: T_IntervalType }
+  notesNum: number
+  semitonesList: number[]
+  name: string
+  description?: string
+  tags: T_ChordTag[]
 }

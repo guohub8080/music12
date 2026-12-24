@@ -5,7 +5,7 @@ import ALL_SCALE_META, { type I_ScaleInstance } from "@scale/static/allScaleInst
 /**
  * 音符在调式中的度数信息
  */
-export type INoteDegree = {
+export type I_NoteDegree = {
 	/** 音符的 pianoKeyId */
 	pianoKeyId: number
 	/** 在调式中的级数（1-7） */
@@ -19,7 +19,7 @@ export type INoteDegree = {
  */
 export type I_NotesInScale = {
 	/** 每个音符在调式中的度数信息（按输入顺序） */
-	noteDegrees: INoteDegree[]
+	noteDegrees: I_NoteDegree[]
 	/** 调式实例 */
 	scale: I_ScaleInstance
 }
@@ -53,7 +53,7 @@ export const findNotesInScales = (
 		scaleModeIds?: string[]
 	}
 ): I_NotesInScale[] => {
-	const { scaleModeIds } = options || {}
+	const { scaleModeIds } = defaultTo(options, {})
 	const results: I_NotesInScale[] = []
 
 	for (const scale of ALL_SCALE_META) {
@@ -63,7 +63,7 @@ export const findNotesInScales = (
 		}
 
 		// 检查所有输入音符是否都在此调式中，同时计算度数信息
-		const noteDegrees: INoteDegree[] = []
+		const noteDegrees: I_NoteDegree[] = []
 		const allNotesInScale = notePianoKeyIds.every((pianoKeyId) => {
 			const degree = scale.pianoKeyIdToDegree[pianoKeyId]
 			if (isNotNil(degree)) {

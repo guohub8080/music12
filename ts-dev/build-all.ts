@@ -29,6 +29,10 @@ const main = async () => {
   console.log("[build-all] gen:static-data")
   await generateAll()
 
+  console.log("[build-all] gen:base-instances")
+  const { generateBaseInstances } = await import("./decompose/gen-base")
+  generateBaseInstances()
+
   console.log("[build-all] scale-hash")
   const { generateScaleHash } = await import("./generateScaleHash")
   generateScaleHash()

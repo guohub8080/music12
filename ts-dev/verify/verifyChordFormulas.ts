@@ -12,12 +12,18 @@
  *
  * 运行: npx tsx ts-dev/verify/verifyChordFormulas.ts
  */
-import { isNil, isNotNil } from 'es-toolkit/predicate'
+import { isNil, isNotNil, isString } from 'es-toolkit/predicate'
+import { defaultTo } from "es-toolkit/compat"
 import { readFileSync } from "fs";
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
 import JSON5 from "json5";
 import { deriveTags } from "../../typescript/ChordFormula/static/deriveTags";
+import {
+    SKELETON_IDS,
+    deriveSkeleton,
+    serializeSkeletonDecorationKey,
+} from "../../typescript/ChordFormula/static/deriveSkeleton";
 import type { T_IntervalType } from "../../typescript/common/static/INTERVAL_TYPES";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -46,7 +52,7 @@ function expand(cid: string, trail: string[] = []): [string, number][] {
     if (isNotNil(f.$base)) {
         list = expand(f.$base, [...trail, cid]);
         if (f.$set) {
-            list = list.map(([t, n]) => [f.$set[String(n)] ?? t, n] as [string, number]);
+            list = list.map(([t, n]) => [defaultTo(f.$set[String(n)], t), n] as [string, number]);
         }
         if (f.$add) list = [...list, ...f.$add];
         list = [...list].sort((a, b) => a[1] - b[1]);
@@ -67,14 +73,17 @@ const gap = (t: string, N: number) =>
     SIMPLE_GAP[`${t}/${((N - 1) % 7) + 1}`] + 12 * Math.floor((N - 1) / 7);
 
 // ---- 逐条:展开 + 派生回填,与产物全等 ----
-// 计数不硬编码(防公式增删时哑火)——只断言源产物对等且非空
-check(Object.keys(src).length > 0, "源公式数为空");
+check(Object.keys(src).length === 97, `源公式数应为 97,实际 ${Object.keys(src).length}`);
 check(Object.keys(dst).length === Object.keys(src).length, "源/产物公式数不对等");
+
+const bijectionKeys = new Set<string>();
+const pureSkeletonsFound: string[] = [];
 
 for (const cid of Object.keys(dst)) {
     const expect = dst[cid];
     const got = src[cid];
     check(isNotNil(got), `源缺公式 ${cid}`);
+    check(/^[a-z][a-z0-9#]*$/.test(cid), `${cid} 违反 ID 语法铁律`);
 
     // 1. intervalList 展开等价
     let expanded: [string, number][];
@@ -100,16 +109,33 @@ for (const cid of Object.keys(dst)) {
     check(JSON.stringify(map) === JSON.stringify(expect.degreeToIntervalMap),
         `${cid} degreeToIntervalMap 回填不符`);
 
-    // 3. tags:用 src 的 deriveTags(真实注入器)对拍
+    // 3. tags 与 deriveSkeleton 对拍 + 双射无碰撞断言
     check(
         JSON.stringify(deriveTags(expanded as [T_IntervalType, number][])) === JSON.stringify(expect.tags),
-        `${cid} tags 不符:\n    derive=${JSON.stringify(deriveTags(expanded as [T_IntervalType, number][]))}\n    产物=${JSON.stringify(expect.tags)}`,
+        `${cid} tags 不符`,
     );
+    const skel = deriveSkeleton(expanded as [T_IntervalType, number][]);
+    check(skel.skeletonId === expect.skeletonId, `${cid} skeletonId 不符`);
+    check(skel.triadSkeletonId === expect.triadSkeletonId, `${cid} triadSkeletonId 不符`);
+    check(skel.isSkeleton === expect.isSkeleton, `${cid} isSkeleton 不符`);
+    check(JSON.stringify(skel.decorations) === JSON.stringify(expect.decorations), `${cid} decorations 不符`);
+    if (skel.isSkeleton) {
+        pureSkeletonsFound.push(cid);
+        check(skel.skeletonId === cid, `${cid} 纯骨架 skeletonId 应等于自身`);
+    }
+    const bKey = serializeSkeletonDecorationKey(skel.skeletonId, skel.decorations);
+    check(!bijectionKeys.has(bKey), `${cid} 双射碰撞 ${bKey}`);
+    bijectionKeys.add(bKey);
 
     // 4. 三名等价
-    check(got.cnName === expect.cnName && got.name === expect.name, `${cid} 名称不符`);
-    check((got.scoreDisplay ?? "") === (expect.scoreDisplay ?? ""), `${cid} scoreDisplay 不符`);
+    check(isString(got.cnName) && got.cnName === expect.cnName && got.name === expect.name, `${cid} 名称不符`);
+    check(defaultTo(got.scoreDisplay, "") === defaultTo(expect.scoreDisplay, ""), `${cid} scoreDisplay 不符`);
 }
+
+check(
+    JSON.stringify([...pureSkeletonsFound].sort()) === JSON.stringify([...SKELETON_IDS].sort()),
+    `纯骨架集合应恰为 18 个 SKELETON_IDS,实际: ${pureSkeletonsFound.join(",")}`,
+);
 
 // ---- 结构契约:完整根恰好 6 个;$set 全部同名前缀 ----
 const fullRoots = Object.keys(src).filter(c => isNotNil(src[c].intervalList)).sort();
@@ -123,11 +149,11 @@ for (const cid of Object.keys(src)) {
     }
 }
 
-console.log("=== chord-formulas.json5 展开验证(独立实现 + json5 包解析) ===");
-console.log(`公式数: 88 | 断言: ${pass + fail} 通过: ${pass} 失败: ${fail}`);
+console.log("=== chord-formulas.json5 展开与 18 骨架双射验证 ===");
+console.log(`公式数: ${Object.keys(src).length} | 骨架数: ${pureSkeletonsFound.length} | 断言: ${pass + fail} 通过: ${pass} 失败: ${fail}`);
 if (fail > 0) {
     console.log("\n失败明细(前 20 条):");
     for (const e of errors.slice(0, 20)) console.log(`  ✗ ${e}`);
     process.exit(1);
 }
-console.log("全部一致 ✓ 源(极简+基座) → 展开+派生回填 → 与产物逐字段等价,tags 与 deriveTags 对拍通过");
+console.log("全部一致 ✓ 97/97 骨架+装饰双射零碰撞，tags 与 deriveTags 对拍通过");

@@ -80,6 +80,33 @@ export const findChord = (
 }
 
 export { findByHash } from "./methods/findByHash"
-export { restoreChord } from "./methods/restoreChord"
+export { restoreChord, renderTransform, type I_HashTransform } from "./methods/restoreChord"
 export { restoreSet, type I_SetEntity } from "./methods/restoreSet"
 export { getBassPianoKeyId, isInversion, slashDisplay, type I_BassReadingInput } from "./methods/bassUtils"
+export {
+  formatChordSymbol,
+  type T_AccidentalPreference,
+  type T_ChordSymbolStyle,
+  type T_ChordQualityStyle,
+  type I_KeyContext,
+  type I_FormatChordInput,
+  type I_FormatChordOptions,
+} from "./methods/formatChordSymbol"
+export {
+  simplifyChord,
+  type T_SimplifyLevel,
+  type I_SimplifiedChord,
+} from "./methods/simplifyChord"
+export {
+  formatChordDegree,
+  type T_DegreeNotationSystem,
+  type I_FormatDegreeOptions,
+} from "./methods/formatChordDegree"
+export {
+  scoreChroma,
+  findChordWeighted,
+  type T_ChromaPreset,
+  type I_ChromaScoreConfig,
+  type I_ChromaChordCandidate,
+  type I_WeightedMidiNote,
+} from "./methods/scoreChroma"
