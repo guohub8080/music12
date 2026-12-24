@@ -52,7 +52,8 @@ readonly_specs:
   - 按 `spec/04 §9` 收敛至 `(skeletonId, decorations, formulaId)`，支持 Harte 方言、流行/爵士记谱、内部公式名、`C5`、`N.C.`、`X` 未知哨兵、模糊 `alt` 报错。
 - [ ] **4. 实现输出层与 Chroma 连续权重打分（`formatChordSymbol` / `simplifyChord` / `formatChordDegree` / `scoreChroma` / `findChordWeighted`）**：
   - 按 `spec/06 §9–§10` 完整落地（`simplifyChord` Level 2 对齐 18 `skeletonId`、Level 3 对齐 6 `triadSkeletonId`）。
-- [ ] **5. 清零 3 处历史 TS lint、更新单测并生成跨语言黄金向量（`typescript/**` + `test/**` + `exdevai.toml`）**：
+- [ ] **5. 全库 TS 类型命名规范化（`I_PascalCase` / `T_PascalCase`）、清零历史 TS lint、更新单测并生成黄金向量（`typescript/**` + `test/**` + `exdevai.toml`）**：
+  - 按 `spec/09 §3.8` 一步到位统一历史导出类型名：`INoteDegree→I_NoteDegree`、`ChordTag→T_ChordTag`、`T_ChordFormulaID→T_ChordFormulaId`、`t_scaleMode→T_ScaleMode`、`t_scaleModeObj→I_ScaleModeObj`、`t_scaleIntervalPanel→I_ScaleIntervalPanel`、`t_scaleNotesPanel→I_ScaleNotesPanel`、`t_modeMetaObj→I_ModeMetaObj`、`t_NotesListItem→I_NotesListItem`、`t_fifthCircle→I_FifthCircle`、`I_ChordIntervalNum→T_ChordIntervalNum`；
   - 修复 `findPcset.ts:106` 与 `findByHash.ts:100,104` 并移除 `exdevai.toml` 中的临时 `exclude`；
   - 刷新 `test/vectors/golden-vectors.json` 并生成 `test/vectors/api-v60-vectors.json`（≥ 120 条，覆盖骨架双射与剥离）。
 
