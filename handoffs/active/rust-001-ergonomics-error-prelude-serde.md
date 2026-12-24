@@ -2,9 +2,9 @@
 id: rust-001-ergonomics-error-prelude-serde
 status: DRAFT
 owner: worker-rust001
-base_commit: 2756fd9
+base_commit: 5f0ac34
 depends_on:
-  - spec-001-v51-api-and-rust-contract
+  - ts-001-v51-api-and-vectors
 platforms_required:
   - any
 writable_paths:
@@ -13,34 +13,43 @@ readonly_specs:
   - AGENTS.md
   - spec/README.md
   - spec/01-core-concepts.md
+  - spec/04-chord.md
   - spec/06-find.md
   - spec/09-engineering.md
   - spec/10-industrial-gaps.md
+  - test/vectors/golden-vectors.json
+  - test/vectors/api-v60-vectors.json
 ---
 
 ## 1. ORDER（仅 Planner / 人类可写，Worker 只读）
 
 ### 波次与并发说明
 
-- **所属波次**：**Wave 2（当前 `status: DRAFT`，待 `spec-001-v51-api-and-rust-contract` 定稿结单后自动解锁）**。
-- **并行约束**：解锁后与同波次 `ts-001-v51-api-and-vectors`（写锁 `typescript/**`、`test/**`）写锁 100% 不相交，可并行认领。
+- **所属波次**：**Stage 3（Rust 后置同步单，当前 `status: DRAFT`，严格依赖 Stage 2 `ts-001` 完工结单后解锁）**。
+- **并行约束**：与同阶段 `go-001-v60-data-and-api-parity`（写锁 `go/**`）写锁 100% 不相交，可先后或并行认领。
 
 ### 目标
 
-严格按 `spec-001` 定稿的 Rust 工程移植契约（`spec/09-engineering.md`），在**保持默认特性零第三方依赖**（`default = []`）且不破坏现有子模块路径的前提下，落地 `music12` Rust Crate 底座升级：顶层重导出与 `prelude`、统一错误枚举 `Music12Error`、公共类型 `Debug/Clone/PartialEq` 与纯可选 `serde` feature、类型安全 `FallbackMode` 枚举，以及清零非测试源码全部 7 处 `.unwrap()`。
+在 Stage 2 TypeScript 权威实现与两套黄金向量（`golden-vectors.json` + `api-v60-vectors.json`）全部就绪后，一次性完成 `music12 v6.0.0` Rust Crate 升级：同步 `v6.0` 烘焙数据表、落地 `spec/09 §6` 工程底座（`prelude`、统一 `Music12Error`、`FallbackMode`、`Debug/Clone/PartialEq`、默认零依赖 + 纯可选 `serde` feature、零 `.unwrap()`），并 1:1 移植全部 `v6.0` 新 API，跑通全量黄金向量零偏差对拍。
 
 ### 施工规格与任务清单
 
-- [ ] **1. 顶层 Re-export 与 `prelude`（`rust/src/lib.rs`）**：按 `spec/09-engineering.md` 清单保留全部现有 `pub mod *` 并补齐 `pub mod prelude` 与 Crate 根导出。
-- [ ] **2. 统一错误类型 `Music12Error`（新增 `rust/src/error.rs`）**：按 `spec/09-engineering.md` 定稿变体实现 `Display + std::error::Error` 与 `From` 兼容转换，收敛 `find.rs`/`scale.rs`/`keysig.rs`/`fifth.rs` 的 `Result<_, String>`。
-- [ ] **3. 补齐基础 Derive 与纯可选 `serde` Feature（`rust/Cargo.toml` + `rust/src/**`）**：为全部公共结构体/枚举补齐 `Debug, Clone, PartialEq`；严格按 `spec/09-engineering.md` 边界接入 `[features] default = []` / `serde = ["dep:serde"]`（确保默认零第三方依赖）。
-- [ ] **4. 类型安全 `FallbackMode` 枚举（`rust/src/find.rs`）**：替换 `FindConfig.fallback: String`，提供链式构造器并同步更新 `rust/tests/`。
-- [ ] **5. 清零非测试代码全部 `.unwrap()`（`rust/src/**`）**：消除 `rust/src/find.rs:262`、`rust/src/interval.rs:294,312`、`rust/src/keysig.rs:57,63`、`rust/src/chord.rs:138`、`rust/src/fifth.rs:57` 共 7 处非测试 `.unwrap()`，并补齐专项单测。
+- [ ] **1. 同步 `v6.0` Rust 烘焙数据与版本号（`rust/Cargo.toml` + `rust/src/data/`）**：
+  - 将 `rust/Cargo.toml` 版本更新为 `6.0.0`；
+  - 从 TS 已编译产物刷新 `rust/src/data/gen_*.rs`（注意若生成器顺带触碰了 `go/data/`，提交前 `git checkout -- go/` 确保不越界写锁），并为 `rust/src/data/types.rs` 补齐 `Debug, Clone, Copy, PartialEq`（及 `cfg_attr(feature = "serde", derive(Serialize))`）。
+- [ ] **2. Rust 工程人体工学底座升级（`spec/09 §6.1–§6.2`）**：
+  - 根模块保留 `pub mod *` 并补齐 `pub mod prelude` 与顶层 `pub use`；
+  - 新增 `rust/src/error.rs` 统一 `Music12Error`（实现 `Display + std::error::Error` 与 `From`），收敛 `Result<_, String>`；
+  - `FindConfig.fallback` 升级为 `FallbackMode` 枚举并提供链式构造器；
+  - 接入 `[features] default = []`、`serde = ["dep:serde"]`（验证默认零外部依赖）；
+  - 清零 `rust/src/` 全部非测试 `.unwrap()`。
+- [ ] **3. 1:1 移植 `v6.0` 新 API 与黄金向量对拍（`rust/src/**` + `rust/tests/**`）**：
+  - 移植 `parse_chord_symbol`（含 `Chord::parse` / `parsed_chord_to_chord`）、`format_chord_symbol`、`simplify_chord`、`format_chord_degree`、`score_chroma(&[f32; 12], ...)`（栈上零多余堆分配）与 `find_chord_weighted`；
+  - 加载 `test/vectors/golden-vectors.json` 与 `test/vectors/api-v60-vectors.json` 全量对拍 100% 通过。
 
 ### 明确不做（Non-goals）
 
-- **不改** `typescript/**`、`go/**`、`spec/**`、`ts-dev/**`、`static-data/**` 与 `rust/src/data/gen_*.rs`。
-- 不提前实现 `parse_chord_symbol` / `format_chord_symbol` / `score_chroma`（待 `ts-001` 产出黄金向量后由 Wave 3 `port-001` 1:1 移植）。
+- **不改** `typescript/**`、`ts-dev/**`、`go/**`、`spec/**`、`test/**`。
 
 ### 验收门禁
 
@@ -52,7 +61,7 @@ readonly_specs:
 
 ### 决策边界
 
-- 若发现必须修改 `spec/`、`exdevai.toml` 或 `rust/src/data/gen_*.rs`，立即停手置 `status: BLOCKED` 并在下方 `RECEIPT` 写明等裁决。
+- 行为分歧严格以 **TS 实测与黄金向量** 为最高裁决；若发现黄金向量问题需改 TS/test，禁止越界，置 `status: BLOCKED` 等上游修复。
 - 严禁修改 `AGENTS.md` 或执行 `git push`；临时文件一律放 `dev_temp/`。
 
 ## 2. RECEIPT（仅 Worker 填报）
