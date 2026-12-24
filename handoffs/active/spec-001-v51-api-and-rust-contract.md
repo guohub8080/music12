@@ -1,6 +1,6 @@
 ---
 id: spec-001-v51-api-and-rust-contract
-status: IN_PROGRESS
+status: READY_FOR_REVIEW
 owner: planner-spec001
 base_commit: 2881a81
 platforms_required:
@@ -63,12 +63,12 @@ readonly_specs:
 
 ## 2. RECEIPT（仅 Worker 填报）
 
-- **交付提交**：`9112329`
+- **交付提交**：`e24c1e0`
 - **跨平台验收矩阵**：
 
 | 平台 | 运行环境 | 验收 commit | 门禁结果 | 结论 |
 |---|---|---|---|---|
-| any | `linux/amd64` | `9112329` | `exdevai verify docs` / `exdevai check` / `exdevai scope` → `rc=0` | PASS |
+| any | `linux/amd64` | `e24c1e0` | `exdevai verify docs` / `exdevai check` / `exdevai scope` → `rc=0` | PASS |
 
 - **写锁自检**：`exdevai scope` → `rc=0`（全部变更位于 `spec/**` + 本工单）
 - **待裁决 / 阻塞项**：无（用户已于 2026-12-24 确认方案 A 18 骨架及选项 1 新建端隐藏 97 预置词表；确认后执行 `exdevai handoff close spec-001-v51-api-and-rust-contract --unlock-dependents --refresh-dependents` 进入 Stage 2 TypeScript 施工）。
