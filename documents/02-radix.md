@@ -93,17 +93,18 @@ base10 = 八度 × 进制基数 + 八度内位置
 ## 类总览
 
 ```ts
-// 方式 1：从主入口导入（具名导出，无需解构）
-import { Base12Radix, StepRadix, IntervalRadix } from "music12"
+// 方式 1：从主入口导入
+import { Base12Radix, SemitoneRadix, StepRadix, IntervalRadix } from "music12"
 
-// 方式 2：从 radix 子路径导入（更精确，treeshaking 更彻底）
-import { Base12Radix, StepRadix, IntervalRadix } from "music12/radix"
+// 方式 2：从 radix 子路径导入（treeshaking 更彻底）
+import { Base12Radix, SemitoneRadix, StepRadix, IntervalRadix } from "music12/radix"
 ```
 
 | 类 | 进制 | 低位含义 | 低位起点 | 典型用途 |
 |---|---|---|---|---|
-| `Radix` | 任意 | 调用方定义 | — | 基类，提供 base10/digitPair/add/getGap |
+| `Radix` | 任意 | 调用方定义 | — | 基类，提供 `base10` / `digitPair` / `add` / `getGap` |
 | `Base12Radix` | 12 | 半音位置 | 0（C=0） | 半音距离、移调 |
+| `SemitoneRadix` | 12 | 键位 `location` | 0（C=0） | 绝对半音数分解为 `octave` + `location` |
 | `Base7Radix` | 7 | 音名位 | 0（第 0 位） | 七声框架内的位置计算 |
 | `StepRadix` | 7 | 音名序号 | 0（C=0） | 音名步数（用字母，不含升降） |
 | `IntervalRadix` | 7 | 音程数 | 1（一度=1） | 音程序号、跨八度判断 |

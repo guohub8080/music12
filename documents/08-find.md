@@ -1,226 +1,203 @@
-# Find（反向查找）
+# Find（反向识别 · 连续打分 · 记谱格式化）
 
-你给 Find 一组音，它告诉你这是什么和弦、属于什么调。这是 music12 最「智能」的部分——`findChord` 直查预烘焙哈希表（3~7 音 3223 键集全量，一次 O(1)），识别和弦、等和弦、省略音、变音、special-set——全部裁决已在烘焙时经人工审核固化进表。
+`Find` 模块负责从「音高输入」推导「和弦与调式身份」，并将和弦身份投影为人类乐谱字符串、简化伴奏和弦或罗马/Nashville 级数。
 
-反向查找是音乐应用的高频需求：用户在键盘上弹了几个音，app 要识别「这是什么和弦」；用户哼了一段旋律，要分析「这是什么调」。Find 模块就是干这个的——从音（输入）推导出和弦/调式（输出）。
+## 四大能力速览
 
-## 先注意：两种输入
+| 场景 | 推荐函数 | 输入形态 | 特点 |
+|---|---|---|---|
+| **3–7 音干净 MIDI / 键盘输入** | `findChord` / `findByHash` | `number[]`（MIDI 或 `pianoKeyId`） | 预烘焙五张哈希表 O(1) 直查，覆盖 3,223 个键集全量（含省略音、等和弦、special-set） |
+| **音频 DSP Chroma / 带噪 MIDI 窗口 / 2 音强力和弦** | `scoreChroma` / `findChordWeighted` | 12 维非负权重或 `{ midi, weight }[]` | 连续能量覆盖度 + 复杂度惩罚 + 低音偏置，抗经过音噪声，原生支持 `C5`（`power5`） |
+| **和弦记谱展示、弹唱简化与级数分析** | `formatChordSymbol` / `simplifyChord` / `formatChordDegree` | `Chord` 或读法结构 | 调号感知拼写（`F` 大调出 `B♭`、`G` 大调出 `F♯`）、Level 0–3 四档简化、Roman / Nashville 级数 |
+| **音阶与调式反查** | `findByScaleHash` / `findNotesInScales` / `findScaleByDegreePositions` | `pianoKeyId[]`（0–11） | O(1) 音阶哈希识别、调内成员检测、指定度数反查调式 |
 
-Find 模块的函数接收两种不同的输入，搞混了会得到错误结果：
+---
 
-| 函数 | 输入 | 说明 |
-|---|---|---|
-| `findChord` | **MIDI 数**（如 `[60, 64, 67]`） | 带八度的绝对音高（只取音高类与最低音，八度基准不影响结果） |
-| `findNotesInScales` 等 | **pianoKeyId**（0-11） | 音高类，不带八度 |
+## 1. `findChord`：3–7 音离散键集 O(1) 哈希识别
 
-为什么不同？`findChord` 需要知道音的绝对高度来判断转位（哪个音最低），所以用 MIDI。而调式查找只关心音是哪几个键（调式不区分八度），所以用 pianoKeyId。
-
-## findChord：识别和弦
-
-### 基本用法
+### 基本用法与匹配模式
 
 ```ts
 import { findChord } from "music12"
 
-// 你弹了 C-E-G-Bb（MIDI 60-64-67-70）
-const results = findChord([60, 64, 67, 70])
-console.log(results[0].formulaId)    // "dom7"（C7）
-console.log(results[0].isExact)         // true（完全命中,cost=0 无变换）
+// 1. 完全命中：C-E-G-Bb（MIDI 60-64-67-70）
+const dom = findChord([60, 64, 67, 70])
+console.log(dom[0].formulaId) // "dom7"
+console.log(dom[0].isExact)   // true（cost=0 且无变换）
+
+// 2. 合法省略音识别：C-E-B（省略了纯五度 G 的 Cmaj7）
+const omit5 = findChord([60, 64, 71])
+// 首条和弦读法：formulaId="maj7", transform={ omit: 5 }, isExact=false
+
+// 3. 严格模式：只保留零变换完全命中
+findChord([60, 64, 67], { isStrict: true })
+
+// 4. 等和弦消歧：[60, 64, 67, 69] 同时是 C6 (maj6@0) 与 Am7 (min7@9)
+findChord([60, 64, 67, 69])                         // 同时返回 maj6@0 与 min7@9
+findChord([60, 64, 67, 69], { rootNoteLocation: 0 }) // 指定根音 C → 只返回 maj6
+findChord([60, 64, 67, 69], { rootNoteLocation: 9 }) // 指定根音 A → 只返回 min7
 ```
 
-findChord 返回一个数组——因为同一组音可能有多种和弦解释（等和弦）。比如 C-E-G-A 既可能是 C6 也可能是 Am7，findChord 会把两种都返回，让你根据上下文选。
+> `findChord` 要求输入去重后至少包含 **3 个独立音高类**（少于 3 个抛错）；若需要识别 2 音强力和弦（`C5`）或 8+ 音带噪窗口，请使用下方的 `findChordWeighted`。
 
-### 两种匹配模式
+### 返回读法结构与惰性 `Chord` 实例
 
-**默认（模糊模式）**：先找完全匹配；找不到就退而求其次，找「省略音匹配」——你弹的音全是某个和弦的音，只是少弹了几个。比如你弹 C-E-B（3 个音），它知道这可能是「省略了五度的 Cmaj7」：
+每条和弦读法（`I_ChordFindResult`）包含：
+- `pianoKeyIdRoot`（根音 `0–11`）、`formulaId`（97 规范公式 ID 或 `spset-*`）、`isChordFormula`（`true`=和弦 / `false`=special-set）；
+- `isExact`、`transform`（`{ omit?, add?, sharp?, flat? }`）、`cost`、`tier`；
+- 惰性 getter `reading.chord`（首次访问时按 18 骨架模型还原 `Chord` 实例并缓存，纯查表零额外开销）与 `reading.setEntity`。
+
+### 低音与转位工具（`bassUtils`）
 
 ```ts
-findChord([60, 64, 71]) // C-E-B
-// → [{ formulaId: "maj7", isExact: false, transform: { omit: 5 }, cost: 1, tier: 2 }]
-// transform 是分组对象(omit/add/sharp/flat,原子化);惰性 chord getter 可取完整实例
-// 告诉你：这是 Cmaj7，省略了五度 G
+import { findChord, getBassPianoKeyId, isInversion, slashDisplay } from "music12"
+
+const midi = [64, 67, 72] // E4-G4-C5（C 大三第一转位）
+const reading = findChord(midi).find((r) => r.type === "chord" && r.isExact)!
+
+getBassPianoKeyId(midi)        // 4（最低音 E）
+isInversion(reading, midi)     // true（低音 4 !== 根音 0）
+slashDisplay(reading, midi)    // "C/E"（单字母体系快捷展示；标准乐谱升降号请用 formatChordSymbol）
 ```
 
-**严格模式**（`isStrict: true`）：只要完全匹配，不做任何猜测：
+---
+
+## 2. `scoreChroma` 与 `findChordWeighted`：连续权重打分引擎
+
+面向音频扒谱前端输出的 **12 维 Chroma 能量向量**，或多轨 MIDI 纵切时间窗（每个音带时值 × 力度权重）：
 
 ```ts
-findChord([60, 64, 67])                      // 默认：C 大三
-findChord([60, 64, 67], { isStrict: true })  // 严格：只完全匹配
-```
+import { findChordWeighted, scoreChroma } from "music12"
 
-### 为什么 C7 不会被识别成 C 大三？
+// 1. 识别 2 音强力和弦 C5（MIDI 60 + 67）
+const power = findChordWeighted([{ midi: 60 }, { midi: 67 }])
+power[0].rootPianoKeyId // 0
+power[0].formulaId      // "power5"
 
-省略音匹配有**乐理规则**约束——和弦的「特征音」必须被弹到，不能省。这是 v3 从 mtkit 借鉴并改进的算法：
-
-- **七和弦**必须有三度和七度（省了就不是七和弦了——没有七音怎么叫七和弦？）
-- **变化五度**（#5/b5）必须有五度（变化音是和弦的身份特征）
-- **sus** 必须有 2 度或 4 度（替代三度的功能）
-- **纯五度**可以省（信息量低，爵士/吉他常省）
-- **扩展音**（9/11/13）可以省
-
-所以输入 C7（C-E-G-Bb），不会返回 C 大三——因为 dom7 的小七度 Bb 是特征音，省了它就不叫属七了。这个规则让 findChord 的结果符合乐理直觉，不会胡乱联想。
-
-### 区分等和弦：指定根音
-
-C-E-G-A 可能是 C6 也可能是 Am7——同样的 4 个键，两种完全合法的解释。pianoKeyId 是音高类（0-11），不带八度，findChord 无法仅从音集判断「哪个是根」。用 `rootNoteLocation` 告诉它根音是谁：
-
-```ts
-findChord([60, 64, 67, 69])                        // 两个都返回：Cmaj3add6 + Amin7（即 C6/Am7）
-findChord([60, 64, 67, 69], { rootNoteLocation: 0 }) // 只返回 Cmaj3add6（根是 C，即 C6）
-findChord([60, 64, 67, 69], { rootNoteLocation: 9 }) // 只返回 Amin7（根是 A）
-```
-
-不指定根音时，`isRootPosition` 为 false（信息不足，不猜测）。
-
-### 转位与低音：bassUtils 三函数
-
-键集识别解决「这是哪个和弦」，但实际排列里最低音是谁是另一回事——同一组键 `[C, E, G]`，低音是 C 叫原位，低音是 E 叫第一转位。这是 voicing 层的事实，库把它交给消费端，只提供三个纯函数（两段式设计：库管身份层，转位/bass 归消费端，详见 spec/06 §1.5）：
-
-```ts
-import { getBassPianoKeyId, isInversion, slashDisplay } from "music12"
-
-getBassPianoKeyId([64, 67, 72])      // 4 —— 最低音的 pianoKeyId（E）
-isInversion(reading, [64, 67, 72])   // true —— 低音 pc ≠ 和弦根音 pc
-slashDisplay(reading, [64, 67, 72])  // "C/E" —— 低音不是根音时拼出斜杠记法
-```
-
-`slashDisplay` 的低音符号用 PianoKey 单字母表（C P D Q E F X G Y A Z B——黑键取等音单字母），根音原位时原样返回、不带斜杠。转位不改变和弦身份（键集不变），所以它不进 findChord 的返回值——身份层与 voicing 层各管各的。
-
-### 返回值长什么样
-
-```ts
-{
-  formulaId: "dom7",            // 公式 ID（set 读法为 spset- 前缀）
-  chordName: "Cdom7",           // 根音符号 + 公式 ID
-  pianoKeyIdRoot: 0,            // 根音 pianoKeyId
-  isExact: true,                // 完全命中（cost=0 且无变换）
-  transform: {},                // 变换分组对象（omit/add/sharp/flat;完全命中为 {}）
-  cost: 0,                      // 加权变换成本（越低越合理）
-  tier: 1,                      // 1 完全命中 … 6 极端
-  isChordFormula: true,         // true=和弦公式 / false=special-set 读法
-  isRootPosition: false,        // 是否原位（仅 rootNoteLocation 指定时为 true）
-  chord: Chord | null,          // 惰性 Chord 实例（set 读法为 null）
-  setEntity: I_SetEntity | null // 惰性 set 实体（和弦读法为 null）
-}
-```
-
-`transform` 是分组对象，省略音匹配时特别有用——如 `{ omit: 5 }` 表示省了五度，`{ add: 9 }` 多了九度，`{ sharp: 5 }` 升了五度。裁决已由烘焙管线固化进表（每个键集 1~4 条零噪音答案），运行时纯查表 O(1)。
-
-### 至少要 3 个音
-
-少于 3 个不同的音，findChord 会抛错——2 个音没法构成和弦（连三和弦都不够）。重复的音也不算（`[60, 60, 60]` 只有 1 个独立音）。
-
-## findByHash / findByScaleHash：直查哈希表
-
-`findChord` 的底层是两张预烘焙哈希表，也可以直接用（pianoKeyId 输入，省去 MIDI 换算）：
-
-```ts
-import { findByHash, findByScaleHash } from "music12"
-
-// 和弦+set 识别：3~7 音五张表按音数自动路由
-findByHash([0, 4, 7])       // [{ formulaId: "maj3", isExact: true, ... }]
-findByHash([0, 3, 4])       // [{ formulaId: "spset-split_third", ... }]——同度双音给 set 读法
-
-// 音阶识别：键集 → 调式读法（含等音拼写层）
-findByScaleHash([0, 1, 3, 5, 6, 8, 10])
-// → 7 条 modal 读法，C♯ 大调读法自带拼写变体：
-//   C♯(7♯) / D♭(5♭) 并列；理论调显式标记附等音建议
-```
-
-`findByScaleHash` 的每条读法自带度数语义（哪个音是几度）和等音拼写（C♯ 还是 D♭ 的调号各是多少）——「区分升降号」在输出层完成，输入永远只需要琴键。
-
-## findNotesInScales：这组音属于哪些调
-
-输入是 pianoKeyId（0-11）。返回所有「包含全部给定音」的调式：
-
-```ts
-import { findNotesInScales } from "music12"
-
-// C-E-G 同时属于哪些调
-const results = findNotesInScales([0, 4, 7])
-console.log(results.length) // 很多调都含 C-E-G（大调、小调、五声...）
-
-// 每个结果告诉你每个输入音在该调里是几度
-results[0].noteDegrees
-// [{ pianoKeyId: 0, degree: 1 }, { pianoKeyId: 4, degree: 3 }, ...]
-```
-
-限制只查特定调式族：
-
-```ts
-findNotesInScales([0, 4, 7], { scaleModeIds: ["NATURAL_MAJOR"] })
-```
-
-只想知道某组音是否**全在**某个特定调内（不需要列举所有调），用 `areNotesInScale`：
-
-```ts
-areNotesInScale([0, 4, 7], 0, "NATURAL_MAJOR")  // true（C-E-G 全在 C 大调）
-areNotesInScale([0, 4, 7], 1, "NATURAL_MAJOR")  // false（不全在 Db 大调）
-```
-
-## 单音查调：这个音在各调里是几度
-
-```ts
-import { findNoteDegreeInAllScales, findNoteDegreeInScale } from "music12"
-
-// E(4) 在所有调中分别是几度
-findNoteDegreeInAllScales(4) // [{ degree: 3, alter: 0, ... }, ...]
-// 会自动排除 E 作为根音的调（E 大调里 E 是 1 度，不算「关系」）
-
-// E 在 C 大调是几度
-findNoteDegreeInScale(4, 0, "NATURAL_MAJOR") // 3（三度）
-findNoteDegreeInScale(1, 0, "NATURAL_MAJOR") // null（C# 不在 C 大调）
-```
-
-这在分析「某个变化音是从哪个调借来的」时很有用——比如 C 大调里出现 F#，查它能发现 F# 在 G 大调是 7 度（属音），说明这里可能借用了 G 大调。
-
-## 按度数位置找调
-
-「根是 C、三度是 E 的调有哪些」——`findScaleByDegreePositions` 约束度数位置，而非只是音集成员：
-
-```ts
-import { findScaleByDegreePositions } from "music12"
-
-findScaleByDegreePositions([
-  { pianoKeyId: 0, as: 1 },  // C 当 1 度（根）
-  { pianoKeyId: 4, as: 3 },  // E 当 3 度
+// 2. 抗经过音干扰：8 个音同时出现，主和弦音权重 1.0，经过音权重 0.05~0.1
+const noisy = findChordWeighted([
+  { midi: 60, weight: 1.0 },
+  { midi: 64, weight: 1.0 },
+  { midi: 67, weight: 1.0 },
+  { midi: 62, weight: 0.1 },
+  { midi: 65, weight: 0.1 },
+  { midi: 69, weight: 0.1 },
+  { midi: 71, weight: 0.1 },
+  { midi: 61, weight: 0.05 },
 ])
-// → C 自然大调、C 利底亚等（都满足根=C、三度=E）
+noisy[0].rootPianoKeyId // 0
+noisy[0].formulaId      // "maj3"（稳定锁定 C 大三，不被高叠公式吞并）
+
+// 3. 直接对 12 维 Chroma + 低音通道 bassChroma 打分，区分等音集 C6 vs Am7
+const chroma = [1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0] // C-E-G-A
+const cBass  = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] // 低音在 C
+const candidates = scoreChroma(chroma, {
+  bassChroma: cBass,
+  preset: "skeleton18", // 可选: "triad" | "pop14" | "skeleton18" | "standard51" (默认) | "all97"
+  topK: 3,
+})
+candidates[0].formulaId      // "maj6"
+candidates[0].bassPianoKeyId // 0
 ```
 
-`as` 可以是复合度数（8-14），自动归一化：8 = 1 度高八度，9 = 2 度高八度。
+---
 
-## 实战场景
+## 3. 输出层格式化、四档简化与级数记谱
 
-### 识别用户即兴弹的和弦
+### `formatChordSymbol`：调号感知的标准乐谱和弦名
 
-用户在键盘上随手弹了 5 个音，app 要识别并显示和弦名：
+默认黑键采用流行/爵士最常用的混合拼写表（`"mixed"`：`C♯, E♭, F♯, A♭, B♭`）；传入 `keyContext` 时，自动按该调自然音阶与调号方向精确拼写：
 
 ```ts
-const userNotes = [60, 64, 67, 70, 74] // C-E-G-Bb-D
-const results = findChord(userNotes)
-console.log(results[0].formulaId)    // "dom9"（C9）
-// 用户弹的是 C9，findChord 识别出来了
+import { Chord, formatChordSymbol } from "music12"
+
+const ebMaj7 = new Chord(3, "maj7")
+formatChordSymbol(ebMaj7)                                       // "E♭maj7"
+formatChordSymbol(ebMaj7, { prefer: "sharp" })                  // "D♯maj7"
+formatChordSymbol(ebMaj7, { qualityStyle: "short" })            // "E♭M7"
+formatChordSymbol(ebMaj7, { qualityStyle: "jazz" })             // "E♭Δ7"
+formatChordSymbol(ebMaj7, { qualityStyle: "jazz", style: "ascii" }) // "EbM7"
+
+// 调性上下文：键 6 在 G 大调中拼为 F♯ø，ASCII 风格自动展开为 F#m7b5
+const gMajor = { tonicPianoKeyId: 7, mode: "major" as const }
+formatChordSymbol(new Chord(6, "halfdim7"), { keyContext: gMajor })                 // "F♯ø"
+formatChordSymbol(new Chord(6, "halfdim7"), { keyContext: gMajor, style: "ascii" }) // "F#m7b5"
+
+// 支持直接格式化反查/打分结果（含变换括号与斜杠转位低音）
+formatChordSymbol({
+  rootPianoKeyId: 0,
+  formulaId: "maj7",
+  transform: { omit: 5 },
+  bassPianoKeyId: 4,
+}) // "Cmaj7(omit5)/E"
 ```
 
-### 分析调性
+### `simplifyChord`：四档渐进式和弦简化（Level 0–3）
 
-一段旋律用了哪些音，判断它属于什么调：
+与 18 功能骨架和 6 根基骨架双层阶梯严格对齐，不修改原输入对象：
+
+| 档位 | 目标场景 | 低音与外部 `transform` | 投影规则 |
+|---|---|---|---|
+| **0** | 原谱保留 | 完整保留 | 保持原公式/骨架不变 |
+| **1** | 实用弹唱版 | 清除转位与外部变换 | 剥离 `9/11/13` 高叠延伸音，保留五度变音（`b5/#5`）与三和弦加音（`Cmaj13#11 → Cmaj7`，`Cmaj9#5 → Cmaj7#5`，`C69 → C6`，`Cm9b5 → Cø`） |
+| **2** | 中级伴奏版（**18 功能骨架层**） | 清除转位与外部变换 | 一键剥离全部装饰，投影至 18 个 `skeletonId`（`Cmaj7#11 → Cmaj7`，`C(b5) → C`，`C6sus4 → Csus4`） |
+| **3** | 新手极简版（**6 根基三音层**） | 清除转位与外部变换 | 一键投影至 6 个 `triadSkeletonId`（`C6/Cmaj7/C7 → C`，`Cm6/Cm7 → Cm`，`Cø/C°7 → C°`，`C7sus4 → Csus4`） |
 
 ```ts
-const melody = [0, 2, 4, 5, 7, 9, 11] // C 大调音阶的全部音
-const scales = findNotesInScales(melody)
-// 返回所有包含这 7 个音的调——C 大调一定在里面
+import { formatChordSymbol, simplifyChord } from "music12"
+
+const raw = { rootPianoKeyId: 0, formulaId: "maj13#11", bassPianoKeyId: 4 }
+formatChordSymbol(simplifyChord(raw, 0)) // "Cmaj13#11/E"
+formatChordSymbol(simplifyChord(raw, 1)) // "Cmaj7"
+formatChordSymbol(simplifyChord(raw, 3)) // "C"
 ```
 
-### 区分 C6 和 Am7
+### `formatChordDegree`：罗马数字与 Nashville 相对级数
 
-同样 4 个音 C-E-G-A，在 C 大调语境下是 C6（主功能），在 A 小调语境下是 Am7（主功能）。用 `rootNoteLocation` 根据上下文选择：
+支持大/小调基准级数表、转位级数斜杠（如 `I/3`、`1/3`），并在三全音位（`delta = 6`）按和弦性质智能分流（小/减/半减作重属导和弦记 `♯ivø` / `♯iv°7`，属/大等三全音替代记 `♭V7`）：
 
 ```ts
-// 在 C 大调里分析 → 指定根 C
-findChord([60, 64, 67, 69], { rootNoteLocation: 0 }) // Cmaj3add6（即 C6）
+import { Chord, formatChordDegree } from "music12"
 
-// 在 A 小调里分析 → 指定根 A
-findChord([60, 64, 67, 69], { rootNoteLocation: 9 }) // Amin7
+const cMajor = { tonicPianoKeyId: 0, mode: "major" as const }
+
+formatChordDegree(new Chord(2, "min7"), cMajor)                         // "ii7"
+formatChordDegree(new Chord(2, "min7"), cMajor, { system: "nashville" }) // "2m7"
+formatChordDegree(new Chord(6, "halfdim7"), cMajor)                     // "♯ivø"
+formatChordDegree(new Chord(6, "dom7"), cMajor)                         // "♭V7"
+formatChordDegree({ rootPianoKeyId: 0, formulaId: "maj3", bassPianoKeyId: 4 }, cMajor) // "I/3"
+```
+
+---
+
+## 4. 音阶与调式反查
+
+```ts
+import {
+  areNotesInScale,
+  findByHash,
+  findByScaleHash,
+  findNoteDegreeInAllScales,
+  findNoteDegreeInScale,
+  findNotesInScales,
+  findScaleByDegreePositions,
+} from "music12"
+
+// 1. pianoKeyId 直查和弦/音阶哈希表
+findByHash([0, 4, 7])                  // [{ formulaId: "maj3", isExact: true, ... }]
+findByScaleHash([0, 2, 4, 5, 7, 9, 11]) // C 自然大调 / D 多利亚 / A 自然小调等全部模态读法及拼写
+
+// 2. 包含给定音集的全部调式
+findNotesInScales([0, 4, 7], { scaleModeIds: ["NATURAL_MAJOR"] })
+areNotesInScale([0, 4, 7], 0, "NATURAL_MAJOR") // true
+
+// 3. 单音在指定调或全量调式中的级数
+findNoteDegreeInScale(4, 0, "NATURAL_MAJOR")   // 3（E 在 C 大调是 3 级）
+findNoteDegreeInAllScales(4)
+
+// 4. 按度数位置约束反查调式（根音=C 且 3 级=E）
+findScaleByDegreePositions([
+  { pianoKeyId: 0, as: 1 },
+  { pianoKeyId: 4, as: 3 },
+])
 ```

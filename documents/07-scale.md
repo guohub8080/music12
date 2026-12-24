@@ -66,23 +66,23 @@ cMajor.naturalNotesNum  // 6（还原音数量，统计度数 2-7）
 
 `degreeToPianoKeyId` 是度数到音的映射表：`{1:0, 2:2, 3:4, 4:5, 5:7, 6:9, 7:11}`。反过来 `pianoKeyIdToDegree` 是音到位度的映射，不在调里的音映射到 null。
 
-### 调号升降号查询（v4 新增，直查烘焙数据）
+### 调号升降号查询（直查烘焙拼写表）
 
-调号和**根音拼写**有关——C♯ 大调（7 个升号）和 D♭ 大调（5 个降号）是同一组琴键。所以查询要指定拼写的字母：
+调号和**根音拼写**有关——C♯ 大调（7 个升号）和 D♭ 大调（5 个降号）对应同一组琴键。查询时指定根音拼写字母即可：
 
 ```ts
-const k1 = new Scale(1, "NATURAL_MAJOR")  // 键 1 上的大调
+const k1 = new Scale(1, "NATURAL_MAJOR") // 键 1 上的自然大调
 
-k1.getAlterSum("C")   // 7   —— 按 C♯ 读：C♯ D♯ E♯ F♯ G♯ A♯ B♯
-k1.getAlterSum("D")   // -5  —— 按 D♭ 读：D♭ E♭ F G♭ A♭ B♭ C
+k1.getAlterSum("C")      // 7  —— 按 C♯ 读：C♯ D♯ E♯ F♯ G♯ A♯ B♯
+k1.getAlterSum("D")      // -5 —— 按 D♭ 读：D♭ E♭ F G♭ A♭ B♭ C
 k1.getAlterTimesSum("D") // -5（方向计数：升 +1 降 -1，不计重数）
 
-k1.getEqualRootNote("C").artName  // "D♭" —— C♯ 拼写全升（等音区），建议换 D♭
+k1.getEqualRootNote("C").artName // "Db" —— C♯ 拼写全升（等音区），建议换 Db
 ```
 
-这些数字**全部直查预烘焙的拼写行**——某个拼写如果产生三个及以上重升/重降（比如 B♯ 的 Lydian♯2♯6），生成期就被排除了，查询会直接报错并附等音建议。
+这些数字全部直查预烘焙的拼写行——某个拼写若产生三个及以上重升/重降（如 B♯ 的 Lydian♯2♯6），在生成期已被排除，查询会直接报错并提示改用等音拼写。
 
-### 顺阶和弦全列表（v4 新增）
+### 顺阶和弦全列表
 
 ```ts
 cMajor.chord3OfDegreesList // ["Cmaj3", "Dmin3", "Emin3", "Fmaj3", "Gmaj3", "Amin3", "Bdim3"]
@@ -93,12 +93,12 @@ cMajor.chord7OfDegreesList // ["Cmaj7", "Dmin7", "Emin7", "Fmaj7", "Gdom7", "Ami
 
 ### 大小调常用切片（加载优化）
 
-只需要大小调的应用（琴键高亮、调性检测 UI）可以导入 24 条的小表，避开 720 条全量数据的加载：
+只需要自然大小调的应用（琴键高亮、调性检测 UI）可单独导入 24 条大小调切片表，避开 756 条全量调式实例数据的加载：
 
 ```ts
 import { ALL_MAJOR_MINOR_SCALE_META, getMajorMinorScaleInstance } from "music12/scale"
 
-getMajorMinorScaleInstance(0, "NATURAL_MAJOR")  // C 大调实例
+getMajorMinorScaleInstance(0, "NATURAL_MAJOR") // C 大调实例
 ```
 
 ## 查询：某个音在不在调里
@@ -144,7 +144,7 @@ cMajor.getNoteByIntervalNum(8) // { pianoKeyId: 0, octave: 1 }（高八度）
 cMajor.getNoteByIntervalNum(9) // { pianoKeyId: 2, octave: 1 }（高二度音 D）
 ```
 
-> **五声调式注意**：五声（宫商角徵羽 = 1-2-3-5-6 度）缺 4 度和 7 度。传这些不存在的度数，返回 `null`（不会崩溃）——这是 v3 修复的行为。
+> **五声调式注意**：五声（宫商角徵羽 = 1-2-3-5-6 度）缺 4 度和 7 度，传入这些不存在的度数时安全返回 `null`（不会抛错）。
 
 ## 五声调式
 

@@ -12,9 +12,9 @@
 
 - **Note** — 音符 = (step, alter, octave) + pianoKeyId；pitchValue 正反双向（逻辑八度正向、floor/mod 反向双射）
 - **Interval** — 度数（7 进制语义）+ 半音（12 进制精确）双重表达
-- **Chord** — 97 个公式，支持变换链（set/setOmit/setSus），scoreSymbol 记谱输出
+- **Chord** — 18 个原子功能骨架构造 + 自由装饰/高叠（set/ext/setOmit/setSus/toSkeleton/toTriadSkeleton）+ 内部 97 词典自动认亲 + `Chord.fromSymbol` / `parseChordSymbol` 四阶段符号解析
 - **Scale** — 63 个调式（七个七声家族全补全 + 中国五声/七声 + 对称六声），顺阶和弦查询
-- **Find** — 反向识别：3~7 音 3223 键集全量烘焙，等和弦并列、省略音、special-set 一等公民读法
+- **Find** — 3~7 音 3,223 键集 O(1) 哈希识别 + `scoreChroma` / `findChordWeighted` 连续权重打分 + `formatChordSymbol` / `simplifyChord` / `formatChordDegree` 调号感知展示与简化
 - **KeySignature** — 调号代数、五度圈、关系调/等音调/相邻调（理论调显式标记并附等音建议）
 - **三语言同构** — typescript/（npm 包本体）、go/、rust/ 移植，行为对齐同一套 spec + static-data
 - **CLI** — go/cmd/music12 单二进制 40 个动词，JSON 输出，五平台预编译分发
@@ -68,12 +68,14 @@ music12 = { git = "https://github.com/guohub8080/music12", tag = "v5.0.0" }
 ## 快速上手
 
 ```ts
+import { Chord } from "music12/chord"
 import { getNote, getChord, getScale } from "music12/factory"
-import { findChord } from "music12/find"
+import { findChord, formatChordSymbol, getBassPianoKeyId, slashDisplay } from "music12/find"
 
-const note = getNote("C", 0, 4)                  // C4
-const chord = getChord("C", 0, "maj7")           // Cmaj7
-const scale = getScale("C", 0, "NATURAL_MAJOR")  // C 大调
+const note = getNote("C", 0, 4)                          // C4
+const chord = getChord("C", 0, "dom7").ext(13).set("#11") // C13#11（从 18 骨架叠置）
+const parsed = Chord.fromSymbol("Cmaj7#11")              // 直接解析乐谱符号
+const scale = getScale("C", 0, "NATURAL_MAJOR")          // C 大调
 
 // 反向识别：弹了 C-E-G-Bb（MIDI 60-64-67-70）
 const results = findChord([60, 64, 67, 70])
@@ -81,12 +83,12 @@ const results = findChord([60, 64, 67, 70])
 
 // 等和弦并列：C6 与 Am7 是同一键集 [0,4,7,9]，两个读法都返回
 findChord([60, 64, 67, 69])
-// [{ formulaId: "maj3add6", ... }, { formulaId: "min7", ... }]
+// [{ formulaId: "maj6", ... }, { formulaId: "min7", ... }]
 
-// 转位/bass 是消费端按需计算的 voicing 事实（两段式设计）
-import { getBassPianoKeyId, isInversion, slashDisplay } from "music12/find"
-getBassPianoKeyId([64, 67, 72])      // 4（E）
-slashDisplay(reading, [64, 67, 72])  // "C/E"
+// 调号感知记谱输出与转位工具
+formatChordSymbol(parsed, { qualityStyle: "jazz" }) // "CΔ7#11"
+getBassPianoKeyId([64, 67, 72])                     // 4（E）
+slashDisplay(results[0], [64, 67, 70, 72])          // "C7/E"
 ```
 
 > 完整入门见 [快速上手文档](./documents/01-getting-started.md)。
@@ -101,7 +103,7 @@ bash skills/music12/scripts/install.sh
 
 ```bash
 music12 note create C4                # 音符：pianoKeyId/pitchValue
-music12 chord find 60,64,67,69        # 识别：maj3add6 与 min7 并列
+music12 chord find 60,64,67,69        # 识别：maj6 与 min7 并列
 music12 scale create --root 0 --mode DORIAN
 music12 keysig alters 1               # 一个升号：G 大调/E 小调
 music12 find-scale 0,2,4,5,7,9,11     # 键集反查调式
@@ -143,20 +145,19 @@ comparisons/   与八个同类库的深度对比（tonal/teoria/music21/gingo �
 | [Radix](./documents/02-radix.md) | 7 进制（音名）/ 12 进制（半音）双体系 |
 | [Note](./documents/03-note.md) | 音符、pianoKeyId、pitchValue |
 | [Interval](./documents/04-interval.md) | 音程双重表达 |
-| [Chord](./documents/05-chord.md) | 和弦类与变换链 |
-| [ChordFormula](./documents/06-chord-formula.md) | 97 个公式、tags 标签系统 |
+| [Chord](./documents/05-chord.md) | 18 骨架和弦模型、两级剥离与符号解析 |
+| [ChordFormula](./documents/06-chord-formula.md) | 97 条和弦图鉴与多维 tags 标签系统 |
 | [Scale](./documents/07-scale.md) | 63 个调式、顺阶和弦 |
-| [Find](./documents/08-find.md) | 反向识别、哈希表、special-set |
+| [Find](./documents/08-find.md) | 反向识别、Chroma 打分、记谱格式化与简化 |
 | [Factory](./documents/09-factory.md) | 工厂函数 |
-| [Advanced](./documents/10-advanced.md) | 高级用法 |
-| [和弦算法 v4](./documents/11-chord-algorithm-v4.md) | 烘焙管线全解 |
+| [Advanced](./documents/10-advanced.md) | 五度圈与调号导航 |
 
 规范分册（spec/）按模块拆分，含核心概念、数据流、移植契约与乐理对账（spec/11）。
 
 ## 验证
 
 ```bash
-pnpm test                 # TS：339 个测试
+pnpm test                 # TS：533 个测试
 cd go && go test ./...    # Go：15 个包
 cd rust && cargo test
 ```

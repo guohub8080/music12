@@ -1,132 +1,102 @@
-# 进阶模块：五度圈 · 调号
+# 进阶模块：五度圈 · 调号导航
 
-这两个模块属于进阶用途——日常写和弦/调式/查找代码时用不到，但做调性分析、调号推算、关系调计算时会用到。（Radix 数学工具在[单独的文档](./02-radix.md)里。）
+`CircleOfFifths` 与 `KeySignature` 模块负责五度圈几何代数、调号查询以及关系调/等音调/相邻调导航。（底层 7/12 进制数学工具见 [Radix 文档](./02-radix.md)。）
 
-## 五度圈（circleOfFifths）
+## 1. 五度圈（`circleOfFifths`）
 
-五度圈是乐理里最重要的循环结构之一——它把 12 个调按纯五度关系排成一圈，揭示了调与调之间的亲缘关系。相邻的调只差一个升降号（C 没有升降，G 有 1 个升号，D 有 2 个...），所以五度圈上离得近的调「关系近」，离得远的「关系远」。
+五度圈把 12 个实用调按纯五度（+7 半音）排成循环，相邻位置只差一个升降号：
 
 ```ts
 import { circleOfFifths } from "music12"
+// 或从子路径导入：import { CircleOfFifths, getFifthCircleByAlter } from "music12/circle-of-fifths"
 ```
 
-这是一个命名空间，导出 `CircleOfFifths` 类和 `getFifthCircleByAlter` 函数。
+### `CircleOfFifths` 类
 
-### CircleOfFifths 类
-
-`circleID` 是五度圈上的位置（0-11）。0 = C 大调 / A 小调（没有升降号），顺时针走每一步多一个升号，逆时针走每一步多一个降号：
+`circleID` 表示五度圈座位（`0–11`）：`0` 为 C 大调 / a 小调，顺时针每走一步增加一个升号，逆时针每走一步增加一个降号：
 
 ```ts
 const c = new circleOfFifths.CircleOfFifths(0)
-c.location   // 0（位置）
-c.base10     // 十进制表示
-c.majCircle  // 大调圈信息（这个位置对应的大调）
-c.minCircle  // 小调圈信息（这个位置对应的小调——大调的关系小调）
+c.location  // 0
+c.majCircle // 该位置的大调元数据
+c.minCircle // 该位置的关系小调元数据
+
+const g = c.move(1)  // 顺时针一步 → G 大调 / e 小调（1♯）
+const f = c.move(-1) // 逆时针一步 → F 大调 / d 小调（1♭，location = 11）
 ```
 
-`move(num)` 在五度圈上移动——正数顺时针（升号方向），负数逆时针（降号方向）。每走一步就是纯五度（+7 半音）：
+### `getFifthCircleByAlter`：按调号数查圈位
 
 ```ts
-const g = new circleOfFifths.CircleOfFifths(0).move(1) // C → G
-g.location // 1（G 大调，1 个升号 F#）
+circleOfFifths.getFifthCircleByAlter(2)  // 2 个升号 → D 大调 / b 小调
+circleOfFifths.getFifthCircleByAlter(-3) // 3 个降号 → Eb 大调 / c 小调
 
-const f = new circleOfFifths.CircleOfFifths(0).move(-1) // C → F
-f.location // -1 即 11（F 大调，1 个降号 Bb）
+// 理论调（|调号| >= 8，如 9 个升号的 D# 大调）没有实用圈位座位，显式抛错并给出等音实用调号建议 (-3)
+// circleOfFifths.getFifthCircleByAlter(9) → throws CircleOfFifthsError
 ```
 
-五度圈的数学本质是 12 进制的循环：每次 +7 取 mod 12，12 步回到起点。详见 [Radix 文档](./02-radix.md)。
+---
 
-### getFifthCircleByAlter
+## 2. 调号与五度圈导航（`KeySignature`）
 
-根据**升降号数**直接查五度圈信息——你告诉它「3 个升号」，它告诉你这是 A 大调：
+所有调号与调性导航函数均可从主入口 `"music12"` 或子路径 `"music12/key-signature"` 导入：
 
 ```ts
-circleOfFifths.getFifthCircleByAlter(2)   // 2 个升号 → D 大调
-circleOfFifths.getFifthCircleByAlter(-3)  // 3 个降号 → Eb 大调
-
-// 理论调（|调号| ≥ 8，如 D♯ 大调 9 个升号）明确抛错并附等音建议——
-// 它们没有独立的五度圈位置（表中 circleID = -1 是「无座位」哨兵）：
-circleOfFifths.getFifthCircleByAlter(9)
-// 抛错: "...Use the enharmonic practical signature -3 instead"
-// 修复历史:哨兵值曾被静默取模成 F 大调位返回错误数据,v4 起显式报错
+import {
+  getAlterStepListByNum,
+  getEnharmonicKey,
+  getKeySignatureDistance,
+  getNeighborKeys,
+  getRelativeMajor,
+  getRelativeMinor,
+  getScaleByStaveAlters,
+  getStaveAlterByNote,
+} from "music12/key-signature"
 ```
 
-这在读谱时有用——看到调号有 3 个升号，立刻能查到是 A 大调（或 F# 小调）。
-
-## 调号（Stave）
-
-调号（key signature）是五线谱开头的升降号标记，它告诉你这首曲子主要用什么调。Stave 模块处理调号相关的计算：
+### 调号查询三函数
 
 ```ts
-import { getStaveAlterByNote, getAlterStepListByNum, getScaleByStaveAlters } from "music12"
+// 1. 调号升降数 (-7..+7) → 需要升降的音名字母序列
+getAlterStepListByNum(3)  // ["F", "C", "G"]（3 个升号依次升 F、C、G）
+getAlterStepListByNum(-2) // ["B", "E"]（2 个降号依次降 B、E）
+getAlterStepListByNum(0)  // []
+
+// 2. 调号升降数 (-7..+7) → 对应的大调与关系小调元数据列表
+getScaleByStaveAlters(1)  // 返回 1 个升号对应的 G 大调与 e 小调记录
+getScaleByStaveAlters(-1) // 返回 1 个降号对应的 F 大调与 d 小调记录
+
+// 3. 主音 (step, alter) → 以该音符为主音的实用大调/小调记录
+getStaveAlterByNote("G", 0)  // G 大调 (1♯) 与 g 小调 (2♭)
+getStaveAlterByNote("B", -1) // Bb 大调 (2♭) 与 bb 小调 (5♭)
 ```
 
-### getStaveAlterByNote
+### 五度圈调性导航五函数
 
-查某音符在调号体系下的信息——它在哪些大/小调里是「调内音」、需要几个升降号：
+全部返回统一的 `I_KeyTonic` 结构（`{ step, alter, staveAlters }`）：
 
 ```ts
-getStaveAlterByNote("G", 0)
-// 返回大调和小调两种情况：G 在大调体系下对应 1 个升号（D 大调的属音），
-// 在小调体系下对应其他值
+// 1. 关系小调（同调号，下小三度）与关系大调（同调号，上小三度）
+getRelativeMinor("C", 0) // { step: "A", alter: 0, staveAlters: 0 }（C 大调 → a 小调）
+getRelativeMajor("C", 1) // { step: "E", alter: 0, staveAlters: 4 }（c# 小调 → E 大调，共享 4♯）
+
+// 2. 等音调对（同琴键的另一记谱调，如 C# ↔ Db）
+getEnharmonicKey("C", 1) // { step: "D", alter: -1, staveAlters: -5 }（C# 7♯ ↔ Db 5♭）
+
+// 3. 五度圈相邻调（属方向 +1♯ 与下属方向 +1♭）
+const neighbors = getNeighborKeys("C", 0)
+neighbors.dominant    // { step: "G", alter: 0, staveAlters: 1 }
+neighbors.subdominant // { step: "F", alter: 0, staveAlters: -1 }
+
+// 4. 两调之间的五度圈步数距离（默认沿升号顺时针方向 0..11，isAscending: false 沿降号方向）
+getKeySignatureDistance({
+  from: { step: "C", alter: 0 },
+  to: { step: "A", alter: 0 },
+}) // 3（C → G → D → A）
+
+getKeySignatureDistance({
+  from: { step: "C", alter: 0 },
+  to: { step: "E", alter: -1 },
+  isAscending: false,
+}) // 3（C → F → Bb → Eb，降号方向 3 步）
 ```
-
-### getAlterStepListByNum
-
-给定升降号数量，返回需要变化的音名列表。这是调号的「内容」——几个升号具体升哪几个音：
-
-```ts
-getAlterStepListByNum(1)   // ["F"]（1 个升号升 F → F#）
-getAlterStepListByNum(2)   // ["F", "C"]（2 个升号升 F 和 C）
-getAlterStepListByNum(3)   // ["F", "C", "G"]（3 个升号升 F、C、G）
-getAlterStepListByNum(-1)  // ["B"]（1 个降号降 B → Bb）
-getAlterStepListByNum(-2)  // ["B", "E"]（2 个降号降 B 和 E）
-```
-
-注意升降号的顺序是固定的：升号按 F-C-G-D-A-E-B（五度圈顺时针），降号按 B-E-A-D-G-C-F（逆序）。
-
-### getScaleByStaveAlters
-
-根据调号信息反查调式——你给它调号（哪些音升/降了），它返回对应的调式：
-
-```ts
-getScaleByStaveAlters([{ step: "F", alter: 1 }])
-// 根据 F# 这个调号返回对应的调式（G 大调或 E 小调）
-```
-
-## 实战场景
-
-### 判断两个调的关系远近
-
-五度圈上离得越近的调，关系越近（共享的音越多）。C 和 G 只差 1 个音（F vs F#），C 和 F# 差 6 个音（三全音距离，关系最远）：
-
-```ts
-const c = new circleOfFifths.CircleOfFifths(0)
-const g = new circleOfFifths.CircleOfFifths(0).move(1)
-// C 和 G 在五度圈上相邻，关系最近
-```
-
-### 从调号推调名
-
-看到乐谱上有 3 个升号，想知道是什么调：
-
-```ts
-getAlterStepListByNum(3)  // ["F", "C", "G"] —— 升这 3 个音
-// 3 个升号 = A 大调（或 F# 小调）
-```
-
-## 关系调与平行调
-
-五度圈还能帮你理解调与调之间的关系：
-
-- **关系大小调**：共享同一调号的大调和小调。C 大调的关系小调是 A 小调（都没有升降号），它们在五度圈的同一位置。`CircleOfFifths` 的 `majCircle` 和 `minCircle` 就是这对关系调。
-- **平行调**：同主音但不同性质（C 大调 vs C 小调）。它们共享根音但调号不同——C 大调没升降，C 小调有 3 个降号。
-
-```ts
-// C 大调的位置（0）和它的关系小调 A 小调在同一位置
-const pos = new circleOfFifths.CircleOfFifths(0)
-pos.majCircle  // C 大调信息
-pos.minCircle  // A 小调信息（关系小调，同调号）
-```
-
-这种关系在分析和声进行时很重要——很多古典作品的展开段就是在关系调/平行调之间游走。

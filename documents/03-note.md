@@ -84,10 +84,13 @@ const g4 = c4.getNoteByInterval(new Interval("p", 5)) // 纯五度
 console.log(g4.simpleDescription) // "G4"
 ```
 
-嫌每次 `new Interval` 太长？可以用字符串简写 `getNoteByIntervalString`：
+不想每次手动 `new Interval` 时，可以用简谱风格标记 `getNoteByIntervalString`（数字 `1–7` 表度数，`#`/`+` 升半音，`b`/`-` 降半音，`h`/`*` 高八度，`l`/`.` 低八度）：
 
 ```ts
-const g4 = c4.getNoteByIntervalString("p5")  // 纯五度
+c4.getNoteByIntervalString("5").simpleDescription   // "G4"（上方纯五度）
+c4.getNoteByIntervalString("b3").simpleDescription  // "Eb4"（上方小三度）
+c4.getNoteByIntervalString("#4").simpleDescription  // "F#4"（上方增四度）
+c4.getNoteByIntervalString("h2").simpleDescription  // "D5"（高八度的大二度）
 ```
 
 ## 找等音
@@ -97,11 +100,11 @@ const g4 = c4.getNoteByIntervalString("p5")  // 纯五度
 ```ts
 const c4 = new Note("C", 0, 4)
 c4.getSamePitchNotes().map(n => n.simpleDescription)
-// ["C4", "B♯3"] —— C 和 B♯，B♯3 的实际音高就是 C4
+// ["C4", "B#3"] —— C4 和 B#3 的实际音高相同
 
 const fSharp = new Note("F", 1, 4)
 fSharp.getSamePitchNotes().map(n => n.simpleDescription)
-// ["F♯4", "G♭4"]
+// ["F#4", "Gb4"]
 ```
 
 反过来，如果你手里只有 pianoKeyId，想拿回音符，用 `getNoteByPianoKeyId`。默认给你最简洁的记法（白键 1 个、黑键升/降各 1 个），需要全部等音就开 `isComplexIncluded`：
@@ -166,18 +169,18 @@ getUpwardPianoKeyGap(0, 7) // 7（C 到 G 向上 7 个半音 = 纯五度）
 
 ## 实战小技巧
 
-**用音符构建一个音阶**：
+**用简谱度数标记快速构建音阶**：
 
 ```ts
 const c4 = new Note("C", 0, 4)
-const cMajor = ["p1", "maj2", "maj3", "p4", "p5", "maj6", "maj7"]
-  .map(str => c4.getNoteByIntervalString(str))
-// [C4, D4, E4, F4, G4, A4, B4]
+const cMajor = ["1", "2", "3", "4", "5", "6", "7"]
+  .map(str => c4.getNoteByIntervalString(str).simpleDescription)
+// ["C4", "D4", "E4", "F4", "G4", "A4", "B4"]
 ```
 
-**找三全音**（爵士 tritone substitute 的基础）：
+**找三全音**（爵士三全音替代的基础）：
 
 ```ts
 const c4 = new Note("C", 0, 4)
-const tritone = c4.semitoneMove(6) // F#，C 的三全音
+const tritone = c4.semitoneMove(6) // F#4，C 的三全音
 ```
