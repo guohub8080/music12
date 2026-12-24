@@ -42,6 +42,10 @@ chord-formula find radix circle-of-fifths factory pianokey scale-mode key-signat
 5. **空值默认禁止 ?? 和 ||**——用 compat 的 defaultTo(x, 默认值)。
 6. **主动赋空值用 void 0**——禁止直接写 undefined（类型标注里的 | undefined 不受限）。
 7. 新代码一律子路径导入 es-toolkit；触碰旧文件时顺手迁移根导入。
+8. **TypeScript 类型命名铁律（必须，用户裁决 2026-12-24）**：
+   - 所有导出的对象结构/接口类型**必须**命名为 `I_PascalCase`（满足 `^I_[A-Z][A-Za-z0-9]*$`，如 `I_NoteDegree`、`I_ScaleIntervalPanel`、`I_ModeMetaObj`、`I_FifthCircle`）；
+   - 所有导出的联合/字面量/元组/标量别名类型**必须**命名为 `T_PascalCase`（满足 `^T_[A-Z][A-Za-z0-9]*$`，如 `T_ChordTag`、`T_ScaleMode`、`T_ChordFormulaId`、`T_SkeletonId`、`T_ChordIntervalNum`）；
+   - 缩写词统一按 `PascalCase` 书写（写 `Id` **禁止**写全大写 `ID`）；**禁止**无下划线前缀（如 `INoteDegree`）、小写 `t_` 前缀（如 `t_scaleMode`）或无前缀裸类型名（如 `ChordTag`）。
 
 ## 4. 验证（结构/数据改动后必跑）
 
