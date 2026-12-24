@@ -112,7 +112,7 @@ type I_HashTransform = Partial<Record<"add" | "omit" | "sharp" | "flat", number 
 
 - 同度双音键集（如 [60,63,64] 分叉三和弦 ♭3·♮3）**必须**以 set 条目表达
   （isChordFormula: false），是**一等公民读法而非降级**。
-- special-sets 数据源共 **114** 形（全带 forte 编号，ts-dev/raw-static/special-sets.json5）。
+- special-sets 数据源共 **117** 形（v4.0 基线 114 + P2 增六 3 形，全带 forte 编号，ts-dev/raw-static/special-sets.json5）。
 - set 条目无 Chord 实例身份（restoreChord 返回 null），消费端用 setEntity getter。
 
 ## 4. tier 与 cost（生成期固化，运行时只读）
@@ -197,3 +197,267 @@ pcset 降级路径与移调家族判断**应**基于该工具，**禁止**重复
 3. 等和弦并列读法（Cmaj3add6/Amin7）、对称家族（dim7 四重名）**必须**全部保留。
 4. transform 与 chord 实例**必须** round-trip 一致（restoreChord(entry).pianoKeyIds
    与该条目键集一致——生成期 verify-hash 全量校验）。
+
+---
+
+## 9. 输出层格式化、简化档与级数记谱（v5.1 规范草案，承接 spec/10 P4）
+
+> 状态：**规范草案（spec-001）**，含 `[待用户裁决 D4–D5]`；全部属纯函数输出层，
+> **禁止**改动 `pianoKeyId` 身份层或破坏既有 `getBassPianoKeyId` / `isInversion` / `slashDisplay` 契约。
+
+### 9.1 `formatChordSymbol`（调号与拼写偏好驱动的标准记谱）
+
+解决现有 `chordName` 输出 formulaId（`"Cmaj3"`）与 `slashDisplay` 对黑键输出单字母符号
+（`"Z7/X"`）在乐谱/App 展示层的可读性问题。
+
+```ts
+export type T_AccidentalPreference = "sharp" | "flat" | "mixed" | "pianoKeySymbol"
+export type T_ChordSymbolStyle = "score" | "ascii"
+
+export interface I_KeyContext {
+  /** 主音键位 0–11，或与 tonicStep+tonicAlter 对应 */
+  tonicPianoKeyId: number
+  /** 调式家族（决定调号方向与大小调级数表） */
+  mode: "major" | "minor"
+  /** 可选调号值（-7..+7）；缺省时由 (tonicPianoKeyId, mode) 查实用调号推导 */
+  staveAlters?: number
+}
+
+export interface I_FormatChordInput {
+  rootPianoKeyId: number
+  /** 97 公式 id，或 "power5" / special-set id */
+  formulaId: string
+  /** false = special-set 条目 */
+  isChordFormula?: boolean
+  cnName?: string
+  transform?: I_HashTransform
+  /** 显式低音键位 0–11（优先于 midiPitchList） */
+  bassPianoKeyId?: number | null
+  /** 可选 MIDI 列表，当 bassPianoKeyId 未提供时用 getBassPianoKeyId 计算 */
+  midiPitchList?: number[]
+}
+
+export interface I_FormatChordOptions {
+  /** 黑键拼写偏好（当 keyContext 未命中调内拼写时兜底） */
+  prefer?: T_AccidentalPreference
+  /** 调性上下文：优先使用该调实用调号方向与调内拼写 */
+  keyContext?: I_KeyContext
+  /** "score" 使用 ♯/♭/°/ø；"ascii" 使用 #/b/dim/m7b5（默认 "score"） */
+  style?: T_ChordSymbolStyle
+  /** 是否输出 transform 括号后缀（默认 true） */
+  includeTransform?: boolean
+  /** 当 bassPianoKeyId !== rootPianoKeyId 时是否拼 /低音（默认 true） */
+  includeBass?: boolean
+}
+
+formatChordSymbol(input: I_FormatChordInput, options?: I_FormatChordOptions): string
+```
+
+#### 音名拼写规则（必须确定性）
+
+1. **有 `keyContext` 时**：
+   - 先确定实用调号 `staveAlters`（若调用方未显式给出，按实用调号最小升降数选取：例如 `tonicPianoKeyId = 10` 大调 → B♭ 大调 `-2`，`tonicPianoKeyId = 6` 大调 → 6♯/6♭ 依 `prefer` 决胜）；
+   - 若目标键位属于该调自然音阶，**必须**采用该调音阶内拼写（如 F 大调中键 `10` → `B♭`，G 大调中键 `6` → `F♯`）；
+   - 若为调外黑键，按 `staveAlters > 0` 走升号表、`staveAlters < 0` 走降号表、`staveAlters === 0` 走 `prefer`。
+2. **无 `keyContext` 时**，按 `prefer` 查固定 12 键表：
+   - `"sharp"`：`C, C♯, D, D♯, E, F, F♯, G, G♯, A, A♯, B`
+   - `"flat"`：`C, D♭, D, E♭, E, F, G♭, G, A♭, A, B♭, B`
+   - `"mixed"`（流行/爵士高频表）：`C, C♯, D, E♭, E, F, F♯, G, A♭, A, B♭, B`（键 1/6 用升，键 3/8/10 用降）
+   - `"pianoKeySymbol"`：`C, P, D, Q, E, F, X, G, Y, A, Z, B`（与旧 `slashDisplay` 兼容）
+   - **`[待用户裁决 D4]`**：无 `keyContext` 且未传 `prefer` 时，默认选 `"mixed"`（推荐，最贴近流行/爵士谱）还是 `"flat"`？
+3. **性质与变换拼接**：
+   - 公式条目：取该公式 `scoreDisplay`（`style === "ascii"` 时映射 `°→dim`、`°7→dim7`、`ø→m7b5`、`♯→#`、`♭→b`；`maj3` 的空串直接输出根音名）；
+   - `formulaId === "power5"`：输出 `<Root>5`；
+   - `transform` 非空且 `includeTransform === true`：按 `renderTransform` 输出括号后缀（如 `CM7(omit5)`）；
+   - `isChordFormula === false`（special-set 条目）：输出 `<Root>·<cnName>`；
+   - 转位：`includeBass === true` 且 `bassPianoKeyId !== null && bassPianoKeyId !== rootPianoKeyId` 时，
+     按同一拼写规则拼 `/<Bass>`。
+
+### 9.2 `simplifyChord`（和弦简化投影档 Level 0–3）
+
+纯输出投影函数，不修改原对象身份；基于 `deriveTags` 五维标签与公式表确定性投影：
+
+```ts
+export type T_SimplifyLevel = 0 | 1 | 2 | 3
+
+export interface I_SimplifiedChord {
+  rootPianoKeyId: number
+  formulaId: string
+  transform: I_HashTransform
+  bassPianoKeyId: number | null
+}
+
+simplifyChord(input: I_FormatChordInput, level: T_SimplifyLevel): I_SimplifiedChord
+```
+
+| 档位 | 目标受众 | 低音与变换处理 | 公式投影规则（必须确定性） |
+|---|---|---|---|
+| **0** | 专业扒谱/原谱 | 原样保留 `bassPianoKeyId` 与 `transform` | 原样保留 `formulaId` |
+| **1** | 实用弹唱版 | 清除 `bassPianoKeyId` 与 `transform` | `9/11/13` 扩展向七和弦收敛：`dom9/11/13*→dom7*`（含 `dom9sus4/13sus4→dom7sus4`）、`maj9/11/13*→maj7*`（含 `maj9sus4/13sus4→maj7sus4`、`maj13sus2→maj7sus2`）、`min9/11/13*→min7*`、`minmaj9/11/13→minmaj7`、`maj3add6add9→maj3add6`、`min3add6add9→min3add6`、`7add13→dom7`；保留三和弦、`add`、`6`、`sus` 与七和弦变音 |
+| **2** | 中级伴奏版 | 清除 `bassPianoKeyId` 与 `transform` | 在 Level 1 基础上剥离七和弦变音与 `add`/`6`：`dom7*→dom7`（`dom7sus2/4` 保留）、`maj7*→maj7`（`maj7sus2/4` 保留）、`min7*→min7`、`minmaj7*→minmaj7`、`halfdim7`/`dim7` 保留、`maj3add*/add2/add#11/maj3b5→maj3`、`min3add*/madd2/madd#11→min3`、`6sus2→sus2`、`6sus4→sus4` |
+| **3** | 新手极简版 | 清除 `bassPianoKeyId` 与 `transform` | 全部投影至基础三和弦 / 挂留 / 强力和弦：`sus2`系→`sus2`、`sus4`系→`sus4`、`dim`/`halfdim`→`dim3`、`aug`（含 `aug3`、`augmaj7`）→`aug3`、`min`/`minmaj7`→`min3`、`maj`/`maj7`/`dom`→`maj3`、`power5`→`power5` |
+
+- special-set 条目（`isChordFormula === false`）：`level === 0` 原样保留；`level >= 1` 原样返回不强行篡改非和弦身份。
+
+### 9.3 `formatChordDegree`（罗马数字 / Nashville 级数格式化）
+
+```ts
+export type T_DegreeNotationSystem = "roman" | "nashville"
+
+export interface I_FormatDegreeOptions {
+  system?: T_DegreeNotationSystem   // 默认 "roman"
+  style?: T_ChordSymbolStyle        // 默认 "score"
+  includeBass?: boolean             // 默认 true
+}
+
+formatChordDegree(
+  input: I_FormatChordInput,
+  keyContext: I_KeyContext,
+  options?: I_FormatDegreeOptions,
+): string
+```
+
+1. **半音差 → 调式相对级数表**（`delta = (rootPianoKeyId - keyContext.tonicPianoKeyId + 12) % 12`）：
+
+| `delta` | 大调 (`major`) 基准级数 | 小调 (`minor`) 基准级数 |
+|---|---|---|
+| 0 | `I` / `1` | `I` / `1` |
+| 1 | `♭II` / `b2` | `♭II` / `b2` |
+| 2 | `II` / `2` | `II` / `2` |
+| 3 | `♭III` / `b3` | `III` / `3` |
+| 4 | `III` / `3` | `♯III` / `#3`（或大主调借用） |
+| 5 | `IV` / `4` | `IV` / `4` |
+| 6 | **`[待用户裁决 D5]`** `♯IV` vs `♭V` | `♯IV` vs `♭V` |
+| 7 | `V` / `5` | `V` / `5` |
+| 8 | `♭VI` / `b6` | `VI` / `6` |
+| 9 | `VI` / `6` | `♯VI` / `#6` |
+| 10 | `♭VII` / `b7` | `VII` / `7` |
+| 11 | `VII` / `7` | `♯VII` / `#7` |
+
+- **`[待用户裁决 D5]` 三全音级数（`delta = 6`）拼写**：
+  - **选项 A（推荐，按和弦功能性质自动分流）**：减/半减/小系（如 `F♯dim7` / `F♯m7b5` 作 `vii°/V`）记作 `♯iv°` / `♯ivø7`；属/大系（如 `G♭7` 作三全音替代 `subV7`）记作 `♭V7`；
+  - **选项 B（固定记法）**：大调统一 `♯IV`、小调统一 `♭V`。
+2. **大小写与后缀**：
+   - **Roman**：含 `min` / `dim` / `halfdim` 标签时罗马数字小写（`ii`, `vi`, `vii°`, `viiø7`）；其余（`maj` / `dom` / `aug` / `sus` / `power5`）大写（`I`, `V7`, `IVM7`, `Vsus4`, `I5`）；后缀复用公式记谱并去掉重复的 `m`（如 `min7` 在 Roman 中写作 `ii7` 而非 `iim7`）；
+   - **Nashville**：阿拉伯数字 `1–7` + 变音前缀 + 公式记谱后缀（如 `1`, `2m7`, `57` 或 `5^7`, `6m`, `b7`）；
+   - **转位低音**：`includeBass === true` 且存在转位时，拼 `/<低音相对级数>`（如 C 大调 `C/E` → `I/3` 或 `1/3`）。
+
+---
+
+## 10. 连续权重 / Chroma 模板打分（`scoreChroma` / `findChordWeighted`，v5.1 规范草案）
+
+> 状态：**规范草案（spec-001）**，含 `[待用户裁决 D6]`。
+> 定位：面向音频 DSP Chroma 向量与多乐器 MIDI 纵切窗口（含 2 音强力和弦 `C5` 与 8+ 音带噪声/经过音窗口）的
+> 纯计算、确定性模板打分引擎，与既有 `findChord`（3–7 离散键集 O(1) 哈希直查）互补共存。
+
+### 10.1 签名与数据结构
+
+```ts
+export type T_ChromaPreset = "triad" | "pop14" | "standard51" | "all97"
+
+export interface I_ChromaScoreConfig {
+  /** 可选低音通道 12 维非负权重（用于区分转位与根音归属） */
+  bassChroma?: readonly number[]
+  /** 返回前 K 条候选（正整数，默认 5） */
+  topK?: number
+  /** 词表预设（与 formulaIds 互斥，formulaIds 优先）；默认待裁决 D6 */
+  preset?: T_ChromaPreset
+  /** 显式指定候选公式 id 列表（覆盖 preset） */
+  formulaIds?: readonly string[]
+  /** 按 deriveTags 过滤候选公式（AND 语义，与 preset/formulaIds 取交集） */
+  tags?: readonly string[]
+  /** 是否纳入 2 音强力和弦 power5 ([0, 7]) 模板（默认 true） */
+  includePowerChord?: boolean
+  /** 多余音惩罚系数 α（默认 0.50） */
+  extraTonePenalty?: number
+  /** 缺音惩罚系数 β（默认 0.35） */
+  missingTonePenalty?: number
+  /** 根音在主 chroma 的加权偏置 γ_root（默认 0.15） */
+  rootBias?: number
+  /** 低音在 bassChroma 命中根音的加权偏置 γ_bass（默认 0.25） */
+  bassWeight?: number
+  /** 超过 3 音后的每增一音复杂度先验惩罚 λ_comp（默认 0.04，防大公式吞并三和弦） */
+  complexityPenalty?: number
+}
+
+export interface I_ChromaChordCandidate {
+  rootPianoKeyId: number
+  formulaId: string          // 97 公式 id 或 "power5"
+  score: number              // 综合得分（越大越匹配）
+  matchedEnergy: number      // 模板内归一化能量和 ∈ [0, 1]
+  extraEnergy: number        // 模板外归一化能量和 ∈ [0, 1]
+  coverage: number           // 模板音被激活比例 ∈ [0, 1]
+  notesNum: number           // 模板唯一音高类数（power5 为 2）
+  bassPianoKeyId: number | null // 若提供 bassChroma 且非全零，为 argmax(bassChroma)
+}
+
+export interface I_WeightedMidiNote {
+  midi: number
+  /** 权重（如力度×时值），缺省 1.0，必须有限且 > 0 */
+  weight?: number
+}
+
+scoreChroma(chroma: readonly number[], config?: I_ChromaScoreConfig): I_ChromaChordCandidate[]
+findChordWeighted(notes: readonly I_WeightedMidiNote[], config?: I_ChromaScoreConfig): I_ChromaChordCandidate[]
+```
+
+### 10.2 输入校验（必须严格执行）
+
+1. `chroma.length !== 12` → 抛 `ChordError("chroma must have length 12.")`。
+2. `chroma` 含非有限数（`NaN`、`±Infinity`）或负数（`< 0`）→ 抛 `ChordError("chroma values must be finite and non-negative.")`。
+3. `bassChroma` 若提供，适用与 `chroma` 相同的长度与有限非负校验。
+4. `topK` 若提供且非正整数（`< 1` 或非整数）→ 抛 `RangeError("topK must be a positive integer.")`。
+5. 任意惩罚/偏置系数含非有限数或负数 → 抛 `RangeError`。
+6. `formulaIds` 中包含既非 97 公式也非 `"power5"` 的未知 id → 抛 `ChordError`。
+7. **全零向量**：`sum(chroma) === 0` 时返回空数组 `[]`（不抛错、不产生 `NaN`）。
+
+### 10.3 打分公式与确定性排序（三语言必须完全一致）
+
+设归一化主向量 $c_i = \text{chroma}[i] / \sum_{j=0}^{11} \text{chroma}[j]$；若提供了非全零 `bassChroma`，
+设 $b_i = \text{bassChroma}[i] / \sum_{j=0}^{11} \text{bassChroma}[j]$，且
+`bassPianoKeyId = argmax_i b_i`（平手取较小 `pianoKeyId`）；否则 $b_i = 0$、`bassPianoKeyId = null`。
+
+对每个候选 $(r, f)$（$r \in \{0..11\}$，$T = \text{unique}\{(r + s) \bmod 12 \mid s \in \{0\} \cup \text{semitonesList}(f)\}$，$|T| = n$）：
+
+1. 模板内能量：$\text{matchedEnergy} = \sum_{k \in T} c_k$
+2. 模板外能量：$\text{extraEnergy} = 1 - \text{matchedEnergy}$
+3. 模板覆盖率：令均匀理想单音阈值为 $\tau = \frac{1}{4n}$，$\text{coverage} = \frac{1}{n} \sum_{k \in T} \min\!\left(1,\; \frac{c_k}{\tau}\right)$
+   （使用连续截断线性覆盖而非硬阈值，避免浮点抖动引起的跨语言跳变）
+4. 缺音率：$\text{missRatio} = 1 - \text{coverage}$
+5. 复杂度超额：$\text{extraTones} = \max(0, n - 3)$
+6. 综合得分：
+   $$\text{score}(r, f) = \text{matchedEnergy} - \alpha \cdot \text{extraEnergy} - \beta \cdot \text{missRatio} + \gamma_{\text{root}} \cdot c_r + \gamma_{\text{bass}} \cdot b_r - \lambda_{\text{comp}} \cdot \text{extraTones}$$
+
+#### 确定性并列决胜顺序（必须）
+
+对全部候选排序后取前 `topK` 条，比较键依次为：
+1. `score` 降序（`|a.score - b.score| <= 1e-9` 视为平手）；
+2. `matchedEnergy` 降序（差值 `<= 1e-9` 视为平手）；
+3. `notesNum` 升序（奥卡姆剃刀：更简洁和弦优先，如 `C` 优于 `Cmaj7` 当无 B 音时）；
+4. `rootPianoKeyId` 升序（`0..11`）；
+5. `formulaId` ASCII 字典序升序。
+
+#### 候选词表预设与 `[待用户裁决 D6]`
+
+所有预设均以精确公式 ID 枚举（三语言禁止自行增删；`includePowerChord: true` 时额外并入 `power5`）：
+- `triad`（6 公式）：`maj3, min3, dim3, aug3, sus2, sus4`
+- `pop14`（14 公式，对齐 Capo 14 性质）：`triad` + `maj7, dom7, min7, dim7, halfdim7, maj3add6, min3add6, maj3add9`
+- `standard51`（51 公式，覆盖流行/摇滚/爵士高频全集）：`pop14` +
+  `minmaj7, augmaj7, maj3b5, maj3add11, min3add9, min3add11, maj3add6add9, min3add6add9, add2, madd2, add#11, madd#11` +
+  `6sus2, 6sus4, dom7sus2, dom7sus4, maj7sus2, maj7sus4, dom9sus4, dom13sus4` +
+  `maj9, dom9, min9, maj11, dom11, min11, maj13, dom13, min13` +
+  `dom7#5, dom7b5, dom7b9, dom7#9, dom7#11, dom7b13, maj7#11, min7b9`
+- `all97`：全部 97 公式
+- **`[待用户裁决 D6]`**：`scoreChroma` 不传 `preset` / `formulaIds` 时，默认用 `"standard51"`（推荐，兼顾覆盖率与抗噪）、`"pop14"` 还是 `"all97"`？
+
+### 10.4 `findChordWeighted` 折叠规则
+
+1. `notes` 为空数组 → 返回 `[]`；任一条目 `midi` 非有限整数或 `weight` 非有限正数 → 抛 `ChordError` / `RangeError`。
+2. 构造 `chroma[12]`：对每条 `{ midi, weight = 1 }`，令 `pk = ((midi % 12) + 12) % 12`，累加 `chroma[pk] += weight`。
+3. 构造 `bassChroma[12]`（当调用方未在 `config.bassChroma` 显式覆盖时）：
+   找出最小音高 `minMidi = min(notes.midi)`，将所有 `midi <= minMidi + 2` 的低音区音符按 `weight` 累加到 `bassChroma[pk]`（最常见情形即最低单音独占 `bassChroma`）。
+4. 委托 `scoreChroma(chroma, { ...config, bassChroma })` 返回结果。
+5. 边界验证用例：
+   - 2 音 `[60, 67]`（`includePowerChord: true`）→ 首位命中 `C power5`（`rootPianoKeyId = 0`, `formulaId = "power5"`）；
+   - 8 音 `[60(1.0), 64(1.0), 67(1.0), 62(0.1), 65(0.1), 69(0.1), 71(0.1), 61(0.05)]` → 首位稳定命中 `C maj3`，不受轻权重经过音干扰。
+

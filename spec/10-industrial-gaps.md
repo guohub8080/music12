@@ -148,6 +148,8 @@ m7b5 → dim、mM7 → m、sus 独立——**展示层投影，不改身份**，
   （含 A 低音 Am7 原位/C6 转位同键集对照、Bb 低音 C7/Z 黑键、set 条目、
   自定义 base）。身份层零改动——findChord 结果结构未动。
 
+- **⏳ v5.1 规范草案（`spec-001`，待用户裁决）**：针对 P4 尾部（传统音名+调号拼写格式化 `formatChordSymbol`、Simplify 0–3 简化档 `simplifyChord`、罗马/Nashville 级数 `formatChordDegree`）以及面向开源扒谱/抓和弦 App 的上层解析与打分接口（`parseChordSymbol`、`scoreChroma` / `findChordWeighted`、Rust 工程接口契约），已起草规范见 **spec/04 §9**、**spec/06 §9–§10** 与 **spec/09 §6**；待用户裁决 D1–D7 后再进入 TS/Rust/Go 实施。
+
 ### P5 边界外（裁决：不并入）
 
 - Suggester 式泛化顺阶生成（五声大量 sus/add、减音阶 8 减三、全音阶 6 增三）
@@ -162,6 +164,7 @@ m7b5 → dim、mM7 → m、sus 独立——**展示层投影，不改身份**，
 P1 显示别名 → P2 补公式 → P3 调式 + aug6 special-sets 立项 → bass 字段
 → slash / 简化档 / Roman-Nashville 按产品排期
 `
+
 
 每项落地**必须**走数据流纪律（spec/08）：改 `ts-dev/raw-static/` 源
 （bake-rules / chord-formulas / special-sets / scale-modes）→ 重跑
