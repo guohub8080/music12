@@ -25,3 +25,4 @@ _deps/
 # Rust 构建产物（cargo test/build）
 rust/target/
 /target/
+dev_temp/

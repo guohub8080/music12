@@ -1,0 +1,80 @@
+# exdevai 治理配置：music12（TS / Rust / Go 三语言乐理库）
+#
+# 唯一门禁入口：`exdevai verify <docs|ts|rust|go>`；交卷前另跑 `exdevai check` 与 `exdevai scope`。
+# 语法是严格的：不认识的节 / 键 / 类型会带行号报错（退出码 2）。
+
+[project]
+conventions = ["ts-pkg"]
+
+[agents]
+# music12 根 AGENTS.md 同时作为 npm 分发的完整 AI 使用手册（~340 行），暂关闭根文件尺寸拦截
+check_size = false
+skip_dirs = ["node_modules", "dev_temp", "target", "rust/target", "dist", "static-data", ".git", "__pycache__", ".venv", "vendor"]
+
+[guards]
+require_dev_temp_ignore = true   # 校验 .gitignore 含 dev_temp/ 且 git 未跟踪 dev_temp 任何文件
+block_ai_push = true             # hook pre-push / agent-guard 拦截 git push（人类放行：EXDEVAI_ALLOW_PUSH=1）
+block_tmp_paths = true           # hook agent-guard 拦截持久 /tmp/ 与 /private/tmp/ 写入
+rules = [
+  "git-lf",
+  "no-tracked-bin",
+  "no-unfinished-stub",
+  "ts-no-lodash",
+  "ts-no-typeof",
+  "ts-no-not-isnil",
+  "ts-no-nullish",
+  "ts-no-undefined-assign",
+  "ts-no-nil-compare",
+  "ts-es-toolkit-import",
+  "no-tmp-hardcode",
+]
+
+[rules.ts-no-nil-compare]
+include = ["typescript/**"]
+# 历史遗留 2 处，待后续 TS 工单顺手清零后移除此排除
+exclude = ["typescript/Find/findChord/methods/findByHash.ts"]
+
+[rules.ts-no-typeof]
+include = ["typescript/**"]
+
+[rules.ts-no-not-isnil]
+include = ["typescript/**"]
+
+[rules.ts-no-nullish]
+include = ["typescript/**"]
+# 历史遗留 1 处，待后续 TS 工单顺手清零后移除此排除
+exclude = ["typescript/Find/findChord/methods/findPcset.ts"]
+
+[rules.ts-no-undefined-assign]
+include = ["typescript/**"]
+
+[rules.ts-es-toolkit-import]
+include = ["typescript/**"]
+
+[verify.docs]
+steps = [
+  { cmd = "exdevai check" },
+]
+
+[verify.ts]
+steps = [
+  { cmd = "pnpm typecheck" },
+  { cmd = "pnpm test" },
+]
+
+[verify.rust]
+lock = "music12-rust"
+lock_timeout = "10m"
+low_priority = true
+env = { CARGO_BUILD_JOBS = "4", RUST_TEST_THREADS = "2" }
+steps = [
+  { cmd = "cargo fmt --check", dir = "rust" },
+  { cmd = "cargo clippy --all-targets -- -D warnings", dir = "rust" },
+  { cmd = "cargo test", dir = "rust" },
+]
+
+[verify.go]
+steps = [
+  { cmd = "go vet ./...", dir = "go" },
+  { cmd = "go test -count=1 ./...", dir = "go" },
+]

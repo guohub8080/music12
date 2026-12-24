@@ -1,0 +1,9 @@
+#!/bin/sh
+# 由 `exdevai init --hooks` 生成（勿手改；重新生成请加 --force）。
+# 作用：物理拦断 AI 误执行 git push。人类推送请设置 EXDEVAI_ALLOW_PUSH=1 或加 --no-verify。
+# 激活：git config core.hooksPath .githooks
+if ! command -v exdevai >/dev/null 2>&1; then
+  echo "[ERROR] 未找到 exdevai，请先安装（go install 或预编译二进制）并加入 PATH" >&2
+  exit 2
+fi
+exec exdevai hook pre-push "$@"
