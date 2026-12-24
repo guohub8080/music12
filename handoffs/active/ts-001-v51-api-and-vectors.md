@@ -9,9 +9,11 @@ platforms_required:
   - any
 writable_paths:
   - ts-dev/**
+  - static-data/**
   - typescript/**
   - test/**
   - package.json
+  - exdevai.toml
 readonly_specs:
   - AGENTS.md
   - spec/README.md
@@ -28,35 +30,35 @@ readonly_specs:
 ### 波次与并发说明
 
 - **所属波次**：**Stage 2（TypeScript 先行实施单，当前 `status: DRAFT`，待 `spec-001` 结单后唯一自动解锁）**。
-- **施工顺序契约**：严格执行 **先改 `spec/` → 再动 TypeScript 与数据烘焙 → 最后动 Rust 和 Golang**；本单只动 `ts-dev/**`、`typescript/**`、`test/**`、`package.json`，**绝不触碰** `rust/**` 与 `go/**`。
+- **施工顺序契约**：严格执行 **先改 `spec/` → 再动 TypeScript 与数据烘焙 → 最后动 Rust 和 Golang**；本单只动 `ts-dev/**`、`static-data/**`、`typescript/**`、`test/**`、`package.json`、`exdevai.toml`，**绝不触碰** `rust/**` 与 `go/**`。
 
 ### 目标
 
-严格按 `spec/01 §4.2`、`spec/04 §5.3 & §9`、`spec/06 §9–§10` 与 `spec/09 §6.4` 定稿规范，完成 `music12 v6.0.0` 的数据源规范化重烘焙（8 个公式 ID 统一改名 + `maj3b5 → "(b5)"` + `maj7 → "maj7"` + `deriveTags` `add` 修复）、TypeScript 权威实现（`parseChordSymbol`、`formatChordSymbol`、`simplifyChord`、`formatChordDegree`、`scoreChroma`、`findChordWeighted`）、清零 3 处历史 TS lint，并刷新 `test/vectors/golden-vectors.json` 与生成 `test/vectors/api-v60-vectors.json` 黄金向量，为 Stage 3 Rust / Go 移植钉死实测基准。
+严格按 `spec/01 §4.2`、`spec/04 §1–§9`、`spec/06 §9–§10` 与 `spec/09 §6.4` 定稿规范，完成 `music12 v6.0.0` 的 **18 骨架 + 装饰双射模型**（对新建入口隐藏 97 预置词表）、数据源 12 个 ID 规范化与双射元数据重烘焙、TypeScript 权威实现（重构 `Chord`、`Chord.fromSymbol`、`parseChordSymbol`、`formatChordSymbol`、`simplifyChord`、`formatChordDegree`、`scoreChroma`、`findChordWeighted`）、清零 3 处历史 TS lint 并移除 `exdevai.toml` 临时豁免，最后刷新 `test/vectors/golden-vectors.json` 与生成 `test/vectors/api-v60-vectors.json` 黄金向量。
 
 ### 施工规格与任务清单
 
-- [ ] **1. `v6.0` 数据源规范化与全量重烘焙（`ts-dev/**` + `typescript/ChordFormula/static/deriveTags.ts` + `package.json`）**：
+- [ ] **1. `v6.0` 数据源 12 处规范化、骨架双射编译与全量重烘焙（`ts-dev/**` + `static-data/**` + `deriveTags.ts` + `package.json`）**：
   - 将 `package.json` 版本推进为 `"6.0.0"`；
-  - 按 `spec/04 §5.3` 修改 `ts-dev/raw-static/chord-formulas.json5`：统一改名 8 个 ID（`add2→maj3add2`, `madd2→min3add2`, `add#11→maj3add#11`, `madd#11→min3add#11`, `6sus2→sus2add6`, `6sus4→sus4add6`, `7add13→dom7add13`, `augmaj7→maj7#5`），并将 `maj3b5.scoreDisplay` 改为 `"(b5)"`、`maj7.scoreDisplay` 改为 `"maj7"`；
-  - 同步更新 `ts-dev/raw-static/bake-rules.json5` 中对上述旧公式 ID 的引用（`augmaj7`、`add#11`、`madd#11` 等）；
-  - 修复 `typescript/ChordFormula/static/deriveTags.ts` 中 `deriveStructureTags` 使 `maj3add2` / `min3add2` 正确携带 `"add"` 标签；
-  - 重跑 `npx tsx ts-dev/build-all.ts` 与 `ts-dev/verify/verifyScales.ts`（并同步重跑穷举过滤报告生成脚本使 `ts-dev/decompose/filtered-*.json` / `hash*-report.md` 幂等零残差，禁止手改生成物）；**本阶段不跑** `ts-dev/port/generatePortData.ts`（留给 Stage 3 Rust / Go 工单刷新各自语言目录）。
-- [ ] **2. 实现和弦符号四阶段组合式解析器（`parseChordSymbol` + `parsedChordToChord`）**：
-  - 按 `spec/04 §9` 支持 Harte/MIREX 方言、流行/爵士记谱与全部 97 个 `v6.0` `chordFormulaId`（兼容 `C6sus2`、`C7add13`、`Cadd2`、`Cm7b5`、`C+M7`、`Cmaj3#5`、`6/9`、括号动词继承、`C5`、`N.C.`、`X` 未知哨兵）；
-  - 严格执行模糊 `alt`/`7alt` 显式报错、同度双变音冲突报错、零残余字符断言与精确命中规范公式折叠。
-- [ ] **3. 实现输出层格式化、简化档与级数记谱（`formatChordSymbol` / `simplifyChord` / `formatChordDegree`）**：
-  - 按 `spec/06 §9` 实现调号/拼写偏好驱动格式化（默认 `prefer: "mixed"`，支持 `qualityStyle: "standard" | "short" | "jazz"` 与 `style: "score" | "ascii"`）、Simplify Level 0–3 确定性投影、以及 Roman / Nashville 级数记谱（`delta=6` 按性质分流 `♯iv` vs `♭V`）。
-- [ ] **4. 实现连续权重 / Chroma 模板打分（`scoreChroma` / `findChordWeighted`）**：
-  - 按 `spec/06 §10` 实现 12 维能量打分、四档精确预设（默认 `"standard51"`）、确定性并列决胜序与带权 MIDI 折叠（覆盖 2 音强力和弦与 8+ 音纵切窗口）。
-- [ ] **5. 导出对齐、清零 3 处历史 TS lint 与生成跨语言黄金向量（`typescript/**` + `test/**`）**：
-  - 严格遵守 `es-toolkit/predicate` 与 `es-toolkit/compat` 纪律，顺手修复 `findPcset.ts:106` 与 `findByHash.ts:100,104`；
-  - 更新受 8 个公式 ID 与 `scoreDisplay` 规范化影响的既有单测，新增覆盖全面的 `v6.0` 单测（借鉴 `chord-symbol` 基准×别名变体与 `parse → format → parse` 往返测试）；
-  - 刷新 `test/vectors/golden-vectors.json` 并生成 `test/vectors/api-v60-vectors.json`（≥ 120 条）。
+  - 按 `spec/04 §5.3` 修改 `ts-dev/raw-static/chord-formulas.json5`：统一改名 12 个 ID（六和弦家族 4 个：`maj3add6→maj6`, `min3add6→min6`, `maj3add6add9→maj6add9`, `min3add6add9→min6add9`，并将 `dom7add6.$base` 修正为 `"dom7"`；其余 8 个：`add2→maj3add2`, `madd2→min3add2`, `add#11→maj3add#11`, `madd#11→min3add#11`, `6sus2→sus2add6`, `6sus4→sus4add6`, `7add13→dom7add13`, `augmaj7→maj7#5`），并将 `maj3b5.scoreDisplay` 改为 `"(b5)"`、`maj7.scoreDisplay` 改为 `"maj7"`；
+  - 在编译器中注入 `skeletonId`、`triadSkeletonId`、`isSkeleton`、`decorations` 派生字段并断言 97/97 双射零碰撞；
+  - 同步更新 `ts-dev/raw-static/bake-rules.json5` 旧 ID 引用，修复 `deriveTags.ts` 使 `maj3add2` / `min3add2` 携带 `"add"` 标签；
+  - 重跑 `npx tsx ts-dev/build-all.ts` 与 `ts-dev/verify/verifyScales.ts`（含穷举过滤报告幂等刷新）；**本阶段不跑** `ts-dev/port/generatePortData.ts`。
+- [ ] **2. 重构 `Chord` 类与 `getChord` 工厂为 18 骨架模型（隐藏 97 预置词表）**：
+  - `new Chord(root, skeletonId: T_SkeletonId)` 与 `getChord(step, alter, skeletonId: T_SkeletonId)` **只接受 18 个 `T_SkeletonId`**；
+  - 实现变长 `.set(...inputs)`、三度叠置 `.ext(9 | 11 | 13)`、`.setOmit(...degrees)`、`.unset(...degrees)`、`.clearDecorations()`、`.toSkeleton()`（18 功能骨架）、`.toTriadSkeleton()`（6 根基骨架）与 `Chord.fromSymbol(symbol)`；
+  - 通过内部 O(1) 双射表实现 `matchedFormulaId`、`cnName`、`scoreSymbol` 自动认亲，并修复 `min9`/`min13` 动态括号记谱 Bug；`restoreChord` 走包内私有解包函数。
+- [ ] **3. 实现和弦符号四阶段组合式解析器（`parseChordSymbol` + `parsedChordToChord`）**：
+  - 按 `spec/04 §9` 收敛至 `(skeletonId, decorations, formulaId)`，支持 Harte 方言、流行/爵士记谱、内部公式名、`C5`、`N.C.`、`X` 未知哨兵、模糊 `alt` 报错。
+- [ ] **4. 实现输出层与 Chroma 连续权重打分（`formatChordSymbol` / `simplifyChord` / `formatChordDegree` / `scoreChroma` / `findChordWeighted`）**：
+  - 按 `spec/06 §9–§10` 完整落地（`simplifyChord` Level 2 对齐 18 `skeletonId`、Level 3 对齐 6 `triadSkeletonId`）。
+- [ ] **5. 清零 3 处历史 TS lint、更新单测并生成跨语言黄金向量（`typescript/**` + `test/**` + `exdevai.toml`）**：
+  - 修复 `findPcset.ts:106` 与 `findByHash.ts:100,104` 并移除 `exdevai.toml` 中的临时 `exclude`；
+  - 刷新 `test/vectors/golden-vectors.json` 并生成 `test/vectors/api-v60-vectors.json`（≥ 120 条，覆盖骨架双射与剥离）。
 
 ### 明确不做（Non-goals）
 
-- **不改** `spec/**`、`rust/**`、`go/**`、`AGENTS.md`、`exdevai.toml`。
+- **不改** `spec/**`、`rust/**`、`go/**`、`AGENTS.md`。
 
 ### 验收门禁
 

@@ -43,8 +43,9 @@ readonly_specs:
   - `FindConfig.fallback` 升级为 `FallbackMode` 枚举并提供链式构造器；
   - 接入 `[features] default = []`、`serde = ["dep:serde"]`（验证默认零外部依赖）；
   - 清零 `rust/src/` 全部非测试 `.unwrap()`。
-- [ ] **3. 1:1 移植 `v6.0` 新 API 与黄金向量对拍（`rust/src/**` + `rust/tests/**`）**：
-  - 移植 `parse_chord_symbol`（含 `Chord::parse` / `parsed_chord_to_chord`）、`format_chord_symbol`、`simplify_chord`、`format_chord_degree`、`score_chroma(&[f32; 12], ...)`（栈上零多余堆分配）与 `find_chord_weighted`；
+- [ ] **3. 1:1 移植 18 骨架 `Chord` 模型、`v6.0` 新 API 与黄金向量对拍（`rust/src/**` + `rust/tests/**`）**：
+  - 落地 `SkeletonId`（18 项枚举）与 `TriadSkeletonId`（6 项枚举），`Chord::new(root, skeleton: SkeletonId)`（隐藏 97 预置词表）、`.set(...)`、`.ext(9|11|13)`、`.to_skeleton()`、`.to_triad_skeleton()`、`Chord::from_symbol`；
+  - 移植 `parse_chord_symbol`、`parsed_chord_to_chord`、`format_chord_symbol`、`simplify_chord`、`format_chord_degree`、`score_chroma(&[f32; 12], ...)`（栈上零多余堆分配）与 `find_chord_weighted`；
   - 加载 `test/vectors/golden-vectors.json` 与 `test/vectors/api-v60-vectors.json` 全量对拍 100% 通过。
 
 ### 明确不做（Non-goals）

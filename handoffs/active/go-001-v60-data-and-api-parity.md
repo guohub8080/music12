@@ -36,9 +36,9 @@ readonly_specs:
 
 - [ ] **1. 同步 `v6.0` Go 烘焙数据与模块版本（`go/**`）**：
   - 从 TS 已编译产物刷新 `go/data/gen_*.go`（注意若生成器顺带触碰了 `rust/src/data/`，提交前 `git checkout -- rust/` 确保不越界写锁）；
-  - 按需对齐 `go/` 内受 8 个公式 ID 与 `scoreDisplay` 规范化影响的测试与内部引用。
-- [ ] **2. 1:1 移植 `v6.0` 新 API（`spec/09 §6.3`）**：
-  - 在 `go/chord` 移植 `ParseChordSymbol`、`ParsedChordToChord`；
+  - 对齐 `go/` 内受 12 个内部公式 ID 与 `scoreDisplay` 规范化影响的内部数据引用。
+- [ ] **2. 1:1 移植 18 骨架 `Chord` 模型与 `v6.0` 新 API（`spec/09 §6.3`）**：
+  - 在 `go/chord` 落地 18 `SkeletonId` / 6 `TriadSkeletonId`、`chord.New(root, skeleton)`（隐藏 97 预置词表）、`Set` / `Ext` / `ToSkeleton` / `ToTriadSkeleton` / `FromSymbol`、`ParseChordSymbol`、`ParsedChordToChord`；
   - 在 `go/find` 移植 `FormatChordSymbol`、`SimplifyChord`、`FormatChordDegree`、`ScoreChroma`、`FindChordWeighted`。
 - [ ] **3. 全量黄金向量对拍测试（`go/**`）**：
   - 加载 `test/vectors/golden-vectors.json` 与 `test/vectors/api-v60-vectors.json` 验证 Go 实现与 TS 权威实现 100% 一致。
