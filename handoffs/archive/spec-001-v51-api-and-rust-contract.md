@@ -1,6 +1,6 @@
 ---
 id: spec-001-v51-api-and-rust-contract
-status: READY_FOR_REVIEW
+status: CLOSED
 owner: planner-spec001
 base_commit: 2881a81
 platforms_required:
