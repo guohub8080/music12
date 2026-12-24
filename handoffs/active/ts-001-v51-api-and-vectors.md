@@ -1,8 +1,8 @@
 ---
 id: ts-001-v51-api-and-vectors
-status: OPEN
+status: IN_PROGRESS
 owner: worker-ts001
-base_commit: "1724221"
+base_commit: a351a9b
 depends_on:
   - spec-001-v51-api-and-rust-contract
 platforms_required:
