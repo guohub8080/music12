@@ -1,6 +1,6 @@
 ---
 id: docs-002-v60-release-polish
-status: READY_FOR_REVIEW
+status: CLOSED
 owner: antigravity
 base_commit: 5dfcb0c
 platforms_required:
