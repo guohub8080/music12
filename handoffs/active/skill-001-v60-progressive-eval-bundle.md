@@ -1,8 +1,8 @@
 ---
 id: skill-001-v60-progressive-eval-bundle
-status: OPEN
+status: IN_PROGRESS
 owner: antigravity
-base_commit: e4672c9
+base_commit: c030df8
 platforms_required:
   - any
 writable_paths:
