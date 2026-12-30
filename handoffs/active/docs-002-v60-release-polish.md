@@ -1,8 +1,8 @@
 ---
 id: docs-002-v60-release-polish
-status: OPEN
+status: IN_PROGRESS
 owner: antigravity
-base_commit: 04c17ce
+base_commit: 5dfcb0c
 platforms_required:
   - any
 writable_paths:
