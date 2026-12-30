@@ -127,6 +127,18 @@ C♭4 (4, −1) 与 B3 (3, 11) 同为 47；B♯3 (3, 12) 与 C4 (4, 0) 同为 48
    - **输出层（1:N 风格投影）**：面向人类阅读与乐谱渲染（如 `maj6` → `"6"`、`maj6add9` → `"69"`、`sus2add6` → `"6sus2"`、`maj3b5` → `"(b5)"`、`maj7` 家族按 `qualityStyle` 统一投影为 `Cmaj7` / `CM7` / `CΔ7`）；
    - **解析层（N:1 多对一收敛）**：同时接受流行/爵士记谱、Harte 记谱与内部公式名（`C+`、`C:aug`、`Cmaj3#5`、`C(b5)`、`Cm7b5`），统一收敛到规范 `(rootPianoKeyId, skeletonId, decorations, bassPianoKeyId)`。
 
+### 4.3 音阶双层分离：45 唯一客观结构 ID 与 63 调式文化/角色档案（1:N）严格分离（用户裁决 2026-12-30）
+
+与音高（`pianoKeyId` ↔ 拼写）、和弦（18 骨架 ↔ 谱面记号）同构，音阶体系**必须**严格区分「客观音程结构」与「文化/理论解释档案」：
+
+1. **客观结构与计算层（45 个唯一 `T_ScaleModeId`）**：
+   - 一种客观音程结构（`intervalList`）对应**唯一**一个 `scaleModeId`（全库共 **45** 个，零同形碰撞，`scale-instances.json` 共 `45 × 12 = 540` 条实例）；
+   - 音集计算、度数映射、五线谱调号拼写与 `findNotesInScales` / `findByScaleHash` 位掩码匹配全部只针对这 45 个唯一结构执行一次，彻底消除同音阶多别名（如 `自然大调 / Ionian / 清乐宫 / 雅乐徵`）重复存储与重复刷屏。
+2. **文化与音级角色档案层（63 张 `I_ScaleProfile`，1:N 映射表 `scale-profiles`）**：
+   - 每个唯一 `scaleModeId` 下挂载 1 至多张跨体系理论档案卡（共 **63** 张，覆盖西洋功能大小调、西洋中古/现代调式、中国传统五声与雅/清/燕七声、对称六声等）；
+   - 每张档案卡以 **6 种纯客观定性角色枚举**（`T_ScaleDegreeRole = "tonic" | "characteristic" | "leading" | "pillar" | "normal" | "passing"`，**禁止**手填主观魔法小数）+ 首要半音倾向目标 `tendencyTo` + 民族阶名 `label` 精确刻画同音集在不同理论体系下的本质差异（如 `NATURAL_MAJOR` 功能导音 `7: leading` vs `IONIAN` 静态调式色彩；`DORIAN` 特性音 `6: characteristic` vs `雅乐羽/清乐商` 二变偏音 `6: passing`）；
+   - 一切接收调式字符串的公开入口均兼容 `T_ScaleModeId` 与 `T_ScaleProfileId`（通过 `resolveScaleModeId` O(1) 归一到 45 结构真身）。
+
 ## 5. 变化音（alter）域
 
 - `T_AlterValue = -2 | -1 | 0 | 1 | 2`（♭♭ 到 ♯♯）。

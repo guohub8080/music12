@@ -146,41 +146,65 @@ type I_HashTransform = Partial<Record<"add" | "omit" | "sharp" | "flat", number 
   属七家族 → 1；其他 → 3
 - 命名度数不可省（maj13 omit13 名不副实）；根音必须在输入键集内。
 
-## 5. findByScaleHash（typescript/Find/notes/findByScaleHash.ts）
+## 5. findByScaleHash（`typescript/Find/notes/findByScaleHash.ts`）
 
-与 chord 侧对偶：键集 → 全部调式读法。键构造同 §2.2；表为 scale-hash.json
-（108 键集）。
+与 chord 侧对偶：完整键集 → 全部客观调式结构读法（45 唯一 `scaleModeId` 体系，每条自带 `profileIds: T_ScaleProfileId[]` 关联全部同构档案卡）。键构造同 §2.2；表为 `scale-hash.json`（108 键集）。
 
-### 5.1 签名与选项
+### 5.1 统一音阶冷热分层 `T_ScaleScope` 与 `findByScaleHash` 签名（v6.0 定稿，用户裁决 2026-12-30）
+
+全库音阶查询统一共享 **7 档冷热 `T_ScaleScope` 预设**，且支持传入单个预设或预设数组并集（如 `scope: ["majorMinor", "pentatonic"]`）：
+
+| `T_ScaleScope` | 覆盖唯一结构 ID（`T_ScaleModeId`） | 规模（×12 键） | 定位 |
+|---|---|---|---|
+| `"major"` | `NATURAL_MAJOR` | 1 × 12 = **12 条** | 单查自然大调（含 `IONIAN` 档案） |
+| `"minor"` | `NATURAL_MINOR` | 1 × 12 = **12 条** | 单查自然小调（含 `AEOLIAN` 档案） |
+| `"majorMinor"` | `NATURAL_MAJOR`, `NATURAL_MINOR` | 2 × 12 = **24 条** | 自然大小调（**`findNotesInScales` 默认档**） |
+| `"diatonic"` | `NATURAL_MAJOR`, `DORIAN`, `PHRYGIAN`, `LYDIAN`, `MIXOLYDIAN`, `NATURAL_MINOR`, `LOCRIAN` | 7 × 12 = **84 条** | 7 个中古（自然）调式 |
+| `"western"` | 上述 7 个中古调式 + `HARMONIC_MAJOR`, `HARMONIC_MINOR`, `MELODIC_MINOR_ASCENDING`, `MELODIC_MAJOR_DESCENDING` | 11 × 12 = **132 条** | 西乐完整核心体系（大调三兄弟 + 小调三兄弟 + 中古七调式，11 种音集 100% 互不重复，不含 17 个生僻旋转变体） |
+| `"pentatonic"` | `GONG`, `SHANG`, `JUE`, `ZHI`, `YU` | 5 × 12 = **60 条** | 传统中国五声（仅宫商角徵羽，不含雅/清/燕七声） |
+| `"all"` | 全部 **45** 个唯一客观音程结构 | 45 × 12 = **540 条** | 全量百科档（每条可通过 `profiles` 展开全部 63 张中西理论档案） |
 
 ```ts
+export type T_ScaleScope =
+  | "major"
+  | "minor"
+  | "majorMinor"
+  | "diatonic"
+  | "western"
+  | "pentatonic"
+  | "all"
+
 findByScaleHash(ids: number[], options?: {
-  scaleModeIds?: string[]   // 限定调式范围（含别名键匹配）
-  excludeAsRoot?: number    // 排除某音为根音的读法（"自己的根音当 1 度是废话"）
+  /** 可选冷热范围预设（单值或数组并集；findByScaleHash 是 O(1) 精确键集直查，默认 "all"） */
+  scope?: T_ScaleScope | readonly T_ScaleScope[]
+  /** 可选精确限定调式/档案 ID 列表（兼容 45 T_ScaleModeId 与 63 T_ScaleProfileId，提供时优先于 scope） */
+  scaleModeIds?: readonly string[]
+  /** 排除某音为根音的读法 */
+  excludeAsRoot?: number
 }): I_ScaleHashResult[]
 ```
 
-### 5.2 条目结构（I_ScaleHashEntry）
+### 5.2 条目结构（`I_ScaleHashEntry`）
 
-rootPianoKeyId / rootPianoKeySymbol / scaleModeId / cnName / type / forte / tags /
-aliasModeIds（同 intervalList 别名调式，**不展开为独立读法**，防同形噪音）/
-pianoKeyIds（度数序）/ pianoKeyIdToDegree / degreeAlterationsMap /
-spellings: I_ScaleSpelling[]。
+`rootPianoKeyId` / `rootPianoKeySymbol` / `scaleModeId`（45 唯一结构 ID）/ `cnName` / `type` / `forte` / `tags` /
+`profileIds`（该结构名下全部 `T_ScaleProfileId[]`，如 `["NATURAL_MAJOR", "IONIAN", "QING_YUE_GONG", "YA_YUE_ZHI"]`，**不展开为重复读法**，防同形刷屏）/
+`pianoKeyIds`（度数序）/ `pianoKeyIdToDegree` / `degreeAlterationsMap` /
+`spellings: I_ScaleSpelling[]`。
 
-I_ScaleSpelling：rootStep + rootAlter + notes（度数序原子拼写对）+ keySignature
-（有符号调号）+ accidentals（调号外偏离音）+ isTheoretical（理论调标记：任何音需
-重升降即 true）+ enharmonicRoot（等音建议或 null）。
+`I_ScaleSpelling`：`rootStep` + `rootAlter` + `notes`（度数序原子拼写对）+ `keySignature`
+（有符号调号）+ `accidentals`（调号外偏离音）+ `isTheoretical`（理论调标记：任何音需
+重升降即 true）+ `enharmonicRoot`（等音建议或 null）。
 
 ### 5.3 结果包装
 
-scaleName = 符号·中文名（如 "P·自然大调"）；惰性 scale getter（首次构造 Scale 并缓存）。
+`scaleName` = 符号·中文名（如 `"P·自然大调"`）；`profiles` = `getScaleProfiles(scaleModeId)`；惰性 `scale` getter（首次构造 `Scale` 并缓存）。
 
-实测：findByScaleHash([0,1,3,5,6,8,10]) 首读法 "P·自然大调"（C♯ 大调键集），
+实测：`findByScaleHash([0,1,3,5,6,8,10])` 首读法 `"P·自然大调"`（C♯ 大调键集），
 拼写层 C♯(7♯) 与 D♭(5♭) 双变体并列。
 
 ### 5.4 输入输出铁律
 
-**输入永远走 pianoKeyId；拼写只是输出层信息**——消费端从 spellings 按上下文自选，
+**输入永远走 pianoKeyId；拼写与文化档案只是输出层信息**——消费端从 `spellings` 与 `profiles` 按上下文自选，
 库**禁止**做输入消歧（用户裁决）。
 
 ## 6. 音集包含关系对偶反查族（`typescript/Find/notes/`，v6.0 定稿，用户裁决 2026-12-30）
@@ -264,16 +288,23 @@ findNotesInChords(
   - `findNotesInChords("C")`：自动排除全部 `rootPianoKeyId === 0` 的 C 根音和弦；命中 `Amin3`（`matchedNotes: [{ pianoKeyId: 0, pianoKeySymbol: "C", semitones: 3, intervalType: "min", intervalNum: 3 }]`）、`Fmaj3`（`semitones: 7, p5`）、`Dmin7`（`semitones: 10, min7`）等；
   - `findNotesInChords(["C", "E"])`：默认不排除 C 根音；同时命中 `Cmaj3`（`p1` +0, `maj3` +4）、`Amin3`（`min3` +3, `p5` +7）、`Fmaj7`（`p5` +7, `maj7` +11）等；若传 `{ excludeRoots: ["C"] }` 则排除 `Cmaj3`/`Cmaj7` 等 C 根音结果。
 
-### 6.3 `findNotesInScales`（反查音集落在哪些调式及充当第几级）
+### 6.3 `findNotesInScales`（反查音集落在哪些调式及充当第几级，支持 7 档冷热 `scope` 与轻量位掩码池）
 
 ```ts
 export interface I_FindNotesInScalesOptions {
-  /** 可选：限定调式 ID 列表（如 ["NATURAL_MAJOR", "NATURAL_MINOR"]；含未知 ID 抛 RangeError） */
+  /**
+   * 候选调式池冷热范围（默认 "majorMinor" 仅扫 24 条自然大小调，极速零长尾噪音）：
+   * 支持传单值（如 "diatonic" | "western" | "pentatonic" | "all"）或数组自由组合（如 ["majorMinor", "pentatonic"]）
+   */
+  scope?: T_ScaleScope | readonly T_ScaleScope[]
+  /** 可选：精确限定调式或档案 ID 列表（兼容 45 T_ScaleModeId 与 63 T_ScaleProfileId；提供时优先于 scope；含未知 ID 抛 RangeError） */
   scaleModeIds?: readonly string[]
   /** 可选：显式排除的调式主音（根音）数组（支持 pianoKeyId 或 pianoKeySymbol） */
   excludeRoots?: readonly T_PianoKeyInput[]
   /** 单音输入（K === 1）时是否保留以该音自身为主音的调式（默认 false） */
   includeOwnRoot?: boolean
+  /** 可选：最大返回条数上限（因候选池已按高频前置排序，达到上限可立即 break 短路退出） */
+  limit?: number
 }
 
 export interface I_NoteInScaleMatch {
@@ -281,26 +312,30 @@ export interface I_NoteInScaleMatch {
   pianoKeySymbol: T_PianoKeySymbol
   /** 距该调式主音（根音）的正模半音距离：((pianoKeyId - rootPianoKeyId) + 12) % 12（0–11） */
   semitones: number
-  /** 在该调式中的级数（1..N，如七声调式为 1–7） */
+  /** 在该调式中的级数（1..7） */
   degree: number
-  /** 该音级相对自然基准级数的变音偏移（0=自然, 1=♯, -1=♭, 2=𝄪, -2=𝄫） */
+  /** 该音级相对自然大调同度的半音变音偏移（0=自然, 1=♯, -1=♭, 2=𝄪, -2=𝄫） */
   alter: number
 }
 
 export interface I_NotesInScaleResult {
   rootPianoKeyId: number
   rootPianoKeySymbol: T_PianoKeySymbol
+  /** 45 个唯一客观音程结构 ID 之一 */
   scaleModeId: T_ScaleModeId
+  /** 当前激活档案 ID（默认为主档案，若 scaleModeIds 显式指定了某 profileId 如 "YA_YUE_YU" 则切为该档案） */
+  activeProfileId: T_ScaleProfileId
   cnName: string
-  /** rootPianoKeySymbol + "·" + cnName（如 "B·弗里吉亚调式"） */
+  /** rootPianoKeySymbol + "·" + cnName（如 "A·自然小调" / "D·雅乐羽调式"） */
   scaleName: string
+  /** 该唯一结构名下挂载的全部同构档案 ID 与档案卡列表 */
+  profileIds: readonly T_ScaleProfileId[]
+  profiles: readonly I_ScaleProfile[]
   /** 该调式完整音集（度数序） */
   pianoKeyIds: number[]
   /** 按去重后的输入顺序排列，逐音给出在该调式中的级数、变音与半音距离 */
   matchedNotes: I_NoteInScaleMatch[]
-  /** 静态调式实例元数据 */
-  scaleMeta: I_ScaleInstance
-  /** 惰性构造并缓存的 Scale 实例（不访问则零实例化开销） */
+  /** 惰性构造并缓存的 Scale 实例（按 activeProfileId 构造，不访问则零实例化与零拼写表开销） */
   readonly scale: Scale
 }
 
@@ -310,14 +345,18 @@ findNotesInScales(
 ): I_NotesInScaleResult[]
 ```
 
+- **性能与体积硬约束（必须）**：
+  1. **脱钩五线谱拼写巨表**：`findNotesInScales` 与 `findScaleByDegreePositions` **禁止**静态读取 `scale-instances.json` 五线谱拼写行数据；模块初始化期直接从轻量 `scale-modes.json`（45 结构）预构建 540 条紧凑位掩码索引（每项仅含 `u16 keyMask` + 12 槽定长度数/变音映射）；
+  2. **高频前置连续切片排序**：540 条索引按固定热度梯队排列：`[0..24: majorMinor] → [24..84: diatonic 其余 5 调] → [84..132: western 其余 4 调] → [132..192: pentatonic 5 调] → [192..540: 长尾独立结构]`——不仅单档 `scope` 可直接零拷贝走前缀切片，即使开启 `scope: "all"` 返回结果顶部也永远优先呈现自然大小调与常用调式！
 - **基准示例**：
-  - `findNotesInScales("C")`：自动排除全部 `rootPianoKeyId === 0` 的 C 调式；命中 `B·PHRYGIAN`（`matchedNotes: [{ pianoKeyId: 0, pianoKeySymbol: "C", semitones: 1, degree: 2, alter: -1 }]`）、`A·NATURAL_MINOR`（`semitones: 3, degree: 3, alter: -1`）等；
-  - `findNotesInScales(["C", "E"])`：命中 `B·PHRYGIAN`（`degree: 2, alter: -1, semitones: 1` 与 `degree: 4, alter: 0, semitones: 5`）、`A·NATURAL_MINOR`（`degree: 3` 与 `degree: 5`）、`C·NATURAL_MAJOR`（`degree: 1` 与 `degree: 3`）等。
+  - `findNotesInScales("C")`（默认 `scope: "majorMinor"`）：仅扫描 24 条自然大小调并自动排除 `C` 根音，极速返回 **12 条**纯净大小调结果（如 `A·自然小调` 中 `C` 为 `degree: 3, alter: -1, semitones: 3`；`G·自然大调` 中 `C` 为 `degree: 4, alter: 0, semitones: 5`）；
+  - `findNotesInScales("C", { scope: "diatonic" })`：命中 `B·PHRYGIAN`（`degree: 2, alter: -1, semitones: 1`）、`D·DORIAN`（`degree: 7, alter: -1, semitones: 10`，其 `profiles` 同时带出 `DORIAN` / `YA_YUE_YU` / `QING_YUE_SHANG` / `YAN_YUE_ZHI` 四张档案卡，绝不重复吐出 4 条记录！）；
+  - `findNotesInScales(["C", "E"], { scope: ["majorMinor", "pentatonic"] })`：同时在自然大小调与中国传统五声（84 条）中搜索包含 `{C, E}` 的调式。
 
-### 6.4 退役旧碎片接口与 `findScaleByDegreePositions` 字段对齐
+### 6.4 退役旧碎片接口与 `findScaleByDegreePositions` 升级
 
 - **`v6.0` 正式退役移除**：旧版单音/零散碎片函数 `findNoteDegreeInAllScales`、`findNoteDegreeInScale`、`areNotesInScale`（以及旧类型 `I_NotesInScale`、`I_NoteDegree`、`I_NoteDegreeInScale`）全部退役，由统一的 `findNotesInChords` + `findNotesInScales` 完整替代。
-- **保留并正名 `findScaleByDegreePositions(constraints: I_DegreePositionConstraint[]): I_ScaleData[]`**：按指定「某级数必须位于某 `pianoKeyId`」（支持复音程 `8–14` 折回 `1–7`）反查调式；其返回项 `I_ScaleData` 中的历史异名 `rootNotePianoKey` **必须**同步统一为 `rootPianoKeyId`（字段：`{ rootPianoKeyId, scaleModeId, pianoKeyIds, pianoKeyIdsSorted }`）。
+- **保留并升级 `findScaleByDegreePositions(constraints: I_DegreePositionConstraint[], options?: { scope?: T_ScaleScope | readonly T_ScaleScope[]; scaleModeIds?: readonly string[] }): I_ScaleData[]`**：同样复用上述 540 条轻量索引池（支持 `scope` 过滤，默认 `"all"`），返回项 `I_ScaleData` 历史异名 `rootNotePianoKey` 统一正名为 `rootPianoKeyId`（字段：`{ rootPianoKeyId, scaleModeId, profileIds, pianoKeyIds, pianoKeyIdsSorted }`）。
 
 ## 7. keyMask 位掩码工具（typescript/common/keyMask/）
 

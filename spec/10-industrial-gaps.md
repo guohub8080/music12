@@ -151,13 +151,23 @@ m7b5 → dim、mM7 → m、sus 独立——**展示层投影，不改身份**，
 - **✅ v6.0 规范与收口已定稿（用户裁决 2026-12-24 / 2026-12-30）**：
   1. 确立「18 原子功能骨架（`T_SkeletonId`）+ 装饰面板双射模型」，对新建入口隐藏 97 预置词表，一次性规范化内部 97 词典 12 个 ID 并修复 `maj3b5 → "(b5)"`、`maj7 → "maj7"` 与 `deriveTags` `"add"`（**spec/01 §4.2**、**spec/04 §1–§8**）；
   2. 彻底修复 `findChord` 的 `isRootPosition` 退化语义：全库根音字段统一为 `rootPianoKeyId` / `rootPianoKeySymbol`，`findChord` 在保留全部等和弦读法的同时直接输出客观 `bassPianoKeyId`、`isRootPosition`、`isInversion` 并支持 `onlyRootPosition` / `rootPianoKeyId` 过滤（**spec/06 §1–§2**）；
-  3. 定稿文本解析层（`parseChordSymbol`）、输出层（`formatChordSymbol` / `simplifyChord` / `formatChordDegree`，支持 `Chord` / `findChord` / `scoreChroma` / `parseChordSymbol` 零胶水直通）、连续权重打分层（`scoreChroma` / `findChordWeighted`）与 Rust/Go 移植契约（**spec/04 §9**、**spec/06 §9–§10**、**spec/09 §6**）。
+  3. 确立音阶双层模型（「45 个唯一客观结构 ID + 63 张 1:N `I_ScaleProfile` 档案映射表」，含 `"tonic" | "characteristic" | "leading" | "pillar" | "normal" | "passing"` 6 类纯客观音级角色与 `tendencyTo` 半音解决指向）及单音/多音统一的对偶反查 `findNotesInChords` / `findNotesInScales`（含 7 档 `T_ScaleScope` 冷热分层与脱钩拼写巨表的轻量位掩码池，**spec/01 §4.3**、**spec/05 §1/§8**、**spec/06 §5–§6**）；
+  4. 定稿文本解析层（`parseChordSymbol`）、输出层（`formatChordSymbol` / `simplifyChord` / `formatChordDegree`，支持 `Chord` / `findChord` / `findNotesInChords` / `scoreChroma` / `parseChordSymbol` 零胶水直通）、连续权重打分层（`scoreChroma` / `findChordWeighted`）与 Rust/Go 移植契约（**spec/04 §9**、**spec/06 §9–§10**、**spec/09 §6**）。
 
-### P5 边界外（裁决：不并入）
+### 📅 v6.1 已规划立项备忘（用户裁决 2026-12-30：留待 `v6.0` 三端封板后增量实施）
+
+- **单和弦 × 调式的 4 层确定性和声功能诊断（归入 `music12 v6.1` 核心库，纯增量零破坏）**：
+  基于 `v6.0` 的 18 骨架（`toSkeleton()`）、12-bit `keyMask` 与 `formatChordDegree`，对任意带根音和弦相对目标调（或遍历候选调式池）给出 100% 纯确定性、零调参的级数与和声功能分类：
+  1. `diatonic`（完全调内：和弦全部音均在目标调式内，如 C 大调的 `Dm9 → ii9`）；
+  2. `skeleton_diatonic`（骨架调内 + 装饰张力离调：`toSkeleton()` 全在调内，仅延伸/变化装饰音离调，如 C 大调的 `G7b9 → V7(♭9)`，精确分离调内功能骨架与调外色彩张力音）；
+  3. `secondary_dominant` / `secondary_leading` / `tritone_sub`（离调副功能：属骨架下行纯五度解决至调内自然级 `X` 判为 `V7/X`；减/半减骨架上行半音至 `X` 判为 `vii°/X`；属骨架位于 `X` 上方半音判为三全音替代 `subV7/X`）；
+  4. `borrowed`（同主音平行调式借用：如 C 大调中的 `Fm6 → iv6`、`B♭maj7 → ♭VIImaj7`，指明借自同主音自然小调/和声小调/Mixolydian 等平行调式）。
+
+### P5 边界外（裁决：不并入 `music12` 内核，归属上层应用）
 
 - Suggester 式泛化顺阶生成（五声大量 sus/add、减音阶 8 减三、全音阶 6 增三）
   与 music12 七度体系冲突——**禁止**并入 scale 体系（铁律 spec/05 §10）。
-- 内容侧调性检测（Krumhansl-Schmuckler 三检测器投票）不在本库范围。
+- **和弦长序列（Progression）的调性猜测排行、Viterbi 转调分段与 Krumhansl-Schmuckler 调性检测**：强依赖小节线、节拍强弱、和弦持续时长与曲风先验权重，**不并入**无时间轴的 `music12` 确定性内核，留归上层扒谱与和弦分析 App（Rust/Tauri 分析引擎）调用 `music12` 单和弦接口实现（用户裁决 2026-12-30）。
 
 ## 3. 实施流程与优先级
 

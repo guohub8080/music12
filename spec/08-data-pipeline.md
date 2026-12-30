@@ -3,7 +3,7 @@
 ## 1. 数据流总纲（normative）
 
 ```
-ts-dev/raw-static/*.json5     ← 手改的数据源头（JSON5，带 // 注释，共 8 个定义表）
+ts-dev/raw-static/*.json5     ← 手改的数据源头（JSON5，带 // 注释，共 9 个定义表）
         │  npx tsx ts-dev/build-all.ts（编译 + 实例表 + 基座表 + 哈希烘焙 + 终检）
         ▼
 static-data/*.json            ← 编译/生成产物（gitignore，构建时生成；只读，永不手改）
@@ -16,21 +16,23 @@ typescript/ · rust/ · go/ 运行时（哈希直查，零计算）
 - 手改数据**必须**且**只能**改 `ts-dev/raw-static/*.json5`，然后跑 `npx tsx ts-dev/build-all.ts`。
 - `static-data/*.json` 是产物：**禁止**手改（改了也会被下次编译覆盖）；**必须**保持 gitignore。
 - 产出**必须**幂等：重跑 `build-all.ts`、`gen-vectors.ts` 与 `generatePortData.ts` 后 `git diff` 必须为零。
-- `chord-instances` / `scale-instances` 无 json5 源：生成器用乐理类实时计算产出（实例根音字段统一为 `rootPianoKeyId`）。
+- `chord-instances` / `scale-instances` 无 json5 源：生成器用乐理类实时计算产出（实例根音字段统一为 `rootPianoKeyId`；`scale-instances.json` 按 **45** 个唯一客观音程结构生成 `45 × 12 = 540` 条实例，且**禁止**在每条实例内重复嵌套拷贝 `scaleMode` 元数据对象）。
 
 json5 源清单：`bake-rules` / `chord-formulas` / `fifth` / `interval` / `pcset-formulas` /
-`pianokey` / `scale-modes` / `special-sets`（8 个定义表）。
+`pianokey` / `scale-modes`（45 唯一结构）/ `scale-profiles`（63 张文化/音级角色档案）/ `special-sets`（共 9 个定义表）。
 
 ## 2. 烘焙管线五步（和弦识别管线，`ts-dev/decompose/`）
 
 ### 第 1 步：公式源
 
 `chord-formulas.json5`（97 公式，基座 DSL 见 `spec/04 §6`）+ `special-sets.json5`
-（117 形人工命名 set）+ `bake-rules.json5`（保留管线规则）。
+（117 形人工命名 set）+ `bake-rules.json5`（保留管线规则）+ `scale-modes.json5`（45 唯一结构）+ `scale-profiles.json5`（63 档案卡）。
 
 ### 第 2 步：编译为标准 JSON
 
-`compileStaticData.ts`：DSL 递归展开 + 18 骨架双射字段（`skeletonId` / `triadSkeletonId` / `isSkeleton` / `decorations`）与 `tags` 派生回填 → `chord-formulas.json`（编译期断言 97/97 双射零碰撞）。
+`compileStaticData.ts`：
+- 和弦：DSL 递归展开 + 18 骨架双射字段（`skeletonId` / `triadSkeletonId` / `isSkeleton` / `decorations`）与 `tags` 派生回填 → `chord-formulas.json`（编译期强断言 97/97 双射零碰撞）；
+- 音阶：`scale-modes.json5` 派生回填 → `scale-modes.json`（**编译期强断言 45/45 `intervalList` 100% 唯一零同形碰撞**）；`scale-profiles.json5` 校验展开 → `scale-profiles.json`（**编译期强断言**：① 63 个 `profileId` 全局唯一且 `canonicalModeId` 均属于 45 结构；② `degrees` 仅覆盖有效非空度且第 `1` 级恒为 `"tonic"`；③ 角色枚举严格限于 `"tonic" | "characteristic" | "leading" | "pillar" | "normal" | "passing"`，中国七声 15 调式的 `"pillar"` 正音、`"passing"` 二变偏音及 `tendencyTo` 半音邻接目标与宫音位置 100% 数学一致）。
 json5 的注释**禁止**进产物。
 
 ### 第 3 步：生成 12 根音实例
@@ -67,8 +69,8 @@ json5 的注释**禁止**进产物。
 | 工具 | 职责 |
 |---|---|
 | `ts-dev/verify/verifyChordFormulas.ts` | 97 公式展开与 18 骨架双射零碰撞校验（1407 项断言） |
-| `ts-dev/decompose/verify-hash.ts` | 烘焙后置校验：全量 round-trip（哈希条目 `restoreChord` 后 `pianoKeyIds` 与键集一致）；独立于 bake（防自举死锁） |
-| `ts-dev/verify/verifyScales.ts` | 16862 项音阶与五度圈交叉乐理对拍（`npx tsx` 直跑，不依赖 vitest） |
+| `ts-dev/decompose/verify-hash.ts` | 烘焙后置校验：全量 round-trip（哈希条目 `restoreChord` 后 `pianoKeyIds` 与键集一致，及 `scale-hash.json` 45 结构 + 63 `profileIds` 覆盖校验）；独立于 bake（防自举死锁） |
+| `ts-dev/verify/verifyScales.ts` | 45 唯一结构 × 12 根音 + 63 调式档案与五度圈交叉乐理对拍（`npx tsx` 直跑，不依赖 vitest） |
 | `pnpm test`（vitest） | 单元测试全量；`pretest` 先跑 `build-all.ts` |
 | `ts-dev/gen-vectors.ts` | 生成 `test/vectors/golden-vectors.json` 与 `test/vectors/api-v60-vectors.json` 跨语言黄金测试向量 |
 
