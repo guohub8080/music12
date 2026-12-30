@@ -1,8 +1,8 @@
 ---
 id: go-001-v60-data-and-api-parity
-status: OPEN
+status: IN_PROGRESS
 owner: go-exec
-base_commit: 4ed6b68
+base_commit: "61afa5c"
 depends_on:
   - ts-002-v60-full-ts-pipeline-and-portdata
 platforms_required:
