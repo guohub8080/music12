@@ -17,7 +17,7 @@ typescript/ · rust/ · go/ 运行时（哈希直查 + 三层按需推导，零�
 - `static-data/*.json` 是产物：**禁止**手改（改了也会被下次编译覆盖）；**必须**保持 gitignore。
 - 产出**必须**幂等：重跑 `build-all.ts`、`gen-vectors.ts` 与 `generatePortData.ts` 后 `git diff` 必须为零。
 - **三端零实例巨表铁律（v6.0 定稿，用户裁决 2026-12-30）**：随音阶（`ScaleMode → Scale → ScaleSpelling`，`spec/05 §1`）与和弦（`18 骨架/97 公式 → Chord → ChordSpelling`，`spec/04 §1–§4`）镜像三层递进架构全面落地，**正式废除**全部预烘焙实例巨表与移植冗余表：
-  - **音阶侧**：废除 `static-data/scale-instances.json`、`static-data/scale-instances-major-minor.json`、`ts-dev/generateScaleInstances.ts`、Rust `gen_scale_instances.rs` 与 Go `gen_scale_instances.go`；`scale-hash.json` 同步精简为纯第二层身份索引（108 键集 → `{ rootPianoKeyId, rootPianoKeySymbol, scaleModeId }`，拼写统一委托第三层 `Scale.getSpellings()`）；
+  - **音阶侧**：废除 `static-data/scale-instances.json`、`static-data/scale-instances-major-minor.json`、`ts-dev/generateScaleInstances.ts`、Rust `gen_scale_instances.rs` 与 Go `gen_scale_instances.go`；`scale-hash.json` 同步精简为纯第二层身份索引（126 键集 → `{ rootPianoKeyId, rootPianoKeySymbol, scaleModeId }`，拼写统一委托第三层 `Scale.getSpellings()`）；
   - **和弦侧**：废除 `static-data/chord-instances.json`（1.3 MB）、`ts-dev/generateChordInstances.ts`、Rust `gen_nearest_chords.rs` 与 Go `gen_nearest_chords.go`；`chord-formulas.json` 编译注入 `baseKeyMask`（以 `0` 为根的 12-bit 位掩码），`findNotesInChords` 与 `findPcset` 在内存初始化期直接将 97 条 `baseKeyMask` 位旋转 12 根音构建轻量位掩码池，五线谱音名拼写统一委托第三层 `Chord.getSpellings()`。
 
 json5 源清单：`bake-rules` / `chord-formulas` / `fifth` / `interval` / `pcset-formulas` /

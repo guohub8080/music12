@@ -124,9 +124,9 @@ export interface I_ScaleSpelling {
 
 | 方法 | 行为 |
 |---|---|
-| `getSpellings(): readonly I_ScaleSpelling[]` | 枚举当前 `rootPianoKeyId` 下 `\|rootAlter\| <= 1` 的候选根音拼写，剔除 `\|alter\| >= 3` 的不存在方案，按**谱面最简确定性顺序**排列（① `doubleAlteredNum` 更少优先；② `absAlterSum` 更小优先；③ `alteredNotesNum` 更少优先；④ 平手时降号系 `alterSum < 0` 排前）并缓存 |
-| `getPreferredSpelling(prefer?: "flat" \| "sharp"): I_ScaleSpelling` | 返回最实用的首选拼写（默认取 `getSpellings()[0]`；当同键两套拼写 `doubleAlteredNum` 与 `absAlterSum` 完全打平，如 `F♯ 大调 [6♯]` vs `G♭ 大调 [6♭]` 时，按 `prefer` 决胜，默认 `"flat"`） |
-| `getSpelling(step: T_NoteStep, alter?: T_AlterValue): I_ScaleSpelling` | 指定根音音名获取第三层拼写（`alter` 省略时由 `step` 与 `rootPianoKeyId` 推导至 `-2..+2`；若与 `rootPianoKeyId` 键位不符或触发 `\|alter\| >= 3` 在第三层不存在，**必须**显式抛 `ScaleError` 并附带 `getPreferredSpelling()` 的同键合法等音建议，如 `G♯ LYDIAN` 抛错建议改用 `A♭`） |
+| `getSpellings(): readonly I_ScaleSpelling[]` | 枚举当前 `rootPianoKeyId` 下全部 **21 个 `\|rootAlter\| <= 1` 候选根音拼写**（保留 `C♭` 大调 `-7♭` 等调号拼写），剔除 `\|alter\| >= 3` 的不存在方案，按**谱面最简确定性顺序**排列（**⓪ `isNormal` 标准根音优先**：`!(whiteKey && rootAlter !== 0)` 排在白键异名根音 `B♯/C♭/E♯/F♭` 之前，杜绝异名根音篡夺白键 `getPreferredSpelling()`；① `doubleAlteredNum` 更少优先；② `absAlterSum` 更小优先；③ `alteredNotesNum` 更少优先；④ 平手时降号系 `alterSum < 0` 排前）并缓存 |
+| `getPreferredSpelling(prefer?: "flat" \| "sharp"): I_ScaleSpelling` | 返回最实用的首选拼写（默认取 `getSpellings()[0]`；当同键两套同级 `isNormal` 拼写 `doubleAlteredNum` 与 `absAlterSum` 完全打平，如 `F♯ 大调 [6♯]` vs `G♭ 大调 [6♭]` 时，按 `prefer` 决胜，默认 `"flat"`） |
+| `getSpelling(step: T_NoteStep, alter?: T_AlterValue): I_ScaleSpelling` | 指定根音音名获取第三层拼写（接受全部 **35 个 `\|rootAlter\| <= 2` 根音**，`alter` 省略时由 `step` 与 `rootPianoKeyId` 推导至 `-2..+2`；若与 `rootPianoKeyId` 键位不符或触发 `\|alter\| >= 3` 在第三层不存在，**必须**显式抛 `ScaleError` 并附带 `getPreferredSpelling()` 的同键合法等音建议，如 `A♯ WHOLE_TONE` 抛错建议改用 `B♭`、`G𝄪 LYDIAN` 抛错建议改用 `A`） |
 
 ## 5. 第二层度数查询
 

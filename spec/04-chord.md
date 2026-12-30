@@ -137,8 +137,8 @@ ext(extension: 9 | 11 | 13): this
    给定候选根音拼写 `(rootStep, rootAlter)`（满足 `((SEMI[rootStep] + rootAlter) % 12 + 12) % 12 === rootPianoKeyId` 且 `|rootAlter| <= 2`），设 `rootRaw = SEMI[rootStep] + rootAlter`：
    - 对根音 `degree = 1`（`semitoneGap = 0`）及 `intervalList` 中每个 `(intervalType, degree)`（取真实跨八度半音数 `semitoneGap`，如 `maj3=4, p5=7, dim7=9, min7=10, maj9=14, aug9=15, aug11=18, maj13=21`）：
      - **七进制字母唯一确定**：`step = STEPS[(rootStepIndex + degree - 1) % 7]`（故 `Fm` 的 `min3` 字母必为 `A → A♭`；`Cdim7` 的 `dim7` 字母必为 `B → B𝄫`；`C7#9` 的 `aug9` 字母必为 `D → D♯`）；
-     - **跨 C 界八度进位与变音值**：`targetRaw = rootRaw + semitoneGap`，`octaveOffset = Math.round((targetRaw - SEMI[step]) / 12)`，`alter = targetRaw - octaveOffset * 12 - SEMI[step]`；
-     - **超界淘汰判据**：一旦任一度出现 **`Math.abs(alter) >= 3`**（三重升降超界，如 `F♭dim7` 的减七度需 `E𝄫♭` `alter = -3`），该拼写方案在第三层**判定不存在**！
+      - **跨 C 界八度进位与变音值**：`targetRaw = rootRaw + semitoneGap`，纯整数七进制八度进位 **`octaveOffset = Math.floor((rootStepIndex + degree - 1) / 7)`**（与 `Math.round((targetRaw - SEMI[step]) / 12)` 数学恒等且彻底避免 JS `-0` 陷阱），`alter = targetRaw - octaveOffset * 12 - SEMI[step]`；
+      - **超界淘汰判据**：一旦任一度出现 **`Math.abs(alter) >= 3`**（三重升降超界，如 `F♭dim7` 的减七度需 `E𝄫♭` `alter = -3`），该拼写方案在第三层**判定不存在**！
 
 2. **数据结构（`I_ChordSpelling`）**：
    ```ts
@@ -178,9 +178,9 @@ ext(extension: 9 | 11 | 13): this
    ```
 
 3. **`Chord` 下探第三层的公开方法（与 `Scale` 完全对称）**：
-   - `getSpellings(): readonly I_ChordSpelling[]`：枚举当前 `rootPianoKeyId` 下 `|rootAlter| <= 1` 的候选根音拼写，剔除 `|alter| >= 3` 的不存在方案，按谱面最简确定性顺序排列（① `doubleAlteredNum` 更少优先；② `absAlterSum` 更小优先；③ `alteredNotesNum` 更少优先；④ 平手时降号系 `alterSum < 0` 排前）；
+   - `getSpellings(): readonly I_ChordSpelling[]`：枚举当前 `rootPianoKeyId` 下的 **17 个标准 `isNormal === true` 候选根音拼写**（白键唯一自然根音，黑键一升一降；`97 × 17 = 1,649`，杜绝白键异名根音 `B♯/C♭/E♯/F♭` 篡夺 `Cdim7` / `Eaug3` 等白键首选拼写），剔除 `|alter| >= 3` 的不存在方案，按谱面最简确定性顺序排列（① `doubleAlteredNum` 更少优先；② `absAlterSum` 更小优先；③ `alteredNotesNum` 更少优先；④ 平手时降号系 `alterSum < 0` 排前）；
    - `getPreferredSpelling(prefer?: "flat" | "sharp"): I_ChordSpelling`：一键返回最简首选五线谱和弦拼写（平手时按 `prefer` 决胜，默认 `"flat"`）；
-   - `getSpelling(step: T_NoteStep, alter?: T_AlterValue): I_ChordSpelling`：指定根音音名获取第三层拼写；若键位不符或触发 `|alter| >= 3` 在第三层不存在，**必须**显式抛 `ChordError` 并附带 `getPreferredSpelling()` 的同键合法等音建议；
+   - `getSpelling(step: T_NoteStep, alter?: T_AlterValue): I_ChordSpelling`：指定根音音名获取第三层拼写（接受全部 **35 个 `|rootAlter| <= 2` 根音**，`alter` 省略时由 `step` 与 `rootPianoKeyId` 推导至 `-2..+2`）；若键位不符或触发 `|alter| >= 3` 在第三层不存在（如 `F♭dim7`），**必须**显式抛 `ChordError` 并附带 `getPreferredSpelling()` 的同键合法等音建议；
    - `spellingToNotes(spelling: I_ChordSpelling, rootOctave = 4): Note[]`（纯函数辅助，将 `spelling.notes` 按 `new Note(n.step, n.alter, rootOctave + n.octaveOffset)` 实例化为精确八度 `Note[]`）。
 
 ## 5. 内部 97 和弦预置词典（`typescript/ChordFormula/`）

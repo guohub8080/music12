@@ -148,7 +148,7 @@ type I_HashTransform = Partial<Record<"add" | "omit" | "sharp" | "flat", number 
 
 ## 5. findByScaleHash（`typescript/Find/notes/findByScaleHash.ts`）
 
-与 chord 侧对偶：完整键集 → 全部客观调式结构读法（45 唯一 `scaleModeId` 体系，每条自带 `profileIds: T_ScaleProfileId[]` 关联全部同构档案卡）。键构造同 §2.2；表为 `scale-hash.json`（108 键集）。
+与 chord 侧对偶：完整键集 → 全部客观调式结构读法（45 唯一 `scaleModeId` 体系，每条自带 `profileIds: T_ScaleProfileId[]` 关联全部同构档案卡）。键构造同 §2.2；表为 `scale-hash.json`（126 键集）。
 
 ### 5.1 统一音阶冷热分层 `T_ScaleScope` 与 `findByScaleHash` 签名（v6.0 定稿，用户裁决 2026-12-30）
 
@@ -186,7 +186,7 @@ findByScaleHash(ids: number[], options?: {
 
 ### 5.2 条目结构（`I_ScaleHashEntry`）与拼写复用
 
-- `scale-hash.json` 只落盘纯第二层身份索引（108 键集）：`{ rootPianoKeyId, rootPianoKeySymbol, scaleModeId }`（体积从旧 567 KB 缩减至 ~15 KB）；
+- `scale-hash.json` 只落盘纯第二层身份索引（126 键集）：`{ rootPianoKeyId, rootPianoKeySymbol, scaleModeId }`（体积从旧 567 KB 缩减至 ~15 KB）；
 - 运行时 `findByScaleHash` 通过第一层 `ScaleMode` 模板与第二层 `Scale` O(1) 组装 `cnName`、`tonicQuality`、`forte`、`tags`、`profileIds`（如 `["NATURAL_MAJOR", "IONIAN", "QING_YUE_GONG", "YA_YUE_ZHI"]`，**不展开为重复读法**）、`pianoKeyIds`、`pianoKeyIdToDegree`、`degreeAlterations`；
 - **`spellings: readonly I_ScaleSpelling[]`（惰性 getter）**：直接委托第三层 `scale.getSpellings()`（与 `spec/05 §4.2` 共用同一个 `I_ScaleSpelling` 结构，零重复存储）。
 
