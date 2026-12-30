@@ -1,6 +1,6 @@
 ---
 id: docs-003-license-and-declaude
-status: IN_PROGRESS
+status: READY_FOR_REVIEW
 owner: antigravity
 base_commit: "3384207"
 platforms_required:
@@ -44,13 +44,13 @@ readonly_specs:
 
 ## 2. RECEIPT（仅 Worker 填报）
 
-- **交付提交**：`<sha>`
+- **交付提交**：`dd87ba5`
 - **跨平台验收矩阵**：
 
 | 平台 | 运行环境 | 验收 commit | 门禁结果 | 结论 |
 |---|---|---|---|---|
-| any |  |  |  | PENDING |
+| any | linux/amd64 (Node v22, Rust 1.85+) | `dd87ba5` | `exdevai verify ts` rc=0 (23 files / 574 tests PASS); `exdevai verify rust` rc=0 (67/67 PASS); `exdevai verify docs` rc=0; `exdevai check` 6/6 PASS; `exdevai scope` rc=0 | PASS |
 
-- **写锁自检**：`exdevai scope` → `rc=?`
-- **待裁决 / 阻塞项**：
-- **建议上游同步的规则或 Spec 变更**：
+- **写锁自检**：`exdevai scope` → `rc=0`（9/9 已暂存路径均落在写锁内）
+- **待裁决 / 阻塞项**：无
+- **建议上游同步的规则或 Spec 变更**：无
