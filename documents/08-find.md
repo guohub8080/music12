@@ -90,6 +90,8 @@ findNotesInScales(["C", "D"], { scaleModeIds: ["YA_YUE_YU"], limit: 5 })
 
 ## 3. `scoreChroma` 与 `findChordWeighted`：连续权重打分引擎
 
+支持 5 档词表预设（`preset`）：`"triad"`（三和弦）｜`"pop14"`（流行 14 类）｜`"skeleton18"`（18 功能骨架）｜`"standard51"`（默认，51 个高频实用和弦）｜`"all97"`（全量 97 词典），默认 `includePowerChord: true` 纳入 2 音强力和弦 `power5`。
+
 ```ts
 import { findChordWeighted, scoreChroma, formatChordSymbol } from "music12"
 
@@ -132,7 +134,8 @@ import {
 } from "music12"
 
 const ebMaj7 = new Chord(3, "maj7")
-formatChordSymbol(ebMaj7)                                           // "E♭maj7"
+formatChordSymbol(ebMaj7)                                           // "E♭maj7"（qualityStyle: "standard"）
+formatChordSymbol(ebMaj7, { qualityStyle: "short" })                // "E♭M7"
 formatChordSymbol(ebMaj7, { prefer: "sharp" })                      // "D♯maj7"
 formatChordSymbol(ebMaj7, { qualityStyle: "jazz" })                 // "E♭Δ7"
 formatChordSymbol(ebMaj7, { qualityStyle: "jazz", style: "ascii" }) // "EbM7"
@@ -146,8 +149,9 @@ formatChordSymbol(new Chord(6, "halfdim7"), { keyContext: gMajor }) // "F♯ø"
 // 四档简化（Level 0 原谱 / Level 1 实用弹唱 / Level 2 18 功能骨架 / Level 3 6 三音根基）
 const raw = { rootPianoKeyId: 0, formulaId: "maj13#11", bassPianoKeyId: 4 }
 formatChordSymbol(simplifyChord(raw, 0)) // "Cmaj13#11/E"
-formatChordSymbol(simplifyChord(raw, 1)) // "Cmaj7"
-formatChordSymbol(simplifyChord(raw, 3)) // "C"
+formatChordSymbol(simplifyChord(raw, 1)) // "Cmaj7"（剥离高叠变音与非核心转位）
+formatChordSymbol(simplifyChord(raw, 2)) // "Cmaj7"（对齐 18 原子功能骨架）
+formatChordSymbol(simplifyChord(raw, 3)) // "C"（对齐 6 三音/挂留根基）
 
 // Roman / Nashville 相对级数
 const cMajor = { tonicPianoKeyId: 0, mode: "major" as const }

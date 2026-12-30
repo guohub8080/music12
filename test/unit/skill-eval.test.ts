@@ -126,4 +126,33 @@ describe("skills/music12 dual-engine eval.mjs & bundle", () => {
     expect(res.status).toBe(1)
     expect(res.stderr).toContain("ChordError")
   })
+
+  it("supports Interval, Note lookup, KeySignature, circleOfFifths, and Base12Radix in eval.mjs", () => {
+    const script = `
+      const iv = new Interval("aug+", 4)
+      const notes = getNoteByPianoKeyId(1)
+      const dist = getKeySignatureDistance({
+        from: { step: "C", alter: 0 },
+        to: { step: "E", alter: 0 },
+      })
+      const fifth = circleOfFifths.getFifthCircleByAlter(-2)
+      const r12 = new Base12Radix(14)
+      return {
+        semitoneGap: iv.semitoneGap,
+        noteList: notes.map(n => n.simpleDescription),
+        dist,
+        fifth,
+        r12,
+      }
+    `
+    const res = runEval([], script)
+    expect(res.status).toBe(0)
+    const parsed = JSON.parse(res.stdout)
+    expect(parsed.semitoneGap).toBe(7)
+    expect(parsed.noteList).toEqual(["C♯4", "D♭4"])
+    expect(parsed.dist).toBe(4)
+    expect(parsed.fifth.location).toBe(10)
+    expect(parsed.fifth.majCircle[0]).toMatchObject({ actualNoteStep: "B", actualNoteAlter: -1, rawStaveAlters: -2 })
+    expect(parsed.r12).toEqual({ radixBase: 12, base10: 14, digitPair: [1, 2] })
+  })
 })

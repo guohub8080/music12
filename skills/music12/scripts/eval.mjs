@@ -181,6 +181,56 @@ function serializeMusic12Value(_key, value) {
       isBlack: value.isBlack,
     }
   }
+  if (m12.circleOfFifths && value instanceof m12.circleOfFifths.CircleOfFifths) {
+    return {
+      location: value.location,
+      circleNumber: value.circleNumber,
+      majCircle: value.majCircle,
+      minCircle: value.minCircle,
+    }
+  }
+  if (m12.SemitoneRadix && value instanceof m12.SemitoneRadix) {
+    return {
+      base10: value.base10,
+      octave: value.octave,
+      location: value.location,
+      digitPair: value.digitPair,
+    }
+  }
+  if (m12.StepRadix && value instanceof m12.StepRadix) {
+    return {
+      base10: value.base10,
+      octave: value.octave,
+      step: value.step,
+      stepId: value.stepId,
+      digitPair: value.digitPair,
+    }
+  }
+  if (m12.IntervalRadix && value instanceof m12.IntervalRadix) {
+    return {
+      base10: value.base10,
+      octave: value.octave,
+      intervalNum: value.intervalNum,
+      intervalNumWithinOctave: value.intervalNumWithinOctave,
+      digitPair: value.digitPair,
+    }
+  }
+  if (m12.ScaleRadix && value instanceof m12.ScaleRadix) {
+    return {
+      base10: value.base10,
+      octave: value.octave,
+      scaleDegree: value.scaleDegree,
+      totalScaleDegrees: value.totalScaleDegrees,
+      digitPair: value.digitPair,
+    }
+  }
+  if (m12.Radix && value instanceof m12.Radix) {
+    return {
+      radixBase: value.radixBase,
+      base10: value.base10,
+      digitPair: value.digitPair,
+    }
+  }
   if (value instanceof Map) {
     return Object.fromEntries(value.entries())
   }

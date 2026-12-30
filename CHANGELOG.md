@@ -76,17 +76,18 @@
 - **输出层零胶水直通（`T_ChordDisplayTarget`）**：`formatChordSymbol`（调号感知 + `mixed/sharp/flat/pianoKeySymbol` + `score/ascii` + `standard/short/jazz`）、`simplifyChord`（Level 0–3 严格对齐 18 `skeletonId` 与 6 `triadSkeletonId`，无根哨兵抛错）、`formatChordDegree`（Roman / Nashville，`delta=6` 三全音按性质自动分流 `♯iv` vs `♭V`），无需字段转换即可直接接收 `Chord`、`I_ChordFindResult`、`I_HashResult`、`I_NotesInChordResult`、`I_ChromaChordCandidate`、`I_SimplifiedChord` 与 `I_ParsedChordSymbol`。
 - **连续权重 / Chroma 引擎**：`scoreChroma` 与 `findChordWeighted` 支持 5 档词表预设（`triad / pop14 / skeleton18 / standard51`[默认] `/ all97`，默认含 `power5`），采用连续截断线性覆盖度与 5 级确定性并列决胜序，原生覆盖 2 音强力和弦与 8+ 音带噪声 MIDI 窗口。
 
-#### Rust `v6.0.0` 工程底座与 Go `/go/v6` + CLI `6.0.0`
+#### Rust `v6.0.0` 工程底座、Go `/go/v6` + CLI `6.0.0` 与渐进式双擎 Agent Skill
 - **Rust（`music12 v6.0.0`）**：新增 `prelude` 与根部高频重导出、`#[non_exhaustive] Music12Error`、`FallbackMode`、`FindConfig` 链式构造器、全公开类型 `Debug/Clone/PartialEq`、默认零第三方依赖 + 纯可选 `serde` feature、非测试代码零 `.unwrap()`、栈上零分配热路径 `score_chroma(&[f32; 12], ...)`。
 - **Go（`github.com/guohub8080/music12/go/v6` + CLI `6.0.0`）**：16 个包纯标准库零依赖全量齐平；`go/cmd/music12` 升级为 **46 个域动词 + 7 个顶层快捷/命令**（新增 `chord parse/format/simplify/degree/spellings/notes-in/chroma/find-weighted`、`scale spellings/profiles/notes-in`、`constants` 18/97/45/63 清单）。
-- **TypeScript 工程与文档**：`package.json` 补齐全部 **12 个子路径导出**（含 `pianokey`、`scale-mode`）；全仓导出类型统一 `I_`/`T_` 命名铁律；`AGENTS.md`、`README.md`、`documents/01–10` 与 `skills/music12/**` 全量同步至 `v6.0.0`。
+- **渐进式双擎 Agent Skill（`skills/music12/`）**：新增免 `npm install` 的单文件 JS 纵向代码组合沙盒 `scripts/eval.mjs` + `scripts/music12.bundle.mjs`（由 `ts-dev/buildSkillBundle.ts` 接入 `pnpm build` 自动打包同步，预注入 98 个类与函数）及按需查阅层 `references/api.d.ts`、`references/cli-commands.md`，与 Go 单二进制 CLI 组成纵横双执行引擎；升级 `scripts/install.sh` 支持六平台 GoReleaser 归档与 `sha256sum`/`shasum` 双兼容校验。
+- **TypeScript 工程与文档**：`package.json` 补齐全部 **12 个子路径导出**（含 `pianokey`、`scale-mode`）；全仓导出类型统一 `I_`/`T_` 命名铁律；`AGENTS.md`、`README.md`、`documents/01–10`（含 `documents/README.md` 导读）与 `skills/music12/**` 全量同步至 `v6.0.0`。
 
 ### 验证
 
 - **跨语言黄金向量**：`test/vectors/golden-vectors.json`（**2,040/2,040**）与 `test/vectors/api-v60-vectors.json`（**252/252**，覆盖全部 13 类 `fn` + `expectError` + `1e-6` 浮点容差）在 TypeScript / Rust / Go 三端 100% 通过。
-- **TypeScript**：`pnpm typecheck` 零错误；`pnpm test` **22 文件 / 568 单测全绿**；`pnpm build` 通过；独立乐理验算（`verifyChordFormulas` 1,504 / `verifyScaleModes` 2,522 / `verifyScales` 20,818 / `proveNoDataLoss` 1,704）全绿。
+- **TypeScript**：`pnpm typecheck` 零错误；`pnpm test` **23 文件 / 574 单测全绿**（含 `eval.mjs` 沙盒与 `references/api.d.ts` 导出一致性测试）；`pnpm build` 通过；独立乐理验算（`verifyChordFormulas` 1,504 / `verifyScaleModes` 2,522 / `verifyScales` 20,818 / `proveNoDataLoss` 1,704）全绿。
 - **Rust**：`cargo fmt --check`、`cargo clippy --all-targets -- -D warnings`、`cargo test`（**67/67**）、`cargo test --features serde`（**69/69**）全绿；`cargo tree` 确认默认零第三方依赖；`rust/src/**` 非测试 `.unwrap()` 计数为 0。
-- **Go & CLI**：`go vet ./...` 与 `go test -count=1 ./...`（**16/16 包全绿**，含 2,292 条黄金向量）；`skills/music12/SKILL.md` **83/83** 条 CLI 示例与 `README.md` 三语言快速上手代码全部实测零报错。
+- **Go & CLI**：`go vet ./...` 与 `go test -count=1 ./...`（**16/16 包全绿**，含 2,292 条黄金向量）；`skills/music12` CLI 示例与 `README.md` 三语言快速上手代码全部实测零报错。
 - **治理门禁**：`exdevai verify ts/rust/go/docs` 与 `exdevai check`（6/6 PASS）全绿。
 
 ---

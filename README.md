@@ -1,39 +1,66 @@
 # music12
 
-乐理计算库 —— TypeScript / Go / Rust 三语言同构实现。音符、音程、和弦、调式、调号、反向识别。
+**确定性乐理计算与和声分析引擎** —— TypeScript / Rust / Go 三语言同构实现，配套 AI Agent 渐进式双擎 Skill 与跨平台 JSON CLI。
 
-> **核心理念：以钢琴键（pianoKeyId，0-11）为一等公民，查询走预烘焙哈希表。**
+> **核心哲学：以钢琴键（`pianoKeyId`，`0–11`）为一等公民，和弦与音阶采用 100% 镜像对称的三层递进架构。**
 >
-> 传统的乐理库以音名（C/D/E...）为核心，但音名带了记谱歧义（C# 还是 Db？）。music12 把**钢琴键**（半音位置）作为基础抽象——每个键是客观唯一的物理存在。音名只是键的「记谱身份」，和弦/调式都建立在键的集合之上。等音、等和弦、转位等问题自然消解为同一个键集合的不同解释。和弦/音阶识别的全部裁决经烘焙管线固化进表——运行时纯查表 O(1)，3~7 音键集全量覆盖。
->
-> **典型例子——减七和弦的重降号**：Cdim7 的七度音，按记谱法严格推算是重降 B，但它在钢琴上与 A 是同一个键（pianoKeyId 都是 9）。传统记谱要纠结写哪个名字，music12 直接用 pianoKeyId 9 表示这个音——重降号的记谱包袱在键的层面自然消解，需要严格记谱时再取等音身份。
+> 传统乐理库以音名字符串（`"C#"` / `"Db"`）为底座，导致记谱歧义贯穿全链路。`music12` 将十二平均律的客观物理琴键 **`pianoKeyId (0–11)`** 与五线谱七进制拼写彻底分层：
+> - **第一层（抽象结构模板）**：和弦 **18 个原子功能骨架**（幕后双射 97 条标准词典）；音阶 **45 个唯一客观音程结构** × **63 张中西文化与音级角色档案卡**。
+> - **第二层（客观琴键与位掩码层）**：`Chord` 与 `Scale` 纯模 12 实时合成 + 12-bit `keyMask` 位运算，3~7 音 3,223 种键集 O(1) 预烘焙哈希直查，零实例巨表、永不因多重升降号越界崩溃。
+> - **第三层（五线谱严格记谱层）**：按需下探 `ChordSpelling` / `ScaleSpelling`，依七进制一音一字母铁律实时推导升降号（如 `Fm → F, A♭, C`、`Cdim7 → C, E♭, G♭, B𝄫`；遇三重升降超界显式报错并给出同键最简等音建议）。
 
-## 特性
+---
 
-- **Note** — 音符 = (step, alter, octave) + pianoKeyId；pitchValue 正反双向（逻辑八度正向、floor/mod 反向双射）
-- **Interval** — 度数（7 进制语义）+ 半音（12 进制精确）双重表达
-- **Chord** — 三层镜像架构：第一层 18 个原子功能骨架 + 内部 97 词典双射认亲 → 第二层实时琴键合成（`keyMask`、`degreeToPianoKeyId`）→ 第三层 `ChordSpelling` + `spellingToNotes` 严格五线谱拼写，并支持 `Chord.fromSymbol` / `parseChordSymbol` 四阶段符号解析
-- **Scale** — 三层镜像架构：第一层 **45 个唯一客观音程结构**（`ScaleMode`）× **63 张 1:N 文化与音级角色档案卡**（`ScaleProfile`：6 种音级角色 + 1 半音解决倾向）→ 第二层无表实时琴键合成 → 第三层 `ScaleSpelling` 五线谱拼写与调号推导
-- **Find** — 3~7 音 3,223 键集 O(1) 哈希识别（含客观 `bassPianoKeyId` / `isRootPosition` / `isInversion` 真值）+ `findNotesInChords` / `findNotesInScales` 对偶包含关系反查（7 档冷热 `T_ScaleScope`）+ `scoreChroma` / `findChordWeighted` 连续权重打分 + 全链路零胶水直通的 `formatChordSymbol` / `simplifyChord` / `formatChordDegree`
-- **KeySignature** — 调号代数、五度圈、关系调/等音调/相邻调（理论调显式标记并附等音建议）
-- **三语言同构** — typescript/（npm 包本体）、go/、rust/ 移植，行为对齐同一套 spec + static-data
-- **CLI** — `go/cmd/music12` 单二进制（`v6.0.0`，46 个域动词 + 7 个顶层快捷/命令，JSON 输出，五平台预编译分发）
-- **Tree-shakable** — 12 个子路径导出（`music12/note`、`music12/chord`、`music12/scale-mode`、`music12/pianokey` 等），按需打包
+## 核心特性（`v6.0.0`）
 
-## 安装
+- **Note & Interval** — `(step, alter, octave)` 七进制记谱语义 × `pianoKeyId` 十二进制物理位置双体系；逻辑八度与实际八度严格双射，全链路支持跨零界负音高正模回卷（`C♭0 = -1 → pianoKeyId 11`）。
+- **Chord（三层镜像 + 四阶段解析）** — 新建入口仅需面向 **18 个原子功能骨架**（`.ext(9|11|13)`、`.set(...)`、`.toSkeleton()`、`.toTriadSkeleton()`），内部 97 公式 O(1) 自动认亲；内置零依赖四阶段解析器 `parseChordSymbol` / `Chord.fromSymbol`（支持 Pop/Jazz Unicode、Harte 25 shorthand、斜杠转位、`C5`、`N.C.`、`X`）；第三层 `getSpellings()` + `spellingToNotes()` 精准落谱。
+- **Scale（45 结构 × 63 角色档案 + 三层拼写）** — 消除同形音阶冗余，通过 6 类客观音级角色（`tonic | characteristic | leading | pillar | normal | passing` + `tendencyTo` 半音解决指向）精确区分西乐自然大调 vs Ionian、Dorian vs 中国雅乐/清乐/燕乐七声调式（五正音 `pillar` 与二变偏音 `passing`）。
+- **Find & Chroma（O(1) 反查 · 7 档冷热池 · 零胶水输出）** — `findChord` 直接输出客观 `bassPianoKeyId` / `isRootPosition` / `isInversion`；`findNotesInChords` 与支持 **7 档 `T_ScaleScope`** 的 `findNotesInScales` 统一单音/多音对偶包含反查；`scoreChroma` / `findChordWeighted` 提供抗经过音连续权重打分；所有结果无需转换即可直传 `formatChordSymbol` / `simplifyChord`（0–3 档）/ `formatChordDegree`（Roman & Nashville）。
+- **三语言零依赖同构** — TypeScript（12 个 tree-shakable 子路径）、Rust（默认零第三方依赖 + 纯可选 `serde` + 栈上零分配 Chroma + 零 `.unwrap()`）、Go（`/go/v6` 16 包纯标准库零依赖），共同通过 **2,040 + 252 = 2,292 条跨语言黄金测试向量** 100% 零偏差对拍。
+- **AI Agent 渐进式双擎 Skill** — `skills/music12/` 内置免 `npm install` 的单文件 JS 纵向组合沙盒（`eval.mjs`）+ 跨平台单二进制 Go CLI，赋予 AI 零幻觉的整曲和声推演能力。
+
+---
+
+## 安装与多语言引入
+
+### 1. TypeScript / JavaScript（npm）
 
 ```bash
-npm install music12
-# or
 pnpm add music12
+# or
+npm install music12
 ```
 
-### Go 引入（`/go/v6`）
+支持主入口具名导入与 **12 个独立子路径**按需导入（`note`、`pianokey`、`interval`、`chord`、`chord-formula`、`scale`、`scale-mode`、`find`、`key-signature`、`circle-of-fifths`、`radix`、`factory`）。
 
-Go 的 `go.mod` 位于仓库 `go/` 子目录（三语言 monorepo，各语言独立管辖），module 路径为 `github.com/guohub8080/music12/go/v6`——仓库地址 + `/go` + major 版本后缀 `/v6`（Go 惯例：major ≥ 2 必须编进路径，纯标准库零第三方依赖）；再往后的段是**包目录**：
+### 2. Rust（`music12 = "6.0"`）
+
+位于 `rust/` 目录，默认**零第三方依赖**，提供 `prelude`、统一 `Music12Error` 及纯可选 `serde` feature（适配 Tauri IPC / JSON 持久化）：
+
+```toml
+[dependencies]
+music12 = { git = "https://github.com/guohub8080/music12", tag = "v6.0.0" }
+# 开启可选 serde 序列化支持：
+# music12 = { git = "https://github.com/guohub8080/music12", tag = "v6.0.0", features = ["serde"] }
+```
+
+```rust
+use music12::prelude::*;
+
+let mut c = Chord::new(0, SkeletonId::Dom7)?;
+c.ext(13)?.set("#11")?;                                                    // C13#11
+let symbol = format_chord_symbol(&c, None)?;                               // "C13#11"
+let sp = Chord::new(5, SkeletonId::Min3)?.get_preferred_spelling(None);    // Fm -> F, Ab, C
+let hits = find_chord(&[60, 64, 67, 70], &FindConfig::new().only_root_position(true))?;
+```
+
+### 3. Go（`github.com/guohub8080/music12/go/v6`）
+
+位于 `go/` 目录，**纯标准库零第三方依赖**，共 16 个子包与 TS 子路径一一对应：
 
 ```bash
-go get github.com/guohub8080/music12/go/v6/chord
+go get github.com/guohub8080/music12/go/v6@v6.0.0
 ```
 
 ```go
@@ -42,152 +69,156 @@ import (
 	"github.com/guohub8080/music12/go/v6/find"
 )
 
-c, err := chord.New(0, chord.SkeletonDom7) // C7（18 原子骨架之一，根音 pianoKeyId=0）
+c, err := chord.New(0, chord.SkeletonDom7) // C7（18 原子骨架之一）
 if err == nil {
 	_, _ = c.Ext(13)
-	_, _ = c.Set("#11")                       // C13#11
+	_, _ = c.Set("#11")
 	symbol, _ := find.FormatChordSymbol(c, nil) // "C13#11"
 	_ = symbol
 }
 ```
 
-- `go get` 拉取的是整个 Go module（`go/` 目录），`/chord` 只是声明要导入的入口包
-- import 永远写全路径：module 路径 + 包目录；包名 = 目录名
-- 与 TS 子路径一一对应：`music12/chord` ↔ `github.com/guohub8080/music12/go/v6/chord`
-- 可用包（连同根包与 CLI 共 16 个包）：`note` / `interval` / `chord` / `chordformula` / `scale` / `scalemode` / `find` / `fifth` / `keysig` / `radix` / `factory` / `pianokey` / `keymask` / `data` / `cmd/music12`
+---
 
-### Rust 引入（`music12 = "6.0"`）
-
-crate 位于仓库 `rust/` 目录（包名 `music12`，`v6.0.0`，默认纯计算零第三方依赖，支持纯可选 `serde` feature，提供 `prelude` 与统一 `Music12Error`），monorepo 内部以 path 依赖消费：
-
-```toml
-[dependencies]
-music12 = { path = "../rust" }
-# 如需 serde 序列化/反序列化（例如 Tauri IPC）：
-# music12 = { path = "../rust", features = ["serde"] }
-```
-
-也可以走 git 依赖直接消费（仓库根已挂 workspace 清单，不经过 crates.io、不占 name、随时可撤）：
-
-```toml
-[dependencies]
-music12 = { git = "https://github.com/guohub8080/music12", tag = "v6.0.0" }
-```
-
-```rust
-use music12::prelude::*;
-
-let mut c = Chord::new(0, SkeletonId::Dom7)?; // C7（18 原子骨架之一）
-c.ext(13)?.set("#11")?;                       // C13#11
-let symbol = format_chord_symbol(&c, None)?;  // "C13#11"
-let hits = find_chord(&[60, 64, 67, 70], &FindConfig::new().only_root_position(true))?;
-```
-
-`tag` 可换 `rev`（锁 commit）或 `branch`（浮动跟随）。crates.io 发布通道保留待议——该渠道版本一经发布不可删除，与「仓库即版本源」的策略冲突。
-
-## 快速上手
+## TypeScript 快速上手
 
 ```ts
-import { Chord } from "music12/chord"
-import { getNote, getChord, getScale } from "music12/factory"
-import { findChord, formatChordSymbol, getBassPianoKeyId, slashDisplay } from "music12/find"
+import { Chord, parseChordSymbol, spellingToNotes } from "music12/chord"
+import { Scale } from "music12/scale"
+import { getChord } from "music12/factory"
+import {
+  findChord,
+  findChordWeighted,
+  findNotesInScales,
+  formatChordDegree,
+  formatChordSymbol,
+  simplifyChord,
+} from "music12/find"
 
-const note = getNote("C", 0, 4)                          // C4
-const chord = getChord("C", 0, "dom7").ext(13).set("#11") // C13#11（从 18 骨架叠置）
-const parsed = Chord.fromSymbol("Cmaj7#11")              // 直接解析乐谱符号
-const scale = getScale("C", 0, "NATURAL_MAJOR")          // C 大调
+// 1. 18 原子骨架构建 + 装饰剥离 + 第三层严格五线谱等音拼写
+const c13 = getChord("C", 0, "dom7").ext(13).set("#11") // matchedFormulaId: "dom13#11"
+const skel = c13.toSkeleton()                           // 一键退回四音功能骨架 C7 ("dom7")
 
-// 反向识别：弹了 C-E-G-Bb（MIDI 60-64-67-70），只留原位即直接锁定 C7
-const results = findChord([60, 64, 67, 70], { onlyRootPosition: true })
-// [{ formulaId: "dom7", isExact: true, isRootPosition: true, transform: {}, cost: 0, tier: 1, ... }]
+const fmSpelling = new Chord(5, "min3").getPreferredSpelling()
+const fmNotes = spellingToNotes(fmSpelling, 4).map(n => n.simpleDescription)
+// ["F4", "A♭4", "C5"]（严格三度叠置一音一字母，绝不误拼为 G♯）
 
-// 等和弦并列：C6 与 Am7 是同一键集 [0,4,7,9]，两个读法都返回并自动标注原位/转位
-findChord([60, 64, 67, 69])
-// [{ formulaId: "maj6", isRootPosition: true, ... }, { formulaId: "min7", isInversion: true, ... }]
+// 2. 45 调式结构 × 63 文化角色档案（同音集区分西乐特征音与中国七声二变偏音）
+const dDorian = new Scale(2, "DORIAN")      // 6 级 B: { role: "characteristic" }
+const dYayue  = new Scale(2, "YA_YUE_YU")   // 6 级 B: { role: "passing", label: "变徵", tendencyTo: 7 }
 
-// 调号感知记谱输出与转位工具
-formatChordSymbol(parsed, { qualityStyle: "jazz" }) // "CΔ7#11"
-getBassPianoKeyId([64, 67, 72])                     // 4（E）
-if (results[0].type === "chord") {
-  slashDisplay(results[0], [64, 67, 70, 72])        // "C7/E"
-}
+// 3. O(1) 哈希识别（客观原位/转位真值）+ 零胶水直通格式化/简化/级数
+const inv = findChord([64, 67, 72])[0]                  // E4-G4-C5 -> C 大三第一转位
+formatChordSymbol(inv)                                  // "C/E"（isRootPosition: false, bassPianoKeyId: 4）
+
+const cMajorCtx = { tonicPianoKeyId: 0, mode: "major" as const }
+const parsed = parseChordSymbol("Dm11/A")
+formatChordDegree(parsed, cMajorCtx)                    // "ii11/6"
+formatChordSymbol(simplifyChord(parsed, 2))             // "Dm7"（Level 2 退回功能骨架）
+
+// 4. 对偶包含关系反查（7 档冷热 scope）与带噪 MIDI / Chroma 抓和弦
+findNotesInScales(["C", "E"], { scope: ["majorMinor", "pentatonic"], limit: 5 })
+findChordWeighted([{ midi: 60, weight: 1 }, { midi: 64, weight: 1 }, { midi: 67, weight: 1 }, { midi: 62, weight: 0.1 }])
 ```
 
-> 完整入门见 [快速上手文档](./documents/01-getting-started.md)。
+> 循序渐进的完整示例请阅读 [分章文档导读](./documents/README.md)（从 [01 · 快速上手](./documents/01-getting-started.md) 开始）。
 
-## CLI（music12 v6.0.0）
+---
 
-单二进制、纯标准库、JSON 输出。安装预编译版本：
+## AI Agent Skill 与跨平台 CLI（[`skills/music12`](./skills/music12/README.md)）
+
+仓库内置面向 Claude Code、Antigravity、Cursor、Codex 等 AI Agent 的**渐进式披露双擎技能包**，解决大模型心算乐理易产生幻觉及传统 CLI 只能单步横向调用的痛点：
+
+```bash
+# 方式 1：通过 Skills 协议一键安装（自带免 npm install 的单文件 JS 沙盒）
+npx skills add guohub8080/music12
+
+# 方式 2：直接复制到本地 Agent 技能目录
+cp -R skills/music12 ~/.claude/skills/
+```
+
+### 引擎一：纵向代码组合沙盒（`scripts/eval.mjs`，免安装跨目录即用）
+
+无需当前目录存在 `package.json` 或 `node_modules`，98 个类与函数已预注入顶层作用域，1 次调用即可完成整曲和弦进行纵向推演：
+
+```bash
+node skills/music12/scripts/eval.mjs --input '["Fmaj9","E7b9","Am9","Gm7","C7#11"]' << 'EOF'
+const key = new Scale(5, "NATURAL_MAJOR")
+const ctx = { tonicPianoKeyId: 5, mode: "major" }
+return INPUT.map(sym => {
+  const c = Chord.fromSymbol(sym)
+  return {
+    sym,
+    roman: formatChordDegree(c, ctx, { system: "roman", qualityStyle: "jazz" }),
+    skeletonInKey: (c.toSkeleton().keyMask & ~key.keyMask) === 0,
+    beginner: formatChordSymbol(simplifyChord(c, 2), { keyContext: ctx }),
+    staff: c.getPreferredSpelling("flat").notes.map(n => `${n.step}${n.alter}`).join(" "),
+  }
+})
+EOF
+```
+
+### 引擎二：零依赖单文件 Go JSON CLI（`music12 v6.0.0`）
+
+支持六平台预编译二进制一键安装（SHA-256 校验，共 **46 个域动词 + 7 个顶层命令**）：
 
 ```bash
 bash skills/music12/scripts/install.sh
+
+music12 chord create --root 0 --skeleton dom7 --ext 13 --set '#11'
+music12 chord find --midi 60,64,67,69 --only-root-position
+music12 chord simplify --symbol "Cmaj13#11/E" --level 2
+music12 scale profiles --mode DORIAN
+music12 scale notes-in --keys C,E --scope majorMinor,pentatonic --limit 5
 ```
 
-```bash
-music12 note create C4                                              # 音符：pianoKeyId/pitchValue
-music12 chord create --root 0 --skeleton dom7 --ext 13 --set '#11'  # 18 骨架叠置 → C13#11
-music12 chord parse "Cmaj7#11/E"                                    # 四阶段乐谱符号解析
-music12 chord find 60,64,67,69                                      # 识别：maj6 原位与 min7 转位并列
-music12 scale create --root 0 --mode DORIAN                         # 第二层客观琴键调式
-music12 scale notes-in C,E --scope majorMinor                       # 对偶包含关系反查（7 档冷热 scope）
-music12 keysig alters 1                                             # 一个升号：G 大调/E 小调
-music12 find-scale 0,2,4,5,7,9,11                                   # 键集反查调式
+详细用法见 [skills/music12/SKILL.md](./skills/music12/SKILL.md)、[API 签名速查表](./skills/music12/references/api.d.ts) 与 [CLI 全量命令字典](./skills/music12/references/cli-commands.md)。
+
+---
+
+## 仓库目录与数据流架构
+
+```text
+typescript/    TypeScript 权威实现（npm 包 music12@6.0.0，12 个子路径导出）
+rust/          Rust 同构实现（crate music12 v6.0.0，默认零依赖 + 可选 serde）
+go/            Go 同构实现（github.com/guohub8080/music12/go/v6，16 包纯标准库 + cmd/music12 CLI）
+ts-dev/        数据编译、哈希烘焙、独立乐理验算、跨语言端口发射器 + raw-static/ 9 张 JSON5 源表
+static-data/   构建期生成的标准 JSON 产物（gitignore，只读不手改，零实例巨表）
+test/          单元测试（23 文件 / 573 用例）+ 跨语言黄金向量（2,040 + 252 条）
+documents/     人类可读分章教程（01–10，含目录导读）
+spec/          三语言严格工程与乐理规范分册（01–11，移植最高裁决基准）
+skills/        AI Agent 渐进式双擎技能包（SKILL.md + references/ + scripts/eval.mjs & install.sh）
+comparisons/   与 Tonal / Music21 / Teoria / Gingo 等八款主流开源乐理库的深度架构对比
 ```
 
-14 个顶层入口：`note` / `interval` / `chord` / `scale` / `keysig` / `radix`（共 46 个域动词）+ `find` / `find-scale` / `formulas` / `modes` / `fifth` / `constants` / `version` / `help`。完整命令参考见 [skills/music12/SKILL.md](./skills/music12/SKILL.md)。
+## 文档导航
 
-## 目录结构
-
-```
-typescript/    TS 库本体（npm 发布的就是它，music12@6.0.0）
-go/            Go 移植（github.com/guohub8080/music12/go/v6，data 烘焙表 + 运行时包 + cmd/music12 CLI）
-rust/          Rust 移植（music12 v6.0.0，默认零依赖 + 可选 serde + data 模块）
-static-data/   编译产物 JSON（构建时生成，只读不手改，零实例巨表）
-ts-dev/        开发工具：生成器 + raw-static/ 9 张 JSON5 数据源头（手改）
-spec/          严格规范分册——三语言移植的最高裁决基准
-test/          单元测试 + 跨语言黄金向量（golden-vectors 2,040 条 + api-v60-vectors 252 条）
-documents/     人类可读分章文档（01–10）
-skills/        agent skill 分发层（SKILL.md + README.md + scripts/install.sh）
-.github/       CI（go-test）+ Release（goreleaser 五平台）
-comparisons/   与八个同类库的深度对比（tonal/teoria/music21/gingo 等）
-```
-
-数据流：`ts-dev/raw-static/*.json5`（9 张手改源头，含 `scale-modes.json5` 45 结构与 `scale-profiles.json5` 63 档案）经 `npx tsx ts-dev/build-all.ts` 编译烘焙到 `static-data/*.json`（只读产物，彻底废除三端预烘焙实例巨表）。三语言共享同一份烘焙表——`go/data` 与 `rust/src/data` 的 `gen_*` 表由 `ts-dev/port/generatePortData.ts` 幂等发射。
-
-## 多语言移植契约
-
-- 纯计算、默认零第三方依赖（标准库可用；Rust 提供纯可选 `serde` feature）
-- 基准 = spec + static-data：行为以规范分册与烘焙表为准
-- 行为分歧以 TS 实测与跨语言黄金向量为最高裁决
-
-详见 [spec/README](./spec/README.md)。
-
-## 文档
-
-| 文档 | 内容 |
+| 章节 | 主题 |
 |---|---|
-| [快速上手](./documents/01-getting-started.md) | 核心概念、安装、第一个例子 |
-| [Radix](./documents/02-radix.md) | 7 进制（音名）/ 12 进制（半音）双体系 |
-| [Note](./documents/03-note.md) | 音符、pianoKeyId、pitchValue |
-| [Interval](./documents/04-interval.md) | 音程双重表达 |
-| [Chord](./documents/05-chord.md) | 18 骨架和弦模型、第三层拼写与符号解析 |
-| [ChordFormula](./documents/06-chord-formula.md) | 97 条和弦图鉴与多维 tags 标签系统 |
-| [Scale](./documents/07-scale.md) | 45 唯一结构 × 63 档案、第三层拼写与顺阶和弦 |
-| [Find](./documents/08-find.md) | 反向识别、对偶包含反查、Chroma 打分、格式化与简化 |
-| [Factory](./documents/09-factory.md) | 工厂函数 |
-| [Advanced](./documents/10-advanced.md) | 五度圈与调号导航 |
+| [01 · 快速上手](./documents/01-getting-started.md) | 安装、子路径导入、`pianoKeyId` 核心心智与入门示例 |
+| [02 · Radix](./documents/02-radix.md) | 7 进制（记谱度数）× 12 进制（物理半音）双计数系统数学根基 |
+| [03 · Note](./documents/03-note.md) | 音符、逻辑/实际八度双射、等音异名、泛音列与半音移动 |
+| [04 · Interval](./documents/04-interval.md) | 音程性质链（纯链/大小链）、度数与半音双重表达 |
+| [05 · Chord](./documents/05-chord.md) | 18 原子功能骨架、自由装饰叠置、第三层 `ChordSpelling` 与四阶段符号解析 |
+| [06 · ChordFormula](./documents/06-chord-formula.md) | 97 条标准和弦词典、双射认亲规则与五维 `tags` 标签检索 |
+| [07 · Scale](./documents/07-scale.md) | 45 唯一调式结构 × 63 中西文化角色档案、第三层 `ScaleSpelling` 与顺阶和弦 |
+| [08 · Find](./documents/08-find.md) | O(1) 哈希反查、对偶包含反查（7 档 `T_ScaleScope`）、Chroma 打分与零胶水格式化/简化/级数 |
+| [09 · Factory](./documents/09-factory.md) | `getNote` / `getInterval` / `getChord` / `getScale` 音名工厂函数 |
+| [10 · Advanced](./documents/10-advanced.md) | 五度圈几何代数与调号/关系调/等音调导航 |
+| [AI 手册 (AGENTS.md)](./AGENTS.md) | 全栈三语言 API 速查表、常见误区与工程纪律 |
+| [架构规范 (spec/)](./spec/README.md) | 11 册严格形式化规范与三语言移植契约 |
+| [同类库对比 (comparisons/)](./comparisons/README.md) | 与八个主流乐理库的架构、覆盖面与记谱精度横评 |
+| [变更日志 (CHANGELOG.md)](./CHANGELOG.md) | `v6.0.0` 及历代版本完整演进记录 |
 
-规范分册（`spec/`）按模块拆分，含核心概念、数据流、移植契约与乐理对账（`spec/11`）。
-
-## 验证
+## 全栈验证
 
 ```bash
-pnpm typecheck && pnpm test                              # TS：全量单测 + 跨语言黄金向量回放
-go -C go vet ./... && go -C go test -count=1 ./...       # Go：16 个包 + 2,292 条黄金向量
-cargo test --manifest-path rust/Cargo.toml               # Rust：默认零依赖 + 2,292 条黄金向量
-cargo test --manifest-path rust/Cargo.toml --features serde # Rust：可选 serde 往返验证
+pnpm build && pnpm typecheck && pnpm test                   # TS 构建 + 类型检查 + 573 项单测 + Skill 沙盒校验
+cargo test --manifest-path rust/Cargo.toml                  # Rust 默认零依赖 + 2,292 条黄金向量对拍
+cargo test --manifest-path rust/Cargo.toml --features serde # Rust 可选 serde 往返校验
+go -C go vet ./... && go -C go test -count=1 ./...          # Go 16 包 + CLI + 2,292 条黄金向量对拍
 ```
 
 ## License
 
-MIT
+[MIT](./LICENSE)

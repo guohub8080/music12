@@ -44,28 +44,29 @@ cSharp.pianoKeyId === dFlat.pianoKeyId  // true，同一个键
 
 **正向（拼写 → 音高）**：`pitchValue = octave × 12 + semitoneWithinOctave`，其中 `semitoneWithinOctave` 是**原始值**（域 -2 到 13，不做 0-11 回卷）。C♭4 是 47（4×12−1），B♯3 是 48（3×12+12）——所以这个映射**非单射**：C♭4 与 B3 同为 47，B♯3 与 C4 同为 48，等音拼写刻意碰撞。
 
-**反向（音高 → 键位）**：pitchValue 与 **(实际八度, pianoKeyId)** 双射——`实际八度 = floor(pitchValue / 12)`，`pianoKeyId = pitchValue % 12`。唯一能组成 pitchValue 的就是这一对；**不要**用 (octave, pianoKeyId) 组合——逻辑八度 4 + 键 11 既可能是 C♭4（47）也可能是 B4（59），这个组合连函数都不是。
+**反向（音高 → 键位）**：`pitchValue` 与 **(实际八度, pianoKeyId)** 严格双射——`实际八度 = Math.floor(pitchValue / 12)`，`pianoKeyId = ((pitchValue % 12) + 12) % 12`（统一采用非负正模，确保跨零界负音高如 `C♭0 = -1` 精确回卷至实际八度 `-1`、键位 `11`）。唯一能还原 `pitchValue` 的就是这一对；**不要**用 `(octave, pianoKeyId)` 组合——逻辑八度 `4` + 键 `11` 既可能是 `C♭4`（`47`）也可能是 `B4`（`59`），这个组合连函数都不是。
 
-**逻辑八度 vs 实际八度**：`Note.octave` 是逻辑八度（字母所在的八度）；实际八度是发声所在的八度（floor(pv/12)）。跨 C 界的拼写（B♯、C♭）二者相差 1——B♯3 逻辑八度是 3，实际落在 4。日常拼写不跨界时二者相等；跨界时记住口诀：**正向用逻辑，反向用实际**。
+**逻辑八度 vs 实际八度**：`Note.octave` 是逻辑八度（字母所在的八度）；实际八度是发声所在的八度（`Math.floor(pv / 12)`）。跨 C 界的拼写（`B♯`、`C♭`）二者相差 1——`B♯3` 逻辑八度是 `3`，实际落在 `4`。日常拼写不跨界时二者相等；跨界时记住口诀：**正向用逻辑，反向用实际**。
 
 <details>
 <summary>完整属性列表</summary>
 
 | 属性 | 类型 | 说明 | 示例（C4） |
 |---|---|---|---|
-| `step` | `string` | 音名字母 | `"C"` |
-| `alter` | `number` | 升降号 | `0` |
-| `octave` | `number` | 八度 | `4` |
-| `pianoKeyId` | `number` | 钢琴键位置（0-11），等音相同 | `0` |
-| `pitchValue` | `number` | 绝对音高（本库 MIDI 编号，C5=60）| `48` |
-| `simpleDescription` | `string` | 简单音名描述 | `"C4"` |
+| `step` | `T_NoteStep` | 音名字母（`"C".."B"`） | `"C"` |
+| `alter` | `T_AlterValue` | 升降号（`-2..+2`） | `0` |
+| `octave` | `number` | 逻辑八度 | `4` |
+| `pianoKeyId` | `number` | 钢琴键位置（`0–11`），等音相同 | `0` |
+| `pitchValue` | `number` | 绝对音高（本库 MIDI 编号，`C4=48`、`C5=60`）| `48` |
+| `simpleDescription` | `string` | 简洁音名+八度描述 | `"C4"` |
 | `artName` | `string` | 艺术音名（含升降符号）| `"C"` |
-| `mathName` | `string` | 数学音名（如 `F+1` 表示 F#）| `"C"` |
-| `isNormal` | `boolean` | 是否还原音（无升降）| `true` |
+| `mathName` | `string` | 数学音名（如 `F+1` 表示 F♯）| `"C"` |
+| `fifthValue` | `number` | 五度圈代数坐标值 | `0` |
+| `isNormal` | `boolean` | 是否为 17 个常规标准拼写（7 自然白键 + 10 单升降黑键，不含重升降及 `B♯/C♭/E♯/F♭`）| `true` |
 | `isBlack` | `boolean` | 是否黑键 | `false` |
-| `stepId` | `number` | 音名序号（C=0, D=1, ... B=6）| `0` |
-| `semitoneWithinOctave` | `number` | 八度内半音位置 | `0` |
-| `pianoKey` | `PianoKey` | 钢琴键对象 | `{ pianoKeyId: 0, octave: 4 }` |
+| `stepId` | `number` | 音名序号（`C=0, D=1, ... B=6`）| `0` |
+| `semitoneWithinOctave` | `number` | 相对本八度 C 的原始半音偏移（域 `[-2, 13]`） | `0` |
+| `pianoKey` | `PianoKey` | 对应的钢琴键实例 | `{ pianoKeyId: 0, octave: 4 }` |
 
 </details>
 
@@ -155,10 +156,10 @@ c4.get251as(5).map(n => n.step) // ["G", "C", "F"] —— C 当属音
 **随机音符**——生成测试数据或随机旋律时有用：
 
 ```ts
-getWhiteRandomNote()    // 随机白键（C D E F G A B）
-getBlackRandomNote()    // 随机黑键（C# D# F# G# A#）
-getNormalRandomNote()   // 随机还原音
-getCasualRandomNote()   // 完全随机
+getWhiteRandomNote()    // 随机自然白键（7 个：C D E F G A B）
+getBlackRandomNote()    // 随机常规黑键（10 个单升降：C#/Db D#/Eb F#/Gb G#/Ab A#/Bb）
+getNormalRandomNote()   // 随机常规音符（17 个 isNormal 标准拼写：7 白 + 10 黑）
+getCasualRandomNote()   // 完全随机（覆盖全部 35 种 |alter| <= 2 拼写）
 ```
 
 **半音距离**——算两个 pianoKeyId 之间向上走几个半音：

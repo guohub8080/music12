@@ -288,16 +288,16 @@ rust/          Rust 移植（crate music12 v6.0.0；默认零第三方依赖 + �
 go/            Go 移植（module github.com/guohub8080/music12/go/v6；16 包纯 std 零依赖 + cmd/music12 CLI 6.0.0）
 static-data/   编译产物 JSON（只读，永不手改；gitignore，构建时生成，零实例巨表）
 ts-dev/        TS 开发工具：数据编译器/烘焙管线/校验脚本/端口生成器 + raw-static/ 9 张 JSON5 数据源
-test/          TS 单元测试（test/unit）+ 跨语言黄金向量（golden-vectors.json 2,040 条 + api-v60-vectors.json 252 条）
-documents/     人类可读分章教程（01–10）
+test/          TS 单元测试（test/unit，23 文件 / 574 用例）+ 跨语言黄金向量（golden-vectors.json 2,040 条 + api-v60-vectors.json 252 条）
+documents/     人类可读分章教程（01–10 + README.md 导读）
 spec/          严格规范分册（01–11；三语言移植最高裁决基准）
-skills/        Agent Skill 分发层（skills/music12/：SKILL.md + README.md + scripts/install.sh；执行层为 go/cmd/music12）
+skills/        Agent Skill 渐进式双擎分发层（skills/music12/：SKILL.md + references/{api.d.ts,cli-commands.md} + scripts/{eval.mjs,music12.bundle.mjs,install.sh}）
 handoffs/      exdevai 工单流转区（active / archive）
 ```
 
 移植契约（`spec/README`、`spec/09 §6`）：**纯计算、默认零第三方依赖；基准 = `spec/` + `static-data/`；行为分歧以 TS 实测与两套黄金向量为最高裁决**。
 
-### Rust (`v6.0.0`) 与 Go (`/go/v6` + CLI `6.0.0`) 关键契约
+### Rust (`v6.0.0`)、Go (`/go/v6` + CLI `6.0.0`) 与双擎 Skill 关键契约
 
 - **Rust（`rust/`，`music12 = "6.0.0"`）**：
   - 默认零第三方依赖（`default = []`，`cargo tree` 仅含 `music12`），提供纯可选 `serde` feature（`features = ["serde"]`）；
@@ -308,7 +308,10 @@ handoffs/      exdevai 工单流转区（active / archive）
 - **Go（`go/`，`github.com/guohub8080/music12/go/v6`）**：
   - 16 个包纯标准库零第三方依赖：`chord` `chordformula` `cmd/music12` `data` `factory` `fifth` `find` `interval` `keymask` `keysig` `note` `pianokey` `radix` `scale` `scalemode` + 根包；
   - 1:1 对齐三层和弦（`chord.New(root, chord.SkeletonId)`、`FromSymbol`、`ParseChordSymbol`、`GetSpellings`、`SpellingToNotes`）、三层音阶（`scalemode` 45 结构 + 63 档案、`scale.New`、`GetSpellings`）、查找/对偶反查/零胶水 `ChordDisplayTarget`/Chroma；
-  - **`go/cmd/music12` CLI `v6.0.0`**：46 个域动词 + 7 个顶层快捷/命令（`find` `find-scale` `formulas` `modes` `fifth` `constants` `version`），全部输出 JSON，单二进制跨平台分发。
+  - **`go/cmd/music12` CLI `v6.0.0`**：46 个域动词 + 7 个顶层快捷/命令（`find` `find-scale` `formulas` `modes` `fifth` `constants` `version`），全部输出 JSON，单二进制跨六平台分发。
+- **Agent Skill（`skills/music12/`）**：
+  - 渐进式披露双擎架构：主 `SKILL.md` 管核心路由，详表下沉至 `references/api.d.ts` 与 `references/cli-commands.md`；
+  - 纵向代码组合沙盒 `scripts/eval.mjs` 消费由 `ts-dev/buildSkillBundle.ts`（已串联 `build-all.ts` 与 `pnpm build`）打包的单文件零依赖 `scripts/music12.bundle.mjs`，顶层预注入全部 98 个运行时导出，免 `npm install` 跨目录即用。
 
 ### 数据流（源头在 `ts-dev/raw-static`，零实例巨表）
 
@@ -316,10 +319,11 @@ handoffs/      exdevai 工单流转区（active / archive）
 ts-dev/raw-static/*.json5   ← 手改数据源头（JSON5，共 9 张定义表：bake-rules / chord-formulas /
       │                       fifth / interval / pcset-formulas / pianokey / scale-modes[45] /
       │                       scale-profiles[63] / special-sets[117]）
-      │  npx tsx ts-dev/build-all.ts（编译 9 表 → gen-base 1,164 → scale-hash 126 键集 → bake K=3..7 → verify-hash）
+      │  npx tsx ts-dev/build-all.ts（编译 9 表 → gen-base 1,164 → scale-hash 126 键集 → bake K=3..7 → verify-hash → skill-bundle）
       ▼
 static-data/*.json          ← 编译/烘焙产物（gitignore，只读，永不手改；已彻底废除实例巨表）
       ├── typescript/ 各 data.ts 以 @static-data/xxx.json 导入
+      ├── ts-dev/buildSkillBundle.ts → skills/music12/scripts/music12.bundle.mjs（单文件免安装 Skill 运行包）
       ├── ts-dev/gen-vectors.ts → test/vectors/{golden-vectors.json (2,040), api-v60-vectors.json (252)}
       └── ts-dev/port/generatePortData.ts → go/data/gen_*.go & rust/src/data/gen_*.rs（含 gen_scale_profiles）
 ```
@@ -334,7 +338,7 @@ static-data/*.json          ← 编译/烘焙产物（gitignore，只读，永�
 
 ### 短路径别名（四处配置必须同步）
 
-`tsconfig.json`、`vite.lib.config.ts`、`vitest.config.ts`、`vite.config.ts` 四处 alias 必须一致：`@note` `@interval` `@scale` `@chord` `@chord-formula` `@scale-mode` `@circle-of-fifths` `@find` `@pianokey` `@key-signature` `@common/*` `@factory` `@static-data/*` `@music12/*`。
+`tsconfig.json`、`vite.lib.config.ts`、`vitest.config.ts`、`vite.config.ts`（及 `ts-dev/buildSkillBundle.ts`）alias 必须一致：`@note` `@interval` `@scale` `@chord` `@chord-formula` `@scale-mode` `@circle-of-fifths` `@find` `@pianokey` `@key-signature` `@common/*` `@factory` `@static-data/*` `@music12/*`。
 
 ### TypeScript 代码与类型命名纪律
 
@@ -370,8 +374,8 @@ this._cache = void 0
 - 提交前必跑全栈门禁（任一红灯禁止提交）：
 
 ```bash
-exdevai verify ts --full                                  # pnpm typecheck + vitest 全量（22 文件 / 568 测试）
-pnpm build                                                # 构建 ESM / CJS / .d.ts 产物
+exdevai verify ts --full                                  # pnpm typecheck + vitest 全量（23 文件 / 574 测试）
+pnpm build                                                # 构建 ESM / CJS / .d.ts + 同步刷新 Skill 运行包
 exdevai verify rust --full                                # cargo fmt --check + clippy -D warnings + cargo test
 exdevai verify rust -- cargo test --features serde        # 可选 serde 序列化往返全量验证
 exdevai verify go --full                                  # go vet ./... + go test -count=1 ./...（16 包 + 2,292 黄金向量）
@@ -381,6 +385,6 @@ exdevai check                                             # 治理与内置硬�
 
 ## 完整文档
 
-- 人类可读分章教程：[documents/01–10](./documents/01-getting-started.md)
+- 人类可读分章教程：[documents/README.md](./documents/README.md)（`01–10`）
 - 三语言移植行为规范：[spec/01–11](./spec/README.md)
-- Go CLI 与 Agent Skill：[skills/music12/SKILL.md](./skills/music12/SKILL.md)
+- AI Agent 渐进式双擎 Skill 与 Go CLI：[skills/music12/SKILL.md](./skills/music12/SKILL.md)
