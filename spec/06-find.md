@@ -183,26 +183,152 @@ scaleName = 符号·中文名（如 "P·自然大调"）；惰性 scale getter�
 **输入永远走 pianoKeyId；拼写只是输出层信息**——消费端从 spellings 按上下文自选，
 库**禁止**做输入消歧（用户裁决）。
 
-## 6. notes 查询族（typescript/Find/notes/）
+## 6. 音集包含关系对偶反查族（`typescript/Find/notes/`，v6.0 定稿，用户裁决 2026-12-30）
 
-| 函数 | 行为 |
-|---|---|
-| findNotesInScales(notes, scales?) | 音列表在调式中的归属（输入 pianoKeyId） |
-| areNotesInScale(notes, scale) | 全部音是否在调内 |
-| findNoteDegreeInScale(note, scale) | 单音度数 |
-| findNoteDegreeInAllScales(note) | 单音在全部调式中的度数（可排除根音调式） |
-| findScaleByDegreePositions(constraints) | 按度数位置约束搜调式（I_DegreePositionConstraint） |
+> **核心理念**：在 `pianoKeyId` 一等公民体系下，「查 1 个音」与「查多个音」在数学上完全同构——给定非空客观键集 $S = \{k_1, \dots, k_m\}$（$1 \le m \le 12$），通过 12-bit 位掩码一条位与指令 `(targetMask & inputMask) === inputMask` 找出**同时包含 $S$ 中全部键位**的和弦实例或调式实例，并逐音返回其在该和弦 / 调式中的度数角色与距根音半音距离。和弦与音阶拆分为两个独立对偶纯函数按需调用，且返回对象均采用**轻量元数据 + 惰性实例 getter**，禁止在扫描循环中提前实例化 `Chord` / `Scale`。
+
+### 6.1 统一输入契约与「单音去废话」根音排除规则
+
+```ts
+export type T_PianoKeySymbol = "C" | "P" | "D" | "Q" | "E" | "F" | "X" | "G" | "Y" | "A" | "Z" | "B"
+/** 接受 0–11 整数 pianoKeyId，或 12 个单字母位置符号（大小写不敏感，如 "c" → "C"） */
+export type T_PianoKeyInput = number | string
+```
+
+1. **输入归一化（`normalizePianoKeyInputs`）**：
+   - `notes` 参数统一签名：`T_PianoKeyInput | readonly T_PianoKeyInput[]`（单音直传如 `0` / `"C"`，或多音数组如 `[0, 4]` / `["C", "E"]`）；
+   - **严格校验**：
+     - 空数组抛 `RangeError("notes must contain at least 1 piano key.")`；
+     - 每个元素**必须**是 `0..11` 整数或 12 单字母位置符号 `C/P/D/Q/E/F/X/G/Y/A/Z/B`（忽略大小写）；任何越界整数或带五线谱升降号的歧义音名（如 `"C#"`、`"Bb"`、`"B#"`、`12`、`-1`）**必须**抛 `RangeError`（五线谱等音拼写如 `B♯`、`D♭♭` 在进入本层前统一坍缩为客观键位 `0` / `"C"`）；
+   - 按**首次出现顺序**去重得到 `normalizedIds: number[]`（唯一键数 `K = normalizedIds.length`，`1 <= K <= 12`）与 `inputMask = keyMaskFromIds(normalizedIds)`。
+2. **根音排除集合 `excludedRootSet`（两函数完全一致）**：
+   - **单音自动去废话**：当去重后唯一键数 **`K === 1`** 且 `options?.includeOwnRoot !== true` 时，**必须**自动将 `normalizedIds[0]` 加入 `excludedRootSet`（排除「C 在以 C 为根音的和弦/音阶里是根音」这类零信息量结果）；
+   - **多音默认不排除**：当 **`K >= 2`** 时代表「多音同时满足」（例如 `["C", "E"]` 能有效筛出 `Cmaj3` / `C 自然大调` 并排除 `Cmin3` / `C 自然小调`），默认不把输入音加入排除集；
+   - **显式排除叠加**：若提供 `options?.excludeRoots?: readonly T_PianoKeyInput[]`，按同一规则校验归一化后全部并入 `excludedRootSet`（单音与多音均生效）。
+
+### 6.2 `findNotesInChords`（反查音集落在哪些和弦及充当几度音）
+
+```ts
+export type T_ChordNotesScope = "skeletons" | "all"
+
+export interface I_FindNotesInChordsOptions {
+  /**
+   * 候选和弦池范围：
+   * - "skeletons"（默认）：18 原子功能骨架 + "power5"（19 × 12 = 228 个核心基础和弦，清爽无高叠噪音）
+   * - "all"：内部 97 全量和弦公式（97 × 12 = 1164 个和弦实例）
+   */
+  scope?: T_ChordNotesScope
+  /** 可选：精确限定参与匹配的 chordFormulaId 列表（提供时优先于 scope；含未知公式 ID 抛 RangeError） */
+  formulaIds?: readonly string[]
+  /** 可选：显式排除的和弦根音数组（支持 pianoKeyId 或 pianoKeySymbol） */
+  excludeRoots?: readonly T_PianoKeyInput[]
+  /** 单音输入（K === 1）时是否保留以该音自身为根音的和弦（默认 false） */
+  includeOwnRoot?: boolean
+}
+
+export interface I_NoteInChordMatch {
+  pianoKeyId: number
+  pianoKeySymbol: T_PianoKeySymbol
+  /** 距该和弦根音的正模半音距离：((pianoKeyId - rootPianoKeyId) + 12) % 12（0–11） */
+  semitones: number
+  /** 该音在和弦公式中的音程性质（"p" | "maj" | "min" | "aug" | "dim" 等） */
+  intervalType: T_IntervalType
+  /** 该音在和弦公式中的度数（1/2/3/4/5/6/7/9/11/13，如 Am 中 C 为 3、E 为 5） */
+  intervalNum: number
+}
+
+export interface I_NotesInChordResult {
+  rootPianoKeyId: number
+  rootPianoKeySymbol: T_PianoKeySymbol
+  formulaId: string
+  skeletonId: T_SkeletonId | null
+  triadSkeletonId: T_TriadSkeletonId | null
+  /** rootPianoKeySymbol + formulaId（如 "Amin3"） */
+  chordName: string
+  /** 该和弦完整音集（度数序） */
+  pianoKeyIds: number[]
+  /** 按去重后的输入顺序排列，逐音给出在该和弦中的音程角色与半音距离 */
+  matchedNotes: I_NoteInChordMatch[]
+  /** 惰性构造并缓存的 Chord 实例（power5 返回 null 或对应实例；不访问则零实例化开销） */
+  readonly chord: Chord | null
+}
+
+findNotesInChords(
+  notes: T_PianoKeyInput | readonly T_PianoKeyInput[],
+  options?: I_FindNotesInChordsOptions,
+): I_NotesInChordResult[]
+```
+
+- **直通输出层**：`I_NotesInChordResult` 具备 `rootPianoKeyId`、`skeletonId`、`formulaId`，天然是 `I_FormatChordInput` 的结构子类型，任意命中项可直接传入 `formatChordSymbol` / `simplifyChord` / `formatChordDegree`。
+- **基准示例**：
+  - `findNotesInChords("C")`：自动排除全部 `rootPianoKeyId === 0` 的 C 根音和弦；命中 `Amin3`（`matchedNotes: [{ pianoKeyId: 0, pianoKeySymbol: "C", semitones: 3, intervalType: "min", intervalNum: 3 }]`）、`Fmaj3`（`semitones: 7, p5`）、`Dmin7`（`semitones: 10, min7`）等；
+  - `findNotesInChords(["C", "E"])`：默认不排除 C 根音；同时命中 `Cmaj3`（`p1` +0, `maj3` +4）、`Amin3`（`min3` +3, `p5` +7）、`Fmaj7`（`p5` +7, `maj7` +11）等；若传 `{ excludeRoots: ["C"] }` 则排除 `Cmaj3`/`Cmaj7` 等 C 根音结果。
+
+### 6.3 `findNotesInScales`（反查音集落在哪些调式及充当第几级）
+
+```ts
+export interface I_FindNotesInScalesOptions {
+  /** 可选：限定调式 ID 列表（如 ["NATURAL_MAJOR", "NATURAL_MINOR"]；含未知 ID 抛 RangeError） */
+  scaleModeIds?: readonly string[]
+  /** 可选：显式排除的调式主音（根音）数组（支持 pianoKeyId 或 pianoKeySymbol） */
+  excludeRoots?: readonly T_PianoKeyInput[]
+  /** 单音输入（K === 1）时是否保留以该音自身为主音的调式（默认 false） */
+  includeOwnRoot?: boolean
+}
+
+export interface I_NoteInScaleMatch {
+  pianoKeyId: number
+  pianoKeySymbol: T_PianoKeySymbol
+  /** 距该调式主音（根音）的正模半音距离：((pianoKeyId - rootPianoKeyId) + 12) % 12（0–11） */
+  semitones: number
+  /** 在该调式中的级数（1..N，如七声调式为 1–7） */
+  degree: number
+  /** 该音级相对自然基准级数的变音偏移（0=自然, 1=♯, -1=♭, 2=𝄪, -2=𝄫） */
+  alter: number
+}
+
+export interface I_NotesInScaleResult {
+  rootPianoKeyId: number
+  rootPianoKeySymbol: T_PianoKeySymbol
+  scaleModeId: T_ScaleModeId
+  cnName: string
+  /** rootPianoKeySymbol + "·" + cnName（如 "B·弗里吉亚调式"） */
+  scaleName: string
+  /** 该调式完整音集（度数序） */
+  pianoKeyIds: number[]
+  /** 按去重后的输入顺序排列，逐音给出在该调式中的级数、变音与半音距离 */
+  matchedNotes: I_NoteInScaleMatch[]
+  /** 静态调式实例元数据 */
+  scaleMeta: I_ScaleInstance
+  /** 惰性构造并缓存的 Scale 实例（不访问则零实例化开销） */
+  readonly scale: Scale
+}
+
+findNotesInScales(
+  notes: T_PianoKeyInput | readonly T_PianoKeyInput[],
+  options?: I_FindNotesInScalesOptions,
+): I_NotesInScaleResult[]
+```
+
+- **基准示例**：
+  - `findNotesInScales("C")`：自动排除全部 `rootPianoKeyId === 0` 的 C 调式；命中 `B·PHRYGIAN`（`matchedNotes: [{ pianoKeyId: 0, pianoKeySymbol: "C", semitones: 1, degree: 2, alter: -1 }]`）、`A·NATURAL_MINOR`（`semitones: 3, degree: 3, alter: -1`）等；
+  - `findNotesInScales(["C", "E"])`：命中 `B·PHRYGIAN`（`degree: 2, alter: -1, semitones: 1` 与 `degree: 4, alter: 0, semitones: 5`）、`A·NATURAL_MINOR`（`degree: 3` 与 `degree: 5`）、`C·NATURAL_MAJOR`（`degree: 1` 与 `degree: 3`）等。
+
+### 6.4 退役旧碎片接口与 `findScaleByDegreePositions` 字段对齐
+
+- **`v6.0` 正式退役移除**：旧版单音/零散碎片函数 `findNoteDegreeInAllScales`、`findNoteDegreeInScale`、`areNotesInScale`（以及旧类型 `I_NotesInScale`、`I_NoteDegree`、`I_NoteDegreeInScale`）全部退役，由统一的 `findNotesInChords` + `findNotesInScales` 完整替代。
+- **保留并正名 `findScaleByDegreePositions(constraints: I_DegreePositionConstraint[]): I_ScaleData[]`**：按指定「某级数必须位于某 `pianoKeyId`」（支持复音程 `8–14` 折回 `1–7`）反查调式；其返回项 `I_ScaleData` 中的历史异名 `rootNotePianoKey` **必须**同步统一为 `rootPianoKeyId`（字段：`{ rootPianoKeyId, scaleModeId, pianoKeyIds, pianoKeyIdsSorted }`）。
 
 ## 7. keyMask 位掩码工具（typescript/common/keyMask/）
 
 12 位键位掩码：keyMaskFromIds / idsFromKeyMask / rotate / isSubsetOf / popcount /
 canonicalForm / maskDistance / invertMask / primeFormMask / transposeFamily。
-pcset 降级路径与移调家族判断**应**基于该工具，**禁止**重复造轮子。
+pcset 降级路径、移调家族判断与 `findNotesInChords` / `findNotesInScales` 包含关系过滤**必须**基于该工具，**禁止**重复造轮子。
 
 ## 8. 不变量
 
-1. 查询函数除声明的输入校验外**禁止**运行时乐理计算——一切裁决来自烘焙表。
-2. 结果顺序 = 烘焙表内顺序（按 cost/tier 优先级预排序），运行时**禁止**重排。
+1. 查询函数除声明的输入校验外**禁止**运行时乐理计算——一切裁决来自烘焙表与静态实例表。
+2. 结果顺序 = 烘焙表 / 静态实例表内确定性顺序，运行时**禁止**非确定性重排。
 3. 等和弦并列读法（Cmaj6/Amin7）、对称家族（dim7 四重名）**必须**全部保留。
 4. transform 与 chord 实例**必须** round-trip 一致（restoreChord(entry).pianoKeyIds
    与该条目键集一致——生成期 verify-hash 全量校验）。
@@ -270,7 +396,7 @@ formatChordSymbol(input: T_ChordDisplayTarget, options?: I_FormatChordOptions): 
 ```
 
 > **全链路零胶水直通契约（必须，用户裁决 2026-12-30）**：
-> - 因 `I_ChordFindResult`（来自 `findChord`）、`I_HashResult`（来自 `findByHash`）、`I_ChromaChordCandidate`（来自 `scoreChroma` / `findChordWeighted`）与 `I_SimplifiedChord`（来自 `simplifyChord`）均具备统一的 `rootPianoKeyId: number` 与 `skeletonId?: T_SkeletonId | null`，它们**天然是 `I_FormatChordInput` 的结构子类型**，无需任何字段重映射即可直传 `formatChordSymbol` / `simplifyChord` / `formatChordDegree`；
+> - 因 `I_ChordFindResult`（来自 `findChord`）、`I_HashResult`（来自 `findByHash`）、`I_NotesInChordResult`（来自 `findNotesInChords`）、`I_ChromaChordCandidate`（来自 `scoreChroma` / `findChordWeighted`）与 `I_SimplifiedChord`（来自 `simplifyChord`）均具备统一的 `rootPianoKeyId: number` 与 `skeletonId?: T_SkeletonId | null`，它们**天然是 `I_FormatChordInput` 的结构子类型**，无需任何字段重映射即可直传 `formatChordSymbol` / `simplifyChord` / `formatChordDegree`；
 > - 当直接传入 `parseChordSymbol` 产出的 `I_ParsedChordSymbol` 时：
 >   - `kind === "no_chord"`：`formatChordSymbol` 与 `formatChordDegree` 直接返回 `"N.C."`；
 >   - `kind === "unknown"`：`formatChordSymbol` 与 `formatChordDegree` 直接返回 `"X"`；
