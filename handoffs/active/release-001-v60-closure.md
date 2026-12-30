@@ -2,7 +2,7 @@
 id: release-001-v60-closure
 status: DRAFT
 owner: release-exec
-base_commit: "41a7146"
+base_commit: "cdf4894"
 depends_on:
   - ts-002-v60-full-ts-pipeline-and-portdata
   - rust-001-ergonomics-error-prelude-serde

@@ -2,7 +2,7 @@
 id: ts-002-v60-full-ts-pipeline-and-portdata
 status: OPEN
 owner: ts-exec
-base_commit: "41a7146"
+base_commit: "cdf4894"
 platforms_required:
   - any
 writable_paths:
@@ -33,7 +33,7 @@ readonly_specs:
 ### 波次与并发说明
 
 - **所属波次**：**Wave 2（TypeScript 全量数据管线、三层镜像架构、黄金向量与跨语言移植表先行实施单）**。
-- **上游权威输入**：开工前**必须**先完整阅读 `spec/01..10` 以及 Wave 1 乐理审计报告 `dev_temp/authoritative-theory-audit.md`（由 `@theory-auditor` 核验产出的 45 唯一调式结构、Forte 编号、63 张 `ScaleProfile` 音级角色/二变偏音 `passing`/`tendencyTo`/`label` 规格表及第三层拼写测试向量）。
+- **上游权威输入**：开工前**必须**先完整阅读 `spec/01..10` 以及 Wave 1 乐理审计报告 `dev_temp/authoritative-theory-audit.md`（由 `@theory-auditor` 核验产出的 45 唯一调式结构、`PROMETHEUS: "6-34A"` 修正、63 张可直接解析的 `scale-profiles.json5` 档案卡、第三层根音域防夺权规则与拼写测试向量）。
 - **跨波次边界**：本单拥有 `rust/src/data/**` 与 `go/data/**` 写锁，负责把 `ts-dev/port/generatePortData.ts` 发射的 Rust/Go 原生静态表及配套 `rust/src/data/{types.rs,mod.rs}`、`go/data/{types.go,data_test.go}` 一次性同步到位，使 Wave 3 的 `rust-001` 与 `go-001` 无需再跑跨目录生成器即可独立编译施工（本单**绝不触碰** `rust/src/data/**` 之外的 `rust/**` 与 `go/data/**` 之外的 `go/**`）。
 
 ### 目标
@@ -44,8 +44,8 @@ readonly_specs:
 
 - [ ] **1. 重构调式数据源：45 唯一 `scale-modes.json5` + 新建 63 档案 `scale-profiles.json5`（`ts-dev/raw-static/**`）**：
   - 对照 `spec/05 §8` 与 `dev_temp/authoritative-theory-audit.md` Part A/B：
-    - 修改 `ts-dev/raw-static/scale-modes.json5`：按客观 `intervalList` 去重收敛为 **45 个唯一结构 ID**（移除 8 组共 18 个同形条目：`IONIAN`, `AEOLIAN`, `YA_YUE_GONG..YU` 5 调、`QING_YUE_GONG..YU` 5 调、`YAN_YUE_GONG..YU` 5 调、`MIXOLYDIAN_FLAT6`）；主和弦性质字段正名为 `tonicQuality`（`"major" | "minor" | "halfdim7" | "dim7"`），并采纳审计核验后的精确 `forte` 编号（若审计报告指出 `special-sets.json5` / `pcset-formulas.json5` 中有 Forte 字符串偏差，同步修正）；
-    - 新建 `ts-dev/raw-static/scale-profiles.json5`：完整定义 **63 张 `I_ScaleProfile` 档案卡**，每项含 `profileId`、`canonicalModeId`（归属 45 结构之一）、`cnName`、`system`（`western_tonal | western_modal | western_symmetric | chinese_pentatonic | chinese_yayue | chinese_qingyue | chinese_yanyue | world_other`）、古典上下行 `ascendingModeId` / `descendingModeId`（旋律小调/旋律大调）、以及有效度数的 `{ role, label?, tendencyTo? }`（6 种纯客观角色枚举 `"tonic" | "characteristic" | "leading" | "pillar" | "normal" | "passing"`，中国七声二变偏音统一为 `"passing"` 并配齐 `宫/商/角/徵/羽/清角/变徵/变宫/闰` `label` 与 1 半音解决目标 `tendencyTo`）。
+    - 修改 `ts-dev/raw-static/scale-modes.json5`：按客观 `intervalList` 去重收敛为 **45 个唯一结构 ID**（移除 8 组共 18 个同形条目：`IONIAN`, `AEOLIAN`, `YA_YUE_GONG..YU` 5 调、`QING_YUE_GONG..YU` 5 调、`YAN_YUE_GONG..YU` 5 调、`MIXOLYDIAN_FLAT6`）；主和弦性质字段正名为 `tonicQuality`（`"major" | "minor" | "halfdim7" | "dim7"`）；**将 `PROMETHEUS` 的 `forte` 由 `"6-34"` 修正为 `"6-34A"` 并修正其「自倒影」错误注释**（遵循本仓 `special-sets.json5` L28–29 手性类统一标代表素数形 `A` 的约定，其余 44 个结构与 `special-sets.json5` 117/117 条保持不变）；顺手修正 5 处源头部复制粘贴注释笔误（`ULTRAPHRYGIAN` 一级为小三和弦+减七而非减七和弦；五声 `SHANG` 缺 3、6 度，`JUE` 缺 2、5 度，`ZHI` 缺 3、7 度，`YU` 缺 2、6 度）；
+    - 新建 `ts-dev/raw-static/scale-profiles.json5`：直接采用 `dev_temp/authoritative-theory-audit.md` Part B 已核验的 **63 张 `I_ScaleProfile` 档案卡**，每项含 `profileId`、`canonicalModeId`（归属 45 结构之一）、`cnName`、`system`（`western_tonal | western_modal | western_symmetric | chinese_pentatonic | chinese_yayue | chinese_qingyue | chinese_yanyue | world_other`）、古典上下行 `ascendingModeId` / `descendingModeId`（旋律小调/旋律大调）、以及有效度数的 `{ role, label?, tendencyTo? }`（6 种纯客观角色枚举 `"tonic" | "characteristic" | "leading" | "pillar" | "normal" | "passing"`，中国七声二变偏音统一为 `"passing"` 并配齐 `宫/商/角/徵/羽/清角/变徵/变宫/闰` `label` 与 1 半音解决目标 `tendencyTo`）。
 
 - [ ] **2. 彻底删除三端废弃实例生成器与静态实例包装文件（12 个必删文件 + 本地残留清理）**：
   - `git rm` / 删除以下 12 个文件：
@@ -68,19 +68,25 @@ readonly_specs:
     - `compileChordFormulas`：新增编译派生 `baseKeyMask`（以 `0` 为根的 12-bit 位掩码 `1 | ∑ (1 << (gap % 12))`）写入 `static-data/chord-formulas.json`；
     - `compileScaleModes` & 新增 `compileScaleProfiles`：编译产出 `static-data/scale-profiles.json`（63 张）与 `static-data/scale-modes.json`（45 条 1–7 度 7 槽对齐结构：`scaleModeId`, `name`, `tonicQuality`, `degreeIntervals` [槽 0 恒 `["p", 1]`], `degreeSemitones` [槽 0 恒 `0`], `semitones`, `notesNum`, `baseKeyMask`, `degreeAlterations` [槽 0 恒 `0`], `forte`, `tags`, `profileIds` [主档案排首]）；实现 `spec/08 §2 第 2 步` 规定的全部编译期强断言（45/45 结构唯一零碰撞、63 `profileId` 唯一且第 1 级恒 `"tonic"`、6 类角色枚举合法、中国七声 15 调式正音 `"pillar"` / 二变偏音 `"passing"` / `tendencyTo` 数学一致性校验）；
   - **`ts-dev/index.ts` & `ts-dev/build-all.ts`**：移除 `generateChordInstances` 与 `generateScaleInstances` 调用，统一走 9 张定义表编译 → `gen-base.ts` → `generateScaleHash.ts` → `bake.ts` (`K=3..7`) → `verify-hash.ts` 单进程纯函数构建链；
-  - **`ts-dev/generateScaleHash.ts`**：按 `spec/06 §5.2` 精简 `static-data/scale-hash.json` 为纯第二层身份索引（108 键集 → `Array<{ rootPianoKeyId, rootPianoKeySymbol, scaleModeId }>`，覆盖 45 × 12 = 540 唯一读法，移除表内 `spellings` / `aliasModeIds`）；
+  - **`ts-dev/generateScaleHash.ts`**：按 `spec/06 §5.2` 精简 `static-data/scale-hash.json` 为纯第二层身份索引（**`126` 唯一键集** → `Array<{ rootPianoKeyId, rootPianoKeySymbol, scaleModeId }>`，精确覆盖 `45 × 12 = 540` 唯一读法，移除表内 `spellings` / `aliasModeIds`）；
   - **`ts-dev/decompose/{gen-base.ts,engine.ts,bake.ts,hash3-report.ts}`**：全链根音字段统一从 `pianoKeyIdRoot` / `pianoKeySymbolRoot` 迁移为 **`rootPianoKeyId` / `rootPianoKeySymbol`**，重新生成 `base-instances.json`、`static-data/chord-hash-{3..7}.json`、`filtered-{3..7}.json` 与 `hash{3..7}-report.md`；
-  - **`ts-dev/decompose/verify-hash.ts` & `ts-dev/verify/{verifyScales.ts,verifyScaleModes.ts,proveNoDataLoss.ts,...}`**：适配 `rootPianoKeyId`、45 `ScaleMode` + 63 `ScaleProfile`、精简 `scale-hash.json` 以及三层 `ScaleSpelling` / `ChordSpelling` 对拍校验。
+  - **`ts-dev/decompose/verify-hash.ts` & `ts-dev/verify/{verifyScales.ts,verifyScaleModes.ts,proveNoDataLoss.ts,...}`**：适配 `rootPianoKeyId`、45 `ScaleMode` + 63 `ScaleProfile`、126 键集精简 `scale-hash.json` 以及三层 `ScaleSpelling` / `ChordSpelling` 对拍校验。
 
 - [ ] **4. 落地音阶与和弦镜像三层架构、查找原位真值、零胶水直通与对偶反查（`typescript/**`，严守 `spec/09 §3` `es-toolkit` 与 `I_/T_` 命名铁律）**：
   - **音阶三层架构（`typescript/ScaleMode/**` + `typescript/Scale/**` + `typescript/factory/getScale.ts`，对齐 `spec/05 §1–§10`）**：
     - 第一层 `ScaleMode`：导出 `T_ScaleModeId`（45）、`T_ScaleProfileId`（63）、`T_ScaleModeInput`（兼容 45 结构 ID、63 档案 ID 与 `"MELODIC_MINOR"` / `"MELODIC_MINOR_DESCENDING"` / `"MELODIC_MAJOR_ASCENDING"` 别名）、`T_ScaleTonicQuality`、`T_ScaleDegreeNum`、`T_ScaleDegreeRole`（6 值含 `"passing"`）、`T_ScaleSystem`、`I_ScaleModeMeta`、`I_ScaleDegreeProfile`、`I_ScaleProfile`，及 `resolveScaleModeId`、`getScaleProfiles`、`getScaleProfileById`、`getScaleModeByTags`、`getScaleModeMetaById`；
     - 第二层 `Scale`：`new Scale(rootPianoKeyId, modeOrProfileId)` 纯由 `(rootPianoKeyId + semi) % 12` 与 `rotate(mode.baseKeyMask, rootPianoKeyId)` 实时合成（越界抛 `RangeError`，未知调式抛 `ScaleError`；`getScale` 工厂未知调式抛 `FactoryError`）；公开 `rootPianoKeyId`, `scaleModeId`（恒为 45 唯一 ID）, `profileId`（激活的 63 档案 ID）, `mode`, `profile`, `profiles`, `modeName`, `tonicQuality`, `pianoKeyIds`, `pianoKeyIdsSorted`, `keyMask`, `degreeToPianoKeyId`, `pianoKeyIdToDegree`, `degreeAlterations`；升级 `getScaleDegreeChord3/7`（从该级 `rootKey` 起向上单调递增合成 MIDI `rootKey + 48 + ((pk - rootKey + 12) % 12)` 调用 `findChord`）与 `chord3OfDegreesList` / `chord7OfDegreesList`（按 `r.rootPianoKeyId === rootKey` 取首读法 `chordName`）；保留 `hasPianoKeyId`、`getDegreeByPianoKeyId`、`getDegreeAndAlter`、`getPianoKeyIdByDegree`（缺度抛 `ScaleError`）、`getAlterByDegree`、`getNoteByIntervalNum`；**彻底移除**旧第二层变音统计属性与方法（`naturalNotesNum`, `alteredNotesNum`, `sharpOrFlatNotesNum`, `doubleSharpOrFlatNotesNum`, `isTonicReplaced`, `simpleDescription`, `getAlterSum`, `getAlterTimesSum`, `getEqualRootNote`, 旧 `scale` 实例字段及旧 `getRootNote`/`getNoteByDegree`）；
-    - 第三层 `ScaleSpelling`：导出 `I_ScaleDegreeNote`、`I_ScaleSpelling` 并在 `Scale` 上实现 `getSpellings()`、`getPreferredSpelling(prefer?: "flat" | "sharp")`、`getSpelling(step: T_NoteStep, alter?: T_AlterValue)`（按七进制字母推进推导变音统计与最佳吻合 `-7..+7` `keySignature` / `accidentals`；任一度 `|alter| >= 3` 或键位不符在 `getSpelling` 显式抛 `ScaleError` 并附同键合法等音建议）；
+    - 第三层 `ScaleSpelling`：导出 `I_ScaleDegreeNote`、`I_ScaleSpelling` 并在 `Scale` 上实现：
+      - `getSpellings()`：枚举当前 `rootPianoKeyId` 下 **21 个 `|rootAlter| <= 1` 候选根音**（保留 `C♭` 大调 `-7♭`），剔除 `|alter| >= 3` 方案，**必须以 `isNormal` 标准根音（`!(whiteKey && rootAlter !== 0)`，即 17 个常规根音排在 `B♯/C♭/E♯/F♭` 之前）作为第 `0` 排序键**，再按 `① doubleAlteredNum → ② absAlterSum → ③ alteredNotesNum → ④ alterSum < 0` 排序，防止 `C♭ Lydian` 等异名白键根音篡夺 `getPreferredSpelling()`；
+      - `getPreferredSpelling(prefer?: "flat" | "sharp")`；
+      - `getSpelling(step: T_NoteStep, alter?: T_AlterValue)`：接受全部 **35 个 `|rootAlter| <= 2` 根音**，任一度 `|alter| >= 3`（如 `A♯ WHOLE_TONE`、`A♯ LYDIAN_SHARP2_SHARP6`、`G𝄪 LYDIAN`、`F♭ ALTERED`；注意 `G♯ LYDIAN` `max |alter|=2` 属合法理论调不报错！）或键位不符显式抛 `ScaleError` 并附同键合法等音建议；
   - **和弦三层架构（`typescript/ChordFormula/**` + `typescript/Chord/**`，对齐 `spec/04 §1–§8`）**：
     - 第一层 `I_ChordFormulaMeta` 补入 `baseKeyMask: number`；
     - 第二层 `Chord` 新增 `keyMask: number` 与 `degreeToPianoKeyId: Partial<Record<1 | T_ChordIntervalNum, number>>`；**彻底移除** `getRootNotes`、`getNotesList`、`simpleDescription`；升级 `chord.find(config?: I_FindChordConfig)` 为从 `rootPianoKeyId` 起向上单调递增合成 MIDI（`root + 48 + ((pk - root + 12) % 12)`）后调用 `findChord`；
-    - 第三层 `ChordSpelling`：导出 `I_ChordDegreeNote`（含跨 C 界 `octaveOffset`）、`I_ChordSpelling` 与纯函数 `spellingToNotes(spelling: I_ChordSpelling, rootOctave = 4): Note[]`，并在 `Chord` 上实现 `getSpellings()`、`getPreferredSpelling(prefer?: "flat" | "sharp")`、`getSpelling(step: T_NoteStep, alter?: T_AlterValue)`（`|alter| >= 3` 或键位不符显式抛 `ChordError` 并附同键合法等音建议）；
+    - 第三层 `ChordSpelling`：导出 `I_ChordDegreeNote`（**必须使用纯整数七进制八度进位 `octaveOffset = Math.floor((rootStepIndex + degree - 1) / 7)`**，严禁 `Math.round(-1/12)` 产出 `-0`！）、`I_ChordSpelling` 与纯函数 `spellingToNotes(spelling: I_ChordSpelling, rootOctave = 4): Note[]`，并在 `Chord` 上实现：
+      - `getSpellings()`：**仅枚举当前 `rootPianoKeyId` 下的 17 个标准 `isNormal === true` 候选根音**（白键唯一自然根音，黑键一升一降，`97 × 17 = 1,649` 变体，彻底杜绝 `B♯dim7` / `F♭aug3` 篡夺 `Cdim7` / `Eaug3` 首选拼写），剔除 `|alter| >= 3` 方案后按 `① doubleAlteredNum → ② absAlterSum → ③ alteredNotesNum → ④ alterSum < 0` 排序；
+      - `getPreferredSpelling(prefer?: "flat" | "sharp")`；
+      - `getSpelling(step: T_NoteStep, alter?: T_AlterValue)`：接受全部 **35 个 `|rootAlter| <= 2` 根音**（`|alter| >= 3` 如 `F♭dim7` 或键位不符显式抛 `ChordError` 并附同键合法等音建议）；
   - **查找层、输出零胶水直通与对偶包含反查（`typescript/Find/**` + `typescript/index.ts`，对齐 `spec/06 §1–§10`）**：
     - `midiListToPianoKeys`、`getBassPianoKeyId`、`findChordWeighted` 统一使用非负正模 `((x % 12) + 12) % 12`；
     - `I_HashEntry` / `I_HashResult` / `I_BassReadingInput` / `restoreChord` / `restoreSet` 根音字段统一为 `rootPianoKeyId` / `rootPianoKeySymbol`；
@@ -88,10 +94,10 @@ readonly_specs:
     - `findPcset`：改为模块初始化期从 97 条 `chord-formulas` 的 `baseKeyMask` 位旋转 12 根音构建轻量内存池；
     - `T_ChordDisplayTarget` 零胶水直通：`I_FormatChordInput.skeletonId` 放宽为 `T_SkeletonId | null`，`formatChordSymbol` / `simplifyChord` / `formatChordDegree` 原生兼容 `Chord`、`I_FormatChordInput`（含 `I_ChordFindResult` / `I_HashResult` / `I_NotesInChordResult` / `I_ChromaChordCandidate` / `I_SimplifiedChord` 子类型）及 `I_ParsedChordSymbol`（`no_chord → "N.C."`, `unknown → "X"`, `power → power5`, `chord` 保留表外 `decorations` 与 `bassPianoKeyId`；`simplifyChord` 对无根哨兵抛 `ChordError("Cannot simplify non-chord sentinel symbol.")`）；
     - 新建 `typescript/Find/notes/findNotesInChords.ts`（`findNotesInChords`，支持 `scope: "skeletons" | "all"`、`formulaIds`、单音去自身根音、`includeOwnRoot`、`excludeRoots`、惰性 `chord` getter）与重写 `typescript/Find/notes/findNotesInScales.ts`（7 档 `T_ScaleScope` 单值或数组并集，默认 `"majorMinor"`，热度前置 540 条紧凑位掩码池、`scaleModeIds`、`excludeRoots`、`includeOwnRoot`、`limit` 短路退出、惰性 `scale` getter）；
-    - 升级 `findByScaleHash`（读精简 `scale-hash.json`，支持 7 档 `scope` / `scaleModeIds` / `excludeAsRoot`，惰性委托 `scale.getSpellings()`）与 `findScaleByDegreePositions`（支持 `scope` / `scaleModeIds`，`I_ScaleData.rootPianoKeyId` + `profileIds`）；**退役移除** `findNoteDegreeInAllScales`、`findNoteDegreeInScale`、`areNotesInScale` 及旧类型，同步全部 `index.ts` 导出。
+    - 升级 `findByScaleHash`（读 126 键集精简 `scale-hash.json`，支持 7 档 `scope` / `scaleModeIds` / `excludeAsRoot`，惰性委托 `scale.getSpellings()`）与 `findScaleByDegreePositions`（支持 `scope` / `scaleModeIds`，`I_ScaleData.rootPianoKeyId` + `profileIds`）；**退役移除** `findNoteDegreeInAllScales`、`findNoteDegreeInScale`、`areNotesInScale` 及旧类型，同步全部 `index.ts` 导出。
 
 - [ ] **5. 刷新两套黄金向量、发射 Rust/Go 移植静态数据表并同步单测与文档（`ts-dev/gen-vectors.ts` + `ts-dev/port/generatePortData.ts` + `rust/src/data/**` + `go/data/**` + `test/**` + `documents/**` + `README.md`）**：
-  - **`ts-dev/gen-vectors.ts`**：刷新 `test/vectors/golden-vectors.json`，并按 `spec/09 §6.4` 扩展生成 `test/vectors/api-v60-vectors.json`（覆盖全部 13 类 `fn`：`chordSkeleton`, `chordSpelling`, `parseChordSymbol`, `scaleProfile`, `scaleSpelling`, `findChord`, `findNotesInChords`, `findNotesInScales`, `formatChordSymbol`, `simplifyChord`, `formatChordDegree`, `scoreChroma`, `findChordWeighted`，完整纳入 `dev_temp/authoritative-theory-audit.md` Part C 权威拼写与负音高边界用例）；
+  - **`ts-dev/gen-vectors.ts`**：刷新 `test/vectors/golden-vectors.json`，并按 `spec/09 §6.4` 扩展生成 `test/vectors/api-v60-vectors.json`（覆盖全部 13 类 `fn`：`chordSkeleton`, `chordSpelling`, `parseChordSymbol`, `scaleProfile`, `scaleSpelling`, `findChord`, `findNotesInChords`, `findNotesInScales`, `formatChordSymbol`, `simplifyChord`, `formatChordDegree`, `scoreChroma`, `findChordWeighted`，完整纳入 `dev_temp/authoritative-theory-audit.md` Part C 权威用例：`Fm`, `Cdim7`, `F♯dim7`/`G♭dim7`, `A♭aug3`/`G♯aug3`, `C7♯9`, `F♭dim7` `|alter|>=3` 抛错，`G♯ LYDIAN` 合法理论调 `isTheoretical: true` vs `A♯ WHOLE_TONE` / `A♯ LYDIAN_SHARP2_SHARP6` / `G𝄪 LYDIAN` / `F♭ LOCRIAN_DOUBLE_FLAT7` `|alter|>=3` 抛错，以及 `B♯`/`C♭` 负 MIDI 正模回卷）；
   - **`ts-dev/port/generatePortData.ts` + `rust/src/data/**` + `go/data/**`**：
     - 移除 `genNearestChords` 与 `genScaleInstances`；
     - 升级 `genFormulas`（新增 `base_key_mask: u16` / `BaseKeyMask uint16` 及 `skeleton_id` / `triad_skeleton_id` / `is_skeleton` / `decorations`）、`genModes`（45 唯一 `ScaleModeData`：7 槽 `degree_intervals` / `degree_semitones`、`semitones`、`notes_num`、`base_key_mask`、`degree_alterations`、`tonic_quality`、`profile_ids`）、新增 **`genScaleProfiles`**（生成 `rust/src/data/gen_scale_profiles.rs` `SCALE_PROFILES` 与 `go/data/gen_scale_profiles.go` `ScaleProfiles`，承载 63 张档案卡与各度 `role`/`label`/`tendency_to`）、升级 `genChordHash`（`root_piano_key_id` / `root_piano_key_symbol` 与 `RootPianoKeyId` / `RootPianoKeySymbol`）、升级 `genScaleHash`（精简纯身份条目）；
