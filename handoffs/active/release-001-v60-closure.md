@@ -1,8 +1,8 @@
 ---
 id: release-001-v60-closure
-status: DRAFT
+status: OPEN
 owner: release-exec
-base_commit: 4ed6b68
+base_commit: d32fb61
 depends_on:
   - ts-002-v60-full-ts-pipeline-and-portdata
   - rust-001-ergonomics-error-prelude-serde
@@ -13,6 +13,8 @@ writable_paths:
   - AGENTS.md
   - CHANGELOG.md
   - README.md
+  - Cargo.lock
+  - documents/**
   - skills/**
 readonly_specs:
   - spec/README.md
@@ -23,17 +25,21 @@ readonly_specs:
   - spec/08-data-pipeline.md
   - spec/09-engineering.md
   - spec/10-industrial-gaps.md
+  - go/cmd/music12/main.go
+  - handoffs/archive/ts-002-v60-full-ts-pipeline-and-portdata.md
+  - handoffs/archive/rust-001-ergonomics-error-prelude-serde.md
+  - handoffs/archive/go-001-v60-data-and-api-parity.md
 ---
 
 ## 1. ORDER（仅 Planner / 人类可写，Worker 只读）
 
 ### 波次与并发说明
 
-- **所属波次**：**Wave 4（`music12 v6.0.0` 三端封板收尾单，当前 `status: DRAFT`，待 `ts-002`、`rust-001`、`go-001` 全部完工合入后解锁）**。
+- **所属波次**：**Wave 4（`music12 v6.0.0` 三端封板收尾单，待 `ts-002`、`rust-001`、`go-001` 全部完工归档后唯一激活）**。
 
 ### 目标
 
-在 TypeScript、Rust（`music12 v6.0.0`）与 Golang（`github.com/guohub8080/music12/go/v6` + `go/cmd/music12` CLI）三端代码与黄金测试向量全部通过后，一次性收口根 `AGENTS.md` AI 使用手册、`CHANGELOG.md` `[6.0.0]` 发布记录、`README.md` 三语言概览与 `skills/music12/**` CLI 技能文档，并完成三端全栈门禁终检。
+在 TypeScript、Rust（`music12 v6.0.0`）与 Golang（`github.com/guohub8080/music12/go/v6` + `go/cmd/music12` CLI）三端代码与黄金测试向量全部通过后，一次性收口根 `AGENTS.md` AI 使用手册、`CHANGELOG.md` `[6.0.0]` 发布记录、`README.md` 三语言概览、`skills/music12/**` CLI 技能文档及根 `Cargo.lock` 锁文件同步，并完成三端全栈门禁终检。
 
 ### 施工规格与任务清单
 
@@ -45,13 +51,14 @@ readonly_specs:
     - 清理全部已退役 API 与旧字段名（`rootNoteLocation`、`pianoKeyIdRoot`、`getNotesList`、`areNotesInScale`、`findNoteDegreeInAllScales`），补齐 `package.json` 12 个子路径导出清单（含 `pianokey`、`scale-mode`）。
 
 - [ ] **2. 同步 `skills/music12/SKILL.md` 与 `skills/music12/README.md` 至 `v6.0.0` Go CLI**：
-  - 对照 `go/cmd/music12` 落地后的最新动词与旗标，更新 `skills/music12/SKILL.md` 与 `skills/music12/README.md`（`chord create --skeleton`、`chord parse/format/simplify/degree/spellings/notes-in/chroma`、`chord find --root --only-root-position`、`scale profiles/spellings`、7 档 `--scope` `scale notes-in`、移除已退役子命令示例），并用本地编译的 `go run ./cmd/music12` 实测文档命令示例零报错。
+  - 对照 `go/cmd/music12` 落地后的最新动词与旗标，更新 `skills/music12/SKILL.md` 与 `skills/music12/README.md`（`chord create --skeleton`、`chord parse/format/simplify/degree/spellings/notes-in/chroma/find-weighted`、`chord find --root --only-root-position`、`scale profiles/spellings`、7 档 `--scope` `scale notes-in`、移除已退役子命令示例），并用本地编译的 `go -C go run ./cmd/music12` 实测文档命令示例零报错。
 
-- [ ] **3. 编写 `CHANGELOG.md` `[6.0.0]` 发布章节并终检 `README.md`**：
-  - 在 `CHANGELOG.md` 顶部新增 `## [6.0.0] - 2026-12-30`：完整记录 `BREAKING CHANGES`、和弦与音阶镜像三层架构及 ~5.1 MB 实例巨表废除、18 原子骨架双射模型与 12 个公式 ID 规范化、45 唯一调式结构 + 63 文化角色档案、`findChord` 原位/低音真值与对偶包含反查（7 档 `T_ScaleScope`）、四阶段 `parseChordSymbol` / 输出层零胶水直通 / Chroma 连续权重引擎、Rust `v6.0.0`（`Music12Error` / `prelude` / 可选 `serde` / 零 `.unwrap()`）、Go `/go/v6` 与 CLI 升级、以及三端全量测试与黄金向量验证数据；
-  - 终检根 `README.md` 中 TS / Rust / Go `/go/v6` 安装方式、徽章与快速开始示例一致性。
+- [ ] **3. 编写 `CHANGELOG.md` `[6.0.0]` 发布章节并终检 `README.md` / `documents/**`**：
+  - 在 `CHANGELOG.md` 顶部新增 `## [6.0.0] - 2026-12-30`：完整记录 `BREAKING CHANGES`、和弦与音阶镜像三层架构及 ~5.1 MB 实例巨表废除、18 原子骨架双射模型与 12 个公式 ID 规范化、45 唯一调式结构 + 63 文化角色档案、`findChord` 原位/低音真值与对偶包含反查（7 档 `T_ScaleScope`）、四阶段 `parseChordSymbol` / 输出层零胶水直通 / Chroma 连续权重引擎、Rust `v6.0.0`（`Music12Error` / `prelude` / 可选 `serde` / 零 `.unwrap()`）、Go `/go/v6` 与 CLI 升级、以及三端全量测试与 2,040 + 252 黄金向量验证数据；
+  - 终检根 `README.md`（及 `documents/**` 若有细节需同步）中 TS / Rust `music12 = "6.0"` / Go `github.com/guohub8080/music12/go/v6` 安装方式与快速开始示例一致性。
 
-- [ ] **4. 三端全栈门禁终检**：
+- [ ] **4. 同步根 `Cargo.lock` 并执行三端全栈门禁终检**：
+  - 将根 `Cargo.lock`（`music12` `6.0.0` 及可选 `serde` 锁文件变更）一并纳入提交，确保工作区 `git status` 100% 干净；
   - 依次跑通 `exdevai verify ts`、`exdevai verify rust`、`exdevai verify go`、`exdevai verify docs`、`exdevai check` 与 `exdevai scope`。
 
 ### 明确不做（Non-goals）

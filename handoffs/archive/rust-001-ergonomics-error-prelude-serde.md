@@ -1,6 +1,6 @@
 ---
 id: rust-001-ergonomics-error-prelude-serde
-status: READY_FOR_REVIEW
+status: CLOSED
 owner: rust-exec
 base_commit: "f885a71"
 depends_on:

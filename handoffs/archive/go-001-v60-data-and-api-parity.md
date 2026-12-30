@@ -1,6 +1,6 @@
 ---
 id: go-001-v60-data-and-api-parity
-status: READY_FOR_REVIEW
+status: CLOSED
 owner: go-exec
 base_commit: "61afa5c"
 depends_on:
