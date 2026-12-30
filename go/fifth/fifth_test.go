@@ -3,7 +3,7 @@ package fifth
 import (
 	"testing"
 
-	"github.com/guohub8080/music12/go/v5/data"
+	"github.com/guohub8080/music12/go/v6/data"
 )
 
 func TestAlterToLocation(t *testing.T) {

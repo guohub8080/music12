@@ -35,10 +35,12 @@ func IsBlack(id int) bool {
 	return false
 }
 
-// FromPitchInt — pitchValue → (实际八度, pianoKeyId)（floor/mod 双射，pv ≥ 0）。
-// 注意这是「实际八度」：pv=47 → (3, 11) 即 B3；C♭4 的 pv 也是 47（逻辑八度 4 丢失）。
+// FromPitchInt — pitchValue → (实际八度, pianoKeyId)（floor/mod 双射，支持负音高）。
+// 注意这是「实际八度」：pv=47 → (3, 11) 即 B3；C♭0 的 pv=-1 → (-1, 11)。
 func FromPitchInt(pv int) (octave int, id int) {
-	return pv / 12, pv % 12
+	id = ((pv % 12) + 12) % 12
+	octave = (pv - id) / 12
+	return octave, id
 }
 
 // MaskOf — pianoKeyId 集合 → 12 位掩码（bit i = 键 i）。哈希表键的数值形态。

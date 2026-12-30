@@ -1,6 +1,11 @@
 package factory
 
-import "testing"
+import (
+	"reflect"
+	"testing"
+
+	"github.com/guohub8080/music12/go/v6/chord"
+)
 
 func TestGetNote(t *testing.T) {
 	n, err := GetNote("c", 0, 4)
@@ -33,25 +38,24 @@ func TestGetInterval(t *testing.T) {
 }
 
 func TestGetChord(t *testing.T) {
-	c, err := GetChord("C", 0, "maj7")
+	c, err := GetChord("C", 0, chord.SkeletonMaj7)
 	if err != nil {
 		t.Fatal(err)
 	}
-	ids, err := c.PianoKeyIds()
-	if err != nil {
+	if _, err := c.Set("#11"); err != nil {
 		t.Fatal(err)
 	}
-	want := []int{0, 4, 7, 11}
-	if len(ids) != len(want) {
-		t.Fatalf("ids: %v", ids)
+	if c.SkeletonId() != chord.SkeletonMaj7 || c.MatchedFormulaId() != "maj7#11" || c.ScoreSymbol() != "maj7#11" {
+		t.Fatalf("getChord+set: skel=%s matched=%s sym=%s", c.SkeletonId(), c.MatchedFormulaId(), c.ScoreSymbol())
 	}
-	for i := range want {
-		if ids[i] != want[i] {
-			t.Errorf("ids[%d]: %d", i, ids[i])
-		}
+	if !reflect.DeepEqual(c.PianoKeyIds(), []int{0, 4, 7, 11, 6}) {
+		t.Errorf("ids: %v", c.PianoKeyIds())
 	}
-	if _, err := GetChord("H", 0, "maj7"); err == nil {
+	if _, err := GetChord("H", 0, chord.SkeletonMaj7); err == nil {
 		t.Error("H should fail at note step")
+	}
+	if _, err := GetChord("C", 0, chord.SkeletonId("dom13")); err == nil {
+		t.Error("non-skeleton dom13 should fail")
 	}
 }
 
@@ -60,24 +64,24 @@ func TestGetScale(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	ids := s.PianoKeyIds()
-	want := []int{0, 2, 4, 5, 7, 9, 11}
-	if len(ids) != len(want) {
-		t.Fatalf("ids: %v", ids)
+	if !reflect.DeepEqual(s.PianoKeyIds(), []int{0, 2, 4, 5, 7, 9, 11}) {
+		t.Fatalf("ids: %v", s.PianoKeyIds())
 	}
-	for i := range want {
-		if ids[i] != want[i] {
-			t.Errorf("ids[%d]: %d", i, ids[i])
-		}
+	sp, err := s.GetSpelling("C", nil)
+	if err != nil || sp.AlterSum != 0 {
+		t.Errorf("C major alterSum: %+v err=%v", sp, err)
 	}
-	sum, _ := s.GetAlterSum("C")
-	if sum != 0 {
-		t.Errorf("alterSum: %d", sum)
+	ion, err := GetScale("C", 0, "IONIAN")
+	if err != nil || ion.ScaleModeId() != "NATURAL_MAJOR" || ion.ProfileId() != "IONIAN" {
+		t.Fatalf("IONIAN: %+v err=%v", ion, err)
 	}
-	sm, _ := GetScale("C", 0, "NATURAL_MINOR")
-	sumM, _ := sm.GetAlterSum("C")
-	if sumM != -3 {
-		t.Errorf("minor alterSum: %d", sumM)
+	sm, err := GetScale("C", 0, "NATURAL_MINOR")
+	if err != nil {
+		t.Fatal(err)
+	}
+	spMin, err := sm.GetSpelling("C", nil)
+	if err != nil || spMin.AlterSum != -3 {
+		t.Errorf("C minor alterSum: %+v err=%v", spMin, err)
 	}
 	if _, err := GetScale("Z", 0, "NATURAL_MAJOR"); err == nil {
 		t.Error("Z should fail")

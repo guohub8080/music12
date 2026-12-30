@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"math/rand"
 
-	"github.com/guohub8080/music12/go/v5/data"
+	"github.com/guohub8080/music12/go/v6/data"
 )
 
 // Rng — 随机源抽象（*rand.Rand 天然满足）。移植契约：不引入第三方依赖，

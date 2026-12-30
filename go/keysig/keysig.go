@@ -9,8 +9,8 @@ package keysig
 import (
 	"fmt"
 
-	"github.com/guohub8080/music12/go/v5/data"
-	"github.com/guohub8080/music12/go/v5/fifth"
+	"github.com/guohub8080/music12/go/v6/data"
+	"github.com/guohub8080/music12/go/v6/fifth"
 )
 
 // 本位字母的五度圈位

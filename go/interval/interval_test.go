@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/guohub8080/music12/go/v5/note"
+	"github.com/guohub8080/music12/go/v6/note"
 )
 
 func mustNew(t *testing.T, typ string, num int) *Interval {

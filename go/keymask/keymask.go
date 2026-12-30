@@ -4,7 +4,7 @@ package keymask
 import (
 	"sort"
 
-	"github.com/guohub8080/music12/go/v5/data"
+	"github.com/guohub8080/music12/go/v6/data"
 )
 
 // KeyMaskFromIds — pianoKeyIds → 掩码（自动去重；负值会被 mod 12 归一）

@@ -4,10 +4,10 @@ package chordformula
 import (
 	"fmt"
 
-	"github.com/guohub8080/music12/go/v5/data"
+	"github.com/guohub8080/music12/go/v6/data"
 )
 
-// ByTags — 标签交集查询（调式必须同时含所有标签；空标签返回全部）。
+// ByTags — 标签交集查询（公式必须同时含所有标签；空标签返回全部）。
 // 镜像 getChordFormulaByTags 的交集语义。
 func ByTags(tags []string) []*data.ChordFormulaData {
 	out := []*data.ChordFormulaData{}
@@ -22,10 +22,8 @@ func ByTags(tags []string) []*data.ChordFormulaData {
 
 // MetaById — 按公式 ID 取元数据；未知 ID 报错（错误串与 TS 逐字一致）。
 func MetaById(chordFormulaId string) (*data.ChordFormulaData, error) {
-	for formulaIndex := range data.ChordFormulas {
-		if data.ChordFormulas[formulaIndex].Id == chordFormulaId {
-			return &data.ChordFormulas[formulaIndex], nil
-		}
+	if meta := formulaByIdMap[chordFormulaId]; meta != nil {
+		return meta, nil
 	}
 	return nil, fmt.Errorf("Chord formula not found: %s", chordFormulaId)
 }

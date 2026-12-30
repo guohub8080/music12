@@ -3,7 +3,7 @@ package chordformula
 import (
 	"sort"
 
-	"github.com/guohub8080/music12/go/v5/data"
+	"github.com/guohub8080/music12/go/v6/data"
 )
 
 // ==================== 标签推导（镜像 deriveTags.ts，204 行语义全量） ====================
@@ -156,13 +156,15 @@ func deriveAlterationTags(intervalMap map[int]string) []string {
 	return tags
 }
 
-// deriveStructureTags — 结构标签：含 6 度 → add6；高音无 7 度 → add。
+// deriveStructureTags — 结构标签：含 6 度 → add6；高音无 7 度或含三度附加 2/4 度 → add。
 func deriveStructureTags(degrees map[int]bool) []string {
 	tags := []string{}
 	if degrees[6] {
 		tags = append(tags, "add6")
 	}
-	if (degrees[9] || degrees[11] || degrees[13]) && !degrees[7] {
+	hasUpperWithout7 := (degrees[9] || degrees[11] || degrees[13]) && !degrees[7]
+	hasTriadAdded2Or4 := degrees[3] && (degrees[2] || degrees[4])
+	if hasUpperWithout7 || hasTriadAdded2Or4 {
 		tags = append(tags, "add")
 	}
 	return tags

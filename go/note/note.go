@@ -9,7 +9,8 @@ import (
 	"fmt"
 	"strconv"
 
-	data "github.com/guohub8080/music12/go/v5/data"
+	data "github.com/guohub8080/music12/go/v6/data"
+	"github.com/guohub8080/music12/go/v6/pianokey"
 )
 
 // ErrInvalidNote — step ∉ {C,D,E,F,G,A,B} 或 alter ∉ [-2,2]（表外拼法）。
@@ -52,3 +53,41 @@ func (note *Note) PitchValue() int { return note.Octave*12 + note.Meta.Semitone 
 
 // SimpleDescription — 如 "C♯4"。
 func (note *Note) SimpleDescription() string { return note.ArtName() + strconv.Itoa(note.Octave) }
+
+// SemitoneMove — 半音移动（镜像 TS cls_semitoneMove：优先自然音；黑键上行选升号、下行选降号）。
+func (note *Note) SemitoneMove(moveStep int) (*Note, error) {
+	if moveStep == 0 {
+		return NewNote(note.Step(), note.Alter(), note.Octave)
+	}
+	targetOctave, targetKeyId := pianokey.FromPitchInt(note.PitchValue() + moveStep)
+	var candidates []*Note
+	for i := range data.Notes {
+		nd := &data.Notes[i]
+		if nd.PianoKeyId == targetKeyId && nd.IsNormal && nd.Alter >= -1 && nd.Alter <= 1 {
+			n, err := NewNote(nd.Step, nd.Alter, targetOctave)
+			if err != nil {
+				return nil, err
+			}
+			candidates = append(candidates, n)
+		}
+	}
+	for _, c := range candidates {
+		if c.Alter() == 0 {
+			return c, nil
+		}
+	}
+	if moveStep > 0 {
+		for _, c := range candidates {
+			if c.Alter() > 0 {
+				return c, nil
+			}
+		}
+		return nil, errors.New("No sharp note found at this location.")
+	}
+	for _, c := range candidates {
+		if c.Alter() < 0 {
+			return c, nil
+		}
+	}
+	return nil, errors.New("No flat note found at this location.")
+}

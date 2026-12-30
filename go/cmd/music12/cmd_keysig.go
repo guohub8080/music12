@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"strconv"
 
-	fifth "github.com/guohub8080/music12/go/v5/fifth"
-	keysig "github.com/guohub8080/music12/go/v5/keysig"
+	fifth "github.com/guohub8080/music12/go/v6/fifth"
+	keysig "github.com/guohub8080/music12/go/v6/keysig"
 )
 
 func dispatchKeysig(verb string, args []string) error {

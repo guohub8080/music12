@@ -4,9 +4,9 @@ package main
 import (
 	"fmt"
 
-	factory "github.com/guohub8080/music12/go/v5/factory"
-	interval "github.com/guohub8080/music12/go/v5/interval"
-	note "github.com/guohub8080/music12/go/v5/note"
+	factory "github.com/guohub8080/music12/go/v6/factory"
+	interval "github.com/guohub8080/music12/go/v6/interval"
+	note "github.com/guohub8080/music12/go/v6/note"
 )
 
 func dispatchNote(verb string, args []string) error {

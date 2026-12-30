@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	interval "github.com/guohub8080/music12/go/v5/interval"
+	interval "github.com/guohub8080/music12/go/v6/interval"
 )
 
 func dispatchInterval(verb string, args []string) error {

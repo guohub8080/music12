@@ -1,10 +1,13 @@
 package interval
 
 import (
+	"errors"
 	"fmt"
 
-	"github.com/guohub8080/music12/go/v5/data"
-	"github.com/guohub8080/music12/go/v5/note"
+	"github.com/guohub8080/music12/go/v6/data"
+	"github.com/guohub8080/music12/go/v6/note"
+	"github.com/guohub8080/music12/go/v6/pianokey"
+	"github.com/guohub8080/music12/go/v6/radix"
 )
 
 // GetIntervalBySemitoneGap — 按半音距离查自然音程（isNatural 表行，含三全音特例）。
@@ -122,6 +125,37 @@ func GetIntervalByComparingNotes(n1, n2 *note.Note) (*Interval, error) {
 		}
 	}
 	return nil, ErrNoInterval4Notes
+}
+
+// GetNoteByInterval — 按音程求目标音符（镜像 TS Note.getNoteByInterval / cls_getNoteByInterval）。
+func GetNoteByInterval(n *note.Note, iv *Interval, isAscending bool) (*note.Note, error) {
+	if iv == nil {
+		return nil, errors.New("Interval is required.")
+	}
+	if n == nil {
+		return nil, errors.New("Note is required.")
+	}
+	baseStepRadix, err := radix.StepRadixFromArrayStep(n.Octave, n.Step())
+	if err != nil {
+		return nil, err
+	}
+	delta := iv.Num - 1
+	if !isAscending {
+		delta = -delta
+	}
+	targetStepRadix := baseStepRadix.Add(delta)
+	targetPitch := n.PitchValue() + iv.SemitoneGap
+	if !isAscending {
+		targetPitch = n.PitchValue() - iv.SemitoneGap
+	}
+	_, targetKeyId := pianokey.FromPitchInt(targetPitch)
+	for i := range data.Notes {
+		nd := &data.Notes[i]
+		if nd.Step == targetStepRadix.Step() && nd.PianoKeyId == targetKeyId {
+			return note.NewNote(nd.Step, nd.Alter, targetStepRadix.Octave())
+		}
+	}
+	return nil, errors.New("No matching note found for the given interval.")
 }
 
 func abs(x int) int {

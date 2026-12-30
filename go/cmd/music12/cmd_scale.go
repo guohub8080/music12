@@ -1,23 +1,27 @@
 package main
 
-// cmd_scale.go —— scale 域：create / degree-chord / all-chords / find / notes-in /
-// notes-in-all / degree-of / degree-in-all / by-degrees / note-by-degree /
-// root-note / alter-sum / mode-info / modes
+// cmd_scale.go —— v6.0 scale 域：
+// create / spellings / profiles / degree-chord / all-chords / find / notes-in /
+// degree-of / by-degrees / note-by-degree / mode-info / modes
 import (
 	"fmt"
 	"strconv"
 	"strings"
 
-	find "github.com/guohub8080/music12/go/v5/find"
-	note "github.com/guohub8080/music12/go/v5/note"
-	scale "github.com/guohub8080/music12/go/v5/scale"
-	scalemode "github.com/guohub8080/music12/go/v5/scalemode"
+	find "github.com/guohub8080/music12/go/v6/find"
+	note "github.com/guohub8080/music12/go/v6/note"
+	scale "github.com/guohub8080/music12/go/v6/scale"
+	scalemode "github.com/guohub8080/music12/go/v6/scalemode"
 )
 
 func dispatchScale(verb string, args []string) error {
 	switch verb {
 	case "create":
 		return runScaleCreate(args)
+	case "spellings":
+		return runScaleSpellings(args)
+	case "profiles":
+		return runScaleProfiles(args)
 	case "degree-chord":
 		return runScaleDegreeChord(args)
 	case "all-chords":
@@ -26,71 +30,142 @@ func dispatchScale(verb string, args []string) error {
 		return runScaleFind(args)
 	case "notes-in":
 		return runScaleNotesIn(args)
-	case "notes-in-all":
-		return runScaleNotesInAll(args)
 	case "degree-of":
 		return runScaleDegreeOf(args)
-	case "degree-in-all":
-		return runScaleDegreeInAll(args)
 	case "by-degrees":
 		return runScaleByDegrees(args)
 	case "note-by-degree":
 		return runScaleNoteByDegree(args)
-	case "root-note":
-		return runScaleRootNote(args)
-	case "alter-sum":
-		return runScaleAlterSum(args)
 	case "mode-info":
 		return runScaleModeInfo(args)
 	case "modes":
 		return runScaleModes(args)
 	default:
-		return fmt.Errorf("未知 scale 动词 %q", verb)
+		return fmt.Errorf("未知 scale 动词 %q（可用: create spellings profiles degree-chord all-chords find notes-in degree-of by-degrees note-by-degree mode-info modes）", verb)
 	}
 }
 
-// scaleToMap —— Scale 实例的完整序列化。
-func scaleToMap(builtScale *scale.Scale) map[string]any {
-	degreeToPianoKeyId := make([]int, 0, 7)
-	degreeAlterations := make([]int, 0, 7)
-	for degree := 1; degree <= 7; degree++ {
-		degreeToPianoKeyId = append(degreeToPianoKeyId, builtScale.DegreeToPianoKeyIdAt(degree))
-		degreeAlterations = append(degreeAlterations, builtScale.DegreeAlterationsAt(degree))
-	}
-	return map[string]any{
+func scaleToMap(builtScale *scale.Scale, includeSpellings bool) map[string]any {
+	out := map[string]any{
 		"rootPianoKeyId":     builtScale.RootPianoKeyId(),
 		"scaleModeId":        builtScale.ScaleModeId(),
+		"profileId":          builtScale.ProfileId(),
 		"modeName":           builtScale.ModeName(),
-		"type":               builtScale.Type(),
+		"tonicQuality":       builtScale.TonicQuality(),
 		"pianoKeyIds":        builtScale.PianoKeyIds(),
 		"pianoKeyIdsSorted":  builtScale.PianoKeyIdsSorted(),
-		"degreeToPianoKeyId": degreeToPianoKeyId,
-		"degreeAlterations":  degreeAlterations,
-		"description":        builtScale.SimpleDescription(),
-		"naturalNotesNum":    builtScale.NaturalNotesNum(),
-		"alteredNotesNum":    builtScale.AlteredNotesNum(),
+		"keyMask":            builtScale.KeyMask(),
+		"degreeToPianoKeyId": builtScale.DegreeToPianoKeyId(),
+		"degreeAlterations":  builtScale.DegreeAlterations(),
+		"profile":            builtScale.Profile(),
+		"profileIds":         builtScale.Mode().ProfileIds,
 	}
+	if includeSpellings {
+		out["spellings"] = builtScale.GetSpellings()
+	}
+	return out
 }
 
 func runScaleCreate(args []string) error {
 	flags := newFlagSet("scale create")
 	rootPianoKeyId := flags.Int("root", 0, "主音 pianoKeyId (0-11)")
-	modeId := flags.String("mode", "NATURAL_MAJOR", "调式 ID（如 DORIAN）")
+	modeId := flags.String("mode", "NATURAL_MAJOR", "调式/档案/别名 ID（如 DORIAN / YA_YUE_YU）")
+	includeSpellings := flags.Bool("spellings", false, "附加第三层五线谱拼写列表")
 	if err := parseFlexible(flags, args); err != nil {
 		return err
 	}
-	// 位置参数：主音 + 调式
 	if err := positionalInt(flags, 0, rootPianoKeyId); err != nil {
 		return err
 	}
 	if err := positionalString(flags, 1, modeId); err != nil {
 		return err
 	}
-	builtScale, err := scale.NewScale(*rootPianoKeyId, *modeId)
+	builtScale, err := scale.New(*rootPianoKeyId, *modeId)
 	if err != nil {
 		return err
 	}
-	return writeJSON(scaleToMap(builtScale))
+	return writeJSON(scaleToMap(builtScale, *includeSpellings))
+}
+
+func runScaleSpellings(args []string) error {
+	flags := newFlagSet("scale spellings")
+	rootPianoKeyId := flags.Int("root", 0, "主音 pianoKeyId (0-11)")
+	modeId := flags.String("mode", "NATURAL_MAJOR", "调式/档案 ID")
+	step := flags.String("step", "", "指定第三层根音字母（如 C / D）")
+	alter := flags.Int("alter", 99, "指定根音变音（99=按 step 自动推导）")
+	prefer := flags.String("prefer", "flat", "首选拼写偏好：flat | sharp")
+	if err := parseFlexible(flags, args); err != nil {
+		return err
+	}
+	if err := positionalInt(flags, 0, rootPianoKeyId); err != nil {
+		return err
+	}
+	if err := positionalString(flags, 1, modeId); err != nil {
+		return err
+	}
+	builtScale, err := scale.New(*rootPianoKeyId, *modeId)
+	if err != nil {
+		return err
+	}
+	if *step != "" {
+		var altPtr *int
+		if *alter != 99 {
+			v := *alter
+			altPtr = &v
+		}
+		sp, spErr := builtScale.GetSpelling(*step, altPtr)
+		if spErr != nil {
+			return spErr
+		}
+		return writeJSON(map[string]any{
+			"scaleModeId": builtScale.ScaleModeId(),
+			"spelling":    sp,
+		})
+	}
+	return writeJSON(map[string]any{
+		"scaleModeId": builtScale.ScaleModeId(),
+		"preferred":   builtScale.GetPreferredSpelling(*prefer),
+		"spellings":   builtScale.GetSpellings(),
+	})
+}
+
+func runScaleProfiles(args []string) error {
+	flags := newFlagSet("scale profiles")
+	profileId := flags.String("id", "", "精确查询单张 63 档案 ID（如 YA_YUE_YU）")
+	modeId := flags.String("mode", "", "查询某唯一结构下的全部 1:N 同构档案卡（如 DORIAN）")
+	if err := parseFlexible(flags, args); err != nil {
+		return err
+	}
+	if *profileId == "" && *modeId == "" && flags.NArg() >= 1 {
+		arg := flags.Arg(0)
+		if _, err := scalemode.GetScaleProfileById(arg); err == nil {
+			*profileId = arg
+		} else {
+			*modeId = arg
+		}
+	}
+	if *profileId != "" {
+		p, err := scalemode.GetScaleProfileById(*profileId)
+		if err != nil {
+			return err
+		}
+		return writeJSON(p)
+	}
+	if *modeId != "" {
+		ps, err := scalemode.GetScaleProfiles(*modeId)
+		if err != nil {
+			return err
+		}
+		return writeJSON(map[string]any{
+			"count":    len(ps),
+			"profiles": ps,
+		})
+	}
+	all := scalemode.AllProfiles()
+	return writeJSON(map[string]any{
+		"count":    len(all),
+		"profiles": all,
+	})
 }
 
 func runScaleDegreeChord(args []string) error {
@@ -102,7 +177,6 @@ func runScaleDegreeChord(args []string) error {
 	if err := parseFlexible(flags, args); err != nil {
 		return err
 	}
-	// 位置参数：主音 + 调式 + 级数（如 scale degree-chord 0 NATURAL_MAJOR 5）
 	if err := positionalInt(flags, 0, rootPianoKeyId); err != nil {
 		return err
 	}
@@ -112,11 +186,11 @@ func runScaleDegreeChord(args []string) error {
 	if err := positionalInt(flags, 2, degree); err != nil {
 		return err
 	}
-	builtScale, err := scale.NewScale(*rootPianoKeyId, *modeId)
+	builtScale, err := scale.New(*rootPianoKeyId, *modeId)
 	if err != nil {
 		return err
 	}
-	var findings []find.FindResult
+	var findings []find.ChordFindResult
 	if *seventh {
 		findings, err = builtScale.GetScaleDegreeChord7(*degree)
 	} else {
@@ -126,10 +200,10 @@ func runScaleDegreeChord(args []string) error {
 		return err
 	}
 	return writeJSON(map[string]any{
-		"scale":    scaleToMap(builtScale),
+		"scale":    scaleToMap(builtScale, false),
 		"degree":   *degree,
 		"seventh":  *seventh,
-		"readings": findReadings(findings),
+		"readings": chordFindReadings(findings),
 	})
 }
 
@@ -141,20 +215,19 @@ func runScaleAllChords(args []string) error {
 	if err := parseFlexible(flags, args); err != nil {
 		return err
 	}
-	// 位置参数：主音 + 调式
 	if err := positionalInt(flags, 0, rootPianoKeyId); err != nil {
 		return err
 	}
 	if err := positionalString(flags, 1, modeId); err != nil {
 		return err
 	}
-	builtScale, err := scale.NewScale(*rootPianoKeyId, *modeId)
+	builtScale, err := scale.New(*rootPianoKeyId, *modeId)
 	if err != nil {
 		return err
 	}
 	degrees := make([]map[string]any, 0, 7)
 	for degree := 1; degree <= 7; degree++ {
-		var findings []find.FindResult
+		var findings []find.ChordFindResult
 		var chordErr error
 		if *seventh {
 			findings, chordErr = builtScale.GetScaleDegreeChord7(degree)
@@ -172,11 +245,11 @@ func runScaleAllChords(args []string) error {
 		degrees = append(degrees, map[string]any{
 			"degree":     degree,
 			"chordNames": chordNames,
-			"readings":   findReadings(findings),
+			"readings":   chordFindReadings(findings),
 		})
 	}
 	return writeJSON(map[string]any{
-		"scale":   scaleToMap(builtScale),
+		"scale":   scaleToMap(builtScale, false),
 		"degrees": degrees,
 	})
 }
@@ -184,12 +257,13 @@ func runScaleAllChords(args []string) error {
 func runScaleFind(args []string) error {
 	flags := newFlagSet("scale find")
 	keysRaw := flags.String("keys", "", "键位集合，逗号分隔（如 0,2,4,5,7,9,11）")
-	modesRaw := flags.String("modes", "", "调式过滤，逗号分隔")
+	scopeRaw := flags.String("scope", "", "7 档冷热范围预设，支持逗号并集（默认 all）")
+	modesRaw := flags.String("modes", "", "调式/档案过滤，逗号分隔")
 	excludeRoot := flags.Int("exclude-root", -1, "排除某根音读法；-1 = 不排除")
+	includeSpellings := flags.Bool("spellings", false, "附加每条读法的第三层拼写")
 	if err := parseFlexible(flags, args); err != nil {
 		return err
 	}
-	// 位置参数：键位列表
 	if err := positionalList(flags, 0, keysRaw); err != nil {
 		return err
 	}
@@ -197,18 +271,42 @@ func runScaleFind(args []string) error {
 	if err != nil {
 		return err
 	}
-	options := &find.ScaleHashOptions{ScaleModeIds: parseTagList(*modesRaw)}
+	options := &find.ScaleHashOptions{
+		Scopes:       parseScaleScopes(*scopeRaw),
+		ScaleModeIds: parseTagList(*modesRaw),
+	}
 	if *excludeRoot >= 0 {
 		excludedRoot := *excludeRoot
 		options.ExcludeAsRoot = &excludedRoot
 	}
-	readings := find.FindByScaleHash(pianoKeyIds, options)
+	readings, err := find.FindByScaleHash(pianoKeyIds, options)
+	if err != nil {
+		return err
+	}
 	readingMaps := make([]map[string]any, 0, len(readings))
-	for _, reading := range readings {
-		readingMaps = append(readingMaps, map[string]any{
-			"scaleName": reading.ScaleName,
-			"entry":     reading.Entry,
-		})
+	for i := range readings {
+		r := &readings[i]
+		item := map[string]any{
+			"rootPianoKeyId":     r.RootPianoKeyId,
+			"rootPianoKeySymbol": r.RootPianoKeySymbol,
+			"scaleModeId":        r.ScaleModeId,
+			"activeProfileId":    r.ActiveProfileId,
+			"cnName":             r.CnName,
+			"scaleName":          r.ScaleName,
+			"tonicQuality":       r.TonicQuality,
+			"forte":              r.Forte,
+			"profileIds":         r.ProfileIds,
+			"pianoKeyIds":        r.PianoKeyIds,
+			"entry":              r.Entry,
+		}
+		if *includeSpellings {
+			sp, spErr := r.Spellings()
+			if spErr != nil {
+				return spErr
+			}
+			item["spellings"] = sp
+		}
+		readingMaps = append(readingMaps, item)
 	}
 	return writeJSON(map[string]any{
 		"input":    pianoKeyIds,
@@ -218,62 +316,35 @@ func runScaleFind(args []string) error {
 
 func runScaleNotesIn(args []string) error {
 	flags := newFlagSet("scale notes-in")
-	keysRaw := flags.String("keys", "", "键位列表，逗号分隔")
-	rootPianoKeyId := flags.Int("root", 0, "主音 pianoKeyId")
-	modeId := flags.String("mode", "NATURAL_MAJOR", "调式 ID")
+	keysRaw := flags.String("keys", "", "键位或符号列表，逗号分隔（如 C,E 或 0,4）")
+	scopeRaw := flags.String("scope", "majorMinor", "7 档范围预设，逗号并集（major|minor|majorMinor|diatonic|western|pentatonic|all）")
+	modesRaw := flags.String("modes", "", "精确限定调式/档案 ID，逗号分隔（优先于 --scope）")
+	excludeRaw := flags.String("exclude-roots", "", "显式排除主音列表，逗号分隔")
+	includeOwnRoot := flags.Bool("include-own-root", false, "单音查询时保留以该音为主音的调式")
+	limit := flags.Int("limit", -1, "最大返回条数上限（-1=不限）")
 	if err := parseFlexible(flags, args); err != nil {
 		return err
 	}
-	// 位置参数：键位列表
 	if err := positionalList(flags, 0, keysRaw); err != nil {
 		return err
 	}
-	pianoKeyIds, err := parseIntList(*keysRaw)
+	opts := &find.FindNotesInScalesOptions{
+		Scopes:         parseScaleScopes(*scopeRaw),
+		ScaleModeIds:   parseTagList(*modesRaw),
+		ExcludeRoots:   parsePianoKeyTokenList(*excludeRaw),
+		IncludeOwnRoot: *includeOwnRoot,
+	}
+	if *limit >= 0 {
+		v := *limit
+		opts.Limit = &v
+	}
+	results, err := find.FindNotesInScales(parsePianoKeyTokenList(*keysRaw), opts)
 	if err != nil {
 		return err
 	}
 	return writeJSON(map[string]any{
-		"keys":    pianoKeyIds,
-		"root":    *rootPianoKeyId,
-		"mode":    *modeId,
-		"inScale": find.AreNotesInScale(pianoKeyIds, *rootPianoKeyId, *modeId),
-	})
-}
-
-func runScaleNotesInAll(args []string) error {
-	flags := newFlagSet("scale notes-in-all")
-	keysRaw := flags.String("keys", "", "键位列表，逗号分隔")
-	modesRaw := flags.String("modes", "", "调式过滤，逗号分隔")
-	if err := parseFlexible(flags, args); err != nil {
-		return err
-	}
-	// 位置参数：键位列表
-	if err := positionalList(flags, 0, keysRaw); err != nil {
-		return err
-	}
-	pianoKeyIds, err := parseIntList(*keysRaw)
-	if err != nil {
-		return err
-	}
-	results := find.FindNotesInScales(pianoKeyIds, &find.NotesInScalesOptions{ScaleModeIds: parseTagList(*modesRaw)})
-	entries := make([]map[string]any, 0, len(results))
-	for _, result := range results {
-		noteDegrees := make([]map[string]any, 0, len(result.NoteDegrees))
-		for _, noteDegree := range result.NoteDegrees {
-			noteDegrees = append(noteDegrees, map[string]any{
-				"pianoKeyId": noteDegree.PianoKeyId,
-				"degree":     noteDegree.Degree,
-				"alter":      noteDegree.Alter,
-			})
-		}
-		entries = append(entries, map[string]any{
-			"instance":    instanceBrief(result.Instance),
-			"noteDegrees": noteDegrees,
-		})
-	}
-	return writeJSON(map[string]any{
-		"input":   pianoKeyIds,
-		"matches": entries,
+		"count":   len(results),
+		"matches": results,
 	})
 }
 
@@ -285,7 +356,6 @@ func runScaleDegreeOf(args []string) error {
 	if err := parseFlexible(flags, args); err != nil {
 		return err
 	}
-	// 位置参数：键位（可选跟主音、调式）
 	if err := positionalInt(flags, 0, pianoKeyId); err != nil {
 		return err
 	}
@@ -295,7 +365,7 @@ func runScaleDegreeOf(args []string) error {
 	if err := positionalString(flags, 2, modeId); err != nil {
 		return err
 	}
-	builtScale, err := scale.NewScale(*rootPianoKeyId, *modeId)
+	builtScale, err := scale.New(*rootPianoKeyId, *modeId)
 	if err != nil {
 		return err
 	}
@@ -308,42 +378,14 @@ func runScaleDegreeOf(args []string) error {
 	})
 }
 
-func runScaleDegreeInAll(args []string) error {
-	flags := newFlagSet("scale degree-in-all")
-	pianoKeyId := flags.Int("key", 0, "查询的 pianoKeyId")
-	modesRaw := flags.String("modes", "", "调式过滤，逗号分隔")
-	if err := parseFlexible(flags, args); err != nil {
-		return err
-	}
-	// 位置参数：键位
-	if err := positionalInt(flags, 0, pianoKeyId); err != nil {
-		return err
-	}
-	results := find.FindNoteDegreeInAllScales(
-		*pianoKeyId,
-		&find.NotesInScalesOptions{ScaleModeIds: parseTagList(*modesRaw)},
-	)
-	entries := make([]map[string]any, 0, len(results))
-	for _, result := range results {
-		entries = append(entries, map[string]any{
-			"instance": instanceBrief(result.Instance),
-			"degree":   result.Degree,
-			"alter":    result.Alter,
-		})
-	}
-	return writeJSON(map[string]any{
-		"pianoKeyId": *pianoKeyId,
-		"matches":    entries,
-	})
-}
-
 func runScaleByDegrees(args []string) error {
 	flags := newFlagSet("scale by-degrees")
 	constraintsRaw := flags.String("at", "", "度数位置约束，格式 度=键，逗号分隔（如 1=0,3=4,5=7）")
+	scopeRaw := flags.String("scope", "", "7 档冷热范围预设，支持逗号并集（默认 all）")
+	modesRaw := flags.String("modes", "", "限定调式/档案 ID，逗号分隔")
 	if err := parseFlexible(flags, args); err != nil {
 		return err
 	}
-	// 位置参数：约束串（如 1=0,3=4）
 	if err := positionalList(flags, 0, constraintsRaw); err != nil {
 		return err
 	}
@@ -366,19 +408,20 @@ func runScaleByDegrees(args []string) error {
 		}
 		constraints = append(constraints, find.DegreePositionConstraint{As: degree, PianoKeyId: pianoKeyId})
 	}
-	results := find.FindScaleByDegreePositions(constraints)
-	entries := make([]map[string]any, 0, len(results))
-	for _, result := range results {
-		entries = append(entries, map[string]any{
-			"rootPianoKey":       result.RootNotePianoKey,
-			"scaleModeId":        result.ScaleModeId,
-			"pianoKeyIds":        result.NotesPianoKeyList,
-			"orderedPianoKeyIds": result.OrderedNotesPianoKeyList,
-		})
+	var opts *find.FindScaleByDegreePositionsOptions
+	if *scopeRaw != "" || *modesRaw != "" {
+		opts = &find.FindScaleByDegreePositionsOptions{
+			Scopes:       parseScaleScopes(*scopeRaw),
+			ScaleModeIds: parseTagList(*modesRaw),
+		}
+	}
+	results, err := find.FindScaleByDegreePositions(constraints, opts)
+	if err != nil {
+		return err
 	}
 	return writeJSON(map[string]any{
 		"constraints": constraints,
-		"matches":     entries,
+		"matches":     results,
 	})
 }
 
@@ -390,7 +433,6 @@ func runScaleNoteByDegree(args []string) error {
 	if err := parseFlexible(flags, args); err != nil {
 		return err
 	}
-	// 位置参数：主音 + 调式 + 级数
 	if err := positionalInt(flags, 0, rootPianoKeyId); err != nil {
 		return err
 	}
@@ -400,7 +442,7 @@ func runScaleNoteByDegree(args []string) error {
 	if err := positionalInt(flags, 2, degree); err != nil {
 		return err
 	}
-	builtScale, err := scale.NewScale(*rootPianoKeyId, *modeId)
+	builtScale, err := scale.New(*rootPianoKeyId, *modeId)
 	if err != nil {
 		return err
 	}
@@ -426,87 +468,12 @@ func runScaleNoteByDegree(args []string) error {
 	})
 }
 
-func runScaleRootNote(args []string) error {
-	flags := newFlagSet("scale root-note")
-	rootPianoKeyId := flags.Int("root", 0, "主音 pianoKeyId")
-	modeId := flags.String("mode", "NATURAL_MAJOR", "调式 ID")
-	octave := flags.Int("octave", 4, "输出八度")
-	if err := parseFlexible(flags, args); err != nil {
-		return err
-	}
-	// 位置参数：主音 + 调式
-	if err := positionalInt(flags, 0, rootPianoKeyId); err != nil {
-		return err
-	}
-	if err := positionalString(flags, 1, modeId); err != nil {
-		return err
-	}
-	builtScale, err := scale.NewScale(*rootPianoKeyId, *modeId)
-	if err != nil {
-		return err
-	}
-	octaveValue := *octave
-	spellings, err := note.GetNoteByPianoKeyId(*rootPianoKeyId, &note.ByPianoKeyIdConfig{Octave: &octaveValue})
-	if err != nil {
-		return err
-	}
-	spellMaps := make([]map[string]any, 0, len(spellings))
-	for _, spelling := range spellings {
-		spellMaps = append(spellMaps, noteToMap(spelling))
-	}
-	return writeJSON(map[string]any{
-		"scale":     scaleToMap(builtScale),
-		"spellings": spellMaps,
-	})
-}
-
-func runScaleAlterSum(args []string) error {
-	flags := newFlagSet("scale alter-sum")
-	rootPianoKeyId := flags.Int("root", 0, "主音 pianoKeyId")
-	modeId := flags.String("mode", "NATURAL_MAJOR", "调式 ID")
-	step := flags.String("step", "", "查询音名（如 F）")
-	alter := flags.Int("alter", 99, "查询音的变音基数（99 = 未提供，由调内拼写决定）")
-	if err := parseFlexible(flags, args); err != nil {
-		return err
-	}
-	if *step == "" {
-		return fmt.Errorf("--step 不能为空（音名 C-B）")
-	}
-	// 位置参数：主音 + 调式
-	if err := positionalInt(flags, 0, rootPianoKeyId); err != nil {
-		return err
-	}
-	if err := positionalString(flags, 1, modeId); err != nil {
-		return err
-	}
-	builtScale, err := scale.NewScale(*rootPianoKeyId, *modeId)
-	if err != nil {
-		return err
-	}
-	var alterSum int
-	if *alter != 99 {
-		explicitAlter := *alter
-		alterSum, err = builtScale.GetAlterSum(*step, explicitAlter)
-	} else {
-		alterSum, err = builtScale.GetAlterSum(*step)
-	}
-	if err != nil {
-		return err
-	}
-	return writeJSON(map[string]any{
-		"scale":    scaleToMap(builtScale),
-		"step":     *step,
-		"alterSum": alterSum,
-	})
-}
-
 func runScaleModeInfo(args []string) error {
 	flags := newFlagSet("scale mode-info")
-	modeId := flags.String("mode", "NATURAL_MAJOR", "调式 ID")
+	modeId := flags.String("mode", "NATURAL_MAJOR", "调式/档案 ID")
 	if err := parseFlexible(flags, args); err != nil {
 		return err
 	}
-	// 位置参数：调式 ID
 	if err := positionalString(flags, 0, modeId); err != nil {
 		return err
 	}
@@ -524,7 +491,6 @@ func runScaleModes(args []string) error {
 	if err := parseFlexible(flags, args); err != nil {
 		return err
 	}
-	// 位置参数：标签列表
 	if err := positionalList(flags, 0, tagsRaw); err != nil {
 		return err
 	}

@@ -9,7 +9,7 @@ import (
 	"errors"
 	"strconv"
 
-	data "github.com/guohub8080/music12/go/v5/data"
+	data "github.com/guohub8080/music12/go/v6/data"
 )
 
 // 错误定义（与 TS IntervalError 语义一一对应）

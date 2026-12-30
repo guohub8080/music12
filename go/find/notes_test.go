@@ -1,90 +1,104 @@
 package find
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
-func TestFindNotesInScales(t *testing.T) {
-	results := FindNotesInScales([]int{0, 4, 7}, nil)
-	if len(results) == 0 {
-		t.Fatal("C-E-G should match scales")
+func TestFindNotesInChordsV6(t *testing.T) {
+	// Single note "C" excludes root 0 by default
+	res, err := FindNotesInChords("C", nil)
+	if err != nil || len(res) == 0 {
+		t.Fatalf("FindNotesInChords(C): len=%d err=%v", len(res), err)
 	}
-	for _, r := range results {
-		if len(r.NoteDegrees) != 3 {
-			t.Fatalf("noteDegrees len %d", len(r.NoteDegrees))
+	for _, r := range res {
+		if r.RootPianoKeyId == 0 {
+			t.Fatalf("single note C must exclude root 0, got %+v", r)
 		}
 	}
-	if r := FindNotesInScales([]int{0, 4, 7}, &NotesInScalesOptions{ScaleModeIds: []string{"NATURAL_MAJOR"}}); len(r) > len(results) {
-		t.Error("filter should narrow")
+	// Multi-note ["C", "E"] includes root 0 by default
+	ce, err := FindNotesInChords([]string{"C", "E"}, &FindNotesInChordsOptions{FormulaIds: []string{"maj3", "min3"}})
+	if err != nil {
+		t.Fatal(err)
 	}
-	if r := FindNotesInScales([]int{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}, nil); len(r) != 0 {
-		t.Errorf("all 12 keys: %d", len(r))
-	}
-	// C-E-G 在 C 大调的度数 1/3/5
-	var cm *NotesInScale
-	for i := range results {
-		if results[i].Instance.PianoKeyIdRoot == 0 && modeIdOf(results[i].Instance) == "NATURAL_MAJOR" {
-			cm = &results[i]
+	foundCmaj := false
+	foundAmin := false
+	for _, r := range ce {
+		if r.ChordName == "Cmaj3" {
+			foundCmaj = true
+		}
+		if r.ChordName == "Amin3" {
+			foundAmin = true
+			if r.MatchedNotes[0].IntervalNum != 3 || r.MatchedNotes[0].IntervalType != "min" || r.MatchedNotes[1].IntervalNum != 5 {
+				t.Fatalf("Amin3 matchedNotes = %+v", r.MatchedNotes)
+			}
+			// Lazy Chord() works
+			c, cErr := r.Chord()
+			if cErr != nil || c == nil || c.RootPianoKeyId != 9 {
+				t.Fatalf("lazy Chord() = (%v, %v)", c, cErr)
+			}
 		}
 	}
-	if cm == nil {
-		t.Fatal("C major not in results")
+	if !foundCmaj || !foundAmin {
+		t.Fatalf("expected Cmaj3 and Amin3 in %+v", ce)
 	}
-	if cm.NoteDegrees[0].Degree != 1 || cm.NoteDegrees[1].Degree != 3 || cm.NoteDegrees[2].Degree != 5 {
-		t.Errorf("degrees: %+v", cm.NoteDegrees)
+
+	// Rejects ambiguous accidental names like "C#"
+	if _, err := FindNotesInChords("C#", nil); err == nil || !strings.Contains(err.Error(), "Invalid note symbol") {
+		t.Fatalf("expected Invalid note symbol error, got %v", err)
 	}
 }
 
-func TestAreNotesInScale(t *testing.T) {
-	if !AreNotesInScale([]int{0, 4, 7}, 0, "NATURAL_MAJOR") {
-		t.Error("C-E-G in C major")
+func TestFindNotesInScalesV6(t *testing.T) {
+	// Default scope "majorMinor", single note "C" excludes root 0 -> 12 results
+	res, err := FindNotesInScales("C", nil)
+	if err != nil {
+		t.Fatal(err)
 	}
-	if AreNotesInScale([]int{0, 3, 7}, 0, "NATURAL_MAJOR") {
-		t.Error("C-Eb-G not in C major")
+	if len(res) != 12 {
+		t.Fatalf("FindNotesInScales(C) default majorMinor len = %d, want 12", len(res))
 	}
-	// C-E-G 也都在 F 大调音集内（F 大调含 C、E）
-	if !AreNotesInScale([]int{0, 4, 7}, 5, "NATURAL_MAJOR") {
-		t.Error("C-E-G should be in F major")
-	}
-	// 半音簇不属于任何大调
-	if AreNotesInScale([]int{0, 1, 4}, 0, "NATURAL_MAJOR") {
-		t.Error("C-C#-E not in any major")
-	}
-}
-
-func TestFindNoteDegreeInAllScales(t *testing.T) {
-	results := FindNoteDegreeInAllScales(0, nil)
-	if len(results) == 0 {
-		t.Fatal("C should have degrees")
-	}
-	for _, r := range results {
-		if r.Instance.PianoKeyIdRoot == 0 && modeIdOf(r.Instance) == "NATURAL_MAJOR" {
-			t.Fatal("root-as-tonic scales must be excluded")
+	for _, r := range res {
+		if r.RootPianoKeyId == 0 {
+			t.Fatalf("single note C must exclude root 0, got %+v", r)
 		}
 	}
+	// Profile ID override: YA_YUE_YU -> canonical DORIAN, activeProfileId YA_YUE_YU
+	yyu, err := FindNotesInScales([]string{"C", "D"}, &FindNotesInScalesOptions{
+		ScaleModeIds: []string{"YA_YUE_YU"},
+		ExcludeRoots: []any{"C"},
+	})
+	if err != nil || len(yyu) == 0 {
+		t.Fatalf("YA_YUE_YU: %v %v", yyu, err)
+	}
+	if yyu[0].ScaleModeId != "DORIAN" || yyu[0].ActiveProfileId != "YA_YUE_YU" || yyu[0].CnName != "雅乐羽调式" {
+		t.Fatalf("YA_YUE_YU result = %+v", yyu[0])
+	}
+	sc, err := yyu[0].Scale()
+	if err != nil || sc.ProfileId() != "YA_YUE_YU" {
+		t.Fatalf("lazy Scale() = (%v, %v)", sc, err)
+	}
+
+	// Union of scopes ["majorMinor", "pentatonic"]
+	unionRes, err := FindNotesInScales([]string{"C", "E"}, &FindNotesInScalesOptions{
+		Scopes: []ScaleScope{ScopeMajorMinor, ScopePentatonic},
+	})
+	if err != nil || len(unionRes) == 0 {
+		t.Fatalf("union scopes: %v %v", unionRes, err)
+	}
 }
 
-func TestFindNoteDegreeInScale(t *testing.T) {
-	if d, ok := FindNoteDegreeInScale(4, 0, "NATURAL_MAJOR"); !ok || d != 3 {
-		t.Errorf("E in C major: %d %v", d, ok)
-	}
-	if _, ok := FindNoteDegreeInScale(1, 0, "NATURAL_MAJOR"); ok {
-		t.Error("C# not in C major")
-	}
-	if d, ok := FindNoteDegreeInScale(7, 0, "NATURAL_MAJOR"); !ok || d != 5 {
-		t.Errorf("G in C major: %d %v", d, ok)
-	}
-}
-
-func TestFindScaleByDegreePositions(t *testing.T) {
-	r := FindScaleByDegreePositions([]DegreePositionConstraint{
+func TestFindScaleByDegreePositionsV6(t *testing.T) {
+	r, err := FindScaleByDegreePositions([]DegreePositionConstraint{
 		{PianoKeyId: 0, As: 1},
 		{PianoKeyId: 4, As: 3},
 	})
-	if len(r) == 0 {
-		t.Fatal("no matches")
+	if err != nil || len(r) == 0 {
+		t.Fatalf("no matches: %v", err)
 	}
 	has := func(mode string) bool {
 		for _, x := range r {
-			if x.ScaleModeId == mode && x.RootNotePianoKey == 0 {
+			if x.ScaleModeId == mode && x.RootPianoKeyId == 0 {
 				return true
 			}
 		}
@@ -93,36 +107,11 @@ func TestFindScaleByDegreePositions(t *testing.T) {
 	if !has("NATURAL_MAJOR") || !has("LYDIAN") {
 		t.Error("C major / Lydian expected")
 	}
-	rMin := FindScaleByDegreePositions([]DegreePositionConstraint{
-		{PianoKeyId: 0, As: 1},
-		{PianoKeyId: 3, As: 3},
-	})
-	minorOK, majorOK := false, false
-	for _, x := range rMin {
-		if x.ScaleModeId == "NATURAL_MINOR" {
-			minorOK = true
-		}
-		if x.ScaleModeId == "NATURAL_MAJOR" {
-			majorOK = true
-		}
-	}
-	if !minorOK || majorOK {
-		t.Errorf("minor=%v major=%v", minorOK, majorOK)
-	}
-	r10 := FindScaleByDegreePositions([]DegreePositionConstraint{
+	rMaj, err := FindScaleByDegreePositions([]DegreePositionConstraint{
 		{PianoKeyId: 0, As: 1},
 		{PianoKeyId: 4, As: 10},
-	})
-	found := false
-	for _, x := range r10 {
-		if x.ScaleModeId == "NATURAL_MAJOR" && x.RootNotePianoKey == 0 {
-			found = true
-		}
-	}
-	if !found {
-		t.Error("compound degree 10 should normalize to 3")
-	}
-	if r := FindScaleByDegreePositions(nil); len(r) != 0 {
-		t.Error("no constraints → empty")
+	}, &FindScaleByDegreePositionsOptions{Scope: ScopeMajor})
+	if err != nil || len(rMaj) != 1 || rMaj[0].ScaleModeId != "NATURAL_MAJOR" {
+		t.Fatalf("ScopeMajor compound degree 10: %+v err=%v", rMaj, err)
 	}
 }

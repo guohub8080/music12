@@ -1,133 +1,44 @@
-// Package find — findChord / findByHash 直查（与 typescript/Find/findChord 对齐）。
+// Package find — v6.0 反向查找、包含关系对偶反查、输出格式化、简化档、级数记谱与 Chroma 打分引擎。
+//
+// 行为基准：typescript/Find/** + spec/06-find.md。
 package find
 
 import (
-	"errors"
-	"sort"
-
-	"github.com/guohub8080/music12/go/v5/data"
-	"github.com/guohub8080/music12/go/v5/keymask"
+	"github.com/guohub8080/music12/go/v6/chord"
+	"github.com/guohub8080/music12/go/v6/data"
 )
 
-// FindConfig — findChord 选项；零值 = 不过滤
-type FindConfig struct {
-	IsStrict         bool   // 只留完全匹配（cost 0 且无变换）
-	RootNoteLocation *int   // 指定根音（pianoKeyId）；nil = 不限
-	Fallback         string // "" | "pcset"
-}
-
-// FindResult — 单条读法；Type 为 "chord"（Entry 有效）或 "pcset"（Pcset 有效）
-type FindResult struct {
-	Type           string
-	Entry          data.HashEntry
-	ChordName      string
-	IsExact        bool
-	IsRootPosition bool
-	Pcset          *PcsetResult
-}
-
-var (
-	chordHashByK [8]map[uint16][]data.HashEntry
-	scaleHashMap map[uint16][]data.ScaleHashEntry
+// Re-export unified chord hash / find types as exact type aliases so *chord.Chord.Find(),
+// *scale.Scale.GetScaleDegreeChord3/7(), and find.FindChord() share identical types without cycles.
+type (
+	FindConfig      = chord.FindConfig
+	HashResult      = chord.HashResult
+	ChordFindResult = chord.ChordFindResult
+	FindResult      = chord.FindResult
+	PcsetResult     = chord.PcsetResult
+	NearestInfo     = chord.NearestInfo
+	SetEntity       = chord.SetEntity
 )
 
-func init() {
-	for keySize := 0; keySize < 8; keySize++ {
-		chordHashByK[keySize] = map[uint16][]data.HashEntry{}
-	}
-	for _, bucket := range data.ChordHash3 {
-		chordHashByK[3][bucket.Mask] = bucket.Entries
-	}
-	for _, bucket := range data.ChordHash4 {
-		chordHashByK[4][bucket.Mask] = bucket.Entries
-	}
-	for _, bucket := range data.ChordHash5 {
-		chordHashByK[5][bucket.Mask] = bucket.Entries
-	}
-	for _, bucket := range data.ChordHash6 {
-		chordHashByK[6][bucket.Mask] = bucket.Entries
-	}
-	for _, bucket := range data.ChordHash7 {
-		chordHashByK[7][bucket.Mask] = bucket.Entries
-	}
-	scaleHashMap = map[uint16][]data.ScaleHashEntry{}
-	for _, bucket := range data.ScaleHash {
-		scaleHashMap[bucket.Mask] = bucket.Entries
-	}
-}
+// BoolPtr — 便捷构造 *bool（用于可选默认 true 的配置项或 IsChordFormula: BoolPtr(false)）。
+func BoolPtr(v bool) *bool { return &v }
 
-// IsExactEntry — cost===0 且无 transform
-func IsExactEntry(e data.HashEntry) bool { return e.Cost == 0 && len(e.Transform) == 0 }
+// IntPtr — 便捷构造 *int（用于可选 RootPianoKeyId / BassPianoKeyId / Limit / TopK）。
+func IntPtr(v int) *int { return &v }
 
-// ChordNameOf — set 条目 = 符号·中文名；chord 条目 = 符号+formulaId
-func ChordNameOf(e data.HashEntry) string {
-	if !e.IsChordFormula {
-		return e.PianoKeySymbolRoot + "·" + e.CnName
-	}
-	return e.PianoKeySymbolRoot + e.FormulaId
-}
+// Float64Ptr — 便捷构造 *float64（用于可选 Chroma 打分参数与 WeightedMidiNote.Weight）。
+func Float64Ptr(v float64) *float64 { return &v }
 
-// midiListToPianoKeys — 输入校验 + %12；唯一性按原始 midi 数判断（与 TS 一致）
-func midiListToPianoKeys(midiList []int) ([]int, error) {
-	if len(midiList) < 3 {
-		return nil, errors.New("Input must contain at least 3 notes.")
-	}
-	sortedMidiList := append([]int{}, midiList...)
-	sort.Ints(sortedMidiList)
-	uniq := []int{}
-	for i, midiValue := range sortedMidiList {
-		if i > 0 && sortedMidiList[i-1] == midiValue {
-			continue
-		}
-		uniq = append(uniq, midiValue)
-	}
-	if len(uniq) < 3 {
-		return nil, errors.New("Input must contain at least 3 unique notes.")
-	}
-	ids := make([]int, len(uniq))
-	for i, midiValue := range uniq {
-		ids[i] = ((midiValue % 12) + 12) % 12
-	}
-	return ids, nil
-}
+// IsExactEntry — cost == 0 且无 transform。
+func IsExactEntry(e data.HashEntry) bool { return chord.IsExactEntry(e) }
 
-// FindByHash — pianoKeyIds（可重复/乱序）→ 烘焙表条目；3~7 音之外为空
-func FindByHash(pianoKeyIds []int) []data.HashEntry {
-	uniq := keymask.SortedUniqueIds(pianoKeyIds)
-	keySize := len(uniq)
-	if keySize < 3 || keySize > 7 {
-		return nil
-	}
-	return chordHashByK[keySize][keymask.KeyMaskFromIds(uniq)]
-}
+// ChordNameOf — set 条目 = 符号·中文名；chord 条目 = 符号+formulaId。
+func ChordNameOf(e data.HashEntry) string { return chord.ChordNameOf(e) }
 
-// FindChord — MIDI 列表 → 全部读法
+// FindByHash — 纯音高类集层直查（3~7 音之外返回空切片，不含八度/低音/转位）。
+func FindByHash(pianoKeyIds []int) []HashResult { return chord.FindByHash(pianoKeyIds) }
+
+// FindChord — MIDI 列表 → 客观低音/原位/转位真值读法（spec/06 §1）。
 func FindChord(midiList []int, cfg *FindConfig) ([]FindResult, error) {
-	if cfg == nil {
-		cfg = &FindConfig{}
-	}
-	ids, err := midiListToPianoKeys(midiList)
-	if err != nil {
-		return nil, err
-	}
-	var out []FindResult
-	for _, entry := range FindByHash(ids) {
-		if cfg.RootNoteLocation != nil && entry.PianoKeyIdRoot != *cfg.RootNoteLocation {
-			continue
-		}
-		if cfg.IsStrict && !IsExactEntry(entry) {
-			continue
-		}
-		out = append(out, FindResult{
-			Type:           "chord",
-			Entry:          entry,
-			ChordName:      ChordNameOf(entry),
-			IsExact:        IsExactEntry(entry),
-			IsRootPosition: cfg.RootNoteLocation != nil,
-		})
-	}
-	if len(out) == 0 && cfg.Fallback == "pcset" && !cfg.IsStrict {
-		out = append(out, FindResult{Type: "pcset", Pcset: FindPcset(ids)})
-	}
-	return out, nil
+	return chord.FindChord(midiList, cfg)
 }

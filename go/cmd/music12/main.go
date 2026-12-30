@@ -14,7 +14,7 @@ import (
 )
 
 // cliVersion 用变量而非常量：goreleaser 通过 -X main.cliVersion 注入构建版本。
-var cliVersion = "0.2.0"
+var cliVersion = "6.0.0"
 
 func main() {
 	if len(os.Args) < 2 {
@@ -77,17 +77,18 @@ func main() {
 }
 
 func usage() {
-	fmt.Fprint(os.Stderr, `music12 —— 乐理计算 CLI（pianoKeyId 为一等公民）
+	fmt.Fprint(os.Stderr, `music12 v6.0.0 —— 乐理计算 CLI（三层递进模型，pianoKeyId 为一等公民）
 
 用法: music12 <domain> <verb> [flags]   或顶层快捷命令
 
 域与动词:
   note     create from-key move gap between random
   interval create from-semitone slide degree pure
-  chord    create find transform formulas
-  scale    create degree-chord all-chords find notes-in notes-in-all
-           degree-of degree-in-all by-degrees note-by-degree root-note
-           alter-sum mode-info modes
+  chord    create find parse format simplify degree spellings
+           notes-in chroma find-weighted transform formulas
+  scale    create spellings profiles degree-chord all-chords
+           find notes-in degree-of by-degrees note-by-degree
+           mode-info modes
   keysig   note alters scale relative enharmonic neighbors distance
   radix    base7 base12 step interval
 
@@ -96,7 +97,7 @@ func usage() {
   find-scale --keys 0,2,4     等价 scale find
   formulas / modes            公式与调式清单
   fifth --position 0          五度圈
-  constants                   常量表速查
+  constants                   常量表速查（18 骨架 / 97 公式 / 45 调式 / 63 档案）
   version
 
 所有命令输出 JSON 到 stdout；错误输出到 stderr 并以退出码 1 结束。

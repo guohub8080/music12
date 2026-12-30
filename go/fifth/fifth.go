@@ -12,7 +12,7 @@ package fifth
 import (
 	"fmt"
 
-	"github.com/guohub8080/music12/go/v5/data"
+	"github.com/guohub8080/music12/go/v6/data"
 )
 
 // SHARP_ORDER 升号添加顺序（F→C→G→D→A→E→B）。

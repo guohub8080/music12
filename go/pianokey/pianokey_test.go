@@ -23,11 +23,15 @@ func TestIsBlack(t *testing.T) {
 
 func TestFromPitchInt(t *testing.T) {
 	cases := []struct{ pv, oct, id int }{
-		{48, 4, 0},  // C4
-		{60, 5, 0},  // C5
-		{47, 3, 11}, // B3（C♭4 的 pv 同为 47 —— 实际八度为 3）
-		{0, 0, 0},   // C0
-		{59, 4, 11}, // B4
+		{48, 4, 0},    // C4
+		{60, 5, 0},    // C5
+		{47, 3, 11},   // B3（C♭4 的 pv 同为 47 —— 实际八度为 3）
+		{0, 0, 0},     // C0
+		{59, 4, 11},   // B4
+		{-1, -1, 11},  // C♭0 = B-1
+		{-2, -1, 10},  // C𝄫0 = B♭-1
+		{-12, -1, 0},  // C-1
+		{-13, -2, 11}, // B-2
 	}
 	for _, c := range cases {
 		if o, i := FromPitchInt(c.pv); o != c.oct || i != c.id {

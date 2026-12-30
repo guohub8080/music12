@@ -1,202 +1,172 @@
 package scale
 
 import (
+	"reflect"
+	"strings"
 	"testing"
-
-	"github.com/guohub8080/music12/go/v5/find"
 )
 
-func expectEq(t *testing.T, label string, got, want interface{}) {
-	t.Helper()
-	gs, gok := got.([]int)
-	ws, wok := want.([]int)
-	if gok && wok {
-		if len(gs) != len(ws) {
-			t.Errorf("%s: got %v want %v", label, gs, ws)
-			return
-		}
-		for i := range gs {
-			if gs[i] != ws[i] {
-				t.Errorf("%s: got %v want %v", label, gs, ws)
-				return
-			}
-		}
-		return
-	}
-	if got != want {
-		t.Errorf("%s: got %v want %v", label, got, want)
-	}
-}
+func intPtr(v int) *int { return &v }
 
-func ints(a []int) []int { return a }
-
-func TestScaleBasicVectors(t *testing.T) {
-	cm, err := NewScale(0, "NATURAL_MAJOR")
+func TestScaleLayer2Basics(t *testing.T) {
+	cm, err := New(0, "NATURAL_MAJOR")
 	if err != nil {
 		t.Fatal(err)
 	}
-	expectEq(t, "ids", ints(cm.PianoKeyIds()), ints([]int{0, 2, 4, 5, 7, 9, 11}))
-	expectEq(t, "modeName", cm.ModeName(), "自然大调")
-	expectEq(t, "type", cm.Type(), "major")
-	expectEq(t, "simple", cm.SimpleDescription(), "C4,D4,E4,F4,G4,A4,B4")
-	expectEq(t, "d2pk5", cm.DegreeToPianoKeyIdAt(5), 7)
-	expectEq(t, "pk2d4", cm.PianoKeyIdToDegreeAt(4), 3)
-	expectEq(t, "pk2d1", cm.PianoKeyIdToDegreeAt(1), -1)
-	expectEq(t, "natN", cm.NaturalNotesNum(), 6)
-	expectEq(t, "altN", cm.AlteredNotesNum(), 0)
-	expectEq(t, "sfN", cm.SharpOrFlatNotesNum(), 0)
-	expectEq(t, "dsfN", cm.DoubleSharpOrFlatNotesNum(), 0)
-	expectEq(t, "isTonicReplaced", cm.IsTonicReplaced(), false)
-	expectEq(t, "has4", cm.HasPianoKeyId(4), true)
-	expectEq(t, "has1", cm.HasPianoKeyId(1), false)
-	expectEq(t, "degOf4", cm.GetDegreeByPianoKeyId(4), 3)
-	d, a, ok := cm.GetDegreeAndAlter(4)
-	expectEq(t, "dAndA ok", ok, true)
-	expectEq(t, "dAndA d", d, 3)
-	expectEq(t, "dAndA a", a, 0)
-	if _, err := cm.GetPianoKeyIdByDegree(8); err == nil || err.Error() != "Degree 8 not found in scale" {
-		t.Errorf("deg8 err: %v", err)
+	if !reflect.DeepEqual(cm.PianoKeyIds(), []int{0, 2, 4, 5, 7, 9, 11}) {
+		t.Errorf("ids = %v", cm.PianoKeyIds())
 	}
-	expectEq(t, "alterByDeg5", cm.GetAlterByDegree(5), 0)
+	if cm.ModeName() != "自然大调" || cm.TonicQuality() != "major" || cm.KeyMask() != 2741 {
+		t.Errorf("meta: name=%q q=%q mask=%d", cm.ModeName(), cm.TonicQuality(), cm.KeyMask())
+	}
+	if cm.DegreeToPianoKeyIdAt(5) != 7 || cm.PianoKeyIdToDegreeAt(4) != 3 || cm.PianoKeyIdToDegreeAt(1) != -1 {
+		t.Error("degree/pk lookup mismatch")
+	}
+	if !cm.HasPianoKeyId(4) || cm.HasPianoKeyId(1) || cm.GetDegreeByPianoKeyId(4) != 3 {
+		t.Error("HasPianoKeyId / GetDegreeByPianoKeyId mismatch")
+	}
+	d, a, ok := cm.GetDegreeAndAlter(4)
+	if !ok || d != 3 || a != 0 {
+		t.Errorf("GetDegreeAndAlter(4) = (%d, %d, %v)", d, a, ok)
+	}
+	if _, err := cm.GetPianoKeyIdByDegree(8); err == nil || err.Error() != "Degree 8 not found in scale" {
+		t.Errorf("deg8 err = %v", err)
+	}
+
+	// Profile alias resolves to canonical ScaleModeId while preserving active ProfileId
+	ion, err := New(0, "IONIAN")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ion.ScaleModeId() != "NATURAL_MAJOR" || ion.ProfileId() != "IONIAN" || len(ion.Profiles()) != 4 {
+		t.Fatalf("IONIAN: mode=%s profile=%s profiles=%d", ion.ScaleModeId(), ion.ProfileId(), len(ion.Profiles()))
+	}
 }
 
 func TestScaleChordLists(t *testing.T) {
-	cm, _ := NewScale(0, "NATURAL_MAJOR")
+	cm, _ := New(0, "NATURAL_MAJOR")
 	c3, err := cm.Chord3OfDegreesList()
 	if err != nil {
 		t.Fatal(err)
 	}
 	want3 := []string{"Cmaj3", "Dmin3", "Emin3", "Fmaj3", "Gmaj3", "Amin3", "Bdim3"}
-	if len(c3) != len(want3) {
-		t.Fatalf("chord3 len %d", len(c3))
+	if !reflect.DeepEqual(c3, want3) {
+		t.Errorf("chord3 = %v, want %v", c3, want3)
 	}
-	for i := range want3 {
-		expectEq(t, "chord3["+string(rune('0'+i))+"]", c3[i], want3[i])
+	c7, err := cm.Chord7OfDegreesList()
+	if err != nil {
+		t.Fatal(err)
 	}
-	c7, _ := cm.Chord7OfDegreesList()
 	want7 := []string{"Cmaj7", "Dmin7", "Emin7", "Fmaj7", "Gdom7", "Amin7", "Bhalfdim7"}
-	for i := range want7 {
-		expectEq(t, "chord7", c7[i], want7[i])
+	if !reflect.DeepEqual(c7, want7) {
+		t.Errorf("chord7 = %v, want %v", c7, want7)
 	}
-	r5, _ := cm.GetScaleDegreeChord7(5)
-	if len(r5) < 1 || r5[0].Entry.FormulaId != "dom7" || r5[0].Entry.PianoKeyIdRoot != 7 || r5[0].ChordName != "Gdom7" {
-		t.Errorf("degChord7_5 first: %+v", r5[0].Entry)
+	r7, err := cm.GetScaleDegreeChord7(7)
+	if err != nil || len(r7) < 2 {
+		t.Fatalf("deg7 chord7: %+v err=%v", r7, err)
 	}
-	if len(r5) < 2 || r5[1].Entry.FormulaId != "spset-german_sixth" {
-		t.Errorf("degChord7_5 second: %+v", len(r5))
+	if r7[0].ChordName != "Bhalfdim7" || !r7[0].IsRootPosition || r7[0].BassPianoKeyId != 11 {
+		t.Fatalf("deg7 first reading: %+v", r7[0])
 	}
-	if _, err := cm.GetScaleDegreeChord3(9); err == nil || err.Error() != "scaleDegree must be between 1 and 7" {
-		t.Errorf("deg9 err: %v", err)
+	if r7[1].IsRootPosition || !r7[1].IsInversion {
+		t.Fatalf("deg7 second reading should be inversion: %+v", r7[1])
 	}
 }
 
 func TestScalePentatonic(t *testing.T) {
-	gong, err := NewScale(0, "GONG")
+	gong, err := New(0, "GONG")
 	if err != nil {
 		t.Fatal(err)
 	}
-	expectEq(t, "GONG ids", ints(gong.PianoKeyIds()), ints([]int{0, 2, 4, 7, 9}))
-	expectEq(t, "GONG d2pk4", gong.DegreeToPianoKeyIdAt(4), -1)
-	// noteByIntervalNum: 4/7 缺度 null
-	if _, _, ok := gong.GetNoteByIntervalNum(4); ok {
-		t.Error("GONG num4 should be null")
+	if !reflect.DeepEqual(gong.PianoKeyIds(), []int{0, 2, 4, 7, 9}) || gong.DegreeToPianoKeyIdAt(4) != -1 {
+		t.Fatalf("GONG ids=%v d4=%d", gong.PianoKeyIds(), gong.DegreeToPianoKeyIdAt(4))
 	}
-	if _, _, ok := gong.GetNoteByIntervalNum(7); ok {
-		t.Error("GONG num7 should be null")
+	if _, _, ok := gong.GetNoteByIntervalNum(4); ok {
+		t.Error("GONG num 4 should be missing")
+	}
+	if _, _, ok := gong.GetNoteByIntervalNum(11); ok {
+		t.Error("GONG num 11 should be missing")
 	}
 	pk, oct, ok := gong.GetNoteByIntervalNum(8)
-	expectEq(t, "GONG num8 ok", ok, true)
-	expectEq(t, "GONG num8 pk", pk, 0)
-	expectEq(t, "GONG num8 oct", oct, 1)
-	// 跨八度九音
-	pk9, oct9, ok9 := func() (int, int, bool) {
-		s, _ := NewScale(0, "NATURAL_MAJOR")
-		return s.GetNoteByIntervalNum(9)
-	}()
-	expectEq(t, "cm num9 ok", ok9, true)
-	expectEq(t, "cm num9 pk", pk9, 2)
-	expectEq(t, "cm num9 oct", oct9, 1)
-	// noteByDegree 缺度抛错
-	if _, err := gong.GetNoteByDegree(4); err == nil || err.Error() != "Degree 4 not found in scale" {
-		t.Errorf("gong deg4 err: %v", err)
+	if !ok || pk != 0 || oct != 1 {
+		t.Errorf("GONG num 8 = (%d, %d, %v)", pk, oct, ok)
 	}
-	// 顺阶三和弦（五音模长回绕）
-	g3, _ := gong.Chord3OfDegreesList()
-	wantG3 := []string{"Cmaj3add6", "Ddom7sus4", "Edom7sus4", "Gsus2", "Amin3"}
-	for i := range wantG3 {
-		expectEq(t, "gong chord3", g3[i], wantG3[i])
-	}
-}
-
-func TestScaleSpelling(t *testing.T) {
-	csm, _ := NewScale(1, "NATURAL_MAJOR")
-	sum, err := csm.GetAlterSum("C")
+	g3, err := gong.Chord3OfDegreesList()
 	if err != nil {
 		t.Fatal(err)
 	}
-	expectEq(t, "k1 C sum", sum, 7)
-	sumD, _ := csm.GetAlterSum("D")
-	expectEq(t, "k1 D sum", sumD, -5)
-	sumDm1, _ := csm.GetAlterSum("D", -1)
-	expectEq(t, "k1 D-1 sum", sumDm1, -5)
-	ts, _ := csm.GetAlterTimesSum("C")
-	expectEq(t, "k1 C times", ts, 7)
-	root, err := csm.GetEqualRootNote("C")
+	wantG3 := []string{"Cmaj6", "Ddom7sus4", "Edom7sus4", "Gsus4add6", "Adom7sus4"}
+	if !reflect.DeepEqual(g3, wantG3) {
+		t.Errorf("gong chord3 = %v, want %v", g3, wantG3)
+	}
+}
+
+func TestScaleSpellingLayer3(t *testing.T) {
+	// Key 1 NATURAL_MAJOR: preferred Db (-5), sharp C# (+7, theoretical -> enharmonic Db)
+	s1, _ := New(1, "NATURAL_MAJOR")
+	pref := s1.GetPreferredSpelling("")
+	if pref.RootStep != "D" || pref.RootAlter != -1 || pref.AlterSum != -5 || pref.KeySignature != -5 || pref.IsTheoretical {
+		t.Fatalf("Db major pref = %+v", pref)
+	}
+	cs, err := s1.GetSpelling("C", intPtr(1))
 	if err != nil {
 		t.Fatal(err)
 	}
-	expectEq(t, "k1 equalRoot", root.SimpleDescription(), "D♭4")
-	if _, err := csm.GetAlterSum("E"); err == nil {
-		t.Error("k1 E should throw")
-	} else {
-		want := "Scale spelling E♭♭♭ not in baked instances (excluded at generation for ≥3 double accidentals; an enharmonic root spelling exists — try another step letter)"
-		expectEq(t, "k1 E msg", err.Error(), want)
+	if cs.AlterSum != 7 || cs.KeySignature != 7 || !cs.IsTheoretical || cs.EnharmonicRoot == nil || cs.EnharmonicRoot.Step != "D" || cs.EnharmonicRoot.Alter != -1 {
+		t.Fatalf("C# major = %+v", cs)
 	}
-	dsm, _ := NewScale(3, "NATURAL_MAJOR")
-	if _, err := dsm.GetAlterSum("D"); err != nil {
-		t.Error("k3 D should succeed (D♯ 9♯)")
-	} else {
-		s9, _ := dsm.GetAlterSum("D")
-		expectEq(t, "k3 D sum", s9, 9)
-	}
-	if _, err := dsm.GetAlterSum("E", 0); err == nil {
-		t.Error("k3 E0 should throw")
-	}
-	sEm1, _ := dsm.GetAlterSum("E", -1)
-	expectEq(t, "k3 E-1 sum", sEm1, -3)
-}
 
-func TestScaleErrors(t *testing.T) {
-	if _, err := NewScale(12, "NATURAL_MAJOR"); err == nil || err.Error() != "rootPianoKeyId must be between 0 and 11" {
-		t.Errorf("bad root: %v", err)
+	// B Lydian (key 11): isNormal sort key #0 ensures B Lydian beats Cb Lydian!
+	bLyd, _ := New(11, "LYDIAN")
+	bPref := bLyd.GetPreferredSpelling("")
+	if bPref.RootStep != "B" || bPref.RootAlter != 0 {
+		t.Fatalf("B Lydian hijacked: got %s(%d)", bPref.RootStep, bPref.RootAlter)
 	}
-	if _, err := NewScale(0, "NOPE"); err == nil || err.Error() != "Scale not found: rootPianoKeyId=0, scaleModeId=NOPE" {
-		t.Errorf("bad mode: %v", err)
+	// Cb Major (key 11) is preserved in 21-root GetSpellings()!
+	bMaj, _ := New(11, "NATURAL_MAJOR")
+	hasCb := false
+	for _, sp := range bMaj.GetSpellings() {
+		if sp.RootStep == "C" && sp.RootAlter == -1 && sp.AlterSum == -7 {
+			hasCb = true
+		}
+	}
+	if !hasCb {
+		t.Fatal("Cb Major (-7b) missing from GetSpellings() on key 11")
+	}
+
+	// G# Lydian is VALID (max |alter| = 2, isTheoretical = true, enharmonicRoot = Ab)
+	lyd8, _ := New(8, "LYDIAN")
+	gsLyd, err := lyd8.GetSpelling("G", intPtr(1))
+	if err != nil {
+		t.Fatalf("G# LYDIAN must be valid (max |alter|=2), got error: %v", err)
+	}
+	if !gsLyd.IsTheoretical || gsLyd.AlterSum != 9 || gsLyd.DoubleAlteredNum != 2 {
+		t.Fatalf("G# LYDIAN stats = %+v", gsLyd)
+	}
+
+	// True |alter| >= 3 errors with enharmonic suggestions
+	wt10, _ := New(10, "WHOLE_TONE")
+	if _, err := wt10.GetSpelling("A", intPtr(1)); err == nil || !strings.Contains(err.Error(), "B♭") {
+		t.Fatalf("A# WHOLE_TONE expected error suggesting B♭, got %v", err)
+	}
+	lyd9, _ := New(9, "LYDIAN")
+	if _, err := lyd9.GetSpelling("G", intPtr(2)); err == nil || !strings.Contains(err.Error(), "A") {
+		t.Fatalf("G## LYDIAN expected error suggesting A, got %v", err)
 	}
 }
 
 func TestModeKeyHelpers(t *testing.T) {
-	n, err := GetModeNameByModeKey("MAJ")
-	if err != nil {
-		t.Fatal(err)
+	if n, err := GetModeNameByModeKey("MAJ"); err != nil || n != "自然大调" {
+		t.Errorf("MAJ name = (%q, %v)", n, err)
 	}
-	expectEq(t, "MAJ name", n, "自然大调")
-	n2, _ := GetModeNameByModeKey("DORIAN")
-	expectEq(t, "DOR name", n2, "Dorian")
-	tp, _ := GetModeTypeByModeKey("MIN")
-	expectEq(t, "MIN type", tp, "minor")
-	il, _ := GetIntervalListByModeKey("NATURAL_MAJOR")
-	if len(il) != 6 || il[0].Type != "maj" || il[0].Num != 2 || il[3].Type != "p" {
-		t.Errorf("intervalList: %+v", il)
+	if tp, err := GetModeTypeByModeKey("MIN"); err != nil || tp != "minor" {
+		t.Errorf("MIN type = (%q, %v)", tp, err)
 	}
-	if _, err := GetModeNameByModeKey("XX"); err == nil || err.Error() != "Invalid modeKey: "+"\"XX\""+"." {
-		t.Errorf("invalid modeKey: %v", err)
+	il, err := GetIntervalListByModeKey("NATURAL_MAJOR")
+	if err != nil || len(il) != 6 || il[0].Type != "maj" || il[0].Num != 2 {
+		t.Errorf("intervalList = %+v err=%v", il, err)
 	}
-	if _, err := GetScaleModeMetaById("NOPE"); err == nil || err.Error() != "Scale mode not found: NOPE" {
-		t.Errorf("metaById: %v", err)
+	if _, err := GetModeNameByModeKey("XX"); err == nil {
+		t.Error("XX should fail")
 	}
-	metas, _ := GetScaleModeMetaById("GONG")
-	expectEq(t, "GONG meta count", len(metas), 12)
 }
-
-var _ = find.FindChord

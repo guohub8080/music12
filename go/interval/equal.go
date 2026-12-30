@@ -1,6 +1,6 @@
 package interval
 
-import "github.com/guohub8080/music12/go/v5/data"
+import "github.com/guohub8080/music12/go/v6/data"
 
 // EqualOptions — 等音程过滤选项（零值 = 全保留，与 TS defaultTo false 对齐）。
 type EqualOptions struct {

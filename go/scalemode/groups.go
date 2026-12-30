@@ -1,53 +1,46 @@
-// 调式族分组 + deriveTags + getChordTransformByPianoKeyIds + GetNormalRandomNote
-// —— 补齐 TS 根导出面（index.ts）中尚未移植的四件。
 package scalemode
 
-import "github.com/guohub8080/music12/go/v5/data"
+import "github.com/guohub8080/music12/go/v6/data"
 
-// Groups — 按调式族分组的调式 ID（镜像 SCALE_MODE_GROUPS，含漂移防线组）。
-// 组键与 TS 完全一致；新增调式必须入组（防漂移断言在 TS 测试侧）。
+// Groups — 按调式族分组的 45 个唯一调式结构 ID（零重复，并集恰为全部 45 个唯一结构，镜像 TS SCALE_MODE_GROUPS）。
 var Groups = map[string][]string{
-	// 自然大调族（含 IONIAN/AEOLIAN 别名键）
+	// 自然七调式 (7)
 	"DIATONIC": {
-		"NATURAL_MAJOR", "IONIAN", "DORIAN", "PHRYGIAN", "LYDIAN",
-		"MIXOLYDIAN", "NATURAL_MINOR", "AEOLIAN", "LOCRIAN",
+		"NATURAL_MAJOR", "DORIAN", "PHRYGIAN", "LYDIAN",
+		"MIXOLYDIAN", "NATURAL_MINOR", "LOCRIAN",
 	},
-	// 和声大调（七调式制）
+	// 和声大调族 (7)
 	"HARMONIC_MAJOR": {
 		"HARMONIC_MAJOR", "DORIAN_FLAT5", "PHRYGIAN_FLAT4", "LYDIAN_FLAT3",
 		"MIXOLYDIAN_FLAT2", "LYDIAN_AUGMENTED_SHARP2", "LOCRIAN_DOUBLE_FLAT7",
 	},
+	// 旋律大调 (1；同时为旋律小调 V 级 Mixolydian ♭6 的唯一底层结构)
 	"MELODIC_MAJOR": {"MELODIC_MAJOR_DESCENDING"},
-	// 和声小调族
+	// 和声小调族 (7)
 	"HARMONIC_MINOR": {
 		"HARMONIC_MINOR", "LOCRIAN_SHARP6", "IONIAN_SHARP5", "DORIAN_SHARP4",
 		"PHRYGIAN_DOMINANT", "LYDIAN_SHARP2", "ULTRA_LOCRIAN",
 	},
-	// 旋律小调族
+	// 旋律小调族其余 6 个独有结构 (6)
 	"MELODIC_MINOR": {
 		"MELODIC_MINOR_ASCENDING", "DORIAN_FLAT2", "LYDIAN_AUGMENTED",
-		"LYDIAN_DOMINANT", "LOCRIAN_SHARP2", "MIXOLYDIAN_FLAT6", "ALTERED",
+		"LYDIAN_DOMINANT", "LOCRIAN_SHARP2", "ALTERED",
 	},
-	// 双重和声调式族
+	// 双重和声调式族 (6)
 	"DOUBLE_HARMONIC": {
 		"DOUBLE_HARMONIC_MAJOR", "HUNGARIAN_MINOR", "ORIENTAL",
 		"IONIAN_SHARP2_SHARP5", "LYDIAN_SHARP2_SHARP6", "ULTRAPHRYGIAN",
 	},
-	// 中国五声
+	// 中国传统五声 (5)
 	"CHINESE_PENTATONIC": {"GONG", "SHANG", "JUE", "ZHI", "YU"},
-	// 雅乐七声
-	"CHINESE_YAYUE": {"YA_YUE_GONG", "YA_YUE_SHANG", "YA_YUE_JUE", "YA_YUE_ZHI", "YA_YUE_YU"},
-	// 清乐七声
-	"CHINESE_QINGYUE": {"QING_YUE_GONG", "QING_YUE_SHANG", "QING_YUE_JUE", "QING_YUE_ZHI", "QING_YUE_YU"},
-	// 燕乐七声
-	"CHINESE_YANYUE": {"YAN_YUE_GONG", "YAN_YUE_SHANG", "YAN_YUE_JUE", "YAN_YUE_ZHI", "YAN_YUE_YU"},
-	"NEAPOLITAN":     {"NEAPOLITAN_MAJOR", "NEAPOLITAN_MINOR"},
-	"HUNGARIAN":      {"HUNGARIAN_MAJOR"},
-	// 对称/特构六声（P3 批次）
+	// 其他常用系 (3)
+	"NEAPOLITAN": {"NEAPOLITAN_MAJOR", "NEAPOLITAN_MINOR"},
+	"HUNGARIAN":  {"HUNGARIAN_MAJOR"},
+	// 对称/特构六声 (3)
 	"SYMMETRIC_HEXATONIC": {"WHOLE_TONE", "PROMETHEUS", "AUGMENTED"},
 }
 
-// Ids — 全部调式 ID（定义序，63 条）。
+// Ids — 全部 45 个唯一调式结构 ID（定义序）。
 func Ids() []string {
 	out := make([]string, 0, len(data.ScaleModes))
 	for index := range data.ScaleModes {
@@ -56,10 +49,13 @@ func Ids() []string {
 	return out
 }
 
-// GroupOf — 调式 ID 所属的全部组键（无组返回空）。
-func GroupOf(scaleModeId string) []string {
+// GroupOf — 调式 ID（兼容 63 档案 ID 与别名）所属的全部组键（无组返回空）。
+func GroupOf(modeOrProfileId string) []string {
+	canonical, err := ResolveScaleModeId(modeOrProfileId)
+	if err != nil {
+		return []string{}
+	}
 	out := []string{}
-	// map 迭代无序；按键名排序保证稳定
 	keys := make([]string, 0, len(Groups))
 	for key := range Groups {
 		keys = append(keys, key)
@@ -67,7 +63,7 @@ func GroupOf(scaleModeId string) []string {
 	sortStrings(keys)
 	for _, key := range keys {
 		for _, id := range Groups[key] {
-			if id == scaleModeId {
+			if id == canonical {
 				out = append(out, key)
 				break
 			}

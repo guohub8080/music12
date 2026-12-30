@@ -4,9 +4,9 @@ package main
 import (
 	"fmt"
 
-	chordformula "github.com/guohub8080/music12/go/v5/chordformula"
-	radix "github.com/guohub8080/music12/go/v5/radix"
-	scalemode "github.com/guohub8080/music12/go/v5/scalemode"
+	chordformula "github.com/guohub8080/music12/go/v6/chordformula"
+	radix "github.com/guohub8080/music12/go/v6/radix"
+	scalemode "github.com/guohub8080/music12/go/v6/scalemode"
 )
 
 func dispatchRadix(verb string, args []string) error {
@@ -122,7 +122,7 @@ func runRadixInterval(args []string) error {
 	})
 }
 
-// runConstants —— 常量表速查（音名表 + 88 公式 + 60 调式）。
+// runConstants —— 常量表速查（7 音名 + 18 骨架 + 97 公式 + 45 唯一调式 + 63 档案卡）。
 func runConstants(args []string) error {
 	flags := newFlagSet("constants")
 	if err := parseFlexible(flags, args); err != nil {
@@ -132,15 +132,25 @@ func runConstants(args []string) error {
 	for stepIndex := 0; stepIndex < 7; stepIndex++ {
 		steps = append(steps, radix.GetStepByIndex(stepIndex))
 	}
+	skeletonIds := make([]string, 0, len(chordformula.SkeletonIds))
+	for _, sk := range chordformula.SkeletonIds {
+		skeletonIds = append(skeletonIds, string(sk))
+	}
 	formulaIds := make([]string, 0, len(chordformula.AllMetaList()))
 	for _, formulaMeta := range chordformula.AllMetaList() {
 		formulaIds = append(formulaIds, formulaMeta.Id)
 	}
+	scaleModeIds := scalemode.Ids()
+	scaleProfileIds := scalemode.ProfileIds()
 	return writeJSON(map[string]any{
 		"steps":             steps,
+		"skeletonCount":     len(skeletonIds),
+		"skeletonIds":       skeletonIds,
 		"chordFormulaCount": len(formulaIds),
 		"chordFormulaIds":   formulaIds,
-		"scaleModeCount":    len(scalemode.Ids()),
-		"scaleModeIds":      scalemode.Ids(),
+		"scaleModeCount":    len(scaleModeIds),
+		"scaleModeIds":      scaleModeIds,
+		"scaleProfileCount": len(scaleProfileIds),
+		"scaleProfileIds":   scaleProfileIds,
 	})
 }

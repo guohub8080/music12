@@ -1,4 +1,4 @@
-// Package factory — 工厂四件套，音名快捷入口。
+// Package factory — 工厂四件套，音名快捷入口（v6.0）。
 //
 // 行为基准：typescript/factory/{getNote,getChord,getScale,getInterval}.ts。
 // getNote 的默认八度是 5（TS 签名 octave = 5）；类构造默认是 4，两者刻意不同。
@@ -8,10 +8,10 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/guohub8080/music12/go/v5/chord"
-	"github.com/guohub8080/music12/go/v5/interval"
-	"github.com/guohub8080/music12/go/v5/note"
-	"github.com/guohub8080/music12/go/v5/scale"
+	"github.com/guohub8080/music12/go/v6/chord"
+	"github.com/guohub8080/music12/go/v6/interval"
+	"github.com/guohub8080/music12/go/v6/note"
+	"github.com/guohub8080/music12/go/v6/scale"
 )
 
 var stepList = map[string]bool{
@@ -35,22 +35,22 @@ func GetNoteDefaultOctave(step string, alter int) (*note.Note, error) {
 	return GetNote(step, alter, 5)
 }
 
-// GetChord — 音名+变音+公式 ID → Chord（八度无意义，Chord 只用 pianoKeyId）。
-func GetChord(step string, alter int, chordFormulaId string) (*chord.Chord, error) {
+// GetChord — 音名+变音+18 原子骨架 ID → Chord（对新建入口隐藏 97 预置词表，spec/04 §7）。
+func GetChord(step string, alter int, skeleton chord.SkeletonId) (*chord.Chord, error) {
 	rootNote, err := GetNoteDefaultOctave(step, alter)
 	if err != nil {
 		return nil, err
 	}
-	return chord.NewChord(rootNote.PianoKeyId(), chordFormulaId)
+	return chord.New(rootNote.PianoKeyId(), skeleton)
 }
 
-// GetScale — 音名+变音+调式 ID → Scale（mode 自动 trim+大写）。
-func GetScale(step string, alter int, mode string) (*scale.Scale, error) {
+// GetScale — 音名+变音+调式/档案/别名 ID → Scale（mode 自动 trim+大写，spec/05 §9）。
+func GetScale(step string, alter int, modeOrProfileId string) (*scale.Scale, error) {
 	rootNote, err := GetNoteDefaultOctave(step, alter)
 	if err != nil {
 		return nil, err
 	}
-	return scale.NewScale(rootNote.PianoKeyId(), strings.ToUpper(strings.TrimSpace(mode)))
+	return scale.New(rootNote.PianoKeyId(), strings.ToUpper(strings.TrimSpace(modeOrProfileId)))
 }
 
 // GetInterval — 音程类型+度数 → Interval（type 自动 trim）。

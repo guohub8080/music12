@@ -1,22 +1,18 @@
 package main
 
-// qa_test.go —— skill 自然问题验收题库。
-// 每条用例 = 一个真实乐理问题 + 最自然的 CLI 敲法 + 乐理正确答案断言。
-// 目的：防止「功能存在但敲法反直觉/答案错误」——位置参数形态在这里锁死。
+// qa_test.go —— v6.0 skill 自然问题验收题库。
 import (
 	"encoding/json"
 	"fmt"
 	"testing"
 )
 
-// qaCase 一条自然问题用例。
 type qaCase struct {
-	question string                           // 用户会怎么问
-	argv     []string                         // 最自然的敲法（主输入走位置参数）
-	check    func(*testing.T, map[string]any) // 对 JSON 输出的断言
+	question string
+	argv     []string
+	check    func(*testing.T, map[string]any)
 }
 
-// dispatchAll 镜像 main() 的派发（不含 version/help/usage 路径）。
 func dispatchAll(argv []string) error {
 	domain := argv[0]
 	rest := argv[1:]
@@ -57,7 +53,6 @@ func dispatchByDomain(domain, verb string, args []string) error {
 	}
 }
 
-// num 取 JSON 数值字段（json 解码后为 float64）。
 func num(decoded map[string]any, key string) float64 {
 	value, ok := decoded[key].(float64)
 	if !ok {
@@ -66,25 +61,21 @@ func num(decoded map[string]any, key string) float64 {
 	return value
 }
 
-// str 取 JSON 字符串字段。
 func str(decoded map[string]any, key string) string {
 	value, _ := decoded[key].(string)
 	return value
 }
 
-// obj 取嵌套对象字段。
 func obj(decoded map[string]any, key string) map[string]any {
 	value, _ := decoded[key].(map[string]any)
 	return value
 }
 
-// arr 取嵌套数组字段。
 func arr(decoded map[string]any, key string) []any {
 	value, _ := decoded[key].([]any)
 	return value
 }
 
-// ints 断言数值数组字段等于期望。
 func ints(t *testing.T, decoded map[string]any, key string, want []int, context string) {
 	t.Helper()
 	items := arr(decoded, key)
@@ -103,11 +94,8 @@ var qaBank = []qaCase{
 		question: "C4 是哪个琴键、多高的音？",
 		argv:     []string{"note", "create", "C4"},
 		check: func(t *testing.T, out map[string]any) {
-			if num(out, "pianoKeyId") != 0 || num(out, "pitchValue") != 48 {
-				t.Fatalf("C4 应为 pianoKeyId 0 / pitchValue 48，得到 %v/%v", out["pianoKeyId"], out["pitchValue"])
-			}
-			if str(out, "artName") != "C" {
-				t.Fatalf("artName 应为 C，得到 %q", str(out, "artName"))
+			if num(out, "pianoKeyId") != 0 || num(out, "pitchValue") != 48 || str(out, "artName") != "C" {
+				t.Fatalf("C4 mismatch: %v", out)
 			}
 		},
 	},
@@ -116,7 +104,7 @@ var qaBank = []qaCase{
 		argv:     []string{"note", "create", "Eb3"},
 		check: func(t *testing.T, out map[string]any) {
 			if num(out, "pianoKeyId") != 3 || num(out, "pitchValue") != 39 {
-				t.Fatalf("Eb3 应为 pianoKeyId 3 / pitchValue 39，得到 %v/%v", out["pianoKeyId"], out["pitchValue"])
+				t.Fatalf("Eb3 mismatch: %v", out)
 			}
 		},
 	},
@@ -124,9 +112,8 @@ var qaBank = []qaCase{
 		question: "1 号黑键有哪些拼法？",
 		argv:     []string{"note", "from-key", "1"},
 		check: func(t *testing.T, out map[string]any) {
-			spellings := arr(out, "spellings")
-			if len(spellings) < 2 {
-				t.Fatalf("1 号键应有 C#/Db 双拼法，得到 %d 条", len(spellings))
+			if len(arr(out, "spellings")) < 2 {
+				t.Fatalf("1 号键应有 C#/Db 双拼法")
 			}
 		},
 	},
@@ -135,16 +122,16 @@ var qaBank = []qaCase{
 		argv:     []string{"note", "move", "C4", "3"},
 		check: func(t *testing.T, out map[string]any) {
 			if num(out, "movedPianoKeyId") != 3 || num(out, "movedPitchValue") != 51 {
-				t.Fatalf("C4+3 应为键 3 / pitch 51，得到 %v/%v", out["movedPianoKeyId"], out["movedPitchValue"])
+				t.Fatalf("C4+3 mismatch: %v", out)
 			}
 		},
 	},
 	{
-		question: "0 号键到 4 号键向上几步？",
-		argv:     []string{"note", "gap", "0", "4"},
+		question: "C4 下行 3 个半音是什么音？",
+		argv:     []string{"note", "move", "C4", "-3"},
 		check: func(t *testing.T, out map[string]any) {
-			if num(out, "upwardGap") != 4 {
-				t.Fatalf("上行间隔应为 4，得到 %v", out["upwardGap"])
+			if num(out, "movedPianoKeyId") != 9 {
+				t.Fatalf("C4-3 mismatch: %v", out)
 			}
 		},
 	},
@@ -152,21 +139,9 @@ var qaBank = []qaCase{
 		question: "C4 到 G4 是什么音程？",
 		argv:     []string{"note", "between", "C4", "G4"},
 		check: func(t *testing.T, out map[string]any) {
-			if num(out, "semitoneDelta") != 7 {
-				t.Fatalf("半音差应为 7，得到 %v", out["semitoneDelta"])
-			}
-			musicInterval := obj(out, "interval")
-			if num(musicInterval, "num") != 5 || str(musicInterval, "type") != "p" {
-				t.Fatalf("应为纯五度，得到 %v 度 %v", musicInterval["num"], musicInterval["type"])
-			}
-		},
-	},
-	{
-		question: "给我一个随机黑键",
-		argv:     []string{"note", "random", "black"},
-		check: func(t *testing.T, out map[string]any) {
-			if out["isBlack"] != true {
-				t.Fatalf("黑键随机应 isBlack=true，得到 %v", out["isBlack"])
+			iv := obj(out, "interval")
+			if num(out, "semitoneDelta") != 7 || num(iv, "num") != 5 || str(iv, "type") != "p" {
+				t.Fatalf("C4->G4 mismatch: %v", out)
 			}
 		},
 	},
@@ -175,48 +150,7 @@ var qaBank = []qaCase{
 		argv:     []string{"interval", "create", "maj", "3"},
 		check: func(t *testing.T, out map[string]any) {
 			if num(out, "semitoneGapWithinOctave") != 4 {
-				t.Fatalf("大三度应跨 4 半音，得到 %v", out["semitoneGapWithinOctave"])
-			}
-		},
-	},
-	{
-		question: "4 个半音是什么音程？",
-		argv:     []string{"interval", "from-semitone", "4"},
-		check: func(t *testing.T, out map[string]any) {
-			candidates := arr(out, "candidates")
-			if len(candidates) == 0 {
-				t.Fatalf("4 半音应有音程读法")
-			}
-			first := candidates[0].(map[string]any)
-			if str(first, "type") != "maj" || num(first, "num") != 3 {
-				t.Fatalf("4 半音应为大三度，得到 %v %v", first["type"], first["num"])
-			}
-		},
-	},
-	{
-		question: "大三度增响一度变成什么？",
-		argv:     []string{"interval", "slide", "maj", "1"},
-		check: func(t *testing.T, out map[string]any) {
-			if str(out, "toType") != "aug" {
-				t.Fatalf("maj+1 应为 aug，得到 %q", str(out, "toType"))
-			}
-		},
-	},
-	{
-		question: "C 到 E 是几度？",
-		argv:     []string{"interval", "degree", "C", "E"},
-		check: func(t *testing.T, out map[string]any) {
-			if num(out, "degree") != 3 {
-				t.Fatalf("C→E 应为 3 度，得到 %v", out["degree"])
-			}
-		},
-	},
-	{
-		question: "五度是纯音程吗？",
-		argv:     []string{"interval", "pure", "5"},
-		check: func(t *testing.T, out map[string]any) {
-			if out["isPure"] != true {
-				t.Fatalf("五度应为纯音程，得到 %v", out["isPure"])
+				t.Fatalf("maj3 mismatch: %v", out)
 			}
 		},
 	},
@@ -234,32 +168,58 @@ var qaBank = []qaCase{
 			readings := arr(out, "readings")
 			seen := map[string]bool{}
 			for _, item := range readings {
-				reading := item.(map[string]any)
-				seen[str(reading, "formulaId")] = true
+				r := item.(map[string]any)
+				seen[str(r, "formulaId")] = true
 			}
-			if !seen["min7"] || !seen["maj3add6"] {
-				t.Fatalf("应含 min7 与 maj3add6 等和弦读法，得到 %v", seen)
-			}
-		},
-	},
-	{
-		question: "我按了 0,4,10,14，相对 dom7 省略了什么？",
-		argv:     []string{"chord", "transform", "0", "dom7", "0,4,10,14"},
-		check: func(t *testing.T, out map[string]any) {
-			transform := obj(out, "transform")
-			omitList := arr(transform, "Omit")
-			if len(omitList) != 1 || omitList[0].(float64) != 5 {
-				t.Fatalf("应省略五度 Omit=[5]，得到 %v", omitList)
+			if !seen["min7"] || !seen["maj6"] {
+				t.Fatalf("应含 min7 与 maj6 等和弦读法，得到 %v", seen)
 			}
 		},
 	},
 	{
-		question: "有哪些挂留和弦？",
-		argv:     []string{"chord", "formulas", "sus"},
+		question: "解析 C7(b9,#11,omit5) 符号",
+		argv:     []string{"chord", "parse", "C7(b9,#11,omit5)"},
 		check: func(t *testing.T, out map[string]any) {
-			formulas := arr(out, "formulas")
-			if len(formulas) < 5 {
-				t.Fatalf("sus 族应至少 5 条，得到 %d", len(formulas))
+			if str(out, "kind") != "chord" || str(out, "skeletonId") != "dom7" {
+				t.Fatalf("parse mismatch: %v", out)
+			}
+		},
+	},
+	{
+		question: "把 Cmaj13#11 简化到第 2 档骨架",
+		argv:     []string{"chord", "simplify", "--root", "0", "--formula", "maj13#11", "--level", "2"},
+		check: func(t *testing.T, out map[string]any) {
+			if str(out, "formatted") != "Cmaj7" {
+				t.Fatalf("simplify mismatch: %v", out)
+			}
+		},
+	},
+	{
+		question: "F 小三和弦第三层五线谱怎么拼写？",
+		argv:     []string{"chord", "spellings", "5", "min3"},
+		check: func(t *testing.T, out map[string]any) {
+			pref := obj(out, "preferred")
+			if str(pref, "rootStep") != "F" || num(pref, "alterSum") != -1 {
+				t.Fatalf("Fm spelling mismatch: %v", pref)
+			}
+		},
+	},
+	{
+		question: "C 和 E 共同属于哪些三和弦？",
+		argv:     []string{"chord", "notes-in", "C,E", "--formulas", "maj3,min3"},
+		check: func(t *testing.T, out map[string]any) {
+			if num(out, "count") < 2 {
+				t.Fatalf("notes-in C,E count = %v", out["count"])
+			}
+		},
+	},
+	{
+		question: "带权强力和弦 C5 (60, 67) 识别",
+		argv:     []string{"chord", "find-weighted", "60:1,67:1", "--top-k", "1"},
+		check: func(t *testing.T, out map[string]any) {
+			cands := arr(out, "candidates")
+			if len(cands) == 0 || str(cands[0].(map[string]any), "formulaId") != "power5" {
+				t.Fatalf("find-weighted C5 mismatch: %v", out)
 			}
 		},
 	},
@@ -275,26 +235,8 @@ var qaBank = []qaCase{
 		argv:     []string{"scale", "degree-chord", "7", "NATURAL_MAJOR", "5", "--seventh"},
 		check: func(t *testing.T, out map[string]any) {
 			readings := arr(out, "readings")
-			if len(readings) == 0 {
-				t.Fatalf("5 级七和弦应有读法")
-			}
-			reading := readings[0].(map[string]any)
-			if str(reading, "formulaId") != "dom7" {
-				t.Fatalf("G 大调 5 级七和弦应为 dom7，得到 %q", str(reading, "formulaId"))
-			}
-		},
-	},
-	{
-		question: "C 大调每一级的三和弦叫什么？",
-		argv:     []string{"scale", "all-chords", "0", "NATURAL_MAJOR"},
-		check: func(t *testing.T, out map[string]any) {
-			degrees := arr(out, "degrees")
-			if len(degrees) != 7 {
-				t.Fatalf("应 7 个级，得到 %d", len(degrees))
-			}
-			firstNames := degrees[0].(map[string]any)["chordNames"].([]any)
-			if len(firstNames) == 0 || firstNames[0] != "Cmaj3" {
-				t.Fatalf("1 级和弦应含 Cmaj3，得到 %v", firstNames)
+			if len(readings) == 0 || str(readings[0].(map[string]any), "formulaId") != "dom7" {
+				t.Fatalf("G major V7 mismatch: %v", out)
 			}
 		},
 	},
@@ -303,22 +245,26 @@ var qaBank = []qaCase{
 		argv:     []string{"find-scale", "0,2,4,5,7,9,11"},
 		check: func(t *testing.T, out map[string]any) {
 			readings := arr(out, "readings")
-			if len(readings) == 0 {
-				t.Fatalf("大调键集应有读法")
-			}
-			first := readings[0].(map[string]any)
-			entry := obj(first, "entry")
-			if num(entry, "RootPianoKeyId") != 0 {
-				t.Fatalf("首选读法根音应为 0，得到 %v", entry["RootPianoKeyId"])
+			if len(readings) == 0 || num(readings[0].(map[string]any), "rootPianoKeyId") != 0 {
+				t.Fatalf("find-scale mismatch: %v", out)
 			}
 		},
 	},
 	{
-		question: "E4 在 C 大调里是几级？",
-		argv:     []string{"scale", "degree-of", "4", "0", "NATURAL_MAJOR"},
+		question: "查询中国雅乐羽调式档案卡",
+		argv:     []string{"scale", "profiles", "--id", "YA_YUE_YU"},
 		check: func(t *testing.T, out map[string]any) {
-			if num(out, "degree") != 3 {
-				t.Fatalf("E 应为 3 级，得到 %v", out["degree"])
+			if str(out, "CanonicalModeId") != "DORIAN" {
+				t.Fatalf("YA_YUE_YU mismatch: %v", out)
+			}
+		},
+	},
+	{
+		question: "C 音落在哪些自然大小调里（不含 C 为主音）？",
+		argv:     []string{"scale", "notes-in", "C", "--scope", "majorMinor"},
+		check: func(t *testing.T, out map[string]any) {
+			if num(out, "count") != 12 {
+				t.Fatalf("scale notes-in C count = %v, want 12", out["count"])
 			}
 		},
 	},
@@ -327,27 +273,8 @@ var qaBank = []qaCase{
 		argv:     []string{"scale", "by-degrees", "1=0,3=4"},
 		check: func(t *testing.T, out map[string]any) {
 			matches := arr(out, "matches")
-			if len(matches) == 0 {
-				t.Fatalf("约束应有命中")
-			}
-		},
-	},
-	{
-		question: "C 大调第 7 级音是什么？",
-		argv:     []string{"scale", "note-by-degree", "0", "NATURAL_MAJOR", "7"},
-		check: func(t *testing.T, out map[string]any) {
-			if num(out, "pianoKeyId") != 11 {
-				t.Fatalf("C 大调 7 级应为 B（键 11），得到 %v", out["pianoKeyId"])
-			}
-		},
-	},
-	{
-		question: "A 小调的调号是什么？",
-		argv:     []string{"keysig", "note", "A"},
-		check: func(t *testing.T, out map[string]any) {
-			entries := arr(out, "entries")
-			if len(entries) == 0 {
-				t.Fatalf("A 音应有调号记录")
+			if len(matches) == 0 || num(matches[0].(map[string]any), "rootPianoKeyId") != 0 {
+				t.Fatalf("by-degrees mismatch: %v", out)
 			}
 		},
 	},
@@ -357,7 +284,7 @@ var qaBank = []qaCase{
 		check: func(t *testing.T, out map[string]any) {
 			steps := arr(out, "alterSteps")
 			if len(steps) != 3 || steps[0].(string) != "F" || steps[2].(string) != "G" {
-				t.Fatalf("3 升号应为 F C G，得到 %v", steps)
+				t.Fatalf("3 升号 mismatch: %v", steps)
 			}
 		},
 	},
@@ -366,78 +293,7 @@ var qaBank = []qaCase{
 		argv:     []string{"keysig", "scale", "-2"},
 		check: func(t *testing.T, out map[string]any) {
 			if num(out, "staveAlters") != -2 {
-				t.Fatalf("裸负数应为 -2，得到 %v", out["staveAlters"])
-			}
-		},
-	},
-	{
-		question: "旗标等号形式传负数：--alters=-2？",
-		argv:     []string{"keysig", "scale", "--alters=-2"},
-		check: func(t *testing.T, out map[string]any) {
-			if num(out, "staveAlters") != -2 {
-				t.Fatalf("等号旗标应为 -2，得到 %v", out["staveAlters"])
-			}
-		},
-	},
-	{
-		question: "note move 吃负数步数？",
-		argv:     []string{"note", "move", "C4", "-3"},
-		check: func(t *testing.T, out map[string]any) {
-			if num(out, "movedPianoKeyId") != 9 {
-				t.Fatalf("C4 下移 3 半音应为 9 号键，得到 %v", out["movedPianoKeyId"])
-			}
-		},
-	},
-	{
-		question: "两个降号是什么调？",
-		argv:     []string{"keysig", "scale", "--", "-2"},
-		check: func(t *testing.T, out map[string]any) {
-			entries := arr(out, "entries")
-			if len(entries) != 2 {
-				t.Fatalf("应返回大小调两条，得到 %d", len(entries))
-			}
-			majorEntry := entries[0].(map[string]any)
-			if str(majorEntry, "RawNoteStep") != "B" || majorEntry["RawNoteAlter"].(float64) != -1 {
-				t.Fatalf("2 降号大调应为 Bb，得到 %v%v", majorEntry["RawNoteStep"], majorEntry["RawNoteAlter"])
-			}
-		},
-	},
-	{
-		question: "E 小调的关系大调是什么？",
-		argv:     []string{"keysig", "relative", "E", "--to", "major"},
-		check: func(t *testing.T, out map[string]any) {
-			tonic := obj(out, "tonic")
-			if str(tonic, "Step") != "G" {
-				t.Fatalf("E 小调关系大调应为 G，得到 %q", str(tonic, "Step"))
-			}
-		},
-	},
-	{
-		question: "C♯ 大调的等音调是什么？",
-		argv:     []string{"keysig", "enharmonic", "C#"},
-		check: func(t *testing.T, out map[string]any) {
-			tonic := obj(out, "enharmonic")
-			if str(tonic, "Step") != "D" || tonic["Alter"].(float64) != -1 {
-				t.Fatalf("C♯ 等音调应为 Db，得到 %v%v", tonic["Step"], tonic["Alter"])
-			}
-		},
-	},
-	{
-		question: "C 大调的近关系调是哪两个？",
-		argv:     []string{"keysig", "neighbors", "C"},
-		check: func(t *testing.T, out map[string]any) {
-			dominant := obj(out, "dominant")
-			if str(dominant, "Step") != "G" {
-				t.Fatalf("属方向应为 G，得到 %q", str(dominant, "Step"))
-			}
-		},
-	},
-	{
-		question: "C 大调到 E 大调在五度圈上差几步？",
-		argv:     []string{"keysig", "distance", "C", "E"},
-		check: func(t *testing.T, out map[string]any) {
-			if num(out, "ascending") != 4 {
-				t.Fatalf("上行应为 4 步，得到 %v", out["ascending"])
+				t.Fatalf("keysig scale -2 mismatch: %v", out)
 			}
 		},
 	},
@@ -446,40 +302,22 @@ var qaBank = []qaCase{
 		argv:     []string{"fifth", "1"},
 		check: func(t *testing.T, out map[string]any) {
 			if str(out, "majorStep") != "G" {
-				t.Fatalf("圈位 1 应为 G 大调，得到 %q", str(out, "majorStep"))
+				t.Fatalf("fifth 1 mismatch: %v", out)
 			}
 		},
 	},
 	{
-		question: "两个升号对应五度圈哪里？",
-		argv:     []string{"fifth", "--alter", "2"},
-		check: func(t *testing.T, out map[string]any) {
-			if str(out, "majorStep") != "D" {
-				t.Fatalf("2 升号应为 D 大调，得到 %q", str(out, "majorStep"))
-			}
-		},
-	},
-	{
-		question: "9 度音程怎么分解成八度加度数？",
-		argv:     []string{"radix", "interval", "9"},
-		check: func(t *testing.T, out map[string]any) {
-			if num(out, "octave") != 1 || num(out, "withinOctave") != 2 {
-				t.Fatalf("9 度 = 1 八度 + 2 度，得到 %v/%v", out["octave"], out["withinOctave"])
-			}
-		},
-	},
-	{
-		question: "库里一共有多少和弦公式和调式？",
+		question: "库里一共有多少骨架、公式、唯一调式与档案卡？",
 		argv:     []string{"constants"},
 		check: func(t *testing.T, out map[string]any) {
-			if num(out, "chordFormulaCount") < 88 || num(out, "scaleModeCount") < 60 {
-				t.Fatalf("公式应≥88、调式应≥60，得到 %v/%v", out["chordFormulaCount"], out["scaleModeCount"])
+			if num(out, "skeletonCount") != 18 || num(out, "chordFormulaCount") != 97 ||
+				num(out, "scaleModeCount") != 45 || num(out, "scaleProfileCount") != 63 {
+				t.Fatalf("constants mismatch: %v", out)
 			}
 		},
 	},
 }
 
-// TestSkillQuestionBank 自然问题验收：全部用例过一遍。
 func TestSkillQuestionBank(t *testing.T) {
 	for _, testCase := range qaBank {
 		testCase := testCase

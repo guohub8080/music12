@@ -1,171 +1,192 @@
-// notes 家族——音符×调式查询，与 typescript/Find/notes/ 三件对齐。
-// 输入域：pianoKeyId(0-11)（非 MIDI）。
 package find
 
 import (
-	"github.com/guohub8080/music12/go/v5/data"
+	"fmt"
+
+	"github.com/guohub8080/music12/go/v6/data"
+	"github.com/guohub8080/music12/go/v6/scale"
+	"github.com/guohub8080/music12/go/v6/scalemode"
 )
 
-// NoteDegree — 音符在调式中的度数信息。
-type NoteDegree struct {
-	PianoKeyId int
-	Degree     int
-	Alter      int
+// FindNotesInScalesOptions — FindNotesInScales 选项（spec/06 §6.3）。
+type FindNotesInScalesOptions struct {
+	Scope          ScaleScope   // 单档预设（默认 ScopeMajorMinor）
+	Scopes         []ScaleScope // 多档预设并集（非 nil 时优先于 Scope）
+	ScaleModeIds   []string     // 精确限定 45 结构 ID / 63 档案 ID / 别名（非 nil 时优先于 Scope/Scopes）
+	ExcludeRoots   []any        // 显式排除主音
+	IncludeOwnRoot bool         // 单音输入时是否保留以该音自身为主音的调式（默认 false）
+	Limit          *int         // 可选最大返回条数上限
 }
 
-// NotesInScale — 音符组在调式中的匹配信息。
-type NotesInScale struct {
-	NoteDegrees []NoteDegree
-	Instance    *data.ScaleInstance
+// NoteInScaleMatch — 单个音在命中调式中的级数、变音与半音角色。
+type NoteInScaleMatch struct {
+	PianoKeyId     int    `json:"pianoKeyId"`
+	PianoKeySymbol string `json:"pianoKeySymbol"`
+	Semitones      int    `json:"semitones"`
+	Degree         int    `json:"degree"`
+	Alter          int    `json:"alter"`
 }
 
-// NotesInScalesOptions — scaleModeIds 过滤。
-type NotesInScalesOptions struct {
+// NotesInScaleResult — FindNotesInScales 单条命中结果（spec/06 §6.3）。
+type NotesInScaleResult struct {
+	RootPianoKeyId     int                      `json:"rootPianoKeyId"`
+	RootPianoKeySymbol string                   `json:"rootPianoKeySymbol"`
+	ScaleModeId        string                   `json:"scaleModeId"`
+	ActiveProfileId    string                   `json:"activeProfileId"`
+	CnName             string                   `json:"cnName"`
+	ScaleName          string                   `json:"scaleName"`
+	ProfileIds         []string                 `json:"profileIds"`
+	Profiles           []*data.ScaleProfileData `json:"profiles"`
+	PianoKeyIds        []int                    `json:"pianoKeyIds"`
+	MatchedNotes       []NoteInScaleMatch       `json:"matchedNotes"`
+
+	scaleCached bool
+	scaleVal    *scale.Scale
+}
+
+// Scale — 惰性构造并缓存的第二层 *scale.Scale 实例（按 ActiveProfileId 构造）。
+func (r *NotesInScaleResult) Scale() (*scale.Scale, error) {
+	if r.scaleCached {
+		return r.scaleVal, nil
+	}
+	s, err := scale.New(r.RootPianoKeyId, r.ActiveProfileId)
+	if err != nil {
+		return nil, err
+	}
+	r.scaleVal = s
+	r.scaleCached = true
+	return s, nil
+}
+
+// FindNotesInScales — 反查单个或多个音落在哪些调式中及各自充当第几级（7 档冷热 Scope + 540 条轻量位掩码池，spec/06 §6.3）。
+func FindNotesInScales(notes any, opts *FindNotesInScalesOptions) ([]NotesInScaleResult, error) {
+	normalizedIds, inputMask, err := normalizePianoKeyInputs(notes)
+	if err != nil {
+		return nil, err
+	}
+
+	var excludeRoots []any
+	var includeOwnRoot bool
+	var limit *int
+	var scope ScaleScope
+	var scopes []ScaleScope
+	var modeIds []string
+	var hasModeIds bool
+
+	if opts != nil {
+		excludeRoots = opts.ExcludeRoots
+		includeOwnRoot = opts.IncludeOwnRoot
+		limit = opts.Limit
+		scope = opts.Scope
+		scopes = opts.Scopes
+		if opts.ScaleModeIds != nil {
+			modeIds = opts.ScaleModeIds
+			hasModeIds = true
+		}
+	}
+
+	excludedRoots, err := buildExcludedRootSet(normalizedIds, excludeRoots, includeOwnRoot)
+	if err != nil {
+		return nil, err
+	}
+
+	if limit != nil {
+		if *limit < 0 {
+			return nil, fmt.Errorf("limit must be a non-negative integer.")
+		}
+		if *limit == 0 {
+			return []NotesInScaleResult{}, nil
+		}
+	}
+
+	filter, err := resolveScaleFilter(scope, scopes, modeIds, hasModeIds, ScopeMajorMinor)
+	if err != nil {
+		return nil, err
+	}
+
+	start, end := 0, len(scalePool)
+	if filter.useContiguous {
+		start, end = filter.sliceStart, filter.sliceEnd
+	}
+
+	results := []NotesInScaleResult{}
+	for i := start; i < end; i++ {
+		entry := &scalePool[i]
+		if filter.allowedModes != nil && !filter.allowedModes[entry.scaleModeId] {
+			continue
+		}
+		if excludedRoots[entry.rootPianoKeyId] {
+			continue
+		}
+		if (entry.keyMask & inputMask) != inputMask {
+			continue
+		}
+
+		activeProfileId := entry.scaleModeId
+		if ov, ok := filter.profileOverrideByMode[entry.scaleModeId]; ok {
+			activeProfileId = ov
+		}
+		cnName := entry.meta.CnName
+		if p, pErr := scalemode.GetScaleProfileById(activeProfileId); pErr == nil {
+			cnName = p.CnName
+		}
+
+		matched := make([]NoteInScaleMatch, len(normalizedIds))
+		for idx, pk := range normalizedIds {
+			matched[idx] = NoteInScaleMatch{
+				PianoKeyId:     pk,
+				PianoKeySymbol: pianoKeySymbolOf(pk),
+				Semitones:      (pk - entry.rootPianoKeyId + 12) % 12,
+				Degree:         entry.pianoKeyIdToDegree[pk],
+				Alter:          entry.pianoKeyIdToAlter[pk],
+			}
+		}
+
+		pksCopy := make([]int, len(entry.pianoKeyIds))
+		copy(pksCopy, entry.pianoKeyIds)
+
+		results = append(results, NotesInScaleResult{
+			RootPianoKeyId:     entry.rootPianoKeyId,
+			RootPianoKeySymbol: entry.rootPianoKeySymbol,
+			ScaleModeId:        entry.scaleModeId,
+			ActiveProfileId:    activeProfileId,
+			CnName:             cnName,
+			ScaleName:          entry.rootPianoKeySymbol + "·" + cnName,
+			ProfileIds:         entry.meta.ProfileIds,
+			Profiles:           entry.profiles,
+			PianoKeyIds:        pksCopy,
+			MatchedNotes:       matched,
+		})
+
+		if limit != nil && len(results) >= *limit {
+			break
+		}
+	}
+	return results, nil
+}
+
+// DegreePositionConstraint — 度数位置约束（复音程 8–14 自动归一）。
+type DegreePositionConstraint struct {
+	PianoKeyId int `json:"pianoKeyId"`
+	As         int `json:"as"`
+}
+
+// FindScaleByDegreePositionsOptions — FindScaleByDegreePositions 可选范围过滤（默认 ScopeAll）。
+type FindScaleByDegreePositionsOptions struct {
+	Scope        ScaleScope
+	Scopes       []ScaleScope
 	ScaleModeIds []string
 }
 
-// NoteDegreeInScale — 单音在调式中的级数信息。
-type NoteDegreeInScale struct {
-	Degree   int
-	Alter    int
-	Instance *data.ScaleInstance
-}
-
-// DegreePositionConstraint — 度数位置约束（复音程 8-14 自动归一）。
-type DegreePositionConstraint struct {
-	PianoKeyId int
-	As         int
-}
-
-// ScaleData — findScaleByDegreePositions 返回的调式数据。
+// ScaleData — FindScaleByDegreePositions 返回项（v6.0 正名 RootPianoKeyId + ProfileIds，spec/06 §6.4）。
 type ScaleData struct {
-	RootNotePianoKey         int
-	ScaleModeId              string
-	NotesPianoKeyList        []int
-	OrderedNotesPianoKeyList []int
+	RootPianoKeyId    int      `json:"rootPianoKeyId"`
+	ScaleModeId       string   `json:"scaleModeId"`
+	ProfileIds        []string `json:"profileIds"`
+	PianoKeyIds       []int    `json:"pianoKeyIds"`
+	PianoKeyIdsSorted []int    `json:"pianoKeyIdsSorted"`
 }
 
-func modeIdOf(inst *data.ScaleInstance) string {
-	return data.ScaleModes[inst.ModeIdx].Id
-}
-
-func modeAllowed(inst *data.ScaleInstance, ids []string) bool {
-	if len(ids) == 0 {
-		return true
-	}
-	id := modeIdOf(inst)
-	for _, want := range ids {
-		if want == id {
-			return true
-		}
-	}
-	return false
-}
-
-// FindNotesInScales — 查找一组音符共同属于哪些调式。
-// 每个结果 noteDegrees 按输入顺序记录度数与变音。
-func FindNotesInScales(notePianoKeyIds []int, opts *NotesInScalesOptions) []NotesInScale {
-	var ids []string
-	if opts != nil {
-		ids = opts.ScaleModeIds
-	}
-	out := []NotesInScale{}
-	for instanceIndex := range data.ScaleInstances {
-		inst := &data.ScaleInstances[instanceIndex]
-		if !modeAllowed(inst, ids) {
-			continue
-		}
-		noteDegrees := make([]NoteDegree, 0, len(notePianoKeyIds))
-		all := true
-		for _, pianoKeyId := range notePianoKeyIds {
-			if pianoKeyId < 0 || pianoKeyId > 11 {
-				all = false
-				break
-			}
-			degree := inst.PianoKeyIdToDegree[pianoKeyId]
-			if degree == -1 {
-				all = false
-				break
-			}
-			alter := 0
-			if inst.DegreeAlterations[degree-1] != -1 {
-				alter = inst.DegreeAlterations[degree-1]
-			}
-			noteDegrees = append(noteDegrees, NoteDegree{PianoKeyId: pianoKeyId, Degree: degree, Alter: alter})
-		}
-		if all {
-			out = append(out, NotesInScale{NoteDegrees: noteDegrees, Instance: inst})
-		}
-	}
-	return out
-}
-
-// AreNotesInScale — 一组音符是否全部属于指定调式。
-func AreNotesInScale(notePianoKeyIds []int, rootPianoKeyId int, scaleModeId string) bool {
-	for instanceIndex := range data.ScaleInstances {
-		inst := &data.ScaleInstances[instanceIndex]
-		if inst.PianoKeyIdRoot == rootPianoKeyId && modeIdOf(inst) == scaleModeId {
-			for _, pianoKeyId := range notePianoKeyIds {
-				if pianoKeyId < 0 || pianoKeyId > 11 || inst.PianoKeyIdToDegree[pianoKeyId] == -1 {
-					return false
-				}
-			}
-			return true
-		}
-	}
-	return false
-}
-
-// FindNoteDegreeInAllScales — 单音在所有调式中的级数（自动排除该音为根音的调）。
-func FindNoteDegreeInAllScales(pianoKeyId int, opts *NotesInScalesOptions) []NoteDegreeInScale {
-	var ids []string
-	if opts != nil {
-		ids = opts.ScaleModeIds
-	}
-	out := []NoteDegreeInScale{}
-	for instanceIndex := range data.ScaleInstances {
-		inst := &data.ScaleInstances[instanceIndex]
-		if !modeAllowed(inst, ids) {
-			continue
-		}
-		if inst.PianoKeyIdRoot == pianoKeyId {
-			continue
-		}
-		if pianoKeyId < 0 || pianoKeyId > 11 {
-			continue
-		}
-		degree := inst.PianoKeyIdToDegree[pianoKeyId]
-		if degree == -1 {
-			continue
-		}
-		alter := 0
-		if inst.DegreeAlterations[degree-1] != -1 {
-			alter = inst.DegreeAlterations[degree-1]
-		}
-		out = append(out, NoteDegreeInScale{Degree: degree, Alter: alter, Instance: inst})
-	}
-	return out
-}
-
-// FindNoteDegreeInScale — 单音在指定调式中的级数；不在调内返回 false。
-func FindNoteDegreeInScale(pianoKeyId int, rootPianoKeyId int, scaleModeId string) (int, bool) {
-	for instanceIndex := range data.ScaleInstances {
-		inst := &data.ScaleInstances[instanceIndex]
-		if inst.PianoKeyIdRoot == rootPianoKeyId && modeIdOf(inst) == scaleModeId {
-			if pianoKeyId < 0 || pianoKeyId > 11 {
-				return 0, false
-			}
-			degree := inst.PianoKeyIdToDegree[pianoKeyId]
-			if degree == -1 {
-				return 0, false
-			}
-			return degree, true
-		}
-	}
-	return 0, false
-}
-
-// normalizeDegree — 复音程归一（0/1→1；8-14→-7）。
 func normalizeDegree(degree int) int {
 	if degree == 0 || degree == 1 {
 		return 1
@@ -176,44 +197,73 @@ func normalizeDegree(degree int) int {
 	return degree
 }
 
-// FindScaleByDegreePositions — 度数位置约束查找调式。
-// 与 FindNotesInScales 的区别：这里指定「度数位置」（根音是 C、三度是 E），
-// 而非仅音符组合。
-func FindScaleByDegreePositions(constraints []DegreePositionConstraint) []ScaleData {
+// FindScaleByDegreePositions — 根据度数位置约束查找调式（复用 540 条轻量索引池，支持 7 档 Scope，spec/06 §6.4）。
+func FindScaleByDegreePositions(constraints []DegreePositionConstraint, opts ...*FindScaleByDegreePositionsOptions) ([]ScaleData, error) {
 	if len(constraints) == 0 {
-		return []ScaleData{}
+		return []ScaleData{}, nil
 	}
-	constraintMap := map[int]int{}
-	for _, constraint := range constraints {
-		degree := normalizeDegree(constraint.As)
-		if degree >= 1 && degree <= 7 {
-			constraintMap[degree] = constraint.PianoKeyId
+
+	var scope ScaleScope
+	var scopes []ScaleScope
+	var modeIds []string
+	var hasModeIds bool
+	if len(opts) > 0 && opts[0] != nil {
+		scope = opts[0].Scope
+		scopes = opts[0].Scopes
+		if opts[0].ScaleModeIds != nil {
+			modeIds = opts[0].ScaleModeIds
+			hasModeIds = true
 		}
 	}
+
+	filter, err := resolveScaleFilter(scope, scopes, modeIds, hasModeIds, ScopeAll)
+	if err != nil {
+		return nil, err
+	}
+
+	constraintMap := map[int]int{}
+	for _, c := range constraints {
+		d := normalizeDegree(c.As)
+		if d >= 1 && d <= 7 {
+			constraintMap[d] = c.PianoKeyId
+		}
+	}
+	if len(constraintMap) == 0 {
+		return []ScaleData{}, nil
+	}
+
+	start, end := 0, len(scalePool)
+	if filter.useContiguous {
+		start, end = filter.sliceStart, filter.sliceEnd
+	}
+
 	out := []ScaleData{}
-	for instanceIndex := range data.ScaleInstances {
-		inst := &data.ScaleInstances[instanceIndex]
+	for i := start; i < end; i++ {
+		entry := &scalePool[i]
+		if filter.allowedModes != nil && !filter.allowedModes[entry.scaleModeId] {
+			continue
+		}
 		match := true
-		for degree, expected := range constraintMap {
-			// TS 语义：缺度在表里是 null，与任何期望值都不相等（含 -1 输入）
-			actual := inst.DegreeToPianoKeyId[degree-1]
-			if actual == -1 || actual != expected {
+		for d, expected := range constraintMap {
+			if entry.degreeToPianoKeyId[d-1] != expected {
 				match = false
 				break
 			}
 		}
-		if match {
-			ids := make([]int, len(inst.PianoKeyIds))
-			copy(ids, inst.PianoKeyIds)
-			sorted := make([]int, len(inst.PianoKeyIdsSorted))
-			copy(sorted, inst.PianoKeyIdsSorted)
-			out = append(out, ScaleData{
-				RootNotePianoKey:         inst.PianoKeyIdRoot,
-				ScaleModeId:              modeIdOf(inst),
-				NotesPianoKeyList:        ids,
-				OrderedNotesPianoKeyList: sorted,
-			})
+		if !match {
+			continue
 		}
+		pks := make([]int, len(entry.pianoKeyIds))
+		copy(pks, entry.pianoKeyIds)
+		sortedPks := make([]int, len(entry.pianoKeyIdsSorted))
+		copy(sortedPks, entry.pianoKeyIdsSorted)
+		out = append(out, ScaleData{
+			RootPianoKeyId:    entry.rootPianoKeyId,
+			ScaleModeId:       entry.scaleModeId,
+			ProfileIds:        entry.meta.ProfileIds,
+			PianoKeyIds:       pks,
+			PianoKeyIdsSorted: sortedPks,
+		})
 	}
-	return out
+	return out, nil
 }
