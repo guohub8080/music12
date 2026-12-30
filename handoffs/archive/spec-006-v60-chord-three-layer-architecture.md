@@ -1,6 +1,6 @@
 ---
 id: spec-006-v60-chord-three-layer-architecture
-status: READY_FOR_REVIEW
+status: CLOSED
 owner: planner-spec006
 base_commit: 837a0fc
 platforms_required:

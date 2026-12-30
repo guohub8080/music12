@@ -1,6 +1,6 @@
 ---
 id: spec-005-v60-scale-three-layer-architecture
-status: READY_FOR_REVIEW
+status: CLOSED
 owner: planner-spec005
 base_commit: "3149066"
 platforms_required:

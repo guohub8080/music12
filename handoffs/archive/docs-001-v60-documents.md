@@ -1,6 +1,6 @@
 ---
 id: docs-001-v60-documents
-status: READY_FOR_REVIEW
+status: CLOSED
 owner: worker-docs001
 base_commit: c806787
 platforms_required:

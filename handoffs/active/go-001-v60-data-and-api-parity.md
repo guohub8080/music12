@@ -1,8 +1,8 @@
 ---
 id: go-001-v60-data-and-api-parity
-status: DRAFT
+status: OPEN
 owner: go-exec
-base_commit: "cdf4894"
+base_commit: 4ed6b68
 depends_on:
   - ts-002-v60-full-ts-pipeline-and-portdata
 platforms_required:
@@ -22,6 +22,7 @@ readonly_specs:
   - spec/10-industrial-gaps.md
   - test/vectors/golden-vectors.json
   - test/vectors/api-v60-vectors.json
+  - handoffs/archive/ts-002-v60-full-ts-pipeline-and-portdata.md
 ---
 
 ## 1. ORDER（仅 Planner / 人类可写，Worker 只读）

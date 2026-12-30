@@ -1,6 +1,6 @@
 ---
 id: spec-002-v60-find-root-and-spec-closure
-status: READY_FOR_REVIEW
+status: CLOSED
 owner: planner-spec002
 base_commit: f752234
 platforms_required:

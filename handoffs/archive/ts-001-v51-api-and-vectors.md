@@ -1,6 +1,6 @@
 ---
 id: ts-001-v51-api-and-vectors
-status: READY_FOR_REVIEW
+status: CLOSED
 owner: worker-ts001
 base_commit: a351a9b
 depends_on:

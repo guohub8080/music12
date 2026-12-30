@@ -1,6 +1,6 @@
 ---
 id: spec-004-v60-scale-profiles-and-scopes
-status: READY_FOR_REVIEW
+status: CLOSED
 owner: planner-spec004
 base_commit: 8c05fcb
 platforms_required:

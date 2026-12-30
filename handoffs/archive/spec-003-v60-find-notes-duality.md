@@ -1,6 +1,6 @@
 ---
 id: spec-003-v60-find-notes-duality
-status: READY_FOR_REVIEW
+status: CLOSED
 owner: planner-spec003
 base_commit: df9d8ec
 platforms_required:

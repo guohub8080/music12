@@ -1,6 +1,6 @@
 ---
 id: ts-002-v60-full-ts-pipeline-and-portdata
-status: READY_FOR_REVIEW
+status: CLOSED
 owner: ts-exec
 base_commit: a4ee6ef
 platforms_required:
