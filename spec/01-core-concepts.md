@@ -113,19 +113,18 @@ C♭4 (4, −1) 与 B3 (3, 11) 同为 47；B♯3 (3, 12) 与 C4 (4, 0) 同为 48
 3. **输出层**：拼写（C♯ 还是 D♭）是输出信息，由消费端按上下文从 `spellings`/
    `getNotes()`/`formatChordSymbol()` 中自选；库**禁止**在底层身份域掺入拼写歧义。
 
-### 4.2 和弦三层分离：18 原子骨架构造、内部 97 预置词典与展示/解析严格分离（用户裁决 2026-12-24）
+### 4.2 和弦三层递进 + 预置词典幕后化（用户裁决 2026-12-24 / 2026-12-30）
 
-与 `pianoKeyId` ↔ 音名拼写同构，和弦在 `v6.0` 起**必须**严格区分三层职责，彻底解除「97 个预置和弦」对使用端新建和弦的束缚：
+与 §4.1 `pianoKeyId`、§4.3 音阶三层模型 **100% 镜像对称**，和弦在 `v6.0` 起严格按以下三层解耦（同时彻底解除「97 个预置和弦」对新建入口的束缚，并废除旧 1.3 MB `chord-instances.json` 烘焙巨表）：
 
-1. **使用端代数构造层（18 个 `T_SkeletonId` + `decorations`，对新建入口隐藏 97 预置词表）**：
-   - 面向业务调用者手搭和弦的唯一代数入口：`new Chord(rootPianoKeyId, skeletonId)` 与 `getChord(step, alter, skeletonId)` **严格只接收 18 个原子功能骨架 ID（`T_SkeletonId`）**（6 个三音/挂留 + 2 个四音六度 `maj6`/`min6` + 6 个四音七度 + 4 个挂留七度）；
-   - 一切变音、附加音、三度高叠延伸（9/11/13）与省略均作为可变装饰面板（`.set(...)` / `.ext(9|11|13)` / `.setOmit(...)`）叠加在骨架之上，随时可通过 `.toSkeleton()`（退回 18 功能骨架）或 `.toTriadSkeleton()`（退回 6 三音/挂留根基）无损剥离，且天然支持 97 预置表之外的任意合法装饰组合。
-2. **内部预置反查与命名词典层（97 个 `T_ChordFormulaId`，退居幕后）**：
-   - 97 个规范 `chordFormulaId` **不再**暴露为 `new Chord` / `getChord` 的新建参数，仅承担三项内部/只读职责：① `findChord` / `chord-hash-3..7` / `scoreChroma` 的编译期 O(1) 哈希种子；② `Chord` 计算 `cnName` / `scoreSymbol` / `matchedFormulaId` 时的 `(skeletonId, decorations) ↔ formulaId` O(1) 逆向命名词典；③ `getChordFormulaByTags` 只读和弦图鉴元数据；
-   - **语法铁律（必须）**：全部 97 个 `chordFormulaId` 满足 `^[a-z][a-z0-9#]*$`——全小写 ASCII 字母开头，**禁止**数字开头，**禁止**括号、斜杠、空格或 Unicode 音乐符号（`°`、`ø`、`Δ`、`♯`、`♭`），并显式携带家族前缀（如 `maj6`、`maj3add2`、`sus2add6`、`dom7add13`、`maj7#5`）。
-3. **展示输出与文本解析层（`scoreDisplay` / `formatChordSymbol` / `parseChordSymbol` / `Chord.fromSymbol`）**：
-   - **输出层（1:N 风格投影）**：面向人类阅读与乐谱渲染（如 `maj6` → `"6"`、`maj6add9` → `"69"`、`sus2add6` → `"6sus2"`、`maj3b5` → `"(b5)"`、`maj7` 家族按 `qualityStyle` 统一投影为 `Cmaj7` / `CM7` / `CΔ7`）；
-   - **解析层（N:1 多对一收敛）**：同时接受流行/爵士记谱、Harte 记谱与内部公式名（`C+`、`C:aug`、`Cmaj3#5`、`C(b5)`、`Cm7b5`），统一收敛到规范 `(rootPianoKeyId, skeletonId, decorations, bassPianoKeyId)`。
+1. **第一层：无根音音程面板↔半音模板层（18 原子骨架 `T_SkeletonId` + `decorations` / 幕后 97 词典）**：
+   - 使用端唯一代数新建入口：`new Chord(rootPianoKeyId, skeletonId)` 与 `getChord(step, alter, skeletonId)` **严格只接收 18 个原子功能骨架 ID**，变音、附加音、高叠（9/11/13）与省略作为 `decorations` 叠加，支持 `.toSkeleton()` / `.toTriadSkeleton()` 双层剥离及 97 表外任意组合；每个有效度数音程对应精确跨八度半音距离 `semitoneGap` 与八度内 12-bit `baseKeyMask`；
+   - 97 个规范 `chordFormulaId`（全小写 ASCII 满足 `^[a-z][a-z0-9#]*$`）退居幕后，专供编译期哈希烘焙、`scoreChroma` 模板、`(skeletonId, decorations) ↔ formulaId` O(1) 命名认亲与只读图鉴查询。
+2. **第二层：客观琴键合成层（`Chord = rootPianoKeyId + 半音偏移 mod 12`）**：
+   - 直接由 `(rootPianoKeyId + semitoneGap) % 12` 合成客观琴键和弦；**永远合法存在、绝不因重升降超界报错、零实例表依赖**，移除旧第二层上丢弃度数盲猜音名的破损方法。
+3. **第三层：五线谱音名拼写、变音统计与文本记谱层（`ChordSpelling` + `formatChordSymbol` / `parseChordSymbol`）**：
+   - **五线谱音名拼写（`ChordSpelling`，与 `ScaleSpelling` 同名同构）**：通过 `chord.getSpellings()` / `getPreferredSpelling()` / `getSpelling(step, alter?)` 按七进制一音一字母铁律与跨八度 `semitoneGap` 实时推导 `{ degree, step, alter, octaveOffset }` 及变音统计（`Fm → F, A♭, C`，`Cdim7 → C, E♭, G♭, B𝄫`，表外和弦同样精确）；任一度需 `|alter| >= 3`（如 `F♭dim7` 撞上三重降）时在第三层**判定不存在**；
+   - **谱面符号输出与解析**：`formatChordSymbol`（1:N 风格投影）与 `parseChordSymbol` / `Chord.fromSymbol`（N:1 多方言收敛）。
 
 ### 4.3 音阶三层递进 + 文化档案分离（`ScaleMode` → `Scale` → `ScaleSpelling`，用户裁决 2026-12-30）
 

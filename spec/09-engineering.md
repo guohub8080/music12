@@ -95,18 +95,20 @@ exdevai check         # 治理与内置硬约束
 1. **根模块与 `prelude`（`rust/src/lib.rs`）**：
    - **必须**保留全部既有 `pub mod *` 声明以保证子模块路径结构清晰；
    - 新增 `pub mod prelude` 并在根部 `pub use` 高频类型与函数：
-     - 核心实体：`Note`, `Interval`, `IntervalType`, `Chord`, `SkeletonId`, `TriadSkeletonId`, `Scale`, `CircleOfFifths`
-     - 查找与低音：`find_chord`, `find_by_hash`, `find_by_scale_hash`, `get_bass_piano_key_id`,
-       `is_inversion`, `slash_display`, `FindConfig`, `FallbackMode`, `ChordReading`, `FindResult`,
-       `ScaleHashOptions`, `ScaleHashReading`, `SetEntity`, `PcsetResult`
-     - 错误与工厂：`Music12Error`, `ChordError`, `IntervalError`, `InvalidNote`,
-       `factory::{get_note, get_interval, get_chord, get_scale}`
-     - v6.0 新 API：`parse_chord_symbol`, `parsed_chord_to_chord`, `ParsedChordSymbol`, `ParsedChordKind`,
-       `format_chord_symbol`, `simplify_chord`, `format_chord_degree`,
-       `score_chroma`, `find_chord_weighted`, `ChromaScoreConfig`, `ChromaChordCandidate`, `WeightedMidiNote`。
-   - **18 骨架强类型构造契约（必须，对齐 `spec/04 §1–§3`）**：
+      - 核心实体：`Note`, `Interval`, `IntervalType`, `Chord`, `ChordSpelling`, `ChordDegreeNote`, `SkeletonId`, `TriadSkeletonId`, `Scale`, `ScaleSpelling`, `ScaleDegreeNote`, `CircleOfFifths`
+      - 查找与低音：`find_chord`, `find_by_hash`, `find_by_scale_hash`, `find_notes_in_chords`, `find_notes_in_scales`, `get_bass_piano_key_id`,
+        `is_inversion`, `slash_display`, `FindConfig`, `FallbackMode`, `ChordReading`, `FindResult`,
+        `ScaleScope`, `ScaleHashOptions`, `ScaleHashReading`, `SetEntity`, `PcsetResult`
+      - 错误与工厂：`Music12Error`, `ChordError`, `IntervalError`, `InvalidNote`,
+        `factory::{get_note, get_interval, get_chord, get_scale}`
+      - v6.0 新 API：`parse_chord_symbol`, `parsed_chord_to_chord`, `ParsedChordSymbol`, `ParsedChordKind`,
+        `spelling_to_notes`, `format_chord_symbol`, `simplify_chord`, `format_chord_degree`,
+        `score_chroma`, `find_chord_weighted`, `ChromaScoreConfig`, `ChromaChordCandidate`, `WeightedMidiNote`。
+   - **18 骨架强类型构造与三层 `Chord → ChordSpelling` 契约（必须，对齐 `spec/04 §1–§5`）**：
+     - 第一层 `ChordFormulaData` 注入 `base_key_mask: u16`（及双射骨架元数据），**删除 `gen_nearest_chords.rs`**（`find_notes_in_chords` 与 `find_pcset` 直接从静态 `data::CHORD_FORMULAS` 位旋转 12 根音内存构建轻量索引）；
      - 公开 `#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)] pub enum SkeletonId`（18 项：`Maj3, Min3, Dim3, Aug3, Sus2, Sus4, Maj6, Min6, Maj7, Dom7, Min7, HalfDim7, Dim7, MinMaj7, Dom7Sus2, Dom7Sus4, Maj7Sus2, Maj7Sus4`）与 `TriadSkeletonId`（6 项）；
-     - `Chord::new(root_piano_key_id: u8, skeleton: SkeletonId) -> Result<Self, Music12Error>` 与 `factory::get_chord(step, alter, skeleton: SkeletonId)` **只接收 18 项 `SkeletonId`**，将内部 97 预置词表对新建入口隐藏；提供 `Chord::from_symbol(symbol: &str) -> Result<Self, Music12Error>`、`.set(...)`、`.ext(9|11|13)`、`.to_skeleton()`、`.to_triad_skeleton()`。
+     - 第二层 `Chord::new(root_piano_key_id: u8, skeleton: SkeletonId) -> Result<Self, Music12Error>` 与 `factory::get_chord(step, alter, skeleton: SkeletonId)` **只接收 18 项 `SkeletonId`**，将内部 97 预置词表对新建入口隐藏；提供 `Chord::from_symbol(symbol: &str) -> Result<Self, Music12Error>`、`.set(...)`、`.ext(9|11|13)`、`.to_skeleton()`、`.to_triad_skeleton()`、`key_mask()`、`degree_to_piano_key_id()`，并移除旧第二层等音盲拼方法（`get_notes_list` / `get_root_notes` / `simple_description`）；
+     - 第三层 `ChordSpelling`：提供 `get_spellings(&self) -> Vec<ChordSpelling>`、`get_preferred_spelling(&self, prefer: Option<&str>) -> ChordSpelling`（默认 `"flat"`）、`get_spelling(&self, step: &str, alter: Option<i8>) -> Result<ChordSpelling, Music12Error>`（键位不符或任一度触发 `|alter| >= 3` 时返回 `Err(Music12Error::Chord(...))` 并附同键合法等音建议）及 `spelling_to_notes(spelling: &ChordSpelling, root_octave: i8) -> Result<Vec<Note>, Music12Error>`。
 2. **统一错误类型 `Music12Error`（`rust/src/error.rs`）**：
    - **必须**定义 `#[derive(Debug, Clone, PartialEq, Eq)] #[non_exhaustive] pub enum Music12Error`，
      实现 `std::fmt::Display` 与 `std::error::Error`：
@@ -122,7 +124,8 @@ exdevai check         # 治理与内置硬约束
      `Result<_, Music12Error>`，同时保持 `Display` 文本与 TS 既有断言消息语义一致。
 3. **公共类型 Derive 清单**：
    - `rust/src/data/types.rs`（手写类型定义）中全部结构体与枚举**必须**派生 `Debug, Clone, Copy, PartialEq`；
-   - 运行时公开类型（`FindConfig`, `FallbackMode`, `ChordReading`, `FindResult`, `ScaleHashOptions`,
+   - 运行时公开类型（`ChordSpelling`, `ChordDegreeNote`, `ScaleSpelling`, `ScaleDegreeNote`,
+     `FindConfig`, `FallbackMode`, `ChordReading`, `FindResult`, `ScaleHashOptions`,
      `ScaleHashReading`, `SetEntity`, `PcsetResult`, `KeyTonic`, `KeyPoint`, `OriginChordInfo`,
      `TransformResult`, `IntervalEntry`, `EqualOptions` 等）**必须**派生 `Debug, Clone, PartialEq`；
    - 开启 `feature = "serde"` 时：所有拥有所有权的公开类型派生 `Serialize, Deserialize`；
@@ -147,7 +150,7 @@ exdevai check         # 治理与内置硬约束
 ### 6.3 Go 移植命名契约
 
 - 维持 `go/go.mod` 零第三方依赖，模块路径随 major 版本升级为 `github.com/guohub8080/music12/go/v6`；
-- `go/chord` 公开 18 个 `SkeletonId` 与 6 个 `TriadSkeletonId` 类型常量：`chord.New(root int, skeleton SkeletonId) (*Chord, error)`（对新建入口隐藏 97 预置词表）、`FromSymbol(symbol string) (*Chord, error)`、`Set`、`Ext`、`ToSkeleton`、`ToTriadSkeleton`、`ParseChordSymbol(symbol string) (ParsedChordSymbol, error)`、`ParsedChordToChord(parsed ParsedChordSymbol) (*Chord, error)`；
+- `go/chord` 同步升级为三层镜像架构，**删除 `go/data/gen_nearest_chords.go`**（第一层 `ChordFormulaData` 注入 `BaseKeyMask uint16`，`go/find` 的 `FindNotesInChords` 与 `findPcset` 直接从 `data.ChordFormulas` 位旋转 12 根音构建轻量内存池）：第一层公开 18 个 `SkeletonId` 与 6 个 `TriadSkeletonId` 类型常量；第二层 `chord.New(root int, skeleton SkeletonId) (*Chord, error)`（对新建入口隐藏 97 预置词表，移除旧第二层等音盲拼 `GetNotesList` / `GetRootNotes` / `SimpleDescription`，新增 `KeyMask` / `DegreeToPianoKeyId`）、`FromSymbol(symbol string) (*Chord, error)`、`Set`、`Ext`、`ToSkeleton`、`ToTriadSkeleton`、`ParseChordSymbol(symbol string) (ParsedChordSymbol, error)`、`ParsedChordToChord(parsed ParsedChordSymbol) (*Chord, error)`；第三层新增 `GetSpellings() []ChordSpelling`、`GetPreferredSpelling(prefer string) ChordSpelling`、`GetSpelling(step string, alter *int) (ChordSpelling, error)`（`|alter| >= 3` 返回 `error` 并附同键合法等音建议）及 `SpellingToNotes(spelling ChordSpelling, rootOctave int) ([]*note.Note, error)`；
 - `go/scalemode` 与 `go/scale` 同步升级为三层架构，**删除 `go/data/gen_scale_instances.go`（785 KB）**：第一层 45 唯一 `ScaleModeId` + 63 `ScaleProfile`（公开 `ScaleDegreeRole` 常量 `RoleTonic / RoleCharacteristic / RoleLeading / RolePillar / RoleNormal / RolePassing`、`ResolveScaleModeId`、`GetScaleProfiles`、`GetScaleProfileById`）；第二层 `scale.New(root int, modeOrProfileId string)` 纯琴键合成；第三层 `GetSpellings() []ScaleSpelling`、`GetPreferredSpelling(prefer string) ScaleSpelling`、`GetSpelling(step string, alter *int) (ScaleSpelling, error)`；
 - `go/find` 根音字段统一为 `RootPianoKeyId` / `RootPianoKeySymbol`，`FindConfig` 升级为 `{ IsStrict bool; RootPianoKeyId *int; OnlyRootPosition bool; Fallback string }`，`ChordFindResult` 携带 `BassPianoKeyId int`、`IsRootPosition bool`、`IsInversion bool`；新增/升级对偶包含关系反查 `FindNotesInChords` 与 `FindNotesInScales`（支持 7 档 `ScaleScope` 常量 `ScopeMajor / ScopeMinor / ScopeMajorMinor / ScopeDiatonic / ScopeWestern / ScopePentatonic / ScopeAll` 及切片并集，默认 `ScopeMajorMinor`，采用轻量位掩码池；退役旧 `FindNoteDegreeInAllScales` / `FindNoteDegreeInScale` / `AreNotesInScale`，同步 `FindScaleByDegreePositions` 返回字段 `RootPianoKeyId`）；并新增 `FormatChordSymbol`、`SimplifyChord`、`FormatChordDegree`、`ScoreChroma`、`FindChordWeighted`。
 
@@ -159,7 +162,7 @@ exdevai check         # 治理与内置硬约束
 {
   "id": "parseChordSymbol-001",
   "module": "Chord | Scale | Find",
-  "fn": "chordSkeleton | parseChordSymbol | scaleProfile | scaleSpelling | findChord | findNotesInChords | findNotesInScales | formatChordSymbol | simplifyChord | formatChordDegree | scoreChroma | findChordWeighted",
+  "fn": "chordSkeleton | chordSpelling | parseChordSymbol | scaleProfile | scaleSpelling | findChord | findNotesInChords | findNotesInScales | formatChordSymbol | simplifyChord | formatChordDegree | scoreChroma | findChordWeighted",
   "input": {},
   "output": {},
   "expectError": false,
@@ -170,5 +173,4 @@ exdevai check         # 治理与内置硬约束
 
 - `expectError: true` 时，`output` 省略，三语言**必须**返回错误/抛异常；
 - `scoreChroma` / `findChordWeighted` 用例携带 `tolerance: 1e-6`，三语言对拍时候选顺序（`rootPianoKeyId`, `formulaId`）**必须** 100% 精确一致，浮点字段绝对误差**必须** `<= tolerance`；
-- TypeScript 实施单须同步刷新 `test/vectors/golden-vectors.json`（匹配 `v6.0` 18 骨架模型、音阶三层架构、`rootPianoKeyId` 统一命名与规范化后的 97 内部词典 ID / `scoreDisplay`）并生成 `test/vectors/api-v60-vectors.json`（总计 ≥ 120 条跨模块黄金向量，覆盖骨架构建、叠置、双层剥离、`scaleProfile` 中西音级 `role`/`passing`/`tendencyTo`、`scaleSpelling` 第三层升降统计与 `≥3` 重升降超界抛错、`findChord` 原位/转位/负音高、`findNotesInChords` / `findNotesInScales` 7 档 `scope` 与单音去自身根音、`parse → simplify → format` 直通流水线与 Chroma 打分），供 Rust 与 Go 测试直接消费。
-
+- TypeScript 实施单须同步刷新 `test/vectors/golden-vectors.json`（匹配 `v6.0` 18 骨架模型、和弦与音阶镜像三层架构、`rootPianoKeyId` 统一命名与规范化后的 97 内部词典 ID / `scoreDisplay`）并生成 `test/vectors/api-v60-vectors.json`（总计 ≥ 120 条跨模块黄金向量，覆盖骨架构建、叠置、双层剥离、`chordSpelling` 第三层七进制拼写与跨八度 `octaveOffset` / 变音统计 / `≥3` 重升降超界抛错、`scaleProfile` 中西音级 `role`/`passing`/`tendencyTo`、`scaleSpelling` 第三层升降统计与 `≥3` 重升降超界抛错、`findChord` 原位/转位/负音高、`findNotesInChords` / `findNotesInScales` 7 档 `scope` 与单音去自身根音、`parse → simplify → format` 直通流水线与 Chroma 打分），供 Rust 与 Go 测试直接消费。

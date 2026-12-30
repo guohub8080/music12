@@ -278,6 +278,7 @@ findNotesInChords(
 ): I_NotesInChordResult[]
 ```
 
+- **零实例巨表依赖（必须）**：旧 `chord-instances.json`（1.3 MB）已随和弦三层架构（`spec/04 §4–§5`）彻底废除；`findNotesInChords` 与 `findPcset` 在模块初始化期直接从第一层 `chord-formulas.json`（97 公式的 `baseKeyMask` 与 `degreeToIntervalMap`）位旋转 12 根音预构建轻量内存位掩码索引池。
 - **直通输出层**：`I_NotesInChordResult` 具备 `rootPianoKeyId`、`skeletonId`、`formulaId`，天然是 `I_FormatChordInput` 的结构子类型，任意命中项可直接传入 `formatChordSymbol` / `simplifyChord` / `formatChordDegree`。
 - **基准示例**：
   - `findNotesInChords("C")`：自动排除全部 `rootPianoKeyId === 0` 的 C 根音和弦；命中 `Amin3`（`matchedNotes: [{ pianoKeyId: 0, pianoKeySymbol: "C", semitones: 3, intervalType: "min", intervalNum: 3 }]`）、`Fmaj3`（`semitones: 7, p5`）、`Dmin7`（`semitones: 10, min7`）等；
@@ -361,8 +362,8 @@ pcset 降级路径、移调家族判断与 `findNotesInChords` / `findNotesInSca
 
 ## 8. 不变量
 
-1. 查询函数除声明的输入校验外**禁止**运行时乐理计算——一切裁决来自烘焙表与静态实例表。
-2. 结果顺序 = 烘焙表 / 静态实例表内确定性顺序，运行时**禁止**非确定性重排。
+1. 查询函数除声明的输入校验外**禁止**运行时乐理猜测——一切裁决来自烘焙哈希表与第一层静态模板派生的确定性位掩码索引。
+2. 结果顺序 = 烘焙表 / 静态模板衍生索引内确定性顺序，运行时**禁止**非确定性重排。
 3. 等和弦并列读法（Cmaj6/Amin7）、对称家族（dim7 四重名）**必须**全部保留。
 4. transform 与 chord 实例**必须** round-trip 一致（restoreChord(entry).pianoKeyIds
    与该条目键集一致——生成期 verify-hash 全量校验）。

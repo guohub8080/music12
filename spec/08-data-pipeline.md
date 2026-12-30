@@ -4,19 +4,21 @@
 
 ```
 ts-dev/raw-static/*.json5     ← 手改的数据源头（JSON5，带 // 注释，共 9 个定义表）
-        │  npx tsx ts-dev/build-all.ts（编译 + 实例表 + 基座表 + 哈希烘焙 + 终检）
+        │  npx tsx ts-dev/build-all.ts（编译 + 基座表 + 哈希烘焙 + 终检）
         ▼
 static-data/*.json            ← 编译/生成产物（gitignore，构建时生成；只读，永不手改）
         │  typescript/ 各 data.ts 以 @static-data/xxx.json 导入
         │  ts-dev/port/generatePortData.ts 同步发射 go/data/gen_*.go 与 rust/src/data/gen_*.rs
         ▼
-typescript/ · rust/ · go/ 运行时（哈希直查，零计算）
+typescript/ · rust/ · go/ 运行时（哈希直查 + 三层按需推导，零实例巨表）
 ```
 
 - 手改数据**必须**且**只能**改 `ts-dev/raw-static/*.json5`，然后跑 `npx tsx ts-dev/build-all.ts`。
 - `static-data/*.json` 是产物：**禁止**手改（改了也会被下次编译覆盖）；**必须**保持 gitignore。
 - 产出**必须**幂等：重跑 `build-all.ts`、`gen-vectors.ts` 与 `generatePortData.ts` 后 `git diff` 必须为零。
-- **音阶零实例大表铁律（v6.0 定稿，用户裁决 2026-12-30）**：随 `ScaleMode → Scale → ScaleSpelling` 三层递进架构落地（`spec/05 §1`），**正式废除**旧 `scale-instances.json`、`scale-instances-major-minor.json`、`ts-dev/generateScaleInstances.ts` 以及 Rust `gen_scale_instances.rs`、Go `gen_scale_instances.go`（三端消除 ~3.8 MB 冗余生成文件）；`scale-hash.json` 同步精简为纯第二层身份索引（108 键集 → `{ rootPianoKeyId, rootPianoKeySymbol, scaleModeId }`，拼写统一委托第三层 `Scale.getSpellings()`）；仅和弦侧保留 `chord-instances.json`（根音字段统一为 `rootPianoKeyId`）。
+- **三端零实例巨表铁律（v6.0 定稿，用户裁决 2026-12-30）**：随音阶（`ScaleMode → Scale → ScaleSpelling`，`spec/05 §1`）与和弦（`18 骨架/97 公式 → Chord → ChordSpelling`，`spec/04 §1–§4`）镜像三层递进架构全面落地，**正式废除**全部预烘焙实例巨表与移植冗余表：
+  - **音阶侧**：废除 `static-data/scale-instances.json`、`static-data/scale-instances-major-minor.json`、`ts-dev/generateScaleInstances.ts`、Rust `gen_scale_instances.rs` 与 Go `gen_scale_instances.go`；`scale-hash.json` 同步精简为纯第二层身份索引（108 键集 → `{ rootPianoKeyId, rootPianoKeySymbol, scaleModeId }`，拼写统一委托第三层 `Scale.getSpellings()`）；
+  - **和弦侧**：废除 `static-data/chord-instances.json`（1.3 MB）、`ts-dev/generateChordInstances.ts`、Rust `gen_nearest_chords.rs` 与 Go `gen_nearest_chords.go`；`chord-formulas.json` 编译注入 `baseKeyMask`（以 `0` 为根的 12-bit 位掩码），`findNotesInChords` 与 `findPcset` 在内存初始化期直接将 97 条 `baseKeyMask` 位旋转 12 根音构建轻量位掩码池，五线谱音名拼写统一委托第三层 `Chord.getSpellings()`。
 
 json5 源清单：`bake-rules` / `chord-formulas` / `fifth` / `interval` / `pcset-formulas` /
 `pianokey` / `scale-modes`（45 唯一半音模板）/ `scale-profiles`（63 张文化/音级角色档案）/ `special-sets`（共 9 个定义表）。
@@ -31,7 +33,7 @@ json5 源清单：`bake-rules` / `chord-formulas` / `fifth` / `interval` / `pcse
 ### 第 2 步：编译为标准 JSON
 
 `compileStaticData.ts`：
-- 和弦：DSL 递归展开 + 18 骨架双射字段（`skeletonId` / `triadSkeletonId` / `isSkeleton` / `decorations`）与 `tags` 派生回填 → `chord-formulas.json`（编译期强断言 97/97 双射零碰撞）；
+- 和弦：DSL 递归展开 + 18 骨架双射字段（`skeletonId` / `triadSkeletonId` / `isSkeleton` / `decorations`）、`baseKeyMask`（以 `0` 为根的 12-bit 键位掩码）与 `tags` 派生回填 → `chord-formulas.json`（编译期强断言 97/97 双射零碰撞）；
 - 音阶：`scale-modes.json5` 换算 1–7 度 7 槽对齐的 `degreeIntervals` / `degreeSemitones` / `semitones` / `baseKeyMask` / `degreeAlterations` → `scale-modes.json`（**编译期强断言 45/45 音程结构 100% 唯一零碰撞**）；`scale-profiles.json5` 校验展开 → `scale-profiles.json`（**编译期强断言**：① 63 个 `profileId` 全局唯一且 `canonicalModeId` 均属于 45 结构；② `degrees` 仅覆盖有效非空度且第 `1` 级恒为 `"tonic"`；③ 角色枚举严格限于 `"tonic" | "characteristic" | "leading" | "pillar" | "normal" | "passing"`，中国七声 15 调式的 `"pillar"` 正音、`"passing"` 二变偏音及 `tendencyTo` 半音邻接目标与宫音位置 100% 数学一致）。
 json5 的注释**禁止**进产物。
 

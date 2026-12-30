@@ -107,10 +107,13 @@ ext(extension: 9 | 11 | 13): this
 | **`toSkeleton()`** | **`Chord`（新实例）** | **第一阶剥离（四音/功能骨架层，18 个）**：不修改原实例，返回 `new Chord(rootPianoKeyId, skeletonId)`（如 `Cmaj7#11 → Cmaj7`、`C69 → C6`、`C(b5) → C`、`C13#11 → C7`） |
 | **`toTriadSkeleton()`** | **`Chord`（新实例）** | **第二阶剥离（三音/挂留根基层，6 个）**：不修改原实例，返回 `new Chord(rootPianoKeyId, triadSkeletonId)`（如 `Cmaj7#11 → C`、`C69 → C`、`C6 → C`、`Cø → C°`、`C7sus4 → Csus4`） |
 
-## 4. 计算属性与内部 97 词典自动认亲
+## 4. 第二层客观琴键属性与第三层五线谱音名拼写（`ChordSpelling`，用户裁决 2026-12-30）
+
+### 4.1 第二层属性与方法（严格限定客观琴键、音程面板与骨架认亲）
 
 | 属性 / 方法 | 类型 | 行为 |
 |---|---|---|
+| `rootPianoKeyId` | `number` | 根音琴键 `0–11` |
 | `skeletonId` | `T_SkeletonId` | 当前 18 原子功能骨架 ID |
 | `triadSkeletonId` | `T_TriadSkeletonId` | 当前 6 三音/挂留根基骨架 ID |
 | `isSkeleton` | `boolean` | `decorations` 全空时为 `true`（纯骨架和弦） |
@@ -119,19 +122,74 @@ ext(extension: 9 | 11 | 13): this
 | `matchedFormulaId` | `T_ChordFormulaId \| null` | 用 `(skeletonId, decorations)` O(1) 逆查内部 97 词典：命中返回规范词条 ID（如 `"maj3b5"`、`"dom13#11"`），表外自创组合返回 `null` |
 | `baseSymbol` | `string` | 当前 `skeletonId` 的 `scoreDisplay`（不受 `decorations` 影响） |
 | `cnName` | `string` | 命中内部 97 词典时返回传统中文名（如 `"大三减五"`）；表外组合由骨架中文名 + 装饰自动合成 |
-| `scoreSymbol` | `string` | 命中内部 97 词典时直接返回紧凑标准 `scoreDisplay`（如 `"(b5)"`、`"13#11"`、`"7#5b9"`）；表外组合以 `skeletonId` 的 `scoreDisplay` 为底动态拼装括号后缀（**必须**按度数相对自然音程判定 `b9`/`b13`/`#9`/`#11`/`b5`/`#5`，修复旧版将 `min9` 误印为 `add9` 的缺陷） |
+| `scoreSymbol` | `string` | 命中内部 97 词典时直接返回紧凑标准 `scoreDisplay`（如 `"(b5)"`、`"13#11"`、`"7#5b9"`）；表外组合以 `skeletonId` 的 `scoreDisplay` 为底动态拼装括号后缀（**必须**按度数相对自然音程判定 `b9`/`b13`/`#9`/`#11`/`b5`/`#5`） |
 | `intervalPanel` / `intervalList` | 映射 / 数组 | 应用 `decorations` 后的最终度数→音程映射及升序对列表（2–13） |
-| `pianoKeyIds` / `pianoKeyIdsSorted` / `notesNum` | `number[]` / `number` | 根音开头去重键位列表、音高升序列表与唯一键数 |
-| `getRootNotes(octave = 4)` / `getNotesList(octave = 4)` / `simpleDescription` | `Note[]` / `string` | 根音拼写、各音 Note 与逗号连接音名 |
+| `pianoKeyIds` / `pianoKeyIdsSorted` / `notesNum` | `number[]` / `number` | 根音开头去重键位列表（`(rootPianoKeyId + semitoneGap) % 12`）、音高升序列表与唯一键数 |
+| `keyMask` | `number` | 12-bit 键位掩码 `keyMaskFromIds(pianoKeyIds)` |
+| `degreeToPianoKeyId` | `Partial<Record<1 \| T_ChordIntervalNum, number>>` | 有效度数（含根音 `1` 及 `2..13`）→ 琴键 `0–11` |
 | `find(config?: I_FindChordConfig)` | `I_FindResult[]` | 以当前 `rootPianoKeyId` 为最低音向上合成递增 MIDI 列表（`root + 48 + ((pk - root + 12) % 12)`）后调用 `findChord`（见 `spec/06 §1`），确保本和弦自身读法的 `bassPianoKeyId === rootPianoKeyId` 且 `isRootPosition === true` |
+
+> **职责边界禁令**：旧版第二层 `Chord` 上丢弃度数信息盲猜首个等音的 `getNotesList()`（曾把 `Fm` 误拼为 `F, G♯, C`、把 `Cdim7` 误拼为 `C, D♯, F♯, A`）以及 `getRootNotes()` / `simpleDescription` **全部移出第二层**，五线谱音名拼写统一归位至 §4.2 第三层 `ChordSpelling`。
+
+### 4.2 第三层：和弦五线谱音名拼写与变音统计（`ChordSpelling`，与 `ScaleSpelling` 镜像同构）
+
+1. **确定性推导公式（零烘焙实例表，与旧 1,164 实例 × 1,649 变体 100% 零误差等价，且天然支持 97 表外任意装饰和弦）**：
+   给定候选根音拼写 `(rootStep, rootAlter)`（满足 `((SEMI[rootStep] + rootAlter) % 12 + 12) % 12 === rootPianoKeyId` 且 `|rootAlter| <= 2`），设 `rootRaw = SEMI[rootStep] + rootAlter`：
+   - 对根音 `degree = 1`（`semitoneGap = 0`）及 `intervalList` 中每个 `(intervalType, degree)`（取真实跨八度半音数 `semitoneGap`，如 `maj3=4, p5=7, dim7=9, min7=10, maj9=14, aug9=15, aug11=18, maj13=21`）：
+     - **七进制字母唯一确定**：`step = STEPS[(rootStepIndex + degree - 1) % 7]`（故 `Fm` 的 `min3` 字母必为 `A → A♭`；`Cdim7` 的 `dim7` 字母必为 `B → B𝄫`；`C7#9` 的 `aug9` 字母必为 `D → D♯`）；
+     - **跨 C 界八度进位与变音值**：`targetRaw = rootRaw + semitoneGap`，`octaveOffset = Math.round((targetRaw - SEMI[step]) / 12)`，`alter = targetRaw - octaveOffset * 12 - SEMI[step]`；
+     - **超界淘汰判据**：一旦任一度出现 **`Math.abs(alter) >= 3`**（三重升降超界，如 `F♭dim7` 的减七度需 `E𝄫♭` `alter = -3`），该拼写方案在第三层**判定不存在**！
+
+2. **数据结构（`I_ChordSpelling`）**：
+   ```ts
+   export interface I_ChordDegreeNote {
+     degree: 1 | T_ChordIntervalNum
+     step: T_NoteStep
+     alter: T_AlterValue
+     /** 相对根音逻辑八度的跨 C 界八度偏移（0 / 1 / 2；如 G4 的纯五度 D5 为 1，C4 的大九度 D5 为 1） */
+     octaveOffset: number
+     pianoKeyId: number
+   }
+
+   export interface I_ChordSpelling {
+     rootStep: T_NoteStep
+     rootAlter: T_AlterValue
+     /** 按度数升序（根音 1 开头）的具体五线谱音名列表 */
+     notes: readonly I_ChordDegreeNote[]
+     /** 度数 → 具体音名映射 */
+     degreeNotes: Partial<Record<1 | T_ChordIntervalNum, I_ChordDegreeNote>>
+     /** 自然音个数（alter === 0） */
+     naturalNotesNum: number
+     /** 变化音个数（alter !== 0） */
+     alteredNotesNum: number
+     /** 单升/单降音个数（|alter| === 1） */
+     singleAlteredNum: number
+     /** 重升/重降音个数（|alter| === 2） */
+     doubleAlteredNum: number
+     /** 全和弦变音半音有符号代数和（∑ alter） */
+     alterSum: number
+     /** 全和弦变音半音绝对值总和（∑ |alter|，衡量真实谱面负担：A♭aug3 = 1 < G♯aug3 = 4） */
+     absAlterSum: number
+     /** 理论拼写标记：含重升降（doubleAlteredNum > 0）或全部音均带变音（naturalNotesNum === 0）时为 true */
+     isTheoretical: boolean
+     /** 等音替换根音建议：当 isTheoretical 为 true 且同键存在更简合法拼写时指向该首选等音根音，否则为 null */
+     enharmonicRoot: readonly [T_NoteStep, T_AlterValue] | null
+   }
+   ```
+
+3. **`Chord` 下探第三层的公开方法（与 `Scale` 完全对称）**：
+   - `getSpellings(): readonly I_ChordSpelling[]`：枚举当前 `rootPianoKeyId` 下 `|rootAlter| <= 1` 的候选根音拼写，剔除 `|alter| >= 3` 的不存在方案，按谱面最简确定性顺序排列（① `doubleAlteredNum` 更少优先；② `absAlterSum` 更小优先；③ `alteredNotesNum` 更少优先；④ 平手时降号系 `alterSum < 0` 排前）；
+   - `getPreferredSpelling(prefer?: "flat" | "sharp"): I_ChordSpelling`：一键返回最简首选五线谱和弦拼写（平手时按 `prefer` 决胜，默认 `"flat"`）；
+   - `getSpelling(step: T_NoteStep, alter?: T_AlterValue): I_ChordSpelling`：指定根音音名获取第三层拼写；若键位不符或触发 `|alter| >= 3` 在第三层不存在，**必须**显式抛 `ChordError` 并附带 `getPreferredSpelling()` 的同键合法等音建议；
+   - `spellingToNotes(spelling: I_ChordSpelling, rootOctave = 4): Note[]`（纯函数辅助，将 `spelling.notes` 按 `new Note(n.step, n.alter, rootOctave + n.octaveOffset)` 实例化为精确八度 `Note[]`）。
 
 ## 5. 内部 97 和弦预置词典（`typescript/ChordFormula/`）
 
-### 5.1 定位、数量与编译派生字段
+### 5.1 定位、数量与编译派生字段（废除 `chord-instances.json`）
 
-- **必须**维持 **97** 个预置公式条目（`static-data/chord-formulas.json`，包含 18 个纯骨架条目 + 79 个高频带装饰词条），专供反查哈希表、O(1) 命名认亲与只读和弦图鉴消费；生成实例表 `chord-instances.json`（`1164 = 97 × 12` 条，`I_ChordInstanceMeta` 根音字段统一为 `rootPianoKeyId`）。
-- `I_ChordFormulaMeta` 编译产物字段：`chordFormulaId`、`skeletonId`、`triadSkeletonId`、`isSkeleton`、`decorations`、`cnName`、`name`、`scoreDisplay`、`intervalList`、`degreeToIntervalMap`、`notesNum`、`semitonesList`、`tags`。
-- `tags`（`deriveTags`）与 `skeletonId` / `triadSkeletonId` / `isSkeleton` / `decorations`（`deriveSkeleton`）**必须**由编译器自动推导注入，**禁止**手写进 JSON5 数据源。
+- **必须**维持 **97** 个预置公式条目（`static-data/chord-formulas.json`，包含 18 个纯骨架条目 + 79 个高频带装饰词条），专供反查哈希表、`scoreChroma`、O(1) 命名认亲与只读和弦图鉴消费；**正式废除**旧 1.3 MB `static-data/chord-instances.json` 与 `ts-dev/generateChordInstances.ts`（`findNotesInChords` 与 `findPcset` 在模块初始化期直接对 97 公式 `baseKeyMask` 位旋转 12 次内存构建轻量索引）。
+- `I_ChordFormulaMeta` 编译产物字段：`chordFormulaId`、`skeletonId`、`triadSkeletonId`、`isSkeleton`、`decorations`、`cnName`、`name`、`scoreDisplay`、`intervalList`、`degreeToIntervalMap`、`notesNum`、`semitonesList`、`baseKeyMask`（以 `0` 为根的 12-bit 键位掩码）、`tags`。
+- `tags`（`deriveTags`）、`baseKeyMask` 与 `skeletonId` / `triadSkeletonId` / `isSkeleton` / `decorations`（`deriveSkeleton`）**必须**由编译器自动推导注入，**禁止**手写进 JSON5 数据源。
 
 ### 5.2 只读图鉴查询函数
 
@@ -179,7 +237,7 @@ ext(extension: 9 | 11 | 13): this
 
 - 完整定义根仅 6 个：`maj3/min3/dim3/aug3/sus2/sus4`；展开顺序：递归 `expand($base)` → 应用 `$set` → 追加 `$add` → 按度数升序。
 - 引用图**必须**满足性质秩严格偏序（`p=0, maj=0 < min=1 < aug=2, dim=2 < aug+=3, dim-=3`）且无环；`$set` 仅限同名前缀，跨前缀只许 `$add` 堆叠。
-- 编译器回填：`chordFormulaId`、`skeletonId`、`triadSkeletonId`、`isSkeleton`、`decorations`、`semitonesList`、`notesNum`、`degreeToIntervalMap`、`tags`、`scoreDisplay`，并校验 97/97 `(skeletonId, decorations)` 双向无碰撞双射。
+- 编译器回填：`chordFormulaId`、`skeletonId`、`triadSkeletonId`、`isSkeleton`、`decorations`、`semitonesList`、`baseKeyMask`、`notesNum`、`degreeToIntervalMap`、`tags`、`scoreDisplay`，并校验 97/97 `(skeletonId, decorations)` 双向无碰撞双射。
 
 ## 7. 工厂（`typescript/factory/getChord.ts`）
 
@@ -195,8 +253,9 @@ getChord(step: string, alter: number, skeletonId: T_SkeletonId): Chord
 
 1. `pianoKeyIds[0]` **必须**是根音键位。
 2. 任意构造路径（`new Chord(root, skel).set(...)`、`Chord.fromSymbol(...)`、`restoreChord(entry)`）只要产生相同 `(rootPianoKeyId, intervalPanel)`（且无孤立 `omit` 差异），其 `(skeletonId, decorations, matchedFormulaId, scoreSymbol)` **必须** 100% 恒等。
-3. 对全部 97 条内部词典项，构造 `new Chord(root, meta.skeletonId)` 并应用 `meta.decorations` 后，其 `matchedFormulaId` **必须**等于 `meta.chordFormulaId`、其 `pianoKeyIds` **必须**与烘焙实例表完全一致，且调用 `.toSkeleton()` 后的 `skeletonId` 不变、`isSkeleton === true`。
-4. 内部公式 ID 全库（数据源、实例表、哈希表、端口生成物）**必须**一致且满足 `spec/01 §4.2` 语法铁律；**禁止**手改 `static-data/`。
+3. 对全部 97 条内部词典项，构造 `new Chord(root, meta.skeletonId)` 并应用 `meta.decorations` 后，其 `matchedFormulaId` **必须**等于 `meta.chordFormulaId`、其 `keyMask` **必须**等于 `rotate(meta.baseKeyMask, root)`，且调用 `.toSkeleton()` 后的 `skeletonId` 不变、`isSkeleton === true`。
+4. 第三层 `ChordSpelling` **必须**遵守七进制一音一字母铁律（`Fm → F, A♭, C`；`Cdim7 → C, E♭, G♭, B𝄫`），任一度需 `|alter| >= 3` 时在第三层判定不存在（`getSpellings()` 剔除，`getSpelling(step, alter?)` 显式抛 `ChordError` 并附同键合法等音建议）。
+5. 内部公式 ID 全库（数据源、哈希表、端口生成物）**必须**一致且满足 `spec/01 §4.2` 语法铁律；**禁止**手改 `static-data/`。
 
 ---
 
