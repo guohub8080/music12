@@ -1,8 +1,8 @@
 ---
 id: docs-003-license-and-declaude
-status: OPEN
-owner: unassigned
-base_commit: d8d4a80
+status: IN_PROGRESS
+owner: antigravity
+base_commit: "3384207"
 platforms_required:
   - any
 writable_paths:
