@@ -1,6 +1,6 @@
 ---
 id: release-001-v60-closure
-status: READY_FOR_REVIEW
+status: CLOSED
 owner: release-exec
 base_commit: f0e804d
 depends_on:
