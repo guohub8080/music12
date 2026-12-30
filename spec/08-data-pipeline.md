@@ -3,72 +3,74 @@
 ## 1. 数据流总纲（normative）
 
 ```
-ts-dev/raw-static/*.json5     ← 手改的数据源头（JSON5，带 // 注释，共 9 个文件）
-        │  pnpm gen:static-data（ts-dev/index.ts：编译 + 生成）
+ts-dev/raw-static/*.json5     ← 手改的数据源头（JSON5，带 // 注释，共 8 个定义表）
+        │  npx tsx ts-dev/build-all.ts（编译 + 实例表 + 基座表 + 哈希烘焙 + 终检）
         ▼
 static-data/*.json            ← 编译/生成产物（gitignore，构建时生成；只读，永不手改）
         │  typescript/ 各 data.ts 以 @static-data/xxx.json 导入
+        │  ts-dev/port/generatePortData.ts 同步发射 go/data/gen_*.go 与 rust/src/data/gen_*.rs
         ▼
-typescript/ 运行时（哈希直查，零计算）
+typescript/ · rust/ · go/ 运行时（哈希直查，零计算）
 ```
 
-- 手改数据**必须**且**只能**改 ts-dev/raw-static/*.json5，然后跑 pnpm gen:static-data。
-- static-data/*.json 是产物：**禁止**手改（改了也会被下次编译覆盖）；**必须**保持 gitignore。
-- 产出**必须**幂等：重跑 pnpm gen:static-data 与 gen:golden 后 git diff 必须为零。
-- chord-instances / scale-instances 无 json5 源：生成器用乐理类实时计算产出。
+- 手改数据**必须**且**只能**改 `ts-dev/raw-static/*.json5`，然后跑 `npx tsx ts-dev/build-all.ts`。
+- `static-data/*.json` 是产物：**禁止**手改（改了也会被下次编译覆盖）；**必须**保持 gitignore。
+- 产出**必须**幂等：重跑 `build-all.ts`、`gen-vectors.ts` 与 `generatePortData.ts` 后 `git diff` 必须为零。
+- `chord-instances` / `scale-instances` 无 json5 源：生成器用乐理类实时计算产出（实例根音字段统一为 `rootPianoKeyId`）。
 
-json5 源清单：bake-rules / chord-formulas / fifth / interval / pcset-formulas /
-pianokey / scale-modes / special-sets（8 个定义表）。
+json5 源清单：`bake-rules` / `chord-formulas` / `fifth` / `interval` / `pcset-formulas` /
+`pianokey` / `scale-modes` / `special-sets`（8 个定义表）。
 
-## 2. 烘焙管线五步（和弦识别管线，ts-dev/decompose/）
+## 2. 烘焙管线五步（和弦识别管线，`ts-dev/decompose/`）
 
 ### 第 1 步：公式源
 
-chord-formulas.json5（88 公式，基座 DSL 见 spec/04 §6）+ special-sets.json5
-（114 形人工命名 set）+ bake-rules.json5（保留管线规则）。
+`chord-formulas.json5`（97 公式，基座 DSL 见 `spec/04 §6`）+ `special-sets.json5`
+（117 形人工命名 set）+ `bake-rules.json5`（保留管线规则）。
 
 ### 第 2 步：编译为标准 JSON
 
-compileStaticData.ts：DSL 递归展开 + 派生字段回填 → chord-formulas.json。
+`compileStaticData.ts`：DSL 递归展开 + 18 骨架双射字段（`skeletonId` / `triadSkeletonId` / `isSkeleton` / `decorations`）与 `tags` 派生回填 → `chord-formulas.json`（编译期断言 97/97 双射零碰撞）。
 json5 的注释**禁止**进产物。
 
 ### 第 3 步：生成 12 根音实例
 
-gen-base.ts 读 chord-formulas.json（**不依赖 src**，自给自足）：
-88 公式 × 12 根 = **1056** 基座实例（base-instances.json，含音集字段）。
+`gen-base.ts`（已内联并入 `build-all.ts`）读 `chord-formulas.json`（**不依赖 src**，自给自足）：
+97 公式 × 12 根 = **1164** 基座实例（`base-instances.json`，含音集字段，根音字段统一为 `rootPianoKeyId`）。
 
 ### 第 4 步：穷举倒推 + 三层保留
 
-engine.ts（倒推引擎：根音必须在输入键集；omit/add 配对 alter；构建 transform 方案）
-+ bake.ts（穷举 C(12,K) 键集 × 1056 基座，硬性排除 + 加权 cost + tier 分组，
-经三层保留管线固化 → chord-hash-{3..7}.json）。
+`engine.ts`（倒推引擎：根音必须在输入键集；`omit`/`add` 配对 `alter`；构建 `transform` 方案）
++ `bake.ts`（穷举 `C(12,K)` 键集 × 1164 基座，硬性排除 + 加权 `cost` + `tier` 分组，
+经三层保留管线固化 → `chord-hash-{3..7}.json`，每条记录携带 `rootPianoKeyId` / `rootPianoKeySymbol`）。
 
-三层保留管线（定义在 bake-rules.json5，bake.ts 逐层执行）：
+三层保留管线（定义在 `bake-rules.json5`，`bake.ts` 逐层执行）：
 
 | 层 | 谁决定 | 管什么 |
 |---|---|---|
-| policy | 通用参数 | 每键集条数上限 maxEntries / tier 上限 tierCeiling（最后执行） |
-| rules | 类型化规则 | when/then 声明式过滤（exact-exclusive：完全命中即唯一解释，等和弦多名全保留；set-exclusive：set 命中时 chord 只留 cost=0 平行解释） |
-| verdicts | 人工裁决 | prime form 为键逐键集钦定（优先级最高）；anchor + rootShift 表达相对偏移，12 移调自动生效；filterRest 控制未列条目 |
+| policy | 通用参数 | 每键集条数上限 `maxEntries` / `tier` 上限 `tierCeiling`（最后执行） |
+| rules | 类型化规则 | `when/then` 声明式过滤（`exact-exclusive`：完全命中即唯一解释，等和弦多名全保留；`set-exclusive`：set 命中时 chord 只留 `cost=0` 平行解释） |
+| verdicts | 人工裁决 | prime form 为键逐键集钦定（优先级最高）；`anchor + rootShift` 表达相对偏移，12 移调自动生效；`filterRest` 控制未列条目 |
 
 - verdicts 的键**必须**是 prime form（键集内每个音轮流当起点 0，取数值字典序最小形态；
   不做倒影等价，大小三和弦必须区分）。
-- keep 条目全部匹配不到时 bake **必须** exit(1) 拒绝烘焙（禁止静默产出空键集）。
-- 被过滤条目写 filtered-{K}.json sidecar（审核依据，报告灰显）。
+- keep 条目全部匹配不到时 bake **必须** `exit(1)` 拒绝烘焙（禁止静默产出空键集）。
+- 被过滤条目写 `filtered-{K}.json` sidecar（审核依据，报告灰显）。
 
 ### 第 5 步：报告
 
-hash{K}-report.ts → hash{K}-report.md：按 tier 分区、来源标注
+`hash{K}-report.ts` → `hash{K}-report.md`：按 tier 分区、来源标注
 （✋ 人工裁决 / ⚙ 类型化规则 / 🗑 被过滤）、顶部统计。
 
 ## 3. 终检与验证（必须全绿才许提交）
 
 | 工具 | 职责 |
 |---|---|
-| ts-dev/decompose/verify-hash.ts | 烘焙后置校验：全量 round-trip（哈希条目 restoreChord 后 pianoKeyIds 与键集一致）；独立于 bake（防自举死锁） |
-| ts-dev/verify/verifyScales.ts | 12354 项乐理对拍（npx tsx 直跑，不依赖 vitest） |
-| pnpm test（vitest） | 单元测试全量；pretest 先跑 build-all.ts |
-| test/vectors/golden-vectors.json | 黄金向量回归 |
+| `ts-dev/verify/verifyChordFormulas.ts` | 97 公式展开与 18 骨架双射零碰撞校验（1407 项断言） |
+| `ts-dev/decompose/verify-hash.ts` | 烘焙后置校验：全量 round-trip（哈希条目 `restoreChord` 后 `pianoKeyIds` 与键集一致）；独立于 bake（防自举死锁） |
+| `ts-dev/verify/verifyScales.ts` | 16862 项音阶与五度圈交叉乐理对拍（`npx tsx` 直跑，不依赖 vitest） |
+| `pnpm test`（vitest） | 单元测试全量；`pretest` 先跑 `build-all.ts` |
+| `ts-dev/gen-vectors.ts` | 生成 `test/vectors/golden-vectors.json` 与 `test/vectors/api-v60-vectors.json` 跨语言黄金测试向量 |
 
 ## 4. 工程铁律（历史教训固化）
 

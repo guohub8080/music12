@@ -4,64 +4,75 @@
 > policy → rules → verdicts 三层保留管线固化进表（spec/08 §4）；运行时只做 O(1) 查表
 > 与选项过滤。
 
-## 1. findChord（typescript/Find/findChord/index.ts）
+## 1. findChord（`typescript/Find/findChord/index.ts`）
 
-### 1.1 签名
+### 1.1 签名（v6.0 定稿，用户裁决 2026-12-30）
 
 ```ts
-findChord(midiPitchList: number[], config?: {
-  isStrict?: boolean          // true = 只返回完全匹配（isExact）
-  rootNoteLocation?: number   // 根音 pianoKeyId（0–11），过滤读法并确定原位
-  fallback?: "pcset"          // 无匹配时降级返回集合论身份
-}): I_FindResult[]
+export interface I_FindChordConfig {
+  /** true = 只返回完全匹配（isExact）；默认 false */
+  isStrict?: boolean
+  /** 可选：按和弦根音键位（0–11）过滤读法（替代旧版 rootNoteLocation） */
+  rootPianoKeyId?: number
+  /** true = 仅保留原位读法（isRootPosition === true，即 rootPianoKeyId === bassPianoKeyId）；默认 false */
+  onlyRootPosition?: boolean
+  /** 无匹配时降级返回集合论身份 */
+  fallback?: "pcset"
+}
+
+findChord(midiPitchList: number[], config?: I_FindChordConfig): I_FindResult[]
 ```
+
+- 参数校验：`config?.rootPianoKeyId` 若提供且非 `0..11` 整数，**必须**抛 `RangeError("rootPianoKeyId must be an integer between 0 and 11.")`。
 
 ### 1.2 四步管线（必须按序执行）
 
-1. **MIDI → pianoKeyId**（midiListToPianoKeys）：
-   - 非数组抛 "Input must be an array."
-   - 少于 3 个音抛 "Input must contain at least 3 notes."
-   - 去重后少于 3 个独立音抛 "Input must contain at least 3 unique notes."
-   - 产出 sortedPianoKeyIdList（排序去重）与 lowestPianoKeyId = min % 12。
-2. **哈希直查**（findByHash）：按音数路由五张表。
-3. **选项过滤 + 语义化映射**：rootNoteLocation 过滤 pianoKeyIdRoot；isStrict 过滤
-   isExact；每条附加 type: "chord" 与 isRootPosition（不传 root 恒 false，
-   传了恒 true——pianoKeyId 是音高类，不猜测转位）。
-4. **降级兜底**：结果空 且 fallback === "pcset" 且非 isStrict 时返回
-   findPcset 结果（prime form + 命名 + 最近和弦）；默认不开启返回空数组。
+1. **MIDI → pianoKeyId + 实际最低音**（`midiListToPianoKeys`）：
+   - 非数组抛 `"Input must be an array."`
+   - 少于 3 个音抛 `"Input must contain at least 3 notes."`
+   - 对每个输入值采用**非负正模** `((x % 12) + 12) % 12`（确保跨 `0` 负音高如 `C♭0 = -1` 正确回卷至 `11`，**禁止**使用裸 `x % 12`）；
+   - 去重后少于 3 个独立音高类抛 `"Input must contain at least 3 unique notes."`
+   - 产出 `sortedPianoKeyIdList`（升序去重）与客观最低音键位 `bassPianoKeyId = ((min(midiPitchList) % 12) + 12) % 12`。
+2. **哈希直查**（`findByHash`）：按唯一音高类数量 `K` 路由五张预烘焙哈希表（`K = 3..7`）。
+3. **选项过滤 + 低音/转位真值注入**：
+   - 若指定 `config?.rootPianoKeyId`，过滤保留 `e.rootPianoKeyId === config.rootPianoKeyId`；
+   - 若 `config?.isStrict === true`，过滤保留 `e.isExact === true`；
+   - 为每条幸存读法注入客观低音与原位/转位布尔真值：
+     - `type: "chord"`
+     - `bassPianoKeyId`（`0–11`）
+     - `isRootPosition: e.rootPianoKeyId === bassPianoKeyId`
+     - `isInversion: e.rootPianoKeyId !== bassPianoKeyId`
+   - 若 `config?.onlyRootPosition === true`，过滤保留 `r.isRootPosition === true`。
+4. **降级兜底**：当上述过滤后结果为空（例如 `K > 7`，或指定过滤条件后无候选）且 `config?.fallback === "pcset"` 且 `config?.isStrict !== true` 时，返回 `[findPcset(sortedPianoKeyIdList)]`（prime form + 命名 + 最近和弦）；默认不开启时返回空数组 `[]`。
 
-### 1.3 实测行为（v4.0.0 基线）
+### 1.3 基准行为（v6.0）
 
-| 输入 | 输出 |
-|---|---|
-| [60, 64, 67] | Cmaj3（isExact: true, tier 1, cost 0） |
-| [60, 64, 67, 69] | Cmaj6 与 Amin7 双读法并列（等和弦） |
-| [60, 64, 67, 69] + rootNoteLocation: 0 | 只留 Cmaj6 |
-| [60, 64, 71] | B·Phrygian挂留前三音（set 条目，isExact）+ Cmaj7（transform: {omit: 5}） |
-| [60, 63, 64] | C·分叉三和弦（set 条目，isChordFormula: false） |
-| [60, 64] | 抛 "Input must contain at least 3 notes." |
+| 输入 | 配置 | 输出摘要 |
+|---|---|---|
+| `[60, 64, 67]` | 默认 | `Cmaj3`（`rootPianoKeyId: 0, bassPianoKeyId: 0, isRootPosition: true, isInversion: false`） |
+| `[64, 67, 72]` | 默认 | `Cmaj3`（`rootPianoKeyId: 0, bassPianoKeyId: 4, isRootPosition: false, isInversion: true`） |
+| `[60, 64, 67, 69]` | 默认 | `Cmaj6`（`rootPianoKeyId: 0, isRootPosition: true`）与 `Amin7`（`rootPianoKeyId: 9, isRootPosition: false`）双读法并列 |
+| `[60, 64, 67, 69]` | `{ onlyRootPosition: true }` | 只留原位读法 `Cmaj6` |
+| `[60, 64, 67, 69]` | `{ rootPianoKeyId: 9 }` | 只留 `Amin7`（且如实标记 `bassPianoKeyId: 0, isRootPosition: false, isInversion: true`） |
+| `[60, 64, 71]` | 默认 | `B·Phrygian挂留前三音`（set，`rootPianoKeyId: 11, isRootPosition: false`）+ `Cmaj7`（`transform: { omit: 5 }, isRootPosition: true`） |
+| `[60, 63, 64]` | 默认 | `C·分叉三和弦`（set，`isChordFormula: false, isRootPosition: true`） |
+| `[60, 64]` | 默认 | 抛 `"Input must contain at least 3 notes."` |
 
-### 1.5 设计意图：数组读法 + 转位延迟（用户裁决）
+### 1.4 两层分工与原位真值裁决（用户裁决 2026-12-30）
 
-findChord 返回**读法数组**、不带 bass/转位判定，是**故意的两段式设计**：
+`v6.0` 彻底消除旧版 `isRootPosition`「不传根音恒 `false`、传了恒 `true`」的退化语义，严格按输入信息量划分两层职责：
 
-1. 库只负责身份层——pc 集的表内读法列表（含等和弦并列、special-set）；
-2. **转位/bass 是消费端按需计算的 voicing 事实**：拿到数组后，用
-   「读法根音 pc === 输入最低音 pc」自行判定（mtkit/KeyStrokeFindChord1Result
-   即此用法，v3 时代同款）。库**禁止**代替消费端猜测。
+1. **纯音高类集层 `findByHash(pianoKeyIds)`（无八度，`0–11`）**：输入不含音高先后与高低，返回纯身份层 `I_HashResult[]`（保留全部等和弦与 special-set，**不含** `bassPianoKeyId` / `isRootPosition` / `isInversion`）。
+2. **带音高 MIDI 层 `findChord(midiPitchList)`（有绝对音高）**：输入本身就确定了客观最低音 `bassPianoKeyId`。库**必须**一方面完整保留全部等和弦与 special-set 读法（**禁止**因低音不是根音就静默丢弃转位读法），另一方面在每条读法上如实给出 `bassPianoKeyId`、`isRootPosition = (rootPianoKeyId === bassPianoKeyId)` 与 `isInversion = !isRootPosition`——这既零猜测，又让消费端一行 `.filter(r => r.isRootPosition)` 或 `{ onlyRootPosition: true }` 即可筛出原位和弦，且任意 `I_ChordFindResult` 可**零转换直通** `formatChordSymbol` / `simplifyChord` / `formatChordDegree`。
+3. **低音便利纯函数 `bassUtils`（`getBassPianoKeyId` / `isInversion` / `slashDisplay`）**：保留用于「手里只有纯音高类 `findByHash` 读法 + 外部 `midiPitchList`」或单字母快速调试记谱场景；`getBassPianoKeyId` **必须**同样采用非负正模 `((min(midiPitchList) % 12) + 12) % 12`，`I_BassReadingInput` 字段与 `I_HashEntry` 对齐（`rootPianoKeyId` / `rootPianoKeySymbol`）。
 
-因此 `isRootPosition` 的现有语义（不传 root 恒 false = 信息不足不猜测；
-传了恒 true = 已指定）是**设计而非缺陷**；消费端需要 slash 显示时自行组合
-（或未来按 spec/10 P4 提供便利工具函数，仍不改身份层）。
-
-## 2. 哈希表规格（findByHash）
+## 2. 哈希表规格（`findByHash`）
 
 ### 2.1 表域
 
-五张表按音数 K 路由：chord-hash-3 … chord-hash-7；键集全量
-C(12,3)+C(12,4)+C(12,5)+C(12,6)+C(12,7) = 220+495+792+924+792 = **3223** 键集。
-每键集 1–4 条零噪音答案。K < 3 或 K > 7 **必须**返回空数组（不抛错）。
-单表条目实测：3 音表 220 键集 348 条；7 音表 792 键集 888 条。
+五张表按音数 K 路由：`chord-hash-3` … `chord-hash-7`；键集全量
+`C(12,3)+C(12,4)+C(12,5)+C(12,6)+C(12,7) = 220+495+792+924+792 = 3223` 键集。
+每键集 1–4 条零噪音答案。`K < 3` 或 `K > 7` **必须**返回空数组（不抛错）。
 
 ### 2.2 键构造（必须与烘焙侧一致）
 
@@ -69,44 +80,42 @@ C(12,3)+C(12,4)+C(12,5)+C(12,6)+C(12,7) = 220+495+792+924+792 = **3223** 键集�
 hashKey(ids) = unique(ids) → 数值升序 → map(SYMBOLS) → 字母序排序 → join("")
 ```
 
-例：[0,4,7] → symbols C,E,G → "CEG"；输入顺序无关（内部去重排序）。
+例：`[0, 4, 7]` → symbols `C, E, G` → `"CEG"`；输入顺序无关（内部去重排序）。
 
-### 2.3 条目结构（I_HashEntry）
+### 2.3 条目结构（`I_HashEntry`，v6.0 根音字段统一，用户裁决 2026-12-30）
+
+全库所有根音字段统一命名为 `rootPianoKeyId` / `rootPianoKeySymbol`（退役旧 `pianoKeyIdRoot` / `pianoKeySymbolRoot`）：
 
 | 字段 | 语义 |
 |---|---|
-| pianoKeyIdRoot | 根音键位 0–11 |
-| pianoKeySymbolRoot | 根音单字母符号（C/P/D/Q/E/F/X/G/Y/A/Z/B） |
-| formulaId | 和弦公式 id 或 set id（spset- 前缀） |
-| scoreDisplay | chord 条目为公式记谱字符串；set 条目为 {度数: 变化量或数组} |
-| transform | 原子化变换分组对象（见 §2.5）；完全命中为 {} |
-| cost | 加权代价（越低越合理） |
-| tier | 1 完全命中 … 6 极端（见 §4） |
-| isChordFormula | true=chord 公式条目 / false=special-set 条目（显式布尔，两态都有） |
-| cnName | 仅 set 条目：中文名 |
+| `rootPianoKeyId` | 根音键位 `0–11` |
+| `rootPianoKeySymbol` | 根音单字母符号（`C/P/D/Q/E/F/X/G/Y/A/Z/B`） |
+| `formulaId` | 内部 97 和弦公式 id 或 set id（`spset-` 前缀） |
+| `scoreDisplay` | chord 条目为公式记谱字符串；set 条目为 `{度数: 变化量或数组}` |
+| `transform` | 原子化变换分组对象（见 §2.5）；完全命中为 `{}` |
+| `cost` | 加权代价（越低越合理） |
+| `tier` | `1` 完全命中 … `6` 极端（见 §4） |
+| `isChordFormula` | `true`=chord 公式条目 / `false`=special-set 条目（显式布尔，两态都有） |
+| `cnName` | 仅 set 条目：中文名 |
 
-### 2.4 结果包装（I_HashResult / I_ChordFindResult）
+### 2.4 结果包装（`I_HashResult` / `I_ChordFindResult`）
 
-- chordName：chord 条目 = 符号+公式id（如 "Cmaj3"）；set 条目 = 符号·中文名（如 "C·分叉三和弦"）。
-- isExact：cost === 0 且 transform 为空对象。
-- **惰性 getter**：chord（Chord 实例或 null；set 条目为 null）与 setEntity
-  （set 实体或 null；chord 条目为 null）——首次访问才构造并缓存，
-  不用实例的消费端零开销。**必须**保持惰性（findByHash 是纯查表）。
-- I_ChordFindResult = I_HashResult & { type: "chord"; isRootPosition: boolean }；
-  I_FindResult = I_ChordFindResult | I_PcsetResult（判别联合，type 字段分流）。
+- `chordName`：chord 条目 = `rootPianoKeySymbol + formulaId`（如 `"Cmaj3"`）；set 条目 = `rootPianoKeySymbol + "·" + cnName`（如 `"C·分叉三和弦"`）。
+- `isExact`：`cost === 0` 且 `transform` 为空对象。
+- **惰性 getter**：`chord`（`Chord | null`；set 条目为 `null`）与 `setEntity`（`I_SetEntity | null`；chord 条目为 `null`）——首次访问才构造并缓存，不用实例的消费端零开销。**必须**保持惰性（`findByHash` 是纯查表）。
+- `I_ChordFindResult = I_HashResult & { type: "chord"; bassPianoKeyId: number; isRootPosition: boolean; isInversion: boolean }`；
+  `I_FindResult = I_ChordFindResult | I_PcsetResult`（判别联合，`type` 字段分流）。
 
-### 2.5 transform schema（I_HashTransform）
+### 2.5 transform schema（`I_HashTransform`）
 
 ```ts
 type I_HashTransform = Partial<Record<"add" | "omit" | "sharp" | "flat", number | number[]>>
 // omit 省略度数 → setOmit(N)；sharp 升半音 → set("#N")；flat 降半音 → set("bN")；add 新增自然度数 → set(N)
-// sharp/flat 不区分 alter/add 来源（Chord 应用层等价）
 ```
 
-- renderTransform(transform)：显示层记号，omit5 / ♭2 / ♯7 / add2 空格连接（数据层不带括号）。
-- restoreChord(entry)：条目 → Chord 实例（构造 + 应用变换，与烘焙分解方案 round-trip 等价）；
-  set 条目返回 null。
-- restoreSet(entry)：条目 → set 实体（I_SetEntity）。
+- `renderTransform(transform)`：显示层记号，`omit5 / ♭2 / ♯7 / add2` 空格连接（数据层不带括号）。
+- `restoreChord(entry)`：接收含 `{ rootPianoKeyId, formulaId, transform, isChordFormula? }` 的条目 → `Chord` 实例（构造 + 应用变换，与烘焙分解方案 round-trip 等价）；set 条目返回 `null`。
+- `restoreSet(entry)`：接收含 `{ rootPianoKeyId, ... }` 的 set 条目 → `I_SetEntity`。
 
 ## 3. special-set 条目
 
@@ -226,8 +235,8 @@ export interface I_KeyContext {
 
 export interface I_FormatChordInput {
   rootPianoKeyId: number
-  /** 支持直接传 18 骨架 id（配 decorations / transform），或反查返回的内部 97 formulaId / "power5" / special-set id */
-  skeletonId?: T_SkeletonId
+  /** 支持直接传 18 骨架 id（配 decorations / transform），power5/special-set 时可为 null */
+  skeletonId?: T_SkeletonId | null
   decorations?: I_TransformPanel
   formulaId?: string | null
   /** false = special-set 条目 */
@@ -239,6 +248,8 @@ export interface I_FormatChordInput {
   /** 可选 MIDI 列表，当 bassPianoKeyId 未提供时用 getBassPianoKeyId 计算 */
   midiPitchList?: number[]
 }
+
+export type T_ChordDisplayTarget = Chord | I_FormatChordInput | I_ParsedChordSymbol
 
 export interface I_FormatChordOptions {
   /** 黑键拼写偏好（当 keyContext 未提供或未命中调内拼写时使用，默认 "mixed"） */
@@ -255,8 +266,16 @@ export interface I_FormatChordOptions {
   includeBass?: boolean
 }
 
-formatChordSymbol(input: Chord | I_FormatChordInput, options?: I_FormatChordOptions): string
+formatChordSymbol(input: T_ChordDisplayTarget, options?: I_FormatChordOptions): string
 ```
+
+> **全链路零胶水直通契约（必须，用户裁决 2026-12-30）**：
+> - 因 `I_ChordFindResult`（来自 `findChord`）、`I_HashResult`（来自 `findByHash`）、`I_ChromaChordCandidate`（来自 `scoreChroma` / `findChordWeighted`）与 `I_SimplifiedChord`（来自 `simplifyChord`）均具备统一的 `rootPianoKeyId: number` 与 `skeletonId?: T_SkeletonId | null`，它们**天然是 `I_FormatChordInput` 的结构子类型**，无需任何字段重映射即可直传 `formatChordSymbol` / `simplifyChord` / `formatChordDegree`；
+> - 当直接传入 `parseChordSymbol` 产出的 `I_ParsedChordSymbol` 时：
+>   - `kind === "no_chord"`：`formatChordSymbol` 与 `formatChordDegree` 直接返回 `"N.C."`；
+>   - `kind === "unknown"`：`formatChordSymbol` 与 `formatChordDegree` 直接返回 `"X"`；
+>   - `kind === "power"`：按 `{ rootPianoKeyId, formulaId: "power5", bassPianoKeyId }` 处理；
+>   - `kind === "chord"`：按 `{ rootPianoKeyId, skeletonId, decorations, formulaId, bassPianoKeyId }` 处理（完整保留表外 `decorations` 与斜杠转位低音）。
 
 #### 音名拼写与性质风格规则（必须确定性）
 
@@ -270,10 +289,10 @@ formatChordSymbol(input: Chord | I_FormatChordInput, options?: I_FormatChordOpti
    - `"flat"`：`C, D♭, D, E♭, E, F, G♭, G, A♭, A, B♭, B`
    - `"pianoKeySymbol"`：`C, P, D, Q, E, F, X, G, Y, A, Z, B`（与旧 `slashDisplay` 兼容）
 3. **性质、风格投影与变换拼接**：
-   - 若传入 `Chord` 实例或 `{ skeletonId, decorations }`，先通过内部双射表匹配 `matchedFormulaId`（命中则取其 `scoreDisplay`，未命中则取 `Chord.scoreSymbol` 动态后缀）；若传入 `{ formulaId }` 则取该词条 `scoreDisplay`（`maj3` 为空串，`maj3b5` 为 `"(b5)"`，`maj6` 为 `"6"`，`maj7` 为 `"maj7"`）；
+   - 若传入 `Chord` 实例、`I_ParsedChordSymbol (kind === "chord")` 或 `{ skeletonId, decorations }`，先通过内部双射表匹配 `matchedFormulaId`（命中则取其 `scoreDisplay`，未命中则取 `Chord.scoreSymbol` 动态后缀）；若传入 `{ formulaId }` 则取该词条 `scoreDisplay`（`maj3` 为空串，`maj3b5` 为 `"(b5)"`，`maj6` 为 `"6"`，`maj7` 为 `"maj7"`）；
    - 按 `qualityStyle` 统一大七前缀（`maj7*` / `maj9*` / `maj11*` / `maj13*`）：`"standard"` 保持 `maj`、`"short"` 将前导 `maj` 替换为 `M`（如 `CM7`、`CM9`、`CM7#11`）、`"jazz"` 将前导 `maj` 替换为 `Δ`（`style === "ascii"` 时 `"jazz"` 降级为 `"short"` `M`）；
    - `style === "ascii"` 时映射 `°→dim`、`°7→dim7`、`ø→m7b5`、`♯→#`、`♭→b`；
-   - `formulaId === "power5"`：输出 `<Root>5`；
+   - `formulaId === "power5"`（或 `kind === "power"`）：输出 `<Root>5`；
    - 附加 `transform` 非空且 `includeTransform === true`：按 `renderTransform` 输出括号后缀（如 `Cmaj7(omit5)`）；
    - `isChordFormula === false`（special-set 条目）：输出 `<Root>·<cnName>`；
    - 转位：`includeBass === true` 且 `bassPianoKeyId !== null && bassPianoKeyId !== rootPianoKeyId` 时，
@@ -294,7 +313,7 @@ export interface I_SimplifiedChord {
   bassPianoKeyId: number | null
 }
 
-simplifyChord(input: Chord | I_FormatChordInput, level: T_SimplifyLevel): I_SimplifiedChord
+simplifyChord(input: T_ChordDisplayTarget, level: T_SimplifyLevel): I_SimplifiedChord
 ```
 
 | 档位 | 目标受众 | 低音与外部变换 | 公式/骨架投影规则（必须确定性） |
@@ -305,6 +324,7 @@ simplifyChord(input: Chord | I_FormatChordInput, level: T_SimplifyLevel): I_Simp
 | **3** | 新手极简版（**6 根基三音层**） | 清除 `bassPianoKeyId` 与 `transform` | **直接投影至 `triadSkeletonId`（等价于 `chord.toTriadSkeleton()`，对齐 ISMIR `triads`）**：全部收敛至 6 大三音/挂留根基（`maj3, min3, dim3, aug3, sus2, sus4`；`C6/Cmaj7/C7→C`、`Cm6/Cm7/CmM7→Cm`、`Cø/C°7→C°`、`C+→C+`、`C7sus4→Csus4`；`power5` 保持 `power5`） |
 
 - special-set 条目（`isChordFormula === false`）：`level === 0` 原样保留；`level >= 1` 原样返回不强行篡改非和弦身份。
+- `I_ParsedChordSymbol` 的无根音哨兵（`kind === "no_chord" | "unknown"`）：因不存在 `0..11` `rootPianoKeyId`，调用 `simplifyChord` **必须**抛 `ChordError("Cannot simplify non-chord sentinel symbol.")`。
 
 ### 9.3 `formatChordDegree`（罗马数字 / Nashville 级数格式化）
 
@@ -319,7 +339,7 @@ export interface I_FormatDegreeOptions {
 }
 
 formatChordDegree(
-  input: Chord | I_FormatChordInput,
+  input: T_ChordDisplayTarget,
   keyContext: I_KeyContext,
   options?: I_FormatDegreeOptions,
 ): string

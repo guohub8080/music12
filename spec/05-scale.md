@@ -3,20 +3,20 @@
 ## 1. 模型
 
 ```
-Scale = rootPianoKeyId（0–11） + scaleModeId（60 调式之一）
-      → 烘焙实例（scale-instances.json）直查：pianoKeyIds / 双向度数映射 / 拼写行
+Scale = rootPianoKeyId（0–11） + scaleModeId（63 调式之一）
+      → 烘焙实例（scale-instances.json，I_ScaleInstance 根音字段统一为 rootPianoKeyId）直查：pianoKeyIds / 双向度数映射 / 拼写行
 ```
 
-度数（degree）从 1 到 7；**五声调式缺度**（如宫调式无 4、7 度）以 null 表达，不崩溃。
+度数（degree）从 1 到 7；**五声与六声调式缺度**（如宫调式无 4、7 度，全音阶无 7 度）以 `null` 表达，不崩溃。
 
-## 2. 构造（typescript/Scale/cls/ScaleClass.ts）
+## 2. 构造（`typescript/Scale/cls/ScaleClass.ts`）
 
 ```ts
 new Scale(rootPianoKeyId: number, scaleModeId: T_ScaleModeId)
 ```
 
-- rootPianoKeyId 越界**必须**抛 RangeError("rootPianoKeyId must be between 0 and 11")。
-- 实例缺失抛 "Scale not found: rootPianoKeyId=…, scaleModeId=…"（烘焙表覆盖 60 调式 × 12 根全量）。
+- `rootPianoKeyId` 越界**必须**抛 `RangeError("rootPianoKeyId must be between 0 and 11")`。
+- 实例缺失抛 `"Scale not found: rootPianoKeyId=…, scaleModeId=…"`（烘焙表覆盖 63 调式 × 12 根 = **756** 实例全量；另有 24 条自然大小调常用切片 `scale-instances-major-minor.json`）。
 
 ## 3. 属性
 
@@ -62,27 +62,28 @@ new Scale(rootPianoKeyId: number, scaleModeId: T_ScaleModeId)
 
 | 方法 | 行为 |
 |---|---|
-| getScaleDegreeChord3(d) / getScaleDegreeChord7(d) | 该级三/七和弦，返回 I_ChordFindResult[]（哈希读法，等和弦并列） |
-| chord3OfDegreesList / chord7OfDegreesList | 1–7 级全列表（每级取**根音优先读法**；五声缺度跳过） |
+| `getScaleDegreeChord3(d)` / `getScaleDegreeChord7(d)` | 以该级音 `rootKey` 为最低音向上单调递增合成 MIDI 列表（`rootKey + 48 + ((pk - rootKey + 12) % 12)`）后调用 `findChord`，返回 `I_ChordFindResult[]`（`isRootPosition === true` 的该级根音读法优先排前，其余等和弦如 C 大调 7 级的 `Dmin6/B` 带 `isRootPosition: false` 保留在后） |
+| `chord3OfDegreesList` / `chord7OfDegreesList` | 1–7 级全列表（每级取 `rootPianoKeyId === 该级键位` 的首读法内部标识 `chordName` = `rootPianoKeySymbol + formulaId`；缺度级自动跳过） |
 
-实测：C 大调 getScaleDegreeChord7(5) 首读法 Gdom7；getScaleDegreeChord7(1) 首读法 Cmaj7。
+实测：C 大调 `getScaleDegreeChord7(5)` 首读法 `Gdom7`（`isRootPosition: true`）；`getScaleDegreeChord7(7)` 首读法 `Bhalfdim7`（`isRootPosition: true`），次读法 `Dmin6`（`isRootPosition: false`）。
 
 ## 7. 跨八度查询
 
-getNoteByIntervalNum(num)：按音级数取音（9 = 九音），返回
-{pianoKeyId, octave} 或 null；**五声缺度返回 null**（实测宫调式 num=4 → null）。
+`getNoteByIntervalNum(num)`：按音级数取音（9 = 九音），返回
+`{pianoKeyId, octave}` 或 `null`；**缺度返回 `null`**（实测宫调式 `num=4 → null`）。
 
-## 8. ScaleMode 数据（typescript/ScaleMode/）
+## 8. ScaleMode 数据（`typescript/ScaleMode/`）
 
-- **必须**维持 **60** 个调式（static-data/scale-modes.json）。
-- 家族：自然七调式；和声小/大调式各 7（含 ULTRA_LOCRIAN、DORIAN_FLAT5 等）；
-  旋律小调上行 7（含 ALTERED、MIXOLYDIAN_FLAT6）；旋律大调下行 I 级；
-  双重和声 6（含 LYDIAN_SHARP2_SHARP6、ULTRAPHRYGIAN）；
-  NEAPOLITAN_MAJOR / NEAPOLITAN_MINOR / HUNGARIAN_MAJOR；
-  中国五声（GONG/SHANG/JUE/ZHI/YU）与七声（YA_YUE_GONG / QING_YUE_GONG / YAN_YUE_GONG 等）。
-- 元数据带 tags（家族 + 编译派生变音/缺度特征）、forte（Forte 音级集合编号）、
-  sameShapeAs（同形别名键指向）。查询：getScaleModeByTags(tags)、getScaleModeMetaById(id)。
-- dim4/dim7/aug6 音程记法（♭4/♭♭7/♯6 系调式）已入表。
+- **必须**维持 **63** 个调式（`static-data/scale-modes.json`，含 `IONIAN` / `AEOLIAN` 别名键）。
+- 家族：自然七调式；和声小/大调式各 7（含 `ULTRA_LOCRIAN`、`DORIAN_FLAT5` 等）；
+  旋律小调上行 7（含 `ALTERED`、`MIXOLYDIAN_FLAT6`）；旋律大调下行 I 级；
+  双重和声 6（含 `LYDIAN_SHARP2_SHARP6`、`ULTRAPHRYGIAN`）；
+  `NEAPOLITAN_MAJOR` / `NEAPOLITAN_MINOR` / `HUNGARIAN_MAJOR`；
+  中国五声（`GONG/SHANG/JUE/ZHI/YU`）与七声（`YA_YUE_*` / `QING_YUE_*` / `YAN_YUE_*`）；
+  对称六声 3（`SYMMETRIC_HEXATONIC`：`WHOLE_TONE`、`PROMETHEUS`、`AUGMENTED`）。
+- 元数据带 `tags`（家族 + 编译派生变音/缺度特征）、`forte`（Forte 音级集合编号）、
+  `sameShapeAs`（同形别名键指向）。查询：`getScaleModeByTags(tags)`、`getScaleModeMetaById(id)`。
+- `dim4`/`dim7`/`aug6` 音程记法（♭4/♭♭7/♯6 系调式）已入表。
 
 ## 9. 工厂（typescript/factory/getScale.ts）
 

@@ -148,7 +148,10 @@ m7b5 → dim、mM7 → m、sus 独立——**展示层投影，不改身份**，
   （含 A 低音 Am7 原位/C6 转位同键集对照、Bb 低音 C7/Z 黑键、set 条目、
   自定义 base）。身份层零改动——findChord 结果结构未动。
 
-- **📋 v6.0 规范已定稿（用户裁决 2026-12-24，待实施）**：确立「代数 ID（`chordFormulaId`）与展示记谱（`scoreDisplay`）严格分离」（**spec/01 §4.2**、**spec/04 §5.3**，一次性拉齐 8 个非规范 ID + 修复 `maj3b5 → "(b5)"` 与 `deriveTags` `"add"`），并定稿 P4 尾部输出层（`formatChordSymbol` / `simplifyChord` / `formatChordDegree`）、文本解析层（`parseChordSymbol`）、连续权重打分层（`scoreChroma` / `findChordWeighted`）与 Rust/Go 移植契约（见 **spec/04 §9**、**spec/06 §9–§10**、**spec/09 §6**）。
+- **✅ v6.0 规范与收口已定稿（用户裁决 2026-12-24 / 2026-12-30）**：
+  1. 确立「18 原子功能骨架（`T_SkeletonId`）+ 装饰面板双射模型」，对新建入口隐藏 97 预置词表，一次性规范化内部 97 词典 12 个 ID 并修复 `maj3b5 → "(b5)"`、`maj7 → "maj7"` 与 `deriveTags` `"add"`（**spec/01 §4.2**、**spec/04 §1–§8**）；
+  2. 彻底修复 `findChord` 的 `isRootPosition` 退化语义：全库根音字段统一为 `rootPianoKeyId` / `rootPianoKeySymbol`，`findChord` 在保留全部等和弦读法的同时直接输出客观 `bassPianoKeyId`、`isRootPosition`、`isInversion` 并支持 `onlyRootPosition` / `rootPianoKeyId` 过滤（**spec/06 §1–§2**）；
+  3. 定稿文本解析层（`parseChordSymbol`）、输出层（`formatChordSymbol` / `simplifyChord` / `formatChordDegree`，支持 `Chord` / `findChord` / `scoreChroma` / `parseChordSymbol` 零胶水直通）、连续权重打分层（`scoreChroma` / `findChordWeighted`）与 Rust/Go 移植契约（**spec/04 §9**、**spec/06 §9–§10**、**spec/09 §6**）。
 
 ### P5 边界外（裁决：不并入）
 

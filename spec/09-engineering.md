@@ -6,7 +6,7 @@
 
 ```
 typescript/    TS 库本体（发布 npm 的就是它）
-go/            Go 移植（module github.com/guohub8080/music12/go/v5；零第三方依赖）
+go/            Go 移植（module github.com/guohub8080/music12/go/v6；零第三方依赖）
 rust/          Rust 移植（Cargo crate music12；默认零第三方依赖）
 static-data/   编译产物 JSON（只读这份，永不手改；gitignore，构建时生成）
 ts-dev/        TS 开发工具：数据生成器脚本 + raw-static/ 数据源头（手改、带注释）
@@ -128,9 +128,11 @@ exdevai check         # 治理与内置硬约束
    - 开启 `feature = "serde"` 时：所有拥有所有权的公开类型派生 `Serialize, Deserialize`；
      含 `&'static` 引用的借用视图类型（`HashEntry`, `ChordReading`, `ScaleHashEntry`, `ScaleHashReading` 等）
      派生 `Serialize`。
-4. **去字符串化枚举 `FallbackMode`**：
+4. **去字符串化枚举 `FallbackMode` 与原位/低音真值契约（对齐 `spec/06 §1–§2`，用户裁决 2026-12-30）**：
    - `FindConfig.fallback` 从 `String` 改为 `#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)] pub enum FallbackMode { #[default] None, Pcset }`；
-   - `FindConfig` 提供链式构造器（`FindConfig::new().strict(bool).root(i32).fallback(FallbackMode)`）。
+   - `FindConfig` 字段为 `{ is_strict: bool, root_piano_key_id: Option<u8>, only_root_position: bool, fallback: FallbackMode }`，并提供链式构造器（`FindConfig::new().strict(bool).root(u8).only_root_position(bool).fallback(FallbackMode)`）；
+   - `HashEntry` 根音字段统一为 `root_piano_key_id: u8`、`root_piano_key_symbol: &'static str`；`find_chord` 返回的 `ChordReading` 携带客观真值 `bass_piano_key_id: u8`、`is_root_position: bool`（`root_piano_key_id == bass_piano_key_id`）、`is_inversion: bool`（`!is_root_position`）；
+   - `format_chord_symbol`、`simplify_chord`、`format_chord_degree` 支持接收 `Chord`、`FormatChordInput`（或由 `&ChordReading` / `&ChromaChordCandidate` / `&ParsedChordSymbol` `From`/`Into` 零胶水转换）。
 5. **零 `.unwrap()` 纪律**：
    - `rust/src/**` 非测试代码**禁止**出现 `.unwrap()`（对齐 `exdevai` `rust-no-unwrap` 规则），清零现有 7 处非测试 `.unwrap()`。
 6. **热路径性能要求**：
@@ -140,13 +142,9 @@ exdevai check         # 治理与内置硬约束
 
 ### 6.3 Go 移植命名契约
 
-- 维持 `go/go.mod` 零第三方依赖（v6 模块路径按版本演进对齐）；
+- 维持 `go/go.mod` 零第三方依赖，模块路径随 major 版本升级为 `github.com/guohub8080/music12/go/v6`；
 - `go/chord` 公开 18 个 `SkeletonId` 与 6 个 `TriadSkeletonId` 类型常量：`chord.New(root int, skeleton SkeletonId) (*Chord, error)`（对新建入口隐藏 97 预置词表）、`FromSymbol(symbol string) (*Chord, error)`、`Set`、`Ext`、`ToSkeleton`、`ToTriadSkeleton`、`ParseChordSymbol(symbol string) (ParsedChordSymbol, error)`、`ParsedChordToChord(parsed ParsedChordSymbol) (*Chord, error)`；
-- `go/find` 新增：`FormatChordSymbol(input FormatChordInput, opts *FormatChordOptions) (string, error)`、
-  `SimplifyChord(input FormatChordInput, level int) (SimplifiedChord, error)`、
-  `FormatChordDegree(input FormatChordInput, key KeyContext, opts *FormatDegreeOptions) (string, error)`、
-  `ScoreChroma(chroma [12]float64, cfg *ChromaScoreConfig) ([]ChromaChordCandidate, error)`、
-  `FindChordWeighted(notes []WeightedMidiNote, cfg *ChromaScoreConfig) ([]ChromaChordCandidate, error)`。
+- `go/find` 根音字段统一为 `RootPianoKeyId` / `RootPianoKeySymbol`，`FindConfig` 升级为 `{ IsStrict bool; RootPianoKeyId *int; OnlyRootPosition bool; Fallback string }`，`ChordFindResult` 携带 `BassPianoKeyId int`、`IsRootPosition bool`、`IsInversion bool`；并新增 `FormatChordSymbol(input FormatChordInput, opts *FormatChordOptions) (string, error)`、`SimplifyChord(input FormatChordInput, level int) (SimplifiedChord, error)`、`FormatChordDegree(input FormatChordInput, key KeyContext, opts *FormatDegreeOptions) (string, error)`（提供 `ParsedChordToFormatInput` / `ReadingToFormatInput` 直通辅助或统一接口）、`ScoreChroma(chroma [12]float64, cfg *ChromaScoreConfig) ([]ChromaChordCandidate, error)`、`FindChordWeighted(notes []WeightedMidiNote, cfg *ChromaScoreConfig) ([]ChromaChordCandidate, error)`。
 
 ### 6.4 跨语言黄金测试向量 Schema（`test/vectors/api-v60-vectors.json`）
 
@@ -156,7 +154,7 @@ exdevai check         # 治理与内置硬约束
 {
   "id": "parseChordSymbol-001",
   "module": "Chord | Find",
-  "fn": "chordSkeleton | parseChordSymbol | formatChordSymbol | simplifyChord | formatChordDegree | scoreChroma | findChordWeighted",
+  "fn": "chordSkeleton | parseChordSymbol | findChord | formatChordSymbol | simplifyChord | formatChordDegree | scoreChroma | findChordWeighted",
   "input": {},
   "output": {},
   "expectError": false,
@@ -167,5 +165,5 @@ exdevai check         # 治理与内置硬约束
 
 - `expectError: true` 时，`output` 省略，三语言**必须**返回错误/抛异常；
 - `scoreChroma` / `findChordWeighted` 用例携带 `tolerance: 1e-6`，三语言对拍时候选顺序（`rootPianoKeyId`, `formulaId`）**必须** 100% 精确一致，浮点字段绝对误差**必须** `<= tolerance`；
-- TypeScript 实施单须同步刷新 `test/vectors/golden-vectors.json`（匹配 `v6.0` 18 骨架模型与规范化后的 97 内部词典 ID / `scoreDisplay`）并生成 `test/vectors/api-v60-vectors.json`（总计 ≥ 120 条跨模块黄金向量，含骨架构建、叠置、双层剥离与表外组合），供 Rust 与 Go 测试直接消费。
+- TypeScript 实施单须同步刷新 `test/vectors/golden-vectors.json`（匹配 `v6.0` 18 骨架模型、`rootPianoKeyId` 统一命名与规范化后的 97 内部词典 ID / `scoreDisplay`）并生成 `test/vectors/api-v60-vectors.json`（总计 ≥ 120 条跨模块黄金向量，覆盖骨架构建、叠置、双层剥离、`findChord` 原位/转位/负音高、`parse → simplify → format` 直通流水线与 Chroma 打分），供 Rust 与 Go 测试直接消费。
 

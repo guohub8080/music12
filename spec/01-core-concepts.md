@@ -32,7 +32,7 @@ pianoKeyId: 0  1  2  3  4  5  6  7  8  9  10  11
 symbol:     C  P  D  Q  E  F  X  G  Y  A  Z   B
 ```
 
-- 该体系用于：哈希表键构造（spec/06 §2.2）、哈希条目 `pianoKeySymbolRoot`、
+- 该体系用于：哈希表键构造（spec/06 §2.2）、哈希条目 `rootPianoKeySymbol`、
   `PianoKey.fromSymbol`。
 - 黑键符号（P/Q/X/Y/Z）**禁止**当作音名使用；它们是纯位置助记，不带乐理含义。
 
@@ -99,8 +99,8 @@ C♭4 (4, −1) 与 B3 (3, 11) 同为 47；B♯3 (3, 12) 与 C4 (4, 0) 同为 48
 ### 3.4 互操作注意
 
 - 该约定与标准 MIDI（C4=60）**相差一个八度**；消费端做 MIDI 互操作时**必须**自行换算。
-- findChord 接收的 MIDI 输入仅取 `% 12`（音高类），不受该约定影响；但
-  `lowestPianoKeyId = min(list) % 12` 的「最低音」语义以输入数值大小为准。
+- `findChord` 接收的 MIDI 输入统一采用非负正模 `((x % 12) + 12) % 12` 提取音高类，不受八度基准差异影响；
+  实际最低音 `bassPianoKeyId = ((min(list) % 12) + 12) % 12` 以输入数值大小为准（见 `spec/06 §1.2`）。
 
 ## 4. 双层架构：身份（ID）与展示（拼写/记谱）严格分离
 

@@ -123,13 +123,13 @@ ext(extension: 9 | 11 | 13): this
 | `intervalPanel` / `intervalList` | 映射 / 数组 | 应用 `decorations` 后的最终度数→音程映射及升序对列表（2–13） |
 | `pianoKeyIds` / `pianoKeyIdsSorted` / `notesNum` | `number[]` / `number` | 根音开头去重键位列表、音高升序列表与唯一键数 |
 | `getRootNotes(octave = 4)` / `getNotesList(octave = 4)` / `simpleDescription` | `Note[]` / `string` | 根音拼写、各音 Note 与逗号连接音名 |
-| `find(config?)` | `I_FindResult[]` | 以当前 `pianoKeyIds` 反向查找（见 `spec/06`） |
+| `find(config?: I_FindChordConfig)` | `I_FindResult[]` | 以当前 `rootPianoKeyId` 为最低音向上合成递增 MIDI 列表（`root + 48 + ((pk - root + 12) % 12)`）后调用 `findChord`（见 `spec/06 §1`），确保本和弦自身读法的 `bassPianoKeyId === rootPianoKeyId` 且 `isRootPosition === true` |
 
 ## 5. 内部 97 和弦预置词典（`typescript/ChordFormula/`）
 
 ### 5.1 定位、数量与编译派生字段
 
-- **必须**维持 **97** 个预置公式条目（`static-data/chord-formulas.json`，包含 18 个纯骨架条目 + 79 个高频带装饰词条），专供反查哈希表、O(1) 命名认亲与只读和弦图鉴消费。
+- **必须**维持 **97** 个预置公式条目（`static-data/chord-formulas.json`，包含 18 个纯骨架条目 + 79 个高频带装饰词条），专供反查哈希表、O(1) 命名认亲与只读和弦图鉴消费；生成实例表 `chord-instances.json`（`1164 = 97 × 12` 条，`I_ChordInstanceMeta` 根音字段统一为 `rootPianoKeyId`）。
 - `I_ChordFormulaMeta` 编译产物字段：`chordFormulaId`、`skeletonId`、`triadSkeletonId`、`isSkeleton`、`decorations`、`cnName`、`name`、`scoreDisplay`、`intervalList`、`degreeToIntervalMap`、`notesNum`、`semitonesList`、`tags`。
 - `tags`（`deriveTags`）与 `skeletonId` / `triadSkeletonId` / `isSkeleton` / `decorations`（`deriveSkeleton`）**必须**由编译器自动推导注入，**禁止**手写进 JSON5 数据源。
 
