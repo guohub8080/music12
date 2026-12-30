@@ -184,23 +184,18 @@ findByScaleHash(ids: number[], options?: {
 }): I_ScaleHashResult[]
 ```
 
-### 5.2 条目结构（`I_ScaleHashEntry`）
+### 5.2 条目结构（`I_ScaleHashEntry`）与拼写复用
 
-`rootPianoKeyId` / `rootPianoKeySymbol` / `scaleModeId`（45 唯一结构 ID）/ `cnName` / `type` / `forte` / `tags` /
-`profileIds`（该结构名下全部 `T_ScaleProfileId[]`，如 `["NATURAL_MAJOR", "IONIAN", "QING_YUE_GONG", "YA_YUE_ZHI"]`，**不展开为重复读法**，防同形刷屏）/
-`pianoKeyIds`（度数序）/ `pianoKeyIdToDegree` / `degreeAlterationsMap` /
-`spellings: I_ScaleSpelling[]`。
-
-`I_ScaleSpelling`：`rootStep` + `rootAlter` + `notes`（度数序原子拼写对）+ `keySignature`
-（有符号调号）+ `accidentals`（调号外偏离音）+ `isTheoretical`（理论调标记：任何音需
-重升降即 true）+ `enharmonicRoot`（等音建议或 null）。
+- `scale-hash.json` 只落盘纯第二层身份索引（108 键集）：`{ rootPianoKeyId, rootPianoKeySymbol, scaleModeId }`（体积从旧 567 KB 缩减至 ~15 KB）；
+- 运行时 `findByScaleHash` 通过第一层 `ScaleMode` 模板与第二层 `Scale` O(1) 组装 `cnName`、`tonicQuality`、`forte`、`tags`、`profileIds`（如 `["NATURAL_MAJOR", "IONIAN", "QING_YUE_GONG", "YA_YUE_ZHI"]`，**不展开为重复读法**）、`pianoKeyIds`、`pianoKeyIdToDegree`、`degreeAlterations`；
+- **`spellings: readonly I_ScaleSpelling[]`（惰性 getter）**：直接委托第三层 `scale.getSpellings()`（与 `spec/05 §4.2` 共用同一个 `I_ScaleSpelling` 结构，零重复存储）。
 
 ### 5.3 结果包装
 
-`scaleName` = 符号·中文名（如 `"P·自然大调"`）；`profiles` = `getScaleProfiles(scaleModeId)`；惰性 `scale` getter（首次构造 `Scale` 并缓存）。
+`scaleName` = 符号·中文名（如 `"P·自然大调"`）；`profiles` = `getScaleProfiles(scaleModeId)`；惰性 `scale` 与 `spellings` getter（首次访问才构造并缓存）。
 
-实测：`findByScaleHash([0,1,3,5,6,8,10])` 首读法 `"P·自然大调"`（C♯ 大调键集），
-拼写层 C♯(7♯) 与 D♭(5♭) 双变体并列。
+实测：`findByScaleHash([0,1,3,5,6,8,10])` 首读法 `"P·自然大调"`（C♯/D♭ 大调键集），
+第三层 `spellings` 自动按最简优先给出 `D♭(5♭, alterSum=-5)` 与 `C♯(7♯, alterSum=+7)` 双变体。
 
 ### 5.4 输入输出铁律
 
@@ -346,7 +341,7 @@ findNotesInScales(
 ```
 
 - **性能与体积硬约束（必须）**：
-  1. **脱钩五线谱拼写巨表**：`findNotesInScales` 与 `findScaleByDegreePositions` **禁止**静态读取 `scale-instances.json` 五线谱拼写行数据；模块初始化期直接从轻量 `scale-modes.json`（45 结构）预构建 540 条紧凑位掩码索引（每项仅含 `u16 keyMask` + 12 槽定长度数/变音映射）；
+  1. **零实例巨表依赖**：旧 `scale-instances.json` 已随三层架构（`spec/05 §1`）彻底废除；`findNotesInScales` 与 `findScaleByDegreePositions` 在模块初始化期直接从第一层 `scale-modes.json`（45 结构）预构建 540 条紧凑第二层位掩码索引（每项仅含 `u16 keyMask = rotate(baseKeyMask, root)` + 12 槽定长度数/变音映射）；
   2. **高频前置连续切片排序**：540 条索引按固定热度梯队排列：`[0..24: majorMinor] → [24..84: diatonic 其余 5 调] → [84..132: western 其余 4 调] → [132..192: pentatonic 5 调] → [192..540: 长尾独立结构]`——不仅单档 `scope` 可直接零拷贝走前缀切片，即使开启 `scope: "all"` 返回结果顶部也永远优先呈现自然大小调与常用调式！
 - **基准示例**：
   - `findNotesInScales("C")`（默认 `scope: "majorMinor"`）：仅扫描 24 条自然大小调并自动排除 `C` 根音，极速返回 **12 条**纯净大小调结果（如 `A·自然小调` 中 `C` 为 `degree: 3, alter: -1, semitones: 3`；`G·自然大调` 中 `C` 为 `degree: 4, alter: 0, semitones: 5`）；

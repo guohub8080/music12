@@ -1,74 +1,142 @@
-# 05 · Scale / ScaleMode / ScaleProfile 规范
+# 05 · ScaleMode / Scale / ScaleSpelling 三层规范
 
-## 1. 双层模型（v6.0 定稿，用户裁决 2026-12-30）
+## 1. 三层递进架构（v6.0 定稿，用户裁决 2026-12-30）
 
 ```
-输入调式标识（45 唯一 T_ScaleModeId 或 63 T_ScaleProfileId / 便利别名）
-      │  resolveScaleModeId(input) → canonicalModeId（45 唯一客观音程结构之一）
-      ├─ 计算与拼写层：rootPianoKeyId（0–11）+ canonicalModeId
-      │      → scale-instances.json（45 × 12 = 540 实例，零同形重复，不含嵌套 scaleMode 冗余拷贝）
-      │      → pianoKeyIds / 双向度数映射 / 五线谱拼写行
-      └─ 文化与音级角色层：SCALE_MODE_PROFILES[canonicalModeId]（1:N，全库共 63 张 I_ScaleProfile）
-             → 体系分类（功能调性 / 中古调式 / 中国五声·雅·清·燕七声）+ 6 类客观音级 role + 半音倾向 tendencyTo
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 第一层：ScaleMode（45 个唯一客观音程↔半音模板，无根音、无音名，~25KB）        │
+│   - degreeIntervals: 1–7 度音程槽（[p1, maj2, maj3, p4, p5, maj6, maj7]）    │
+│   - degreeSemitones: 1–7 度半音偏移槽（[0, 2, 4, 5, 7, 9, 11]，缺度为 null） │
+│   - baseKeyMask: 以 0 为根的 12-bit 位掩码（u16）                            │
+│   - 旁路 1:N 关联：SCALE_MODE_PROFILES[scaleModeId]（共 63 张文化/角色档案） │
+└──────────────────────────────────────┬───────────────────────────────────────┘
+                                       │ + rootPianoKeyId (0–11)
+                                       ▼   (root + semi) % 12 —— 100% 永不失败！
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 第二层：Scale（客观琴键音阶实例，纯 pianoKeyId 域，零实例表加载）            │
+│   - pianoKeyIds / pianoKeyIdsSorted / keyMask                                │
+│   - degreeToPianoKeyId (1..7) / pianoKeyIdToDegree (0..11)                   │
+│   - 顺阶和弦 getScaleDegreeChord3(d) / getScaleDegreeChord7(d)               │
+│   ★ 纯琴键层：不含任何五线谱升降号统计，彻底废除 3.8MB scale-instances 巨表！│
+└──────────────────────────────────────┬───────────────────────────────────────┘
+                                       │ .getSpellings() / .getPreferredSpelling()
+                                       │ .getSpelling(step, alter?)
+                                       ▼   七进制字母推进 + 目标键位差值推导
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 第三层：ScaleSpelling（具体某套五线谱音名拼写与变音统计，超界则不存在！）    │
+│   - rootStep / rootAlter / degreeNotes (1..7 具体音名)                       │
+│   - naturalNotesNum / alteredNotesNum / singleAlteredNum / doubleAlteredNum  │
+│   - alterSum（有符号变音总半音和）/ absAlterSum（谱面绝对复杂度）            │
+│   - keySignature / accidentals / isTheoretical / enharmonicRoot              │
+│   ★ 若任一度出现 |alter| ≥ 3（三重升降超界），该拼写在第三层判定不存在！     │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-度数（degree）从 1 到 7；**五声与六声调式缺度**（如宫调式无 4、7 度，全音阶无 7 度）以 `null` 表达，不崩溃。
+度数（degree）从 1 到 7；**五声与六声调式缺度**（如宫调式无 4、7 度，全音阶无 7 度）统一以 `null` 表达，不崩溃。
 
-## 2. 构造（`typescript/Scale/cls/ScaleClass.ts`）
+## 2. 第二层构造（`typescript/Scale/cls/ScaleClass.ts`）
 
 ```ts
 new Scale(rootPianoKeyId: number, modeOrProfileId: T_ScaleModeInput)
 ```
 
-- `rootPianoKeyId` 越界**必须**抛 `RangeError("rootPianoKeyId must be between 0 and 11")`。
+- `rootPianoKeyId` 越界（非 `0..11` 整数）**必须**抛 `RangeError("rootPianoKeyId must be between 0 and 11")`。
 - `modeOrProfileId` 支持传入 **45 个唯一结构 ID（`T_ScaleModeId`）**、**63 个档案 ID（`T_ScaleProfileId`）**（如 `"IONIAN"`、`"AEOLIAN"`、`"YA_YUE_YU"`、`"MIXOLYDIAN_FLAT6"`）或古典上下行便利别名（`"MELODIC_MINOR" → "MELODIC_MINOR_ASCENDING"`、`"MELODIC_MINOR_DESCENDING" → "NATURAL_MINOR"`、`"MELODIC_MAJOR_ASCENDING" → "NATURAL_MAJOR"`）：
-  - 内部通过 `resolveScaleModeId` O(1) 归一到 45 个唯一 `scaleModeId` 查烘焙表（540 条全量 + 24 条高频切片 `scale-instances-major-minor.json`）；
+  - 通过 `resolveScaleModeId` O(1) 归一到 45 个唯一 `scaleModeId`，读取第一层 `I_ScaleModeMeta`，直接以 `(rootPianoKeyId + semi) % 12` 实时合成第二层全部琴键与度数映射（7 次整数加法，无需任何预烘焙实例 JSON 表）；
   - `scale.scaleModeId` **恒为** 45 个唯一客观结构 ID 之一（故 `new Scale(0, "IONIAN").scaleModeId === new Scale(0, "NATURAL_MAJOR").scaleModeId === "NATURAL_MAJOR"`）；
-  - `scale.profileId` 记录当前激活的档案 ID（传 `"IONIAN"` 则为 `"IONIAN"`，传 `"NATURAL_MAJOR"` 则为 `"NATURAL_MAJOR"`；传便利别名如 `"MELODIC_MINOR_DESCENDING"` 则归为目标默认档案 `"NATURAL_MINOR"`）；
-  - 未知调式 ID 抛 `ScaleError` / `FactoryError` `"Scale not found: rootPianoKeyId=…, scaleModeId=…"`。
+  - `scale.profileId` 记录当前激活的档案 ID（63 个之一）；
+  - 未知调式 ID 抛 `ScaleError` `"ScaleMode not found: …"`。
 
-## 3. 属性
+## 3. 第二层属性（严格限定客观琴键与度数域）
 
-| 属性 | 行为 |
-|---|---|
-| `scaleModeId` | 45 个唯一客观音程结构 ID 之一（`T_ScaleModeId`） |
-| `profileId` | 当前激活档案 ID（`T_ScaleProfileId`，63 个之一） |
-| `profile` / `profiles` | 当前激活的 `I_ScaleProfile` 档案卡 / 该 `scaleModeId` 名下全部 `1:N` 档案卡只读数组 |
-| `pianoKeyIds` | 度数序键集（七声 7 个；六声 6 个；五声 5 个） |
-| `pianoKeyIdsSorted` | 音高升序 |
-| `degreeToPianoKeyId` | 度数→键位；**缺度为 null** |
-| `pianoKeyIdToDegree` | 键位→度数；非调内为 null |
-| `degreeAlterationsMap` | 度数→相对自然大调同度半音差 |
-| `modeName` / `type` | 当前激活 `profile.cnName` / 主和弦性质类型（来自 ScaleMode 元数据） |
-| `naturalNotesNum` / `alteredNotesNum` | alter=0 / ≠0 的音数 |
-| `sharpOrFlatNotesNum` / `doubleSharpOrFlatNotesNum` | 绝对值 1 / 2 的音数 |
-| `isTonicReplaced` | 全部音都是变化音时 true |
-| `simpleDescription` | 首拼写音名逗号连接 |
+| 属性 | 类型 | 行为 |
+|---|---|---|
+| `rootPianoKeyId` | `number` | 根音琴键 `0–11` |
+| `scaleModeId` | `T_ScaleModeId` | 45 个唯一客观音程结构 ID 之一 |
+| `profileId` | `T_ScaleProfileId` | 当前激活档案 ID（63 个之一） |
+| `mode` | `I_ScaleModeMeta` | 第一层调式半音模板元数据 |
+| `profile` / `profiles` | `I_ScaleProfile` / `readonly I_ScaleProfile[]` | 当前激活档案卡 / 该结构名下全部 `1:N` 档案卡 |
+| `modeName` / `tonicQuality` | `string` / `T_ScaleTonicQuality` | 当前激活 `profile.cnName` / 一级主和弦性质（`major` \| `minor` \| `halfdim7` \| `dim7`） |
+| `pianoKeyIds` | `readonly number[]` | 度数序紧凑键集（七声 7 个；六声 6 个；五声 5 个） |
+| `pianoKeyIdsSorted` | `readonly number[]` | 音高类数值升序键集 |
+| `keyMask` | `number` | 12-bit 键位掩码 `rotate(mode.baseKeyMask, rootPianoKeyId)` |
+| `degreeToPianoKeyId` | `Record<T_ScaleDegreeNum, number \| null>` | 1–7 度 → 琴键 `0–11`；**缺度为 `null`** |
+| `pianoKeyIdToDegree` | `Record<number, T_ScaleDegreeNum \| null>` | 琴键 `0–11` → 1–7 度；**非调内键为 `null`** |
+| `degreeAlterations` | `readonly (number \| null)[]` | 1–7 度相对自然大调同度的音程半音差（来自第一层 `mode.degreeAlterations`） |
 
-## 4. 拼写行 API（mtkit 对照2 定稿）
+> **职责边界禁令**：旧版混在第二层 `Scale` 上的五线谱变音计数（`naturalNotesNum` / `alteredNotesNum` / `sharpOrFlatNotesNum` / `doubleSharpOrFlatNotesNum` / `isTonicReplaced`）及零散拼写方法（`getAlterSum` / `getAlterTimesSum` / `getEqualRootNote` / `simpleDescription`）**一律移出第二层**，归位至 §4 第三层 `I_ScaleSpelling`。
 
-直查烘焙实例表拼写行（生成期已按 ≥3 重升降排除规则删过，查不到即报错）——
-**禁止**任何运行时拼写计算。
+## 4. 第三层：五线谱音名拼写与变音统计（`ScaleSpelling`，用户裁决 2026-12-30）
+
+### 4.1 确定性推导算法（零大表烘焙，与旧表 8,811/8,811 零误差等价）
+
+给定第二层 `Scale` 与候选根音拼写 `(rootStep, rootAlter)`（满足 `((SEMI[rootStep] + rootAlter) % 12 + 12) % 12 === rootPianoKeyId` 且 `|rootAlter| <= 2`）：
+
+1. 对每个 `d = 1..7`：
+   - 若 `degreeToPianoKeyId[d] === null`（缺度），则 `degreeNotes[d] = null`；
+   - 否则由 §10 七进制一音一字母铁律，第 `d` 度音名字母**唯一确定**为 `step = STEPS[(rootStepIndex + d - 1) % 7]`；
+   - 由第二层目标键位 `keyId = degreeToPianoKeyId[d]`（或等价由 `rootAlter + degreeSemitones[d] - naturalDist`）求得有符号变音值 `alter = signedMod12(keyId - SEMI[step])`（归于 `[-5, +6]`）；
+   - **超界淘汰判据**：一旦任一非空度出现 **`Math.abs(alter) >= 3`**（三重升/三重降，超出五线谱极限），该根音拼写方案在第三层**判定不存在**！
+2. 对合法存在的拼写方案，一次性算出完整第三层记谱统计与最佳吻合调号（在 `-7..+7` 实用调号中按字母吻合度最大匹配 `keySignature` 与偏离临时记号 `accidentals`）。
+
+### 4.2 数据结构（`I_ScaleSpelling`，与 `findByScaleHash` 统一）
+
+```ts
+export interface I_ScaleDegreeNote {
+  degree: T_ScaleDegreeNum
+  step: T_NoteStep
+  alter: T_AlterValue
+  pianoKeyId: number
+}
+
+export interface I_ScaleSpelling {
+  rootStep: T_NoteStep
+  rootAlter: T_AlterValue
+  /** 1–7 度具体五线谱音名（缺度为 null） */
+  degreeNotes: Record<T_ScaleDegreeNum, I_ScaleDegreeNote | null>
+  /** 非空度按度数升序的音名列表 */
+  notes: readonly I_ScaleDegreeNote[]
+  /** 自然音个数（alter === 0） */
+  naturalNotesNum: number
+  /** 变化音个数（alter !== 0） */
+  alteredNotesNum: number
+  /** 单升/单降音个数（|alter| === 1） */
+  singleAlteredNum: number
+  /** 重升/重降音个数（|alter| === 2） */
+  doubleAlteredNum: number
+  /** 全调变音半音有符号代数和（∑ alter；如键 1 自然大调：C♯ 拼写为 +7，D♭ 拼写为 -5；G♯ 大调为 +8） */
+  alterSum: number
+  /** 全调变音方向计数（升号音记 +1、降号音记 -1 累加，不计重数） */
+  alterDirectionSum: number
+  /** 全调变音半音绝对值总和（∑ |alter|，衡量真实谱面负担：D♭ 大调 = 5 < C♯ 大调 = 7） */
+  absAlterSum: number
+  /** 最佳吻合实用调号（-7..+7）及相对该调号的偏离音列表 */
+  keySignature: number
+  accidentals: ReadonlyArray<readonly [T_NoteStep, T_AlterValue]>
+  /** 理论调标记：含重升降（doubleAlteredNum > 0）或全部音均带变音（naturalNotesNum === 0）时为 true */
+  isTheoretical: boolean
+  /** 等音替换根音建议：当 isTheoretical 为 true 且同键存在更简合法拼写时指向该首选等音根音，否则为 null */
+  enharmonicRoot: readonly [T_NoteStep, T_AlterValue] | null
+}
+```
+
+### 4.3 `Scale` 下探第三层的公开方法
 
 | 方法 | 行为 |
 |---|---|
-| getAlterSum(step, alter?) | 调号升降号代数和（升号根音加重升可自然超 ±7）；同一键集不同拼写代数和不同（键 1 大调：C♯ 拼写 7 / D♭ 拼写 -5） |
-| getAlterTimesSum(step, alter?) | 升号音 +1、降号音 -1 计数（不计重数；与 alterSum 是两个不同字段） |
-| getEqualRootNote(step, alter?) | 等音替换建议：拼写行全音带变音（isTonicEnharmonic）时返回同键另一拼写行根音；实用区返回自身根音 |
+| `getSpellings(): readonly I_ScaleSpelling[]` | 枚举当前 `rootPianoKeyId` 下 `\|rootAlter\| <= 1` 的候选根音拼写，剔除 `\|alter\| >= 3` 的不存在方案，按**谱面最简确定性顺序**排列（① `doubleAlteredNum` 更少优先；② `absAlterSum` 更小优先；③ `alteredNotesNum` 更少优先；④ 平手时降号系 `alterSum < 0` 排前）并缓存 |
+| `getPreferredSpelling(prefer?: "flat" \| "sharp"): I_ScaleSpelling` | 返回最实用的首选拼写（默认取 `getSpellings()[0]`；当同键两套拼写 `doubleAlteredNum` 与 `absAlterSum` 完全打平，如 `F♯ 大调 [6♯]` vs `G♭ 大调 [6♭]` 时，按 `prefer` 决胜，默认 `"flat"`） |
+| `getSpelling(step: T_NoteStep, alter?: T_AlterValue): I_ScaleSpelling` | 指定根音音名获取第三层拼写（`alter` 省略时由 `step` 与 `rootPianoKeyId` 推导至 `-2..+2`；若与 `rootPianoKeyId` 键位不符或触发 `\|alter\| >= 3` 在第三层不存在，**必须**显式抛 `ScaleError` 并附带 `getPreferredSpelling()` 的同键合法等音建议，如 `G♯ LYDIAN` 抛错建议改用 `A♭`） |
 
-- alter 省略时由 step + 键位推导（差值归 -2..+2）。
-- 拼写行缺失**必须**抛错并附等音建议文案（理论调上限见 spec/01 §6.4）。
-
-## 5. 度数查询
+## 5. 第二层度数查询
 
 | 方法 | 行为 |
 |---|---|
-| hasPianoKeyId(id) | 调内含该键 → boolean |
-| getDegreeByPianoKeyId(id) | 调外返回 **null**（不抛错） |
-| getDegreeAndAlter(id) | {degree, alter} 或 null |
-| getPianoKeyIdByDegree(d) | **缺度抛错** "Degree d not found in scale"（与键向查询的 null 语义相反，消费端必须区分） |
-| getAlterByDegree(d) | 缺度返回 0（defaultTo） |
-| getRootNote() / getNoteByDegree(d) | Note 实例 |
+| `hasPianoKeyId(id)` | 调内含该键 → `boolean` |
+| `getDegreeByPianoKeyId(id)` | 调外返回 **`null`**（不抛错） |
+| `getDegreeAndAlter(id)` | `{ degree, alter }`（相对自然大调同度半音差）或 `null` |
+| `getPianoKeyIdByDegree(d)` | **缺度抛 `ScaleError`** `"Degree d not found in scale"`（与键向查询的 `null` 语义相反，消费端必须区分） |
+| `getAlterByDegree(d)` | 相对自然大调同度半音差，缺度返回 `0` |
 
 ## 6. 顺阶和弦
 
@@ -79,14 +147,14 @@ new Scale(rootPianoKeyId: number, modeOrProfileId: T_ScaleModeInput)
 
 实测：C 大调 `getScaleDegreeChord7(5)` 首读法 `Gdom7`（`isRootPosition: true`）；`getScaleDegreeChord7(7)` 首读法 `Bhalfdim7`（`isRootPosition: true`），次读法 `Dmin6`（`isRootPosition: false`）。
 
-## 7. 跨八度查询
+## 7. 跨八度键位查询
 
-`getNoteByIntervalNum(num)`：按音级数取音（9 = 九音），返回
-`{pianoKeyId, octave}` 或 `null`；**缺度返回 `null`**（实测宫调式 `num=4 → null`）。
+`getNoteByIntervalNum(num)`：按度数（支持跨八度复音程，如 `9 = 九度`）在第二层取音，返回
+`{ pianoKeyId, octave }` 或 `null`；**缺度返回 `null`**（如宫调式 `num=4 → null`、`num=11 → null`）。
 
-## 8. ScaleMode（45 唯一结构）与 ScaleProfile（63 档案映射表）规范（`typescript/ScaleMode/`）
+## 8. 第一层：ScaleMode（45 唯一半音模板）与 ScaleProfile（63 档案映射表）（`typescript/ScaleMode/`）
 
-### 8.1 底层 45 唯一音程结构（`static-data/scale-modes.json`）
+### 8.1 底层 45 唯一音程↔半音结构（`static-data/scale-modes.json`）
 
 - **唯一性铁律（必须）**：`ts-dev/raw-static/scale-modes.json5` 严守 **1 种 `intervalList` = 1 个 `scaleModeId`**，全库共 **45** 个唯一结构 ID（编译期强断言 45/45 `intervalList` 零重复碰撞）：
   - 自然七调式 **7**：`NATURAL_MAJOR`, `DORIAN`, `PHRYGIAN`, `LYDIAN`, `MIXOLYDIAN`, `NATURAL_MINOR`, `LOCRIAN`；
@@ -95,12 +163,36 @@ new Scale(rootPianoKeyId: number, modeOrProfileId: T_ScaleModeInput)
   - 旋律大调下行 **1**（`MELODIC_MAJOR_DESCENDING`）；
   - 双重和声族 **6**、其他西乐常用 **3**（`NEAPOLITAN_MAJOR`, `NEAPOLITAN_MINOR`, `HUNGARIAN_MAJOR`）、对称六声 **3**（`WHOLE_TONE`, `PROMETHEUS`, `AUGMENTED`）；
   - 中国传统五声 **5**（`GONG`, `SHANG`, `JUE`, `ZHI`, `YU`）。
-  - *（合计：`7 + 7 + 7 + 6 + 1 + 6 + 3 + 3 + 5 = 45` 个 100% 互异的客观音阶结构！）*
-- 元数据携带 `tags`、`forte`、`profileIds: T_ScaleProfileId[]`（指向名下全部档案 ID，首个为默认主档案）。
+- **精简无冗余编译结构（`I_ScaleModeMeta`，1–7 度 7 槽统一对齐，移除旧 `List`+`Map` 双份冗余）**：
+  ```ts
+  export type T_ScaleTonicQuality = "major" | "minor" | "halfdim7" | "dim7"
+
+  export interface I_ScaleModeMeta {
+    scaleModeId: T_ScaleModeId
+    name: string
+    tonicQuality: T_ScaleTonicQuality
+    /** 1–7 度音程槽（长度恒为 7，索引 0 恒为 ["p", 1]，缺度为 null） */
+    degreeIntervals: readonly (readonly [T_IntervalType, number] | null)[]
+    /** 1–7 度距主音半音数（长度恒为 7，索引 0 恒为 0，缺度为 null；如大调 [0,2,4,5,7,9,11]） */
+    degreeSemitones: readonly (number | null)[]
+    /** 紧凑非空半音偏移序列（如宫调式 [0, 2, 4, 7, 9]） */
+    semitones: readonly number[]
+    /** 音阶包含音数（5 / 6 / 7） */
+    notesNum: number
+    /** 以 0 为根的 12-bit 位掩码（u16） */
+    baseKeyMask: number
+    /** 1–7 度相对自然大调同度的半音差（长度恒为 7，索引 0 恒为 0，缺度为 null） */
+    degreeAlterations: readonly (number | null)[]
+    forte: string
+    tags: readonly string[]
+    /** 关联名下全部 1:N 文化与音级角色档案 ID 列表（首个为主档案） */
+    profileIds: readonly T_ScaleProfileId[]
+  }
+  ```
 
 ### 8.2 上层 63 张 1:N 调式档案表（`static-data/scale-profiles.json`，用户裁决 2026-12-30）
 
-原先存在同形碰撞的 8 组共 18 个跨体系/同音集调式（`IONIAN`, `AEOLIAN`, 雅乐七声 `YA_YUE_GONG..YU` 5 调、清乐七声 `QING_YUE_GONG..YU` 5 调、燕乐七声 `YAN_YUE_GONG..YU` 5 调、`MIXOLYDIAN_FLAT6`）不再重复生成底层实例，而是连同 45 个主档案一起构成 **63 张结构化 `I_ScaleProfile` 档案卡**，分挂于 45 个 `canonicalModeId` 之下：
+原先存在同形碰撞的 8 组共 18 个跨体系/同音集调式（`IONIAN`, `AEOLIAN`, 雅乐七声 `YA_YUE_GONG..YU` 5 调、清乐七声 `QING_YUE_GONG..YU` 5 调、燕乐七声 `YAN_YUE_GONG..YU` 5 调、`MIXOLYDIAN_FLAT6`）连同 45 个主档案一起构成 **63 张结构化 `I_ScaleProfile` 档案卡**，分挂于 45 个 `canonicalModeId` 之下：
 
 ```ts
 export type T_ScaleDegreeNum = 1 | 2 | 3 | 4 | 5 | 6 | 7
@@ -179,19 +271,18 @@ getScale(step: string, alter: number, modeOrProfileId: T_ScaleModeInput): Scale
 
 - 音名快捷创建（`getNote` 换算键位后 `new Scale`）；`modeOrProfileId` 同样兼容 45 结构 ID、63 档案 ID 与上下行便利别名。
 - 实测：`getScale("C", 0, "NATURAL_MAJOR")` 与 `getScale("C", 0, "IONIAN")` 均产出 `pianoKeyIds: [0,2,4,5,7,9,11]`、`scaleModeId: "NATURAL_MAJOR"`，且分别激活各自 `profileId`。
-- 未知调式抛 `FactoryError` `"Scale not found: rootPianoKeyId={n}, scaleModeId={id}"`。
-
+- 未知调式抛 `FactoryError`。
 
 ## 10. 铁律（必须）
 
 1. **度数↔音 1:1**（spec/01 §6.2）：普通 scale 一个度数只有一个音；同度双音不属于
    scale 体系，编译器防线断言**必须**拒绝数组槽。
-   **鸽笼论证(7，进制表述）**：音程度数是七进制（radix，spec/03 §2.2
-   进制语义）——度数 8 进位为 [1,1]，即回到根音字母（8 ≡ 1 mod 7）。scale 从
+   **鸽笼论证（进制表述）**：音程度数是七进制（radix，spec/03 §2.2
+   进制语义）——度数 8 进位为 `[1,1]`，即回到根音字母（`8 ≡ 1 mod 7`）。scale 从
    根音起二度叠置，每格度数 +1；根音占度数 1 后余量恰为度数 2–7 共 6 槽。
    第 8 音只有两条出路：与已有音同键（键集去重出局）、或同度异键（如 ♭5 与 ♮5
    并存，破坏 1:1）。故**度数↔音 1:1 ⟺ 音阶 ≤ 7 音**——octatonic（八音）
-   结构性出局、永久属 special-sets；whole tone（6 音）/ Prometheus（7 音）/
-   augmented（♯2 拼法 7 音）槽位足够，可入。
-2. 五声缺度以 null 表达；查询缺度的两个方向语义不同（键向 null / 度向抛错），**禁止**统一。
-3. 拼写永远只读烘焙行；理论调（≥3 重升降）**必须**显式抛错附等音建议。
+   结构性出局、永久属 special-sets；whole tone（6 音）/ Prometheus（6 音）/
+   augmented（♯2 拼法 6 音）槽位足够，可入。
+2. 五声/六声缺度以 `null` 表达；查询缺度的两个方向语义不同（键向 `null` / 度向抛错），**禁止**统一。
+3. **三层边界不可逆**：第二层 `Scale` 只做 `pianoKeyId` 模 12 运算，**永不**承载五线谱升降号计数；第三层 `ScaleSpelling` 按七进制字母推进实时确定性推导（废除旧 `scale-instances` 烘焙大表），任一度需 `|alter| >= 3` 时**必须**在第三层判定不存在（`getSpellings()` 剔除，`getSpelling(step, alter?)` 显式抛 `ScaleError` 并附等音建议）。

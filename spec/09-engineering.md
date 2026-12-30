@@ -133,8 +133,9 @@ exdevai check         # 治理与内置硬约束
    - `FindConfig` 字段为 `{ is_strict: bool, root_piano_key_id: Option<u8>, only_root_position: bool, fallback: FallbackMode }`，并提供链式构造器（`FindConfig::new().strict(bool).root(u8).only_root_position(bool).fallback(FallbackMode)`）；
    - `HashEntry` 根音字段统一为 `root_piano_key_id: u8`、`root_piano_key_symbol: &'static str`；`find_chord` 返回的 `ChordReading` 携带客观真值 `bass_piano_key_id: u8`、`is_root_position: bool`（`root_piano_key_id == bass_piano_key_id`）、`is_inversion: bool`（`!is_root_position`）；
    - `format_chord_symbol`、`simplify_chord`、`format_chord_degree` 支持接收 `Chord`、`FormatChordInput`（或由 `&ChordReading` / `&NotesInChordResult` / `&ChromaChordCandidate` / `&ParsedChordSymbol` `From`/`Into` 零胶水转换）；
-   - 对齐 `spec/05 §1/§8` 与 `spec/06 §5–§6`：
-     - 音阶底层收敛为 45 个唯一 `ScaleModeData`（540 条 `ScaleInstanceData`）+ 63 张 `ScaleProfile`（音级角色枚举 `pub enum ScaleDegreeRole { Tonic, Characteristic, Leading, Pillar, Normal, Passing }`、`tendency_to: Option<u8>`、`label: Option<&'static str>`），公开 `resolve_scale_mode_id(&str) -> Result<&'static str, Music12Error>`、`get_scale_profiles(&str)`、`get_scale_profile_by_id(&str)`，`Scale::new(root, mode_or_profile_id)` 同时记录 `scale_mode_id`（45 真身）与 `profile_id`（63 档案）；
+   - 对齐 `spec/05 §1–§8` 与 `spec/06 §5–§6`：
+     - 音阶全面落地三层架构，**删除 `gen_scale_instances.rs`（870 KB）**，仅保留第一层 45 个唯一 `ScaleModeData`（含 7 槽 `degree_semitones`、`base_key_mask: u16`）+ 63 张 `ScaleProfile`（`pub enum ScaleDegreeRole { Tonic, Characteristic, Leading, Pillar, Normal, Passing }`、`tendency_to: Option<u8>`、`label: Option<&'static str>`）与精简版 `gen_scale_hash.rs`；
+     - 第二层 `Scale::new(root, mode_or_profile_id)` 纯模 12 加法合成（移除第二层错位升降号统计），提供第三层下探 `get_spellings()`、`get_preferred_spelling(prefer)`、`get_spelling(step, alter)` → `Result<ScaleSpelling, Music12Error>`（任一度 `|alter| >= 3` 返回 `Music12Error::TheoreticalKey` 并附同键合法等音建议）；
      - 音阶查找统一支持 7 档 `pub enum ScaleScope { Major, Minor, MajorMinor, Diatonic, Western, Pentatonic, All }`（支持单值或 `&[ScaleScope]` 组合，`find_notes_in_scales` 默认 `MajorMinor` 并基于轻量位掩码连续池实现）；退役旧碎片函数 `find_note_degree_in_all_scales` / `find_note_degree_in_scale` / `are_notes_in_scale`，`find_scale_by_degree_positions` 返回结构体根音字段统一为 `root_piano_key_id: u8`。
 5. **零 `.unwrap()` 纪律**：
    - `rust/src/**` 非测试代码**禁止**出现 `.unwrap()`（对齐 `exdevai` `rust-no-unwrap` 规则），清零现有 7 处非测试 `.unwrap()`。
@@ -147,7 +148,7 @@ exdevai check         # 治理与内置硬约束
 
 - 维持 `go/go.mod` 零第三方依赖，模块路径随 major 版本升级为 `github.com/guohub8080/music12/go/v6`；
 - `go/chord` 公开 18 个 `SkeletonId` 与 6 个 `TriadSkeletonId` 类型常量：`chord.New(root int, skeleton SkeletonId) (*Chord, error)`（对新建入口隐藏 97 预置词表）、`FromSymbol(symbol string) (*Chord, error)`、`Set`、`Ext`、`ToSkeleton`、`ToTriadSkeleton`、`ParseChordSymbol(symbol string) (ParsedChordSymbol, error)`、`ParsedChordToChord(parsed ParsedChordSymbol) (*Chord, error)`；
-- `go/scalemode` 与 `go/scale` 同步升级为 45 唯一 `ScaleModeId` + 63 `ScaleProfile`（公开 `ScaleDegreeRole` 常量 `RoleTonic / RoleCharacteristic / RoleLeading / RolePillar / RoleNormal / RolePassing`、`ResolveScaleModeId`、`GetScaleProfiles`、`GetScaleProfileById`，`scale.New` 兼容 45 结构 ID 与 63 档案 ID）；
+- `go/scalemode` 与 `go/scale` 同步升级为三层架构，**删除 `go/data/gen_scale_instances.go`（785 KB）**：第一层 45 唯一 `ScaleModeId` + 63 `ScaleProfile`（公开 `ScaleDegreeRole` 常量 `RoleTonic / RoleCharacteristic / RoleLeading / RolePillar / RoleNormal / RolePassing`、`ResolveScaleModeId`、`GetScaleProfiles`、`GetScaleProfileById`）；第二层 `scale.New(root int, modeOrProfileId string)` 纯琴键合成；第三层 `GetSpellings() []ScaleSpelling`、`GetPreferredSpelling(prefer string) ScaleSpelling`、`GetSpelling(step string, alter *int) (ScaleSpelling, error)`；
 - `go/find` 根音字段统一为 `RootPianoKeyId` / `RootPianoKeySymbol`，`FindConfig` 升级为 `{ IsStrict bool; RootPianoKeyId *int; OnlyRootPosition bool; Fallback string }`，`ChordFindResult` 携带 `BassPianoKeyId int`、`IsRootPosition bool`、`IsInversion bool`；新增/升级对偶包含关系反查 `FindNotesInChords` 与 `FindNotesInScales`（支持 7 档 `ScaleScope` 常量 `ScopeMajor / ScopeMinor / ScopeMajorMinor / ScopeDiatonic / ScopeWestern / ScopePentatonic / ScopeAll` 及切片并集，默认 `ScopeMajorMinor`，采用轻量位掩码池；退役旧 `FindNoteDegreeInAllScales` / `FindNoteDegreeInScale` / `AreNotesInScale`，同步 `FindScaleByDegreePositions` 返回字段 `RootPianoKeyId`）；并新增 `FormatChordSymbol`、`SimplifyChord`、`FormatChordDegree`、`ScoreChroma`、`FindChordWeighted`。
 
 ### 6.4 跨语言黄金测试向量 Schema（`test/vectors/api-v60-vectors.json`）
@@ -158,7 +159,7 @@ exdevai check         # 治理与内置硬约束
 {
   "id": "parseChordSymbol-001",
   "module": "Chord | Scale | Find",
-  "fn": "chordSkeleton | parseChordSymbol | scaleProfile | findChord | findNotesInChords | findNotesInScales | formatChordSymbol | simplifyChord | formatChordDegree | scoreChroma | findChordWeighted",
+  "fn": "chordSkeleton | parseChordSymbol | scaleProfile | scaleSpelling | findChord | findNotesInChords | findNotesInScales | formatChordSymbol | simplifyChord | formatChordDegree | scoreChroma | findChordWeighted",
   "input": {},
   "output": {},
   "expectError": false,
@@ -169,5 +170,5 @@ exdevai check         # 治理与内置硬约束
 
 - `expectError: true` 时，`output` 省略，三语言**必须**返回错误/抛异常；
 - `scoreChroma` / `findChordWeighted` 用例携带 `tolerance: 1e-6`，三语言对拍时候选顺序（`rootPianoKeyId`, `formulaId`）**必须** 100% 精确一致，浮点字段绝对误差**必须** `<= tolerance`；
-- TypeScript 实施单须同步刷新 `test/vectors/golden-vectors.json`（匹配 `v6.0` 18 骨架模型、45 唯一音阶结构 + 63 档案模型、`rootPianoKeyId` 统一命名与规范化后的 97 内部词典 ID / `scoreDisplay`）并生成 `test/vectors/api-v60-vectors.json`（总计 ≥ 120 条跨模块黄金向量，覆盖骨架构建、叠置、双层剥离、`scaleProfile` 中西音级 `role`/`passing`/`tendencyTo` 与同义词归一、`findChord` 原位/转位/负音高、`findNotesInChords` / `findNotesInScales` 7 档 `scope` 与单音去自身根音、`parse → simplify → format` 直通流水线与 Chroma 打分），供 Rust 与 Go 测试直接消费。
+- TypeScript 实施单须同步刷新 `test/vectors/golden-vectors.json`（匹配 `v6.0` 18 骨架模型、音阶三层架构、`rootPianoKeyId` 统一命名与规范化后的 97 内部词典 ID / `scoreDisplay`）并生成 `test/vectors/api-v60-vectors.json`（总计 ≥ 120 条跨模块黄金向量，覆盖骨架构建、叠置、双层剥离、`scaleProfile` 中西音级 `role`/`passing`/`tendencyTo`、`scaleSpelling` 第三层升降统计与 `≥3` 重升降超界抛错、`findChord` 原位/转位/负音高、`findNotesInChords` / `findNotesInScales` 7 档 `scope` 与单音去自身根音、`parse → simplify → format` 直通流水线与 Chroma 打分），供 Rust 与 Go 测试直接消费。
 

@@ -16,10 +16,10 @@ typescript/ · rust/ · go/ 运行时（哈希直查，零计算）
 - 手改数据**必须**且**只能**改 `ts-dev/raw-static/*.json5`，然后跑 `npx tsx ts-dev/build-all.ts`。
 - `static-data/*.json` 是产物：**禁止**手改（改了也会被下次编译覆盖）；**必须**保持 gitignore。
 - 产出**必须**幂等：重跑 `build-all.ts`、`gen-vectors.ts` 与 `generatePortData.ts` 后 `git diff` 必须为零。
-- `chord-instances` / `scale-instances` 无 json5 源：生成器用乐理类实时计算产出（实例根音字段统一为 `rootPianoKeyId`；`scale-instances.json` 按 **45** 个唯一客观音程结构生成 `45 × 12 = 540` 条实例，且**禁止**在每条实例内重复嵌套拷贝 `scaleMode` 元数据对象）。
+- **音阶零实例大表铁律（v6.0 定稿，用户裁决 2026-12-30）**：随 `ScaleMode → Scale → ScaleSpelling` 三层递进架构落地（`spec/05 §1`），**正式废除**旧 `scale-instances.json`、`scale-instances-major-minor.json`、`ts-dev/generateScaleInstances.ts` 以及 Rust `gen_scale_instances.rs`、Go `gen_scale_instances.go`（三端消除 ~3.8 MB 冗余生成文件）；`scale-hash.json` 同步精简为纯第二层身份索引（108 键集 → `{ rootPianoKeyId, rootPianoKeySymbol, scaleModeId }`，拼写统一委托第三层 `Scale.getSpellings()`）；仅和弦侧保留 `chord-instances.json`（根音字段统一为 `rootPianoKeyId`）。
 
 json5 源清单：`bake-rules` / `chord-formulas` / `fifth` / `interval` / `pcset-formulas` /
-`pianokey` / `scale-modes`（45 唯一结构）/ `scale-profiles`（63 张文化/音级角色档案）/ `special-sets`（共 9 个定义表）。
+`pianokey` / `scale-modes`（45 唯一半音模板）/ `scale-profiles`（63 张文化/音级角色档案）/ `special-sets`（共 9 个定义表）。
 
 ## 2. 烘焙管线五步（和弦识别管线，`ts-dev/decompose/`）
 
@@ -32,7 +32,7 @@ json5 源清单：`bake-rules` / `chord-formulas` / `fifth` / `interval` / `pcse
 
 `compileStaticData.ts`：
 - 和弦：DSL 递归展开 + 18 骨架双射字段（`skeletonId` / `triadSkeletonId` / `isSkeleton` / `decorations`）与 `tags` 派生回填 → `chord-formulas.json`（编译期强断言 97/97 双射零碰撞）；
-- 音阶：`scale-modes.json5` 派生回填 → `scale-modes.json`（**编译期强断言 45/45 `intervalList` 100% 唯一零同形碰撞**）；`scale-profiles.json5` 校验展开 → `scale-profiles.json`（**编译期强断言**：① 63 个 `profileId` 全局唯一且 `canonicalModeId` 均属于 45 结构；② `degrees` 仅覆盖有效非空度且第 `1` 级恒为 `"tonic"`；③ 角色枚举严格限于 `"tonic" | "characteristic" | "leading" | "pillar" | "normal" | "passing"`，中国七声 15 调式的 `"pillar"` 正音、`"passing"` 二变偏音及 `tendencyTo` 半音邻接目标与宫音位置 100% 数学一致）。
+- 音阶：`scale-modes.json5` 换算 1–7 度 7 槽对齐的 `degreeIntervals` / `degreeSemitones` / `semitones` / `baseKeyMask` / `degreeAlterations` → `scale-modes.json`（**编译期强断言 45/45 音程结构 100% 唯一零碰撞**）；`scale-profiles.json5` 校验展开 → `scale-profiles.json`（**编译期强断言**：① 63 个 `profileId` 全局唯一且 `canonicalModeId` 均属于 45 结构；② `degrees` 仅覆盖有效非空度且第 `1` 级恒为 `"tonic"`；③ 角色枚举严格限于 `"tonic" | "characteristic" | "leading" | "pillar" | "normal" | "passing"`，中国七声 15 调式的 `"pillar"` 正音、`"passing"` 二变偏音及 `tendencyTo` 半音邻接目标与宫音位置 100% 数学一致）。
 json5 的注释**禁止**进产物。
 
 ### 第 3 步：生成 12 根音实例
