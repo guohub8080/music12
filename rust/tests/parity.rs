@@ -24,6 +24,9 @@ fn from_pitch_int_floor_mod() {
     assert_eq!(pianokey::from_pitch_int(47), (3, 11)); // B3（C♭4 的 pv 同为 47）
     assert_eq!(pianokey::from_pitch_int(0), (0, 0));
     assert_eq!(pianokey::from_pitch_int(59), (4, 11)); // B4
+    // 跨零界负音高（spec/01 §3 + authoritative-theory-audit C.5）
+    assert_eq!(pianokey::from_pitch_int(-1), (-1, 11)); // C♭0 / B-1
+    assert_eq!(pianokey::from_pitch_int(-2), (-1, 10)); // C𝄫0
 }
 
 #[test]
@@ -61,8 +64,8 @@ fn note_basics() {
 }
 
 #[test]
-fn pitch_value_collisions() {
-    // 正向非单射：C♭4(4,-1)≡B3(3,11)≡47；B♯3(3,12)≡C4(4,0)≡48
+fn pitch_value_collisions_and_zero_boundary() {
+    // 正向非单射：C♭4(4,-1)≡B3(3,11)≡47；B♯3(3,12)≡C4(4,0)≡48；C♭0≡B-1≡-1；B♯-1≡C0≡0
     let cb4 = Note::new("C", -1, 4).unwrap();
     let b3_note = Note::new("B", 0, 3).unwrap();
     assert_eq!(cb4.pitch_value(), 47);
@@ -75,6 +78,21 @@ fn pitch_value_collisions() {
         (bs3.pitch_value(), bs3.piano_key_id(), bs3.semitone()),
         (48, 0, 12)
     );
+
+    let bss3 = Note::new("B", 2, 3).unwrap();
+    assert_eq!((bss3.pitch_value(), bss3.piano_key_id()), (49, 1));
+
+    let cb0 = Note::new("C", -1, 0).unwrap();
+    let bm1 = Note::new("B", 0, -1).unwrap();
+    assert_eq!(cb0.pitch_value(), -1);
+    assert_eq!(bm1.pitch_value(), -1);
+    assert_eq!(cb0.piano_key_id(), 11);
+
+    let cbb0 = Note::new("C", -2, 0).unwrap();
+    assert_eq!((cbb0.pitch_value(), cbb0.piano_key_id()), (-2, 10));
+
+    let bsm1 = Note::new("B", 1, -1).unwrap();
+    assert_eq!((bsm1.pitch_value(), bsm1.piano_key_id()), (0, 0));
 }
 
 #[test]
@@ -112,7 +130,7 @@ fn data_table_sanity() {
         bucket
             .entries
             .iter()
-            .any(|entry| entry.piano_key_id_root == 0
+            .any(|entry| entry.root_piano_key_id == 0
                 && entry.formula_id == "maj3"
                 && entry.is_chord_formula)
     );

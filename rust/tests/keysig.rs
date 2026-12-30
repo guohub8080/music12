@@ -19,7 +19,7 @@ fn alter_step_list() {
         assert_eq!(alter_step_list_by_num(num).unwrap(), want, "num {}", num);
     }
     assert_eq!(
-        alter_step_list_by_num(8).err().unwrap(),
+        alter_step_list_by_num(8).unwrap_err().to_string(),
         "Invalid num: must be between -7 and 7."
     );
     assert!(alter_step_list_by_num(-8).is_err());
@@ -48,7 +48,7 @@ fn scale_by_stave_alters_vectors() {
             .any(|row| row.raw_note_step == "C" && row.raw_note_alter == -1 && row.mode == "major")
     );
     assert_eq!(
-        scale_by_stave_alters(8).err().unwrap(),
+        scale_by_stave_alters(8).unwrap_err().to_string(),
         "Invalid staveAlter: must be between -7 and 7."
     );
     assert!(scale_by_stave_alters(-8).is_err());

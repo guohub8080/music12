@@ -1,8 +1,9 @@
 //! music12 移植数据层类型（由 ts-dev/port/generatePortData.ts 生成，v6.0）。
-//! 零第三方依赖：所有烘焙表以原生代码形态嵌入。
+//! 零第三方依赖：所有烘焙表以原生代码形态嵌入；可选 `serde` feature 派生序列化支持。
 
 /// 钢琴键拼法表（35 条）
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct NoteData {
     pub art_name: &'static str,
     pub step: &'static str,
@@ -19,6 +20,7 @@ pub struct NoteData {
 
 /// 音程表（39 条）
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct IntervalData {
     pub itype: &'static str,
     pub num: u8,
@@ -32,6 +34,7 @@ pub struct IntervalData {
 
 /// 音程引用槽位
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct IntervalRef {
     pub itype: &'static str,
     pub num: u8,
@@ -42,6 +45,7 @@ pub type DegreeAlter = (u8, &'static [i8]);
 
 /// string（普通符号）或按度分组
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub enum ScoreDisplay {
     Text(&'static str),
     Degrees(&'static [DegreeAlter]),
@@ -52,6 +56,7 @@ pub type TransformKV = (&'static str, &'static [i8]);
 
 /// 和弦公式（97 条，含 18 骨架双射字段与 base_key_mask）
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct ChordFormulaData {
     pub id: &'static str,
     pub skeleton_id: &'static str,
@@ -71,6 +76,7 @@ pub struct ChordFormulaData {
 
 /// 第一层：45 个唯一客观调式半音模板（1–7 度 7 槽对齐，缺度为 None）
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct ScaleModeData {
     pub id: &'static str,
     pub cn_name: &'static str,
@@ -88,6 +94,7 @@ pub struct ScaleModeData {
 
 /// 六种纯客观定性音级角色（spec/05 §8.2）
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum ScaleDegreeRole {
     Tonic,
     Characteristic,
@@ -97,8 +104,36 @@ pub enum ScaleDegreeRole {
     Passing,
 }
 
+impl ScaleDegreeRole {
+    /// 对应规范 JSON 小写字符串表示。
+    pub fn as_str(self) -> &'static str {
+        match self {
+            ScaleDegreeRole::Tonic => "tonic",
+            ScaleDegreeRole::Characteristic => "characteristic",
+            ScaleDegreeRole::Leading => "leading",
+            ScaleDegreeRole::Pillar => "pillar",
+            ScaleDegreeRole::Normal => "normal",
+            ScaleDegreeRole::Passing => "passing",
+        }
+    }
+
+    /// 从规范字符串解析角色枚举。
+    pub fn parse(s: &str) -> Option<ScaleDegreeRole> {
+        match s {
+            "tonic" => Some(ScaleDegreeRole::Tonic),
+            "characteristic" => Some(ScaleDegreeRole::Characteristic),
+            "leading" => Some(ScaleDegreeRole::Leading),
+            "pillar" => Some(ScaleDegreeRole::Pillar),
+            "normal" => Some(ScaleDegreeRole::Normal),
+            "passing" => Some(ScaleDegreeRole::Passing),
+            _ => None,
+        }
+    }
+}
+
 /// 单音级文化与半音倾向档案
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct ScaleDegreeProfileData {
     pub degree: u8,
     pub role: ScaleDegreeRole,
@@ -108,6 +143,7 @@ pub struct ScaleDegreeProfileData {
 
 /// 63 张 1:N 调式文化与音级角色档案卡
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct ScaleProfileData {
     pub profile_id: &'static str,
     pub canonical_mode_id: &'static str,
@@ -121,6 +157,7 @@ pub struct ScaleProfileData {
 
 /// special-set 实体（117 条）
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct SpecialSetData {
     pub id: &'static str,
     pub forte: &'static str,
@@ -133,6 +170,7 @@ pub struct SpecialSetData {
 
 /// 五度圈调号裁决（42 条）
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct FifthData {
     pub raw_note_step: &'static str,
     pub raw_note_alter: i8,
@@ -148,6 +186,7 @@ pub struct FifthData {
 
 /// findChord 哈希表条目（v6.0 根音字段统一为 root_piano_key_id / root_piano_key_symbol）
 #[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct HashEntry {
     pub root_piano_key_id: u8,
     pub root_piano_key_symbol: &'static str,
@@ -162,6 +201,7 @@ pub struct HashEntry {
 
 /// 12 位掩码（bit i = pianoKeyId i）→ 条目列表
 #[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct MaskedChordEntries {
     pub mask: u16,
     pub entries: &'static [HashEntry],
@@ -169,6 +209,7 @@ pub struct MaskedChordEntries {
 
 /// 精简版 findByScaleHash 条目（纯第二层身份索引，126 键集 / 540 唯一读法）
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct ScaleHashEntry {
     pub root_piano_key_id: u8,
     pub root_piano_key_symbol: &'static str,
@@ -177,6 +218,7 @@ pub struct ScaleHashEntry {
 
 /// 12 位掩码 → 调式读法列表
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct MaskedScaleEntries {
     pub mask: u16,
     pub entries: &'static [ScaleHashEntry],
@@ -184,6 +226,7 @@ pub struct MaskedScaleEntries {
 
 /// prime form（字典序逗号键）→ 集合论命名
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct PcsetNameEntry {
     pub forte: &'static str,
     pub cn_name: &'static str,

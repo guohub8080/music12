@@ -1,5 +1,5 @@
 //! deriveTags — 和弦标签五维度推导（镜像 typescript/ChordFormula/static/deriveTags.ts）。
-//! 全部从 intervalList 客观推导；97 条公式与烘焙 tags 全量对拍见 tests/meta_note_methods.rs。
+//! 全部从 intervalList 客观推导；97 条公式与烘焙 tags 全量对拍见 tests/gap_closer.rs。
 
 use crate::data::types::IntervalRef;
 
@@ -157,15 +157,18 @@ fn derive_alteration_tags(interval_map: &std::collections::HashMap<i32, &str>) -
     tags
 }
 
-/// 结构标签：含 6 度 → add6；高音（9/11/13）无 7 度 → add。
+/// 结构标签：含 6 度 → add6；高音（9/11/13）无 7 度，或含三度且附加 2/4 度（如 maj3add2/min3add2）→ add。
 fn derive_structure_tags(degrees: &std::collections::HashSet<i32>) -> Vec<String> {
     let mut tags = Vec::new();
     if degrees.contains(&6) {
         tags.push("add6".to_string());
     }
-    if (degrees.contains(&9) || degrees.contains(&11) || degrees.contains(&13))
-        && !degrees.contains(&7)
-    {
+    let has_upper_without_7 =
+        (degrees.contains(&9) || degrees.contains(&11) || degrees.contains(&13))
+            && !degrees.contains(&7);
+    let has_triad_added_2_or_4 =
+        degrees.contains(&3) && (degrees.contains(&2) || degrees.contains(&4));
+    if has_upper_without_7 || has_triad_added_2_or_4 {
         tags.push("add".to_string());
     }
     tags

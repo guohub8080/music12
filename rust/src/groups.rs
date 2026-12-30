@@ -1,22 +1,21 @@
-//! 调式族分组（镜像 SCALE_MODE_GROUPS）+ 定义序 ID 表 + 归属查询。
+//! 调式族分组（镜像 v6.0 SCALE_MODE_GROUPS：45 个唯一客观结构，零重复）+ 63 档案 ID 表 + 归属查询。
 
-/// 组键 → 调式 ID 列表。镜像 TS SCALE_MODE_GROUPS（含 SYMMETRIC_HEXATONIC 漂移防线组）。
+/// 组键 → 45 个唯一客观调式结构 ID 列表（并集恰为全部 45 个唯一结构）。
 pub static GROUPS: &[(&str, &[&str])] = &[
-    // 自然大调族（含 IONIAN/AEOLIAN 别名键）
+    // 自然七调式 (7)
     (
         "DIATONIC",
         &[
             "NATURAL_MAJOR",
-            "IONIAN",
             "DORIAN",
             "PHRYGIAN",
             "LYDIAN",
             "MIXOLYDIAN",
             "NATURAL_MINOR",
-            "AEOLIAN",
             "LOCRIAN",
         ],
     ),
+    // 和声大调族 (7)
     (
         "HARMONIC_MAJOR",
         &[
@@ -29,7 +28,9 @@ pub static GROUPS: &[(&str, &[&str])] = &[
             "LOCRIAN_DOUBLE_FLAT7",
         ],
     ),
+    // 旋律大调 (1)
     ("MELODIC_MAJOR", &["MELODIC_MAJOR_DESCENDING"]),
+    // 和声小调族 (7)
     (
         "HARMONIC_MINOR",
         &[
@@ -42,6 +43,7 @@ pub static GROUPS: &[(&str, &[&str])] = &[
             "ULTRA_LOCRIAN",
         ],
     ),
+    // 旋律小调族其余 6 个独有结构 (6)
     (
         "MELODIC_MINOR",
         &[
@@ -50,10 +52,10 @@ pub static GROUPS: &[(&str, &[&str])] = &[
             "LYDIAN_AUGMENTED",
             "LYDIAN_DOMINANT",
             "LOCRIAN_SHARP2",
-            "MIXOLYDIAN_FLAT6",
             "ALTERED",
         ],
     ),
+    // 双重和声调式族 (6)
     (
         "DOUBLE_HARMONIC",
         &[
@@ -65,55 +67,38 @@ pub static GROUPS: &[(&str, &[&str])] = &[
             "ULTRAPHRYGIAN",
         ],
     ),
+    // 中国传统五声调式 (5)
     ("CHINESE_PENTATONIC", &["GONG", "SHANG", "JUE", "ZHI", "YU"]),
-    (
-        "CHINESE_YAYUE",
-        &[
-            "YA_YUE_GONG",
-            "YA_YUE_SHANG",
-            "YA_YUE_JUE",
-            "YA_YUE_ZHI",
-            "YA_YUE_YU",
-        ],
-    ),
-    (
-        "CHINESE_QINGYUE",
-        &[
-            "QING_YUE_GONG",
-            "QING_YUE_SHANG",
-            "QING_YUE_JUE",
-            "QING_YUE_ZHI",
-            "QING_YUE_YU",
-        ],
-    ),
-    (
-        "CHINESE_YANYUE",
-        &[
-            "YAN_YUE_GONG",
-            "YAN_YUE_SHANG",
-            "YAN_YUE_JUE",
-            "YAN_YUE_ZHI",
-            "YAN_YUE_YU",
-        ],
-    ),
+    // 其他常用系 (3)
     ("NEAPOLITAN", &["NEAPOLITAN_MAJOR", "NEAPOLITAN_MINOR"]),
     ("HUNGARIAN", &["HUNGARIAN_MAJOR"]),
+    // 对称/特构六声 (3)
     (
         "SYMMETRIC_HEXATONIC",
         &["WHOLE_TONE", "PROMETHEUS", "AUGMENTED"],
     ),
 ];
 
-/// 全部调式 ID（定义序，63 条）。
+/// 全部 45 个唯一调式结构 ID（定义序）。
 pub fn ids() -> Vec<&'static str> {
     crate::data::SCALE_MODES.iter().map(|m| m.id).collect()
 }
 
-/// 调式 ID 所属的全部组键（按键名字典序返回；无组返回空）。
-pub fn group_of(scale_mode_id: &str) -> Vec<&'static str> {
+/// 全部 63 张文化与音级角色档案 ID（定义序）。
+pub fn profile_ids() -> Vec<&'static str> {
+    crate::data::SCALE_PROFILES
+        .iter()
+        .map(|p| p.profile_id)
+        .collect()
+}
+
+/// 调式 ID（兼容 45 结构 ID、63 档案 ID 与便利别名）所属的全部组键；无组返回空。
+pub fn group_of(mode_or_profile_id: &str) -> Vec<&'static str> {
+    let canonical =
+        crate::scalemode::resolve_scale_mode_id(mode_or_profile_id).unwrap_or(mode_or_profile_id);
     let mut out: Vec<&'static str> = Vec::new();
     for (group_key, members) in GROUPS {
-        if members.contains(&scale_mode_id) {
+        if members.contains(&canonical) {
             out.push(*group_key);
         }
     }

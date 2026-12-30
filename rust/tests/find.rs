@@ -1,10 +1,11 @@
-//! find 模块对拍测试（向量来自 TS 实测探针）。
+//! find 模块 v6.0 对拍测试（含原位/转位客观真值、负 MIDI 正模与精简 scale-hash）。
 
 use music12::find::{
-    FindConfig, FindResult, ScaleHashOptions, chord_name_of, find_by_hash, find_by_scale_hash,
-    find_chord, get_bass_piano_key_id, is_inversion, render_transform, restore_chord, restore_set,
-    slash_display,
+    FallbackMode, FindConfig, FindResult, ScaleHashOptions, chord_name_of, find_by_hash,
+    find_by_scale_hash, find_chord, get_bass_piano_key_id, is_inversion, render_transform,
+    restore_chord, restore_set, slash_display,
 };
+use music12::notes::ScaleScope;
 use music12::pcset::find_pcset;
 
 fn chord_readings(midi: &[i32], cfg: FindConfig) -> Vec<(String, u8, bool, u8, String, String)> {
@@ -14,7 +15,7 @@ fn chord_readings(midi: &[i32], cfg: FindConfig) -> Vec<(String, u8, bool, u8, S
         .map(|result| match result {
             FindResult::Chord(chord_reading) => (
                 chord_reading.entry.formula_id.to_string(),
-                chord_reading.entry.piano_key_id_root,
+                chord_reading.root_piano_key_id,
                 chord_reading.is_exact,
                 chord_reading.entry.tier,
                 chord_reading.chord_name.clone(),
@@ -48,11 +49,11 @@ fn basic_vectors() {
         vec![
             ("maj3".into(), 0, true, 1, "Cmaj3".into(), "".into()),
             (
-                "6sus4".into(),
+                "sus4add6".into(),
                 7,
                 false,
                 2,
-                "G6sus4".into(),
+                "Gsus4add6".into(),
                 "omit[5]".into()
             ),
         ]
@@ -61,7 +62,7 @@ fn basic_vectors() {
     assert_eq!(
         readings,
         vec![
-            ("maj3add6".into(), 0, true, 1, "Cmaj3add6".into(), "".into()),
+            ("maj6".into(), 0, true, 1, "Cmaj6".into(), "".into()),
             ("min7".into(), 9, true, 1, "Amin7".into(), "".into()),
         ]
     );
@@ -127,56 +128,67 @@ fn basic_vectors() {
 }
 
 #[test]
-fn config_filters() {
-    let readings = chord_readings(
+fn config_filters_and_objective_inversion_truth() {
+    // 第一转位 C/E: bass=4, root=0, is_root_position=false, is_inversion=true
+    let inv = find_chord(&[64, 67, 72], &FindConfig::default()).unwrap();
+    if let FindResult::Chord(c) = &inv[0] {
+        assert_eq!(c.root_piano_key_id, 0);
+        assert_eq!(c.bass_piano_key_id, 4);
+        assert!(!c.is_root_position);
+        assert!(c.is_inversion);
+    } else {
+        panic!("expected chord");
+    }
+
+    // only_root_position 过滤
+    let root_only = find_chord(
         &[60, 64, 67, 69],
-        FindConfig {
-            root_note_location: Some(0),
-            ..Default::default()
-        },
-    );
-    assert_eq!(readings.len(), 1);
-    assert_eq!(readings[0].0, "maj3add6");
-    let readings = chord_readings(
-        &[60, 64, 67, 69],
-        FindConfig {
-            root_note_location: Some(9),
-            ..Default::default()
-        },
-    );
-    assert_eq!(readings[0].0, "min7");
-    let readings = chord_readings(
-        &[60, 64, 67, 69],
-        FindConfig {
-            is_strict: true,
-            ..Default::default()
-        },
-    );
+        &FindConfig::new().only_root_position(true),
+    )
+    .unwrap();
+    assert_eq!(root_only.len(), 1);
+    if let FindResult::Chord(c) = &root_only[0] {
+        assert_eq!(c.entry.formula_id, "maj6");
+        assert!(c.is_root_position);
+    }
+
+    // root(9) 保留 Amin7 但如实标记 bass=0, is_inversion=true
+    let am7 = find_chord(&[60, 64, 67, 69], &FindConfig::new().root(9)).unwrap();
+    assert_eq!(am7.len(), 1);
+    if let FindResult::Chord(c) = &am7[0] {
+        assert_eq!(c.entry.formula_id, "min7");
+        assert_eq!(c.bass_piano_key_id, 0);
+        assert!(!c.is_root_position);
+        assert!(c.is_inversion);
+    }
+
+    // 负 MIDI 非负正模识别（spec/06 §1.2）
+    let neg_root = find_chord(&[-1, 3, 6], &FindConfig::default()).unwrap();
+    if let FindResult::Chord(c) = &neg_root[0] {
+        assert_eq!(c.entry.formula_id, "maj3");
+        assert_eq!(c.root_piano_key_id, 11);
+        assert_eq!(c.bass_piano_key_id, 11);
+        assert!(c.is_root_position);
+    }
+
+    let readings = chord_readings(&[60, 64, 67, 69], FindConfig::new().strict(true));
     assert_eq!(readings.len(), 2);
     assert!(readings.iter().all(|reading| reading.2));
-    let readings = chord_readings(
-        &[60, 64, 71],
-        FindConfig {
-            is_strict: true,
-            ..Default::default()
-        },
-    );
-    assert_eq!(readings.len(), 1);
-    assert_eq!(readings[0].0, "spset-phrygian_sus");
 }
 
 #[test]
 fn edge_cases() {
-    let err = match find_chord(&[60, 64], &FindConfig::default()) {
-        Err(e) => e,
-        Ok(v) => panic!("expected err, got {:?} entries", v.len()),
-    };
-    assert_eq!(err, "Input must contain at least 3 notes.");
-    let err = match find_chord(&[60, 60, 72], &FindConfig::default()) {
-        Err(e) => e,
-        Ok(v) => panic!("expected err, got {:?} entries", v.len()),
-    };
-    assert_eq!(err, "Input must contain at least 3 unique notes.");
+    let err = find_chord(&[60, 64], &FindConfig::default()).unwrap_err();
+    assert_eq!(err.to_string(), "Input must contain at least 3 notes.");
+
+    let err = find_chord(&[60, 60, 72], &FindConfig::default()).unwrap_err();
+    assert_eq!(
+        err.to_string(),
+        "Input must contain at least 3 unique notes."
+    );
+
+    assert!(find_chord(&[60, 64, 67], &FindConfig::new().root(12)).is_err());
+
     assert!(
         find_chord(&[0, 1, 2, 3, 4, 5, 6, 7], &FindConfig::default())
             .unwrap()
@@ -184,14 +196,12 @@ fn edge_cases() {
     );
     let readings = find_chord(
         &[0, 1, 2, 3, 4, 5, 6, 7],
-        &FindConfig {
-            fallback: "pcset".into(),
-            ..Default::default()
-        },
+        &FindConfig::new().fallback(FallbackMode::Pcset),
     )
     .unwrap();
     assert_eq!(readings.len(), 1);
     assert!(matches!(readings[0], FindResult::Pcset(_)));
+
     // 同 midi 不同八度折叠成同一键集（8 音 midi → 6 键 → 全音六音）
     let readings = chord_readings(&[60, 62, 64, 66, 68, 70, 72, 74], FindConfig::default());
     assert_eq!(
@@ -205,6 +215,7 @@ fn edge_cases() {
             "".into()
         )]
     );
+
     // [0,4,7,10] 桶：德国增六在前，dom7 在后
     let readings = chord_readings(&[60, 64, 67, 70], FindConfig::default());
     assert_eq!(readings[0].4, "E·德国增六");
@@ -223,7 +234,7 @@ fn restore_entities() {
 
     let maj3_entry = find_by_hash(&[0, 4, 7])[0];
     let maj3_chord = restore_chord(maj3_entry).unwrap().unwrap();
-    assert_eq!(maj3_chord.piano_key_ids().unwrap(), vec![0, 4, 7]);
+    assert_eq!(maj3_chord.piano_key_ids(), vec![0, 4, 7]);
     assert_eq!(maj3_chord.score_symbol(), "");
 
     let omit5_hits = find_by_hash(&[0, 4, 11]);
@@ -232,8 +243,8 @@ fn restore_entities() {
         .find(|entry| entry.formula_id == "maj7")
         .unwrap();
     let maj7_omit5_chord = restore_chord(maj7_omit5).unwrap().unwrap();
-    assert_eq!(maj7_omit5_chord.piano_key_ids().unwrap(), vec![0, 4, 11]);
-    assert_eq!(maj7_omit5_chord.score_symbol(), "M7(omit5)");
+    assert_eq!(maj7_omit5_chord.piano_key_ids(), vec![0, 4, 11]);
+    assert_eq!(maj7_omit5_chord.score_symbol(), "maj7(omit5)");
 
     assert_eq!(render_transform(maj7_omit5.transform), "omit5");
     assert_eq!(chord_name_of(maj7_omit5), "Cmaj7");
@@ -242,8 +253,9 @@ fn restore_entities() {
 #[test]
 fn bass_utils() {
     assert_eq!(get_bass_piano_key_id(&[64, 67, 72]).unwrap(), 4);
+    assert_eq!(get_bass_piano_key_id(&[-1, 3, 6]).unwrap(), 11);
     assert_eq!(
-        get_bass_piano_key_id(&[]).unwrap_err(),
+        get_bass_piano_key_id(&[]).unwrap_err().to_string(),
         "Input must be a non-empty array."
     );
     let maj3 = find_by_hash(&[0, 4, 7])[0];
@@ -281,10 +293,8 @@ fn pcset_results() {
 #[test]
 fn scale_hash_results() {
     let ids = [0, 2, 4, 5, 7, 9, 11];
-    let names: Vec<String> = find_by_scale_hash(&ids, None)
-        .into_iter()
-        .map(|reading| reading.scale_name)
-        .collect();
+    let readings = find_by_scale_hash(&ids, None).unwrap();
+    let names: Vec<String> = readings.iter().map(|r| r.scale_name.clone()).collect();
     assert_eq!(
         names,
         vec![
@@ -297,27 +307,48 @@ fn scale_hash_results() {
             "B·Locrian"
         ]
     );
-    let one = find_by_scale_hash(
+    // 惰性 spellings 委托第三层 ScaleSpelling
+    let db_readings = find_by_scale_hash(&[0, 1, 3, 5, 6, 8, 10], None).unwrap();
+    assert_eq!(db_readings[0].scale_name, "P·自然大调");
+    let db_spellings = db_readings[0].spellings().unwrap();
+    assert_eq!(db_spellings[0].root_step, "D");
+    assert_eq!(db_spellings[0].alter_sum, -5);
+    assert_eq!(db_spellings[1].root_step, "C");
+    assert_eq!(db_spellings[1].alter_sum, 7);
+
+    // scope 过滤
+    let maj_min_only = find_by_scale_hash(
         &ids,
         Some(&ScaleHashOptions {
-            scale_mode_ids: vec!["DORIAN"],
+            scope: Some(ScaleScope::MajorMinor.into()),
             ..Default::default()
         }),
-    );
-    assert_eq!(one.len(), 1);
-    assert_eq!(one[0].scale_name, "D·Dorian");
+    )
+    .unwrap();
+    assert_eq!(maj_min_only.len(), 2);
+
+    // 按档案 ID 过滤并切换激活档案名
+    let ya_yu = find_by_scale_hash(
+        &ids,
+        Some(&ScaleHashOptions {
+            scale_mode_ids: Some(vec!["YA_YUE_YU".to_string()]),
+            ..Default::default()
+        }),
+    )
+    .unwrap();
+    assert_eq!(ya_yu.len(), 1);
+    assert_eq!(ya_yu[0].scale_mode_id, "DORIAN");
+    assert_eq!(ya_yu[0].active_profile_id, "YA_YUE_YU");
+    assert_eq!(ya_yu[0].scale_name, "D·雅乐羽调式");
+
     let excl = find_by_scale_hash(
         &ids,
         Some(&ScaleHashOptions {
             exclude_as_root: Some(0),
             ..Default::default()
         }),
-    );
+    )
+    .unwrap();
     assert_eq!(excl.len(), 6);
     assert_eq!(excl[0].scale_name, "F·Lydian");
-    let sharp: Vec<String> = find_by_scale_hash(&[1, 3, 5, 6, 8, 10, 0], None)
-        .into_iter()
-        .map(|reading| reading.entry.root_piano_key_symbol.to_string())
-        .collect();
-    assert_eq!(sharp, vec!["P", "X", "Y", "Z", "Q", "F", "C"]);
 }

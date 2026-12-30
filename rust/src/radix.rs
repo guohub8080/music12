@@ -4,15 +4,17 @@
 //! 与十二进制（半音域，位置恒非负，圈数可负）。
 //! 音程/音阶级数从 1 起，内部减 1 转从 0 起。
 
+use crate::error::Music12Error;
+
 /// 音级字母表（C..B → 0..6）。注意与 pianoKeyId（D=2）不同域。
 pub const STEP_LIST: [&str; 7] = ["C", "D", "E", "F", "G", "A", "B"];
 
 /// 音名 → 音级索引；无效字母报错（镜像 getIndexByStep 文案）。
-pub fn get_index_by_step(step: &str) -> Result<usize, String> {
+pub fn get_index_by_step(step: &str) -> Result<usize, Music12Error> {
     STEP_LIST
         .iter()
         .position(|step_name| *step_name == step)
-        .ok_or_else(|| format!("Invalid step: {}", step))
+        .ok_or_else(|| Music12Error::InvalidInput(format!("Invalid step: {}", step)))
 }
 
 /// 音级索引 → 音名。
@@ -23,7 +25,8 @@ pub fn get_step_by_index(index: usize) -> &'static str {
 // ==================== 基类 ====================
 
 /// 任意进制数值，支持数位对分解。
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct Radix {
     base10: i32,
     radix_base: i32,
@@ -36,9 +39,11 @@ impl Radix {
     }
 
     /// 从数位对 [高位, 低位] 创建。
-    pub fn from_array(array: &[i32], radix_base: i32) -> Result<Radix, String> {
+    pub fn from_array(array: &[i32], radix_base: i32) -> Result<Radix, Music12Error> {
         if array.len() != 2 {
-            return Err("Array length must be 2.".to_string());
+            return Err(Music12Error::InvalidInput(
+                "Array length must be 2.".to_string(),
+            ));
         }
         Ok(Radix::new(array[0] * radix_base + array[1], radix_base))
     }
@@ -76,7 +81,8 @@ impl Radix {
 // ==================== 七进制 ====================
 
 /// 七进制数（音阶级数计算，7 个自然音级）。
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct Base7Radix {
     pub radix: Radix,
 }
@@ -90,9 +96,11 @@ impl Base7Radix {
     }
 
     /// 从 [八度数, 音级索引] 创建。
-    pub fn from_array(array: &[i32]) -> Result<Base7Radix, String> {
+    pub fn from_array(array: &[i32]) -> Result<Base7Radix, Music12Error> {
         if array.len() != 2 {
-            return Err("Array length must be 2.".to_string());
+            return Err(Music12Error::InvalidInput(
+                "Array length must be 2.".to_string(),
+            ));
         }
         Ok(Base7Radix::new(array[0] * 7 + array[1]))
     }
@@ -126,7 +134,8 @@ impl Base7Radix {
 // ==================== 十二进制 ====================
 
 /// 十二进制数（半音位置计算，12 个半音）。
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct Base12Radix {
     pub radix: Radix,
 }
@@ -140,9 +149,11 @@ impl Base12Radix {
     }
 
     /// 从 [八度数, 半音位置] 创建。
-    pub fn from_array(array: &[i32]) -> Result<Base12Radix, String> {
+    pub fn from_array(array: &[i32]) -> Result<Base12Radix, Music12Error> {
         if array.len() != 2 {
-            return Err("Array length must be 2.".to_string());
+            return Err(Music12Error::InvalidInput(
+                "Array length must be 2.".to_string(),
+            ));
         }
         Ok(Base12Radix::new(array[0] * 12 + array[1]))
     }
@@ -176,7 +187,8 @@ impl Base12Radix {
 // ==================== 音级进制 ====================
 
 /// 音级进制（基于七进制），支持字母或索引构造。
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct StepRadix {
     pub base7: Base7Radix,
 }
@@ -190,13 +202,14 @@ impl StepRadix {
     }
 
     /// 从音名字母创建。
-    pub fn from_step(step: &str) -> Result<StepRadix, String> {
+    pub fn from_step(step: &str) -> Result<StepRadix, Music12Error> {
         Ok(StepRadix::from_num(get_index_by_step(step)? as i32))
     }
 
     /// 从 [八度数, 音名] 创建。
-    pub fn from_array_step(octave: i32, step: &str) -> Result<StepRadix, String> {
-        let id = get_index_by_step(step).map_err(|_| "Invalid step name.".to_string())?;
+    pub fn from_array_step(octave: i32, step: &str) -> Result<StepRadix, Music12Error> {
+        let id = get_index_by_step(step)
+            .map_err(|_| Music12Error::InvalidInput("Invalid step name.".to_string()))?;
         Ok(StepRadix::from_num(octave * 7 + id as i32))
     }
 
@@ -236,7 +249,7 @@ impl StepRadix {
     }
 
     /// 到另一音级的音程（度数从 1 起）。
-    pub fn get_interval_gap(&self, other: StepRadix) -> Result<IntervalRadix, String> {
+    pub fn get_interval_gap(&self, other: StepRadix) -> Result<IntervalRadix, Music12Error> {
         IntervalRadix::new(1 + other.base10() - self.base10())
     }
 }
@@ -244,16 +257,19 @@ impl StepRadix {
 // ==================== 音程进制 ====================
 
 /// 音程进制：音程数从 1 起，内部减 1 转从 0 起。
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct IntervalRadix {
     inner: Base7Radix,
 }
 
 impl IntervalRadix {
     /// 音程数（≥1）。
-    pub fn new(interval_num: i32) -> Result<IntervalRadix, String> {
+    pub fn new(interval_num: i32) -> Result<IntervalRadix, Music12Error> {
         if interval_num < 1 {
-            return Err("Interval number must be greater than or equal to 1.".to_string());
+            return Err(Music12Error::InvalidInput(
+                "Interval number must be greater than or equal to 1.".to_string(),
+            ));
         }
         Ok(IntervalRadix {
             inner: Base7Radix::new(interval_num - 1),
@@ -290,16 +306,19 @@ impl IntervalRadix {
 // ==================== 音阶进制 ====================
 
 /// 音阶进制：音阶级数从 1 起，内部减 1 转从 0 起。
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct ScaleRadix {
     inner: Base7Radix,
 }
 
 impl ScaleRadix {
     /// 音阶级数（≥1）。
-    pub fn new(scale_degree_num: i32) -> Result<ScaleRadix, String> {
+    pub fn new(scale_degree_num: i32) -> Result<ScaleRadix, Music12Error> {
         if scale_degree_num < 1 {
-            return Err("Scale degree number must be greater than or equal to 1.".to_string());
+            return Err(Music12Error::InvalidInput(
+                "Scale degree number must be greater than or equal to 1.".to_string(),
+            ));
         }
         Ok(ScaleRadix {
             inner: Base7Radix::new(scale_degree_num - 1),
@@ -333,7 +352,7 @@ impl ScaleRadix {
     }
 
     /// 加法。
-    pub fn add(&self, num: i32) -> Result<ScaleRadix, String> {
+    pub fn add(&self, num: i32) -> Result<ScaleRadix, Music12Error> {
         ScaleRadix::new(self.total_scale_degrees() + num)
     }
 }
@@ -342,7 +361,8 @@ impl ScaleRadix {
 
 /// 半音位置十二进制分解（mtkit 对照2）：
 /// semitone 26 → octave 2, location 2（C2 + 2 = D）。
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct SemitoneRadix {
     pub base12: Base12Radix,
 }

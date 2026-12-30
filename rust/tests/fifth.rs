@@ -1,5 +1,6 @@
-//! fifth 模块行为测试——向量基准 test/unit/fifth-circle.test.ts（TS 339 套件）。
+//! fifth 模块行为测试——向量基准 test/unit/fifth-circle.test.ts。
 
+use music12::error::Music12Error;
 use music12::fifth::*;
 
 #[test]
@@ -8,6 +9,7 @@ fn alter_to_location() {
     for (alter, want) in cases {
         let circle = fifth_circle_by_alter(alter).unwrap();
         assert_eq!(circle.location(), want, "alter {}", alter);
+        assert_eq!(circle.radix_base(), 12);
     }
 }
 
@@ -15,7 +17,9 @@ fn alter_to_location() {
 fn theoretical_key_sentinel() {
     let cases = [(9, -3), (8, -4), (11, -1), (12, 0), (-10, 2), (-8, 4)];
     for (alter, enharmonic) in cases {
-        let msg = fifth_circle_by_alter(alter).err().unwrap();
+        let err = fifth_circle_by_alter(alter).unwrap_err();
+        assert!(matches!(err, Music12Error::TheoreticalKey(_)));
+        let msg = err.to_string();
         assert!(
             msg.contains("enharmonic practical signature"),
             "alter {}: {}",
@@ -56,14 +60,14 @@ fn fifth_sentinel_documented() {
 fn no_circle_found() {
     assert!(
         fifth_circle_by_alter(20)
-            .err()
-            .unwrap()
+            .unwrap_err()
+            .to_string()
             .contains("No circle found")
     );
     assert!(
         fifth_circle_by_alter(-20)
-            .err()
-            .unwrap()
+            .unwrap_err()
+            .to_string()
             .contains("No circle found")
     );
 }

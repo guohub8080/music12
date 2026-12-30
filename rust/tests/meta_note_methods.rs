@@ -22,7 +22,7 @@ fn test_chordformula_meta() {
     assert_eq!(dom7_meta.cn_name, "属七");
     assert_eq!(dom7_meta.score_display, "7");
     assert_eq!(
-        chordformula::meta_by_id("NOPE").err().unwrap(),
+        chordformula::meta_by_id("NOPE").unwrap_err().to_string(),
         "Chord formula not found: NOPE"
     );
     let all = chordformula::all_meta_list();
@@ -32,7 +32,9 @@ fn test_chordformula_meta() {
 
 #[test]
 fn test_scalemode_meta() {
-    assert_eq!(scalemode::by_tags(&[]).len(), 63);
+    // v6.0: 45 唯一结构 + 63 文化角色档案
+    assert_eq!(scalemode::by_tags(&[]).len(), 45);
+    assert_eq!(scalemode::get_all_scale_profile_list().len(), 63);
     assert_eq!(scalemode::by_tags(&["melodic-minor"]).len(), 7);
     let penta: Vec<&str> = scalemode::by_tags(&["pentatonic", "chinese"])
         .iter()
@@ -41,11 +43,12 @@ fn test_scalemode_meta() {
     assert_eq!(penta, vec!["GONG", "SHANG", "JUE", "ZHI", "YU"]);
     let lyd = scalemode::meta_by_id("LYDIAN").unwrap();
     assert!(lyd.tags.contains(&"#4"));
-    assert_eq!(
-        scalemode::meta_by_id("NOPE").err().unwrap(),
-        "Scale mode not found: NOPE"
-    );
-    assert_eq!(scalemode::all_meta_list().len(), 63);
+    // PROMETHEUS Forte 修正为 6-34A
+    assert_eq!(scalemode::meta_by_id("PROMETHEUS").unwrap().forte, "6-34A");
+    // 兼容档案 ID
+    assert_eq!(scalemode::meta_by_id("IONIAN").unwrap().id, "NATURAL_MAJOR");
+    assert!(scalemode::meta_by_id("NOPE").is_err());
+    assert_eq!(scalemode::all_meta_list().len(), 45);
     assert_eq!(scalemode::all_meta_list()[0].id, "NATURAL_MAJOR");
 }
 
@@ -77,8 +80,8 @@ fn test_get_note_by_piano_key_id() {
     assert_eq!(oct5[0].octave, 5);
     assert_eq!(
         get_note_by_piano_key_id(12, &ByPianoKeyIdConfig::default())
-            .err()
-            .unwrap(),
+            .unwrap_err()
+            .to_string(),
         "pianoKeyId must be between 0 and 11."
     );
 }
@@ -103,8 +106,8 @@ fn test_upward_gap_and_octave() {
     let mut rng3 = SeqRng { v: 0 };
     assert_eq!(
         normalize_octave(&mut rng3, OctaveChoice::List(vec![]))
-            .err()
-            .unwrap(),
+            .unwrap_err()
+            .to_string(),
         "Octave array must not be empty."
     );
 }

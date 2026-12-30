@@ -144,7 +144,7 @@ fn step_radix_vectors() {
     // 无效字母
     assert!(StepRadix::from_step("H").is_err());
     assert_eq!(
-        StepRadix::from_array_step(4, "X").unwrap_err(),
+        StepRadix::from_array_step(4, "X").unwrap_err().to_string(),
         "Invalid step name."
     );
 
@@ -155,7 +155,10 @@ fn step_radix_vectors() {
 
     // 字母表
     assert_eq!(get_index_by_step("D").unwrap(), 1);
-    assert_eq!(get_index_by_step("X").unwrap_err(), "Invalid step: X");
+    assert_eq!(
+        get_index_by_step("X").unwrap_err().to_string(),
+        "Invalid step: X"
+    );
 }
 
 #[test]
@@ -189,7 +192,7 @@ fn semitone_radix_vectors() {
 #[test]
 fn from_array_errors_vectors() {
     assert_eq!(
-        Radix::from_array(&[1], 7).unwrap_err(),
+        Radix::from_array(&[1], 7).unwrap_err().to_string(),
         "Array length must be 2."
     );
     assert!(Base7Radix::from_array(&[1, 2, 3]).is_err());

@@ -13,6 +13,7 @@ use crate::note::Note;
 
 /// 音程性质（p=纯 maj=大 min=小 aug=增 dim=减；+/- 后缀表示「倍」）。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum IntervalType {
     P,
     Maj,
@@ -52,6 +53,7 @@ impl IntervalType {
 
 /// 音程错误（与 TS IntervalError 语义一一对应）。
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct IntervalError(pub String);
 
 impl std::fmt::Display for IntervalError {
@@ -66,6 +68,8 @@ fn err(msg: &str) -> IntervalError {
 }
 
 /// 音程实例。num 为完整度数；*_within_octave 系列为八度内拆位。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct Interval {
     pub itype: IntervalType,
     pub num: i32,
@@ -156,17 +160,17 @@ impl Interval {
             if num <= 0 {
                 continue;
             }
-            res.push(Interval::new(
-                IntervalType::parse(row.itype).expect("table type invariant"),
-                num,
-            )?);
+            let parsed_type =
+                IntervalType::parse(row.itype).ok_or_else(|| err("invalid table interval type"))?;
+            res.push(Interval::new(parsed_type, num)?);
         }
         Ok(res)
     }
 }
 
 /// 等音程过滤选项（Default = 全保留，与 TS defaultTo false 对齐）。
-#[derive(Debug, Clone, Copy, Default)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct EqualOptions {
     pub exclude_self_type: bool,
     pub exclude_aug_dim: bool,
@@ -189,11 +193,8 @@ pub fn interval_by_semitone_gap(semitone_gap: i32) -> Vec<Interval> {
         .filter(|row| row.is_natural && row.semitone_gap as i32 == within)
         .filter_map(|row| {
             let num = row.num as i32 + octaves * 7;
-            Interval::new(
-                IntervalType::parse(row.itype).expect("table type invariant"),
-                num,
-            )
-            .ok()
+            let parsed_type = IntervalType::parse(row.itype)?;
+            Interval::new(parsed_type, num).ok()
         })
         .collect()
 }
@@ -291,7 +292,9 @@ pub fn interval_by_comparing_notes(n1: &Note, n2: &Note) -> Result<Interval, Int
             .iter()
             .find(|row| row.semitone_gap as i32 == 0 && row.num as i32 == interval_gap)
             .ok_or_else(|| err("parallel notes but no matching interval found"))?;
-        return Interval::new(IntervalType::parse(row.itype).unwrap(), row.num as i32);
+        let parsed_type =
+            IntervalType::parse(row.itype).ok_or_else(|| err("invalid table interval type"))?;
+        return Interval::new(parsed_type, row.num as i32);
     }
 
     let abs_gap = semitone_gap.abs();
@@ -308,10 +311,9 @@ pub fn interval_by_comparing_notes(n1: &Note, n2: &Note) -> Result<Interval, Int
         .iter()
         .find(|row| row.semitone_gap as i32 == sg_within && row.num as i32 == st_within + 1)
         .ok_or_else(|| err("no interval found for the given notes"))?;
-    Interval::new(
-        IntervalType::parse(row.itype).unwrap(),
-        st_oct * 7 + st_within + 1,
-    )
+    let parsed_type =
+        IntervalType::parse(row.itype).ok_or_else(|| err("invalid table interval type"))?;
+    Interval::new(parsed_type, st_oct * 7 + st_within + 1)
 }
 
 /// 简体中文数字（1-99；区间外退回阿拉伯数字，音程度数实际用不到）。

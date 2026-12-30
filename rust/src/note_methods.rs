@@ -3,6 +3,7 @@
 //! 零第三方依赖（移植契约）。
 
 use crate::data::types::NoteData;
+use crate::error::Music12Error;
 use crate::note::Note;
 
 /// 随机源抽象——调用方注入（如测试用确定性实现，生产用任意 PRNG）。
@@ -12,6 +13,8 @@ pub trait Rng {
 }
 
 /// xorshift64* — 内置最小确定性 PRNG（零依赖时的现成实现）。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct Xorshift64(u64);
 
 impl Xorshift64 {
@@ -36,7 +39,8 @@ impl Rng for Xorshift64 {
 }
 
 /// getNoteByPianoKeyId 的配置。
-#[derive(Default)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct ByPianoKeyIdConfig {
     /// 默认 4。
     pub octave: Option<i32>,
@@ -48,9 +52,11 @@ pub struct ByPianoKeyIdConfig {
 pub fn get_note_by_piano_key_id(
     piano_key_id: i32,
     config: &ByPianoKeyIdConfig,
-) -> Result<Vec<Note>, String> {
+) -> Result<Vec<Note>, Music12Error> {
     if !(0..=11).contains(&piano_key_id) {
-        return Err("pianoKeyId must be between 0 and 11.".to_string());
+        return Err(Music12Error::InvalidInput(
+            "pianoKeyId must be between 0 and 11.".to_string(),
+        ));
     }
     let octave = config.octave.unwrap_or(4);
     let mut out = Vec::new();
@@ -61,10 +67,7 @@ pub fn get_note_by_piano_key_id(
         if !config.is_complex_included && !note_data.is_normal {
             continue;
         }
-        out.push(
-            Note::new(note_data.step, note_data.alter, octave)
-                .map_err(|_| "invalid note".to_string())?,
-        );
+        out.push(Note::new(note_data.step, note_data.alter, octave)?);
     }
     Ok(out)
 }
@@ -77,19 +80,22 @@ pub fn get_upward_piano_key_gap(base_piano_key_id: i32, target_piano_key_id: i32
 }
 
 /// normalizeOctave 的输入：单值或数组（数组随机取一）。
-#[derive(Clone)]
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum OctaveChoice {
     Value(i32),
     List(Vec<i32>),
 }
 
 /// 八度参数规范化（数组走随机取一）。
-pub fn normalize_octave(rng: &mut dyn Rng, octave: OctaveChoice) -> Result<i32, String> {
+pub fn normalize_octave(rng: &mut dyn Rng, octave: OctaveChoice) -> Result<i32, Music12Error> {
     match octave {
         OctaveChoice::Value(v) => Ok(v),
         OctaveChoice::List(list) => {
             if list.is_empty() {
-                Err("Octave array must not be empty.".to_string())
+                Err(Music12Error::InvalidInput(
+                    "Octave array must not be empty.".to_string(),
+                ))
             } else {
                 Ok(list[rng.below(list.len())])
             }
@@ -98,7 +104,8 @@ pub fn normalize_octave(rng: &mut dyn Rng, octave: OctaveChoice) -> Result<i32, 
 }
 
 /// 随机音符选项（默认：octave 4 / is_normal true）。
-#[derive(Default)]
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct RandomNoteConfig {
     pub octave: Option<OctaveChoice>,
     pub is_normal: Option<bool>,
@@ -107,13 +114,15 @@ pub struct RandomNoteConfig {
 fn random_from(
     rng: &mut dyn Rng,
     filter: impl Fn(&'static NoteData) -> bool,
-) -> Result<&'static NoteData, String> {
+) -> Result<&'static NoteData, Music12Error> {
     let pool: Vec<&'static NoteData> = crate::data::NOTES
         .iter()
         .filter(|note_data| filter(note_data))
         .collect();
     if pool.is_empty() {
-        return Err("Random note source exhausted (data corruption?)".to_string());
+        return Err(Music12Error::NotFound(
+            "Random note source exhausted (data corruption?)".to_string(),
+        ));
     }
     Ok(pool[rng.below(pool.len())])
 }
@@ -122,16 +131,19 @@ fn build_note(
     rng: &mut dyn Rng,
     note_data: &'static NoteData,
     cfg: &RandomNoteConfig,
-) -> Result<Note, String> {
+) -> Result<Note, Music12Error> {
     let octave = match cfg.octave.clone() {
         Some(choice) => normalize_octave(rng, choice)?,
         None => 4,
     };
-    Note::new(note_data.step, note_data.alter, octave).map_err(|_| "invalid note".to_string())
+    Ok(Note::new(note_data.step, note_data.alter, octave)?)
 }
 
 /// 白键随机音符（is_normal=true 即 7 个自然音 alter===0）。
-pub fn get_white_random_note(rng: &mut dyn Rng, cfg: &RandomNoteConfig) -> Result<Note, String> {
+pub fn get_white_random_note(
+    rng: &mut dyn Rng,
+    cfg: &RandomNoteConfig,
+) -> Result<Note, Music12Error> {
     let is_normal = cfg.is_normal.unwrap_or(true);
     let note_data = if is_normal {
         random_from(rng, |note_data| note_data.alter == 0)?
@@ -142,7 +154,10 @@ pub fn get_white_random_note(rng: &mut dyn Rng, cfg: &RandomNoteConfig) -> Resul
 }
 
 /// 黑键随机音符（is_normal=true 即 5 个常用黑键）。
-pub fn get_black_random_note(rng: &mut dyn Rng, cfg: &RandomNoteConfig) -> Result<Note, String> {
+pub fn get_black_random_note(
+    rng: &mut dyn Rng,
+    cfg: &RandomNoteConfig,
+) -> Result<Note, Music12Error> {
     let is_normal = cfg.is_normal.unwrap_or(true);
     let note_data = if is_normal {
         random_from(rng, |note_data| note_data.is_black && note_data.is_normal)?
@@ -153,14 +168,20 @@ pub fn get_black_random_note(rng: &mut dyn Rng, cfg: &RandomNoteConfig) -> Resul
 }
 
 /// 全部 35 拼法随机取一。
-pub fn get_casual_random_note(rng: &mut dyn Rng, cfg: &RandomNoteConfig) -> Result<Note, String> {
+pub fn get_casual_random_note(
+    rng: &mut dyn Rng,
+    cfg: &RandomNoteConfig,
+) -> Result<Note, Music12Error> {
     let note_data = random_from(rng, |_| true)?;
     build_note(rng, note_data, cfg)
 }
 
 /// 常用随机音符（黑白键都含，变化音不超过 1，isNormal 共 17 条）。
 /// 镜像 TS getNormalRandomNote(options?: {octave})。
-pub fn get_normal_random_note(rng: &mut dyn Rng, cfg: &RandomNoteConfig) -> Result<Note, String> {
+pub fn get_normal_random_note(
+    rng: &mut dyn Rng,
+    cfg: &RandomNoteConfig,
+) -> Result<Note, Music12Error> {
     let note_data = random_from(rng, |note_data| note_data.is_normal)?;
     build_note(rng, note_data, cfg)
 }
