@@ -44,6 +44,10 @@ const main = async () => {
 
   console.log("[build-all] verify-hash")
   await runVerify()
+
+  console.log("[build-all] skill-bundle")
+  const { buildSkillBundle } = await import("./buildSkillBundle")
+  await buildSkillBundle()
   console.log("[build-all] 全部完成 ✓")
 }
 
