@@ -1,6 +1,6 @@
 ---
 id: docs-003-license-and-declaude
-status: READY_FOR_REVIEW
+status: CLOSED
 owner: antigravity
 base_commit: "3384207"
 platforms_required:
