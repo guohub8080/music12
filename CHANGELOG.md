@@ -2,6 +2,95 @@
 
 本文件记录 music12 的所有显著变更。版本号遵循 [语义化版本](https://semver.org/)。
 
+## [6.0.0] - 2026-12-30
+
+`v6.0.0` 是一次**三语言全栈架构换代**（TypeScript `6.0.0` / Rust `6.0.0` / Go `/go/v6` + CLI `6.0.0`）：将和弦与音阶全面重构为 **100% 镜像对称的三层递进架构**，彻底废除三端累计 **~5.4 MB** 的预烘焙实例巨表，落地 18 原子功能骨架与 97 词典双射模型、45 唯一调式结构 × 63 文化角色档案、`findChord` 客观原位/低音真值、对偶包含关系反查（7 档冷热 `T_ScaleScope`）、四阶段和弦符号解析器、全链路零胶水输出格式化与连续 Chroma 打分引擎，并在三端通过 **2,040 + 252 条跨语言黄金向量**全量零偏差对拍。
+
+### BREAKING CHANGES
+
+#### 1. 和弦新建入口隐藏 97 预置词表（仅接收 18 个 `SkeletonId`）
+- `new Chord(rootPianoKeyId, skeletonId)` 与 `getChord(step, alter, skeletonId)`（含 Rust `Chord::new` / `factory::get_chord`、Go `chord.New` / `factory.GetChord`）**严格只接收 18 个原子功能骨架 ID**（`maj3 / min3 / dim3 / aug3 / sus2 / sus4 / maj6 / min6 / maj7 / dom7 / min7 / halfdim7 / dim7 / minmaj7 / dom7sus2 / dom7sus4 / maj7sus2 / maj7sus4`）。
+- 传入非骨架预置 ID（如 `"dom13"`、`"maj7#11"`、`"maj3b5"`）在编译期与运行期均报错；高叠与变音统一使用 `.ext(9 | 11 | 13)` / `.set(...)` 叠置，或使用 `Chord.fromSymbol(...)` / `parseChordSymbol(...)` 解析乐谱字符串。
+
+#### 2. 内部 97 公式词典 12 个 ID 规范化与 2 处 `scoreDisplay` 修正
+全表 97 个 `chordFormulaId` 统一满足小写 ASCII 语法 `^[a-z][a-z0-9#]*$`（不保留旧 ID 兼容）：
+
+| v5.0 旧 ID | v6.0 规范 ID | `skeletonId` | `decorations` | `scoreDisplay` |
+|---|---|---|---|---|
+| `maj3add6` | **`maj6`** | `maj6` | `{}` | `"6"` |
+| `min3add6` | **`min6`** | `min6` | `{}` | `"m6"` |
+| `maj3add6add9` | **`maj6add9`** | `maj6` | `{ 9: "maj" }` | `"69"` |
+| `min3add6add9` | **`min6add9`** | `min6` | `{ 9: "maj" }` | `"m69"` |
+| `add2` | **`maj3add2`** | `maj3` | `{ 2: "maj" }` | `"add2"` |
+| `madd2` | **`min3add2`** | `min3` | `{ 2: "maj" }` | `"madd2"` |
+| `add#11` | **`maj3add#11`** | `maj3` | `{ 11: "aug" }` | `"add#11"` |
+| `madd#11` | **`min3add#11`** | `min3` | `{ 11: "aug" }` | `"madd#11"` |
+| `6sus2` | **`sus2add6`** | `sus2` | `{ 6: "maj" }` | `"6sus2"` |
+| `6sus4` | **`sus4add6`** | `sus4` | `{ 6: "maj" }` | `"6sus4"` |
+| `7add13` | **`dom7add13`** | `dom7` | `{ 13: "maj" }` | `"7add13"` |
+| `augmaj7` | **`maj7#5`** | `maj7` | `{ 5: "aug" }` | `"maj7#5"` |
+
+- `maj3b5` 的 `scoreDisplay` 由 `"b5"` 修正为 **`"(b5)"`**（消除 `B(b5)` 与 `B♭5` 强力和弦的记谱歧义）；
+- `maj7` 的 `scoreDisplay` 由 `"M7"` 统一为 **`"maj7"`**（`M7` / `Δ7` 交由输出层 `formatChordSymbol` 的 `qualityStyle` 投影）。
+
+#### 3. 全库根音字段统一正名与 `findChord` 原位/低音真值升级
+- 退役 `pianoKeyIdRoot` / `pianoKeySymbolRoot` / `rootNoteLocation` / `rootNotePianoKey`，全库统一正名为 **`rootPianoKeyId`** / **`rootPianoKeySymbol`**。
+- `findChord` 配置升级为 `{ isStrict?, rootPianoKeyId?, onlyRootPosition?, fallback? }`，结果直接携带客观 `bassPianoKeyId`、`isRootPosition`（`rootPianoKeyId === bassPianoKeyId`）与 `isInversion`（`!isRootPosition`），彻底消除旧版 `isRootPosition` 退化语义。
+
+#### 4. 第二层职责纯化、第三层拼写解耦与旧音阶碎片 API 退役
+- **`Chord`**：移除第二层丢弃度数盲猜音名的 `getNotesList()`、`getRootNotes()` 与 `simpleDescription`；严格五线谱拼写迁移至第三层 `getSpellings()` / `getPreferredSpelling()` / `getSpelling(step, alter?)` + `spellingToNotes()`。
+- **`Scale`**：移除混在第二层的五线谱变音计数与散装拼写方法（`naturalNotesNum` / `alteredNotesNum` / `sharpOrFlatNotesNum` / `doubleSharpOrFlatNotesNum` / `isTonicReplaced` / `simpleDescription` / `getAlterSum` / `getAlterTimesSum` / `getEqualRootNote` / `getRootNote` / `getNoteByDegree`）；统一收敛至第三层 `getSpellings()` / `getPreferredSpelling()` / `getSpelling(step, alter?)`。
+- **调式数据源去重**：`scale-modes` 按客观 `intervalList` 收敛为 **45 个唯一 `T_ScaleModeId`**（18 个同形跨文化调式迁入 63 张 `ScaleProfile` 档案卡；`new Scale` / `getScale` 构造入口仍无缝兼容 45 结构 ID、63 档案 ID 与上下行便利别名）。
+- **音阶碎片反查退役**：移除 `findNoteDegreeInAllScales`、`findNoteDegreeInScale`、`areNotesInScale` 及旧返回类型，统一由对偶纯函数 `findNotesInChords` 与 `findNotesInScales` 替代。
+
+#### 5. 彻底废除三端预烘焙实例巨表（累计消除 ~5.4 MB）
+- 移除 TS `static-data/{chord-instances,scale-instances,scale-instances-major-minor}.json`（~3.5 MB）及 `ts-dev/{generateChordInstances,generateScaleInstances}.ts`；
+- 移除 Rust `rust/src/data/gen_{scale_instances,nearest_chords}.rs`（~1.03 MB）与 Go `go/data/gen_{scale_instances,nearest_chords}.go`（~927 KB）；
+- `static-data/scale-hash.json` 精简为纯第二层身份索引（126 键集 / 540 唯一读法，体积由 ~567 KB 降至 ~61 KB）。
+
+#### 6. Rust 与 Go 主版本升级变更
+- **Go**：模块路径由 `github.com/guohub8080/music12/go/v5` 升级至 **`github.com/guohub8080/music12/go/v6`**；CLI 升级至 `6.0.0`（`chord create` 由 `--formula` 改为 `--skeleton`，`chord find` 由 `--root-location` 改为 `--root` 并新增 `--only-root-position`，移除旧 `scale notes-in-all / degree-in-all / root-note / alter-sum`）。
+- **Rust**：`find` / `scale` / `keysig` / `fifth` 公开函数错误返回值从 `Result<_, String>` 收敛为统一 **`Result<_, Music12Error>`**；`FindConfig.fallback` 从 `String` 改为 `FallbackMode` 枚举。
+
+---
+
+### 核心特性
+
+#### 和弦镜像三层架构（`18 SkeletonId` → `Chord` → `ChordSpelling`）
+- **第一层双射与位掩码**：18 个原子功能骨架（6 三音/挂留根基 + 2 六度 + 6 七度 + 4 挂留七度）与幕后 97 公式 97/97 零碰撞双射；`chord-formulas.json` 编译注入 12-bit `baseKeyMask`，修复 `deriveTags` 使 `maj3add2` / `min3add2` 正确携带 `"add"` 标签。
+- **第二层客观琴键 `Chord`**：顺序无关变长 `.set(...)`（同度冲突抛 `ChordError`）、`.ext(9 | 11 | 13)` 三度高叠套餐、`.setSus(2 | 4)`、`.setOmit(...)`、`.unset(...)`、`.clearDecorations()`、两级纯剥离 `.toSkeleton()`（18 骨架层）与 `.toTriadSkeleton()`（6 三音根基层）、`keyMask`、`degreeToPianoKeyId`、递增 MIDI 自反查 `.find()`。
+- **第三层五线谱拼写 `ChordSpelling`**：按七进制一音一字母铁律与纯整数跨 C 界八度进位 `octaveOffset = floor((rootStepIndex + degree - 1) / 7)` 实时推导（根治 `Fm → F, A♭, C`、`Cdim7 → C, E♭, G♭, B𝄫`，天然支持 97 表外任意组合）；`getSpellings()` 枚举 17 个 `isNormal` 标准根音，`getSpelling(step, alter?)` 支持全部 35 个 `|rootAlter| <= 2` 根音并在 `|alter| >= 3` 时显式抛错附等音建议；新增纯函数 `spellingToNotes(spelling, rootOctave?)`。
+
+#### 音阶镜像三层架构（`45 ScaleMode + 63 ScaleProfile` → `Scale` → `ScaleSpelling`）
+- **第一层 45 唯一结构 × 63 文化角色档案**：`scale-modes.json5`（45 唯一 7 槽模板，修正 `PROMETHEUS` Forte 为 `"6-34A"`）+ 新建 `scale-profiles.json5`（63 张 1:N 档案卡），以 6 类纯客观音级角色 **`"tonic" | "characteristic" | "leading" | "pillar" | "normal" | "passing"`** + 首要 1 半音解决目标 `tendencyTo` + 阶名 `label` 精准区分 `NATURAL_MAJOR` vs `IONIAN` vs `QING_YUE_GONG`/`YA_YUE_ZHI` 以及 `DORIAN` vs `YA_YUE_YU`/`QING_YUE_SHANG`/`YAN_YUE_ZHI`；新增 `resolveScaleModeId`、`getScaleProfiles`、`getScaleProfileById`、`getAllScaleProfileList`。
+- **第二层无表实时合成 `Scale`**：纯模 12 加法与 `keyMask` 位旋转实时合成，提供 `scaleModeId` / `profileId` / `mode` / `profile` / `profiles` / `tonicQuality` / `keyMask` / 递增 MIDI 顺阶和弦 `getScaleDegreeChord3/7`。
+- **第三层五线谱拼写 `ScaleSpelling`**：`getSpellings()` 枚举 21 个 `|rootAlter| <= 1` 根音并以 `isNormal` 作为第 0 排序键（防异名白键根音篡夺首选），`getSpelling(step, alter?)` 接受全部 35 根音并在 `|alter| >= 3` 时显式抛错附等音建议；完整输出 `naturalNotesNum` / `alteredNotesNum` / `singleAlteredNum` / `doubleAlteredNum` / `alterSum` / `alterDirectionSum` / `absAlterSum` / `keySignature` / `accidentals` / `isTheoretical` / `enharmonicRoot`。
+
+#### 查找原位真值、对偶包含反查与 7 档 `T_ScaleScope`
+- **非负正模与客观转位**：MIDI 归约统一采用 `((x % 12) + 12) % 12`（跨 `0` 负 MIDI 安全回卷），`findChord` 直接输出 `bassPianoKeyId` / `isRootPosition` / `isInversion` 并支持 `onlyRootPosition`；`findPcset` 改为从 97 公式 `baseKeyMask` 位旋转内存构建轻量池。
+- **对偶包含关系反查**：新增 `findNotesInChords`（默认 `scope: "skeletons"` 18 骨架 + `power5` 共 228 项，支持 `"all"` 与 `formulaIds`）并重构 `findNotesInScales`（支持 **7 档冷热 `T_ScaleScope`**：`major | minor | majorMinor | diatonic | western | pentatonic | all` 单值或数组并集，默认 `"majorMinor"`，540 条热度前置位掩码池 + `limit` 短路退出）；统一 1 音自动排除自身根音 vs 多音默认保留 + `excludeRoots` 叠加的对偶语义。
+- **`findByScaleHash` 与 `findScaleByDegreePositions`**：接入 7 档 `T_ScaleScope` 与 126 键集精简表，惰性委托 `scale.getSpellings()`。
+
+#### 四阶段和弦符号解析、输出层零胶水直通与 Chroma 连续打分引擎
+- **四阶段组合式解析器**：`parseChordSymbol` / `parsedChordToChord` / `Chord.fromSymbol` 零依赖手写四阶段管线，支持 Harte 25 shorthand + 度数低音、Pop/Jazz Unicode 与括号修饰词流（保护 `6/9` 与 `m/maj7` 内部斜杠）、97 规范公式 ID、`C5` 强力和弦（`power`）、`N.C.`（`no_chord`）、`X`（`unknown`），并对模糊 `alt` 显式报错。
+- **输出层零胶水直通（`T_ChordDisplayTarget`）**：`formatChordSymbol`（调号感知 + `mixed/sharp/flat/pianoKeySymbol` + `score/ascii` + `standard/short/jazz`）、`simplifyChord`（Level 0–3 严格对齐 18 `skeletonId` 与 6 `triadSkeletonId`，无根哨兵抛错）、`formatChordDegree`（Roman / Nashville，`delta=6` 三全音按性质自动分流 `♯iv` vs `♭V`），无需字段转换即可直接接收 `Chord`、`I_ChordFindResult`、`I_HashResult`、`I_NotesInChordResult`、`I_ChromaChordCandidate`、`I_SimplifiedChord` 与 `I_ParsedChordSymbol`。
+- **连续权重 / Chroma 引擎**：`scoreChroma` 与 `findChordWeighted` 支持 5 档词表预设（`triad / pop14 / skeleton18 / standard51`[默认] `/ all97`，默认含 `power5`），采用连续截断线性覆盖度与 5 级确定性并列决胜序，原生覆盖 2 音强力和弦与 8+ 音带噪声 MIDI 窗口。
+
+#### Rust `v6.0.0` 工程底座与 Go `/go/v6` + CLI `6.0.0`
+- **Rust（`music12 v6.0.0`）**：新增 `prelude` 与根部高频重导出、`#[non_exhaustive] Music12Error`、`FallbackMode`、`FindConfig` 链式构造器、全公开类型 `Debug/Clone/PartialEq`、默认零第三方依赖 + 纯可选 `serde` feature、非测试代码零 `.unwrap()`、栈上零分配热路径 `score_chroma(&[f32; 12], ...)`。
+- **Go（`github.com/guohub8080/music12/go/v6` + CLI `6.0.0`）**：16 个包纯标准库零依赖全量齐平；`go/cmd/music12` 升级为 **46 个域动词 + 7 个顶层快捷/命令**（新增 `chord parse/format/simplify/degree/spellings/notes-in/chroma/find-weighted`、`scale spellings/profiles/notes-in`、`constants` 18/97/45/63 清单）。
+- **TypeScript 工程与文档**：`package.json` 补齐全部 **12 个子路径导出**（含 `pianokey`、`scale-mode`）；全仓导出类型统一 `I_`/`T_` 命名铁律；`AGENTS.md`、`README.md`、`documents/01–10` 与 `skills/music12/**` 全量同步至 `v6.0.0`。
+
+### 验证
+
+- **跨语言黄金向量**：`test/vectors/golden-vectors.json`（**2,040/2,040**）与 `test/vectors/api-v60-vectors.json`（**252/252**，覆盖全部 13 类 `fn` + `expectError` + `1e-6` 浮点容差）在 TypeScript / Rust / Go 三端 100% 通过。
+- **TypeScript**：`pnpm typecheck` 零错误；`pnpm test` **22 文件 / 568 单测全绿**；`pnpm build` 通过；独立乐理验算（`verifyChordFormulas` 1,504 / `verifyScaleModes` 2,522 / `verifyScales` 20,818 / `proveNoDataLoss` 1,704）全绿。
+- **Rust**：`cargo fmt --check`、`cargo clippy --all-targets -- -D warnings`、`cargo test`（**67/67**）、`cargo test --features serde`（**69/69**）全绿；`cargo tree` 确认默认零第三方依赖；`rust/src/**` 非测试 `.unwrap()` 计数为 0。
+- **Go & CLI**：`go vet ./...` 与 `go test -count=1 ./...`（**16/16 包全绿**，含 2,292 条黄金向量）；`skills/music12/SKILL.md` **83/83** 条 CLI 示例与 `README.md` 三语言快速上手代码全部实测零报错。
+- **治理门禁**：`exdevai verify ts/rust/go/docs` 与 `exdevai check`（6/6 PASS）全绿。
+
+---
+
 ## [5.0.0] - 2026-11-17
 
 v5 是一次**多语言同构发布**：核心乐理计算以 TypeScript 实现为最高裁决基准，完整移植到 Go 与 Rust，并配套 CLI 与技能分发体系。
