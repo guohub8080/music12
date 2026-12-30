@@ -1,8 +1,8 @@
 ---
 id: rust-001-ergonomics-error-prelude-serde
-status: OPEN
+status: IN_PROGRESS
 owner: rust-exec
-base_commit: 4ed6b68
+base_commit: "f885a71"
 depends_on:
   - ts-002-v60-full-ts-pipeline-and-portdata
 platforms_required:
