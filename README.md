@@ -127,14 +127,14 @@ findChordWeighted([{ midi: 60, weight: 1 }, { midi: 64, weight: 1 }, { midi: 67,
 
 ## AI Agent Skill 与跨平台 CLI（[`skills/music12`](./skills/music12/README.md)）
 
-仓库内置面向 Claude Code、Antigravity、Cursor、Codex 等 AI Agent 的**渐进式披露双擎技能包**，解决大模型心算乐理易产生幻觉及传统 CLI 只能单步横向调用的痛点：
+仓库内置面向各类 AI Coding Agent 的通用**渐进式披露双擎技能包**，解决大模型心算乐理易产生幻觉及传统 CLI 只能单步横向调用的痛点：
 
 ```bash
 # 方式 1：通过 Skills 协议一键安装（自带免 npm install 的单文件 JS 沙盒）
 npx skills add guohub8080/music12
 
-# 方式 2：直接复制到本地 Agent 技能目录
-cp -R skills/music12 ~/.claude/skills/
+# 方式 2：直接复制到本地或项目级通用 Agent 技能目录
+cp -R skills/music12 ~/.agents/skills/
 ```
 
 ### 引擎一：纵向代码组合沙盒（`scripts/eval.mjs`，免安装跨目录即用）
@@ -184,7 +184,7 @@ rust/          Rust 同构实现（crate music12 v6.0.0，默认零依赖 + 可�
 go/            Go 同构实现（github.com/guohub8080/music12/go/v6，16 包纯标准库 + cmd/music12 CLI）
 ts-dev/        数据编译、哈希烘焙、独立乐理验算、跨语言端口发射器 + raw-static/ 9 张 JSON5 源表
 static-data/   构建期生成的标准 JSON 产物（gitignore，只读不手改，零实例巨表）
-test/          单元测试（23 文件 / 573 用例）+ 跨语言黄金向量（2,040 + 252 条）
+test/          单元测试（23 文件 / 574 用例）+ 跨语言黄金向量（2,040 + 252 条）
 documents/     人类可读分章教程（01–10，含目录导读）
 spec/          三语言严格工程与乐理规范分册（01–11，移植最高裁决基准）
 skills/        AI Agent 渐进式双擎技能包（SKILL.md + references/ + scripts/eval.mjs & install.sh）
@@ -213,7 +213,7 @@ comparisons/   与 Tonal / Music21 / Teoria / Gingo 等八款主流开源乐理�
 ## 全栈验证
 
 ```bash
-pnpm build && pnpm typecheck && pnpm test                   # TS 构建 + 类型检查 + 573 项单测 + Skill 沙盒校验
+pnpm build && pnpm typecheck && pnpm test                   # TS 构建 + 类型检查 + 574 项单测 + Skill 沙盒校验
 cargo test --manifest-path rust/Cargo.toml                  # Rust 默认零依赖 + 2,292 条黄金向量对拍
 cargo test --manifest-path rust/Cargo.toml --features serde # Rust 可选 serde 往返校验
 go -C go vet ./... && go -C go test -count=1 ./...          # Go 16 包 + CLI + 2,292 条黄金向量对拍
@@ -221,4 +221,7 @@ go -C go vet ./... && go -C go test -count=1 ./...          # Go 16 包 + CLI + 
 
 ## License
 
-[MIT](./LICENSE)
+本项目采用 **`AGPL-3.0-only AND LicenseRef-MITNC-1.0` 双协议交集授权**（两份协议同时生效、缺一不可，详见 [`LICENSE`](./LICENSE)）：
+
+- **穿透开源 / 禁止闭源商用（[`LICENSE-AGPL-3.0`](./LICENSE-AGPL-3.0)）**：个人学习、学术研究及开源项目可免费使用；**任何商业使用、商业分发或网络/SaaS 服务调用，必须按 GNU AGPL-3.0 将衍生及整体应用完整源代码以相同双重协议向公众穿透开源**（未经穿透开源严禁闭源商用，闭源商业授权请另行联系著作权人）。
+- **NO CLAUDE 禁令（[`LICENSE-MITNC-1.0`](./LICENSE-MITNC-1.0)）**：拒绝向 Anthropic, PBC 及其关联方、旗下模型、产品与爬虫管线授予任何使用、抓取、训练、蒸馏或评测权限。

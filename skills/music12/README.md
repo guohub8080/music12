@@ -1,6 +1,6 @@
 # music12 skill —— 渐进式披露双擎架构（免安装 JS 纵向沙盒 + Go 零依赖 CLI）
 
-本目录是 `music12 v6.0.0` 面向 AI Coding Agents（Claude Code、Antigravity、Cursor、Codex 等）的自包含技能包，采用**渐进式披露（Progressive Disclosure）+ 纵横双执行引擎**设计：
+本目录是 `music12 v6.0.0` 面向各类 AI Coding Agents 的通用自包含技能包，采用**渐进式披露（Progressive Disclosure）+ 纵横双执行引擎**设计：
 
 1. **纵向代码沙盒（`scripts/eval.mjs` + `scripts/music12.bundle.mjs`）**：随目录自带由 TypeScript 源码与 9 张静态数据表内联构建出的零依赖单文件 ESM 包，**无需 `npm install`、不依赖当前工作目录是否有 `package.json`**。AI 可在一次调用内定义变量、写循环、链式调用全套 `Chord` / `Scale` / `Note` / `Interval` 类与 90+ 函数完成整曲和声推演。
 2. **横向单文件 CLI（`go/cmd/music12` + `scripts/install.sh`）**：纯 Go 标准库零依赖跨平台静态二进制（覆盖 `Darwin` / `Linux` / `Windows` × `amd64` / `arm64` 六平台），供单点一句话速查或无 Node.js 的裸机环境兜底。
@@ -25,8 +25,8 @@ skills/music12/
 
 | 渠道 | 命令 | 说明 |
 |---|---|---|
-| `npx skills add` | `npx skills add guohub8080/music12` | Vercel Skills 协议，拷入即带 `eval.mjs` + `music12.bundle.mjs` 直接可用 |
-| Claude Code / `.agents` | `cp -R skills/music12 ~/.claude/skills/`（或 `.agents/skills/`） | 文件夹位置无关，零构建即插即用 |
+| `npx skills add` | `npx skills add guohub8080/music12` | 通用 Skills 协议，拷入即带 `eval.mjs` + `music12.bundle.mjs` 直接可用 |
+| 本地 / 项目级技能目录 | `cp -R skills/music12 ~/.agents/skills/`（或项目 `.agents/skills/`） | 文件夹位置无关，零构建即插即用 |
 | Go CLI 预编译二进制（可选） | `bash skills/music12/scripts/install.sh` | 无 Node 环境安装 `~/.local/bin/music12`（支持 `MUSIC12_VERSION` 与 `MUSIC12_INSTALL_DIR`） |
 
 ## 与源码同步及 GitHub Release 发版流程

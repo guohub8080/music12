@@ -3,7 +3,7 @@
   "version": "6.0.0",
   "description": "TypeScript library for music theory calculations - notes, intervals, chords, scales",
   "author": "guohub8080",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
     "url": "https://github.com/guohub8080/music12.git"
@@ -104,6 +104,9 @@
   },
   "files": [
     "dist",
+    "LICENSE",
+    "LICENSE-AGPL-3.0",
+    "LICENSE-MITNC-1.0",
     "README.md",
     "AGENTS.md",
     "CHANGELOG.md"

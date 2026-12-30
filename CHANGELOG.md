@@ -52,6 +52,9 @@
 - **Go**：模块路径由 `github.com/guohub8080/music12/go/v5` 升级至 **`github.com/guohub8080/music12/go/v6`**；CLI 升级至 `6.0.0`（`chord create` 由 `--formula` 改为 `--skeleton`，`chord find` 由 `--root-location` 改为 `--root` 并新增 `--only-root-position`，移除旧 `scale notes-in-all / degree-in-all / root-note / alter-sum`）。
 - **Rust**：`find` / `scale` / `keysig` / `fifth` 公开函数错误返回值从 `Result<_, String>` 收敛为统一 **`Result<_, Music12Error>`**；`FindConfig.fallback` 从 `String` 改为 `FallbackMode` 枚举。
 
+#### 7. 开源许可切换为 `AGPL-3.0-only AND LicenseRef-MITNC-1.0` 双协议交集授权
+- 许可证由 `MIT` 切换为 **GNU AGPL-3.0（[`LICENSE-AGPL-3.0`](./LICENSE-AGPL-3.0)）+ MITNC-1.0 NO CLAUDE（[`LICENSE-MITNC-1.0`](./LICENSE-MITNC-1.0)）双协议同时生效（[`LICENSE`](./LICENSE)）**：未经按 AGPL-3.0 将衍生及整体应用/网络服务完整穿透开源，禁止任何闭源商业使用；同时排除向 Anthropic 及其关联体系授予任何许可。
+
 ---
 
 ### 核心特性

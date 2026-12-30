@@ -1,21 +1,63 @@
-MIT License
+Conjunctive Dual License Notice (AGPL-3.0 + NO CLAUDE)
+SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-MITNC-1.0
+Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE-MITNC-1.0
 
-Copyright (chordObj) 2025 guohub.top
+Copyright (c) 2025-2026 guohub.top (guohub8080). All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+================================================================================
+1. CONJUNCTIVE DUAL-LICENSE GRANT (BOTH TEMPLATES APPLY SIMULTANEOUSLY)
+================================================================================
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+This repository and all associated source code, data tables, specifications,
+documentation, benchmarks, and artifacts (the "Work") are licensed by the sole
+copyright holder CONJUNCTIVELY (logical "AND", NOT "OR") under BOTH of the
+following standard license templates included in this repository:
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+  (A) GNU Affero General Public License v3.0      -> see ./LICENSE-AGPL-3.0
+  (B) MIT + NO CLAUDE License (MITNC-1.0)         -> see ./LICENSE-MITNC-1.0
+
+To exercise any right in the Work, a user or entity MUST simultaneously satisfy
+the conditions and scope limitations of BOTH documents (the intersection of
+permissions granted by (A) and (B)):
+
+  1. NO CLAUDE / ANTHROPIC EXCLUSION (Threshold Scope Limitation):
+     Pursuant to Section 1 and Section 2 of ./LICENSE-MITNC-1.0, NO license,
+     offer, permission, or right of any kind (whether under AGPL-3.0, MITNC-1.0,
+     copyright, patent, or statutory text-and-data-mining exception) is granted
+     to any "Excluded Party" (Anthropic, PBC, its Affiliates, officers/staff/
+     contractors acting on its behalf, or any model, crawler, product, or
+     pipeline owned or operated by or for it, including Claude, Claude Code,
+     and ClaudeBot). All rights against Excluded Parties are expressly reserved.
+
+  2. NO CLOSED-SOURCE COMMERCIAL USE / MANDATORY OPEN-SOURCE PASS-THROUGH:
+     For any person or entity that is NOT an Excluded Party:
+     - Non-commercial personal, educational, academic, and open-source use is
+       permitted free of charge.
+     - Commercial use, commercial distribution, or providing functionality over
+       a computer network / SaaS is PROHIBITED UNLESS the complete Corresponding
+       Source of the entire combined work, derivative work, or network service
+       is publicly released free of charge ("open-source pass-through") under
+       these exact same conjunctive terms (./LICENSE-AGPL-3.0 AND Section 2 of
+       ./LICENSE-MITNC-1.0), OR a separate written commercial license is
+       obtained from the copyright holder (guohub.top / guohub8080).
+
+================================================================================
+2. 中文摘要说明（双重交集许可：穿透开源 + 禁止 Claude）
+================================================================================
+
+本项目由唯一著作权人采用 **AGPL-3.0 与 MITNC-1.0（NO CLAUDE）双协议交集授权**
+（即两份标准模板**同时生效、缺一不可**，完整正文分别见同目录下的
+`LICENSE-AGPL-3.0` 与 `LICENSE-MITNC-1.0`）：
+
+1. **禁止 Claude / Anthropic 条款（前置主体排除，见 `LICENSE-MITNC-1.0` 第 2 条）**：
+   Anthropic, PBC 及其关联控制方、代表其行事的人员，以及旗下 Claude、Claude Code、
+   ClaudeBot 等一切模型、爬虫、训练/评测管线均被排除在授权对象之外，不享有本项目的
+   任何使用、抓取、训练、蒸馏、评测或商业权利（同时显式声明退出欧盟 `2019/790`
+   第 4(3) 条及全球同类文本与数据挖掘法定豁免）。独立开发者为自身非 Anthropic 目的
+   使用自选开发工具不受限制，但该等使用不向 Anthropic 授予任何留存或训练权利。
+
+2. **不许闭源商用，除非穿透开源（见 `LICENSE-AGPL-3.0`）**：
+   对非被排除方，个人学习、学术研究及非商业用途可免费使用；**任何商业使用、商业分发
+   或通过网络/云端/SaaS 对外提供服务，必须按 GNU AGPL-3.0 将衍生作品及整体应用/服务
+   的完整源代码以相同双重协议（AGPL-3.0 + NO CLAUDE）向公众免费穿透开源**。未经穿透
+   开源，严禁任何形式的闭源商用（如需闭源商业授权，须另行取得著作权人书面许可）。

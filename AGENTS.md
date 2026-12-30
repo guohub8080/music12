@@ -1,6 +1,6 @@
 # AGENTS.md — music12 v6.0.0 AI Guide
 
-> 本文件专为 AI（Claude / GPT / Cursor 等）与仓库贡献者编写，提供 music12 `v6.0.0`（TypeScript / Rust / Go 三语言同构实现）的设计理念、镜像三层架构、完整 API 速查与工程开发规范。
+> 本文件专为 AI Coding Agents 与仓库贡献者编写，提供 music12 `v6.0.0`（TypeScript / Rust / Go 三语言同构实现）的设计理念、镜像三层架构、完整 API 速查与工程开发规范。
 
 ## 核心理念：pianoKeyId 是一等公民
 
