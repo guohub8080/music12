@@ -1,36 +1,41 @@
+import { isNil } from "es-toolkit/predicate"
+import { ScaleError } from "@common/processError/errorTypes"
 import { findChord, type I_ChordFindResult } from "@find/findChord"
+import type { T_ScaleDegreeNum } from "@scale-mode/static/types"
+import type { Scale } from "../ScaleClass"
 
 /**
- * 获取指定音级的顺阶三和弦（通过 findChord 识别）
- *
- * 调式和弦的语义是"以该级音为根"，因此结果按 isRootPosition 优先排序：
- * 根音在原位的（isRootPosition=true）排在最前，其余等和弦记法在后。
- *
- * @param scale Scale 实例
- * @param scaleDegree 音级（1-7）
- * @returns 匹配的和弦结果列表（isRootPosition=true 优先）
+ * 获取指定音级的顺阶三和弦（以该级音 rootKey 为最低音向上单调递增合成 MIDI 调用 findChord）
  */
-export default function cls_getScaleDegreeChord3(scale: any, scaleDegree: number): I_ChordFindResult[] {
-	if (scaleDegree < 1 || scaleDegree > 7) {
-		throw new RangeError("scaleDegree must be between 1 and 7")
-	}
+export default function cls_getScaleDegreeChord3(
+  scale: Scale,
+  scaleDegree: number,
+): I_ChordFindResult[] {
+  if (!Number.isInteger(scaleDegree) || scaleDegree < 1 || scaleDegree > 7) {
+    throw new RangeError("scaleDegree must be between 1 and 7")
+  }
 
-	const ids = scale.scale.pianoKeyIds
-	const d = (offset: number) => (scaleDegree - 1 + offset) % ids.length
+  const rootKey = scale.degreeToPianoKeyId[scaleDegree as T_ScaleDegreeNum]
+  if (isNil(rootKey)) {
+    throw new ScaleError(`Degree ${scaleDegree} not found in scale`)
+  }
 
-	const pianoKeyIds = [
-		ids[d(0)],  // 根音
-		ids[d(2)],  // 三度
-		ids[d(4)],  // 五度
-	]
+  const ids = scale.pianoKeyIds
+  const startIdx = ids.indexOf(rootKey)
+  const keyIds = [
+    ids[startIdx],
+    ids[(startIdx + 2) % ids.length],
+    ids[(startIdx + 4) % ids.length],
+  ]
 
-	const results = findChord(pianoKeyIds).filter((x): x is import("@find/findChord").I_ChordFindResult => x.type === "chord")
-	// 调式和弦以该级音为根，优先返回根音 === 该级音的结果。
-	// 不用 isRootPosition（它判 mod12 最低音，对 0-11 音高类输入不可靠）。
-	const rootKeyId = ids[d(0)]
-	return results.sort((a, b) => {
-		const aIsRoot = a.pianoKeyIdRoot === rootKeyId ? 0 : 1
-		const bIsRoot = b.pianoKeyIdRoot === rootKeyId ? 0 : 1
-		return aIsRoot - bIsRoot
-	})
+  const midiList = keyIds.map(pk => rootKey + 48 + ((pk - rootKey + 12) % 12))
+  const results = findChord(midiList).filter(
+    (x): x is I_ChordFindResult => x.type === "chord",
+  )
+
+  return results.sort((a, b) => {
+    const aIsRoot = a.isRootPosition ? 0 : 1
+    const bIsRoot = b.isRootPosition ? 0 : 1
+    return aIsRoot - bIsRoot
+  })
 }

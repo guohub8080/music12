@@ -3,16 +3,16 @@
 package data
 
 var PcsetNameTable = map[string]PcsetNameEntry{
-  "0,1,2": {Forte: "3-1", CnName: "半音簇", Name: "Chromatic Cluster", Description: "三个连续半音的非三度结构;现代音乐(音块技法)的张力材料", Tags: []string{"cluster", "chromatic"}},
-  "0,1,3": {Forte: "3-2", CnName: "Phrygian 特征组", Name: "Phrygian Trichord", Description: "小二度+小三度的调式碎片;弗拉门戈与变化属和弦(b9)的音响签名", Tags: []string{"modal", "phrygian"}},
-  "0,1,4": {Forte: "3-3", CnName: "半音叠大三组", Name: "Major-minor Trichord", Description: "小二度叠大三度,蓝调推弦与双和声的边缘音响", Tags: []string{"chromatic", "blues"}},
-  "0,1,5": {Forte: "3-4", CnName: "半音叠纯四组", Name: "Diatonic Trichord", Description: "小二度叠纯四度;弗拉门戈常数组合(♭2 与 4)", Tags: []string{"modal"}},
-  "0,1,6": {Forte: "3-5", CnName: "半音叠三全音组", Name: "Tritone Cluster", Description: "小二度叠三全音,音程含量最不协和的三音组;自由爵士常见", Tags: []string{"chromatic", "dissonant"}},
-  "0,2,4": {Forte: "3-6", CnName: "全音对组", Name: "Whole-tone Trichord", Description: "两个全音叠置,德彪西式全音阶碎片", Tags: []string{"wholeTone", "impressionist"}},
-  "0,2,5": {Forte: "3-7", CnName: "四度碎片组", Name: "Quartal Fragment", Description: "大二度叠纯四度;四度和声(quartal)的基本单元,梅西安调式色彩", Tags: []string{"quartal", "modal"}},
-  "0,2,6": {Forte: "3-8", CnName: "全音叠三全音组", Name: "Major-flat-five Trichord", Description: "大二度叠三全音;maj3b5 的镜像形状,功能和声最边缘的居民", Tags: []string{"tonal", "wholeTone"}},
-  "0,2,7": {Forte: "3-9", CnName: "挂留组", Name: "Suspended Trichord", Description: "sus2 与 sus4 的共同形状(互为反转);流行/爵士挂留音响", Tags: []string{"tonal", "sus"}},
-  "0,3,6": {Forte: "3-10", CnName: "减三和弦组", Name: "Diminished Trichord", Description: "小三度叠减五度(dim3);功能和声紧张度最高的三和弦", Tags: []string{"tonal", "diminished"}},
-  "0,3,7": {Forte: "3-11", CnName: "大小三和弦组", Name: "Major/Minor Trichord", Description: "大三与小三互为反转镜像;功能和声的中心居民", Tags: []string{"tonal"}},
-  "0,4,8": {Forte: "3-12", CnName: "增三和弦组", Name: "Augmented Trichord", Description: "大三度均分八度(4+4+4);对称结构,一组键三个名字", Tags: []string{"tonal", "symmetric"}},
+	"0,1,2": {Forte: "3-1", CnName: "半音簇", Name: "Chromatic Cluster", Description: "三个连续半音的非三度结构;现代音乐(音块技法)的张力材料", Tags: []string{"cluster", "chromatic"}},
+	"0,1,3": {Forte: "3-2", CnName: "Phrygian 特征组", Name: "Phrygian Trichord", Description: "小二度+小三度的调式碎片;弗拉门戈与变化属和弦(b9)的音响签名", Tags: []string{"modal", "phrygian"}},
+	"0,1,4": {Forte: "3-3", CnName: "半音叠大三组", Name: "Major-minor Trichord", Description: "小二度叠大三度,蓝调推弦与双和声的边缘音响", Tags: []string{"chromatic", "blues"}},
+	"0,1,5": {Forte: "3-4", CnName: "半音叠纯四组", Name: "Diatonic Trichord", Description: "小二度叠纯四度;弗拉门戈常数组合(♭2 与 4)", Tags: []string{"modal"}},
+	"0,1,6": {Forte: "3-5", CnName: "半音叠三全音组", Name: "Tritone Cluster", Description: "小二度叠三全音,音程含量最不协和的三音组;自由爵士常见", Tags: []string{"chromatic", "dissonant"}},
+	"0,2,4": {Forte: "3-6", CnName: "全音对组", Name: "Whole-tone Trichord", Description: "两个全音叠置,德彪西式全音阶碎片", Tags: []string{"wholeTone", "impressionist"}},
+	"0,2,5": {Forte: "3-7", CnName: "四度碎片组", Name: "Quartal Fragment", Description: "大二度叠纯四度;四度和声(quartal)的基本单元,梅西安调式色彩", Tags: []string{"quartal", "modal"}},
+	"0,2,6": {Forte: "3-8", CnName: "全音叠三全音组", Name: "Major-flat-five Trichord", Description: "大二度叠三全音;maj3b5 的镜像形状,功能和声最边缘的居民", Tags: []string{"tonal", "wholeTone"}},
+	"0,2,7": {Forte: "3-9", CnName: "挂留组", Name: "Suspended Trichord", Description: "sus2 与 sus4 的共同形状(互为反转);流行/爵士挂留音响", Tags: []string{"tonal", "sus"}},
+	"0,3,6": {Forte: "3-10", CnName: "减三和弦组", Name: "Diminished Trichord", Description: "小三度叠减五度(dim3);功能和声紧张度最高的三和弦", Tags: []string{"tonal", "diminished"}},
+	"0,3,7": {Forte: "3-11", CnName: "大小三和弦组", Name: "Major/Minor Trichord", Description: "大三与小三互为反转镜像;功能和声的中心居民", Tags: []string{"tonal"}},
+	"0,4,8": {Forte: "3-12", CnName: "增三和弦组", Name: "Augmented Trichord", Description: "大三度均分八度(4+4+4);对称结构,一组键三个名字", Tags: []string{"tonal", "symmetric"}},
 }

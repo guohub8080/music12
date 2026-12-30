@@ -31,6 +31,7 @@ console.log(lydian7.isSkeleton)       // false
 console.log(lydian7.decorations)      // { "11": "aug" }
 console.log(lydian7.intervalList)     // [["maj", 3], ["p", 5], ["maj", 7], ["aug", 11]]
 console.log(lydian7.notesNum)         // 5
+console.log(lydian7.baseKeyMask)      // 0x8D1（以 0 为根的 12-bit 位掩码）
 console.log(lydian7.tags)             // ["chord7", "maj7", "altered", "sharp11"]
 
 // 获取全部 97 条标准和弦词典
@@ -74,7 +75,7 @@ deriveTags([["maj", 3], ["aug", 5], ["min", 7], ["maj", 9]])
 
 ## 97 条词典公式的 18 骨架归属分布
 
-97 条公式全部无碰撞地落入 18 个原子骨架名下（编译期由 `verifyChordFormulas.ts` 做 1,407 项双射不变量校验）：
+97 条公式全部无碰撞地落入 18 个原子骨架名下（编译期由 `verifyChordFormulas.ts` 做 1,504 项双射与位掩码不变量校验）：
 
 | 骨架家族 | 包含原子骨架 | 挂载词典公式示例 |
 |---|---|---|

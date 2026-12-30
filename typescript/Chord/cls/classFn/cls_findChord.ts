@@ -1,25 +1,20 @@
-import { findChord, type I_FindResult } from "@find/findChord"
+import {
+  findChord,
+  type I_FindChordConfig,
+  type I_FindResult,
+} from "@find/findChord"
 import type { Chord } from "../ChordClass"
 
 /**
- * 根据和弦当前的 pianoKeyIds（含变换）反查匹配的和弦
- *
- * 将 pianoKeyIds 转为 MIDI 值后调用 Find 模块的 findChord，
- * 可用于查看变换后的音符组合能构成哪些和弦。
- *
- * @param chord Chord 实例
- * @param config 查找配置（同 findChord 的 config）
- * @returns 匹配的和弦结果列表
+ * 以当前和弦 rootPianoKeyId 为最低音向上单调递增合成 MIDI 后调用 findChord，
+ * 确保本和弦自身读法的 bassPianoKeyId === rootPianoKeyId 且 isRootPosition === true。
  */
 export const cls_findChord = (
   chord: Chord,
-  config?: {
-    /** true=只返回完全匹配；false=完全匹配+省略音（默认 false） */
-    isStrict?: boolean
-  }
+  config?: I_FindChordConfig,
 ): I_FindResult[] => {
-  const octave = 4
-  const midiList = chord.pianoKeyIdsSorted.map(id => id + octave * 12)
+  const root = chord.rootPianoKeyId
+  const midiList = chord.pianoKeyIds.map(pk => root + 48 + ((pk - root + 12) % 12))
   return findChord(midiList, config)
 }
 

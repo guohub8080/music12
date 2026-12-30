@@ -5,6 +5,7 @@ export { Scale } from "@scale"
 export { Chord } from "@chord"
 
 // ==================== Note 模块 ====================
+export type { T_NoteStep, T_AlterValue } from "@common/static/NOTE_TYPES"
 export {
   getBlackRandomNote,
   getNormalRandomNote,
@@ -26,7 +27,7 @@ export {
   intervalSlide_2367,
 } from "@interval"
 
-// ==================== Scale 模块 ====================
+// ==================== Scale & ScaleMode 模块 ====================
 export type {
   T_ScaleMode,
   I_ScaleModeObj,
@@ -35,23 +36,50 @@ export type {
   I_ModeMetaObj,
   I_NotesListItem,
   T_ScaleModeId,
+  T_ScaleProfileId,
+  T_ScaleModeAlias,
+  T_ScaleModeInput,
+  T_ScaleTonicQuality,
+  T_ScaleDegreeNum,
+  T_ScaleDegreeRole,
+  T_ScaleSystem,
+  I_ScaleModeMeta,
+  I_ScaleDegreeProfile,
+  I_ScaleProfile,
+  I_ScaleDegreeNote,
+  I_ScaleSpelling,
   T_ScaleModeGroup,
 } from "@scale"
 export {
   SCALE_MODE,
   SCALE_MODE_ID,
   SCALE_MODE_IDS,
+  SCALE_PROFILE_IDS,
   SCALE_MODE_GROUPS,
   getModeNameByModeKey,
   getModeTypeByModeKey,
   getIntervalListByModeKey,
+  resolveScaleModeId,
+  resolveScaleProfileId,
+  getScaleProfiles,
+  getScaleProfileById,
+  getAllScaleProfileList,
 } from "@scale"
+export {
+  SCALE_MODE_META_MAP,
+  SCALE_PROFILE_MAP,
+  SCALE_MODE_PROFILES,
+  getScaleModeMetaById,
+  getAllScaleModeMetaList,
+  getScaleModeByTags,
+} from "@scale-mode"
 
 // ==================== Chord 模块 ====================
 export {
   getChordTransformByPianoKeyIds,
   parseChordSymbol,
   parsedChordToChord,
+  spellingToNotes,
 } from "@chord"
 export type {
   T_ChordIntervalNum,
@@ -59,7 +87,8 @@ export type {
   I_TransformPanel,
   I_ChordIntervalPanel,
   I_ChordNotesPanel,
-  I_ChordInstanceMeta,
+  I_ChordDegreeNote,
+  I_ChordSpelling,
   T_ParsedChordKind,
   T_ParsedHashTransform,
   I_ParsedChordSymbol,
@@ -97,6 +126,8 @@ export {
   findScaleByDegreePositions,
   findByHash,
   findByScaleHash,
+  findNotesInChords,
+  findNotesInScales,
   restoreChord,
   restoreSet,
   renderTransform,
@@ -108,12 +139,9 @@ export {
   formatChordDegree,
   scoreChroma,
   findChordWeighted,
-  findNotesInScales,
-  areNotesInScale,
-  findNoteDegreeInAllScales,
-  findNoteDegreeInScale,
 } from "@find"
 export type {
+  I_FindChordConfig,
   I_BassReadingInput,
   I_HashEntry,
   I_HashResult,
@@ -127,6 +155,7 @@ export type {
   T_ChordQualityStyle,
   I_KeyContext,
   I_FormatChordInput,
+  T_ChordDisplayTarget,
   I_FormatChordOptions,
   T_SimplifyLevel,
   I_SimplifiedChord,
@@ -136,14 +165,22 @@ export type {
   I_ChromaScoreConfig,
   I_ChromaChordCandidate,
   I_WeightedMidiNote,
+  T_ChordNotesScope,
+  I_FindNotesInChordsOptions,
+  I_NoteInChordMatch,
+  I_NotesInChordResult,
+  T_PianoKeySymbol,
+  T_PianoKeyInput,
+  T_ScaleScope,
+  I_FindNotesInScalesOptions,
+  I_NoteInScaleMatch,
+  I_NotesInScaleResult,
   I_ScaleHashEntry,
+  I_FindByScaleHashOptions,
   I_ScaleHashResult,
-  I_ScaleSpelling,
   I_DegreePositionConstraint,
+  I_FindScaleByDegreePositionsOptions,
   I_ScaleData,
-  I_NotesInScale,
-  I_NoteDegree,
-  I_NoteDegreeInScale,
 } from "@find"
 
 // ==================== KeySignature 模块 ====================

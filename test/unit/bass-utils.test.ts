@@ -29,6 +29,11 @@ describe("getBassPianoKeyId", () => {
     expect(getBassPianoKeyId([70])).toBe(10)
   })
 
+  it("负 MIDI 非负正模:[-1, 3, 6] 的 bass 是 11 (B)", () => {
+    expect(getBassPianoKeyId([-1, 3, 6])).toBe(11)
+    expect(getBassPianoKeyId([-13, -10, -7, -4])).toBe(11)
+  })
+
   it("防御:空数组与非数组抛错", () => {
     expect(() => getBassPianoKeyId([])).toThrow()
     // @ts-expect-error 故意传非数组
@@ -40,20 +45,27 @@ describe("isInversion", () => {
   it("E 低音的 C 三和弦是转位", () => {
     const [reading] = findChord([64, 67, 72]).filter(r => r.isExact && r.isChordFormula)
     expect(isInversion(reading, [64, 67, 72])).toBe(true)
+    expect(reading.isInversion).toBe(true)
+    expect(reading.isRootPosition).toBe(false)
+    expect(reading.bassPianoKeyId).toBe(4)
   })
 
   it("根音位不是转位", () => {
     const [reading] = findChord([60, 64, 67]).filter(r => r.isExact && r.isChordFormula)
     expect(isInversion(reading, [60, 64, 67])).toBe(false)
+    expect(reading.isRootPosition).toBe(true)
+    expect(reading.isInversion).toBe(false)
   })
 
   it("同键集不同读法各自判断:C6 读法与 Am7 读法对同一列表", () => {
     // A 低音的 C6/Am7 等和弦:对 Am7 读法是原位,对 C6 读法是转位
     const readings = findChord([69, 72, 76, 79])
-    const am7 = readings.find(r => r.formulaId === "min7" && r.pianoKeyIdRoot === 9)
-    const c6 = readings.find(r => r.formulaId === "maj6" && r.pianoKeyIdRoot === 0)
+    const am7 = readings.find(r => r.formulaId === "min7" && r.rootPianoKeyId === 9)
+    const c6 = readings.find(r => r.formulaId === "maj6" && r.rootPianoKeyId === 0)
     expect(isInversion(am7!, [69, 72, 76, 79])).toBe(false)
+    expect(am7!.isRootPosition).toBe(true)
     expect(isInversion(c6!, [69, 72, 76, 79])).toBe(true)
+    expect(c6!.isRootPosition).toBe(false)
   })
 })
 

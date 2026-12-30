@@ -8,7 +8,7 @@ export type I_HashTransform = Partial<
 >
 
 interface I_HashEntryShape {
-  pianoKeyIdRoot: number
+  rootPianoKeyId: number
   formulaId: string
   transform: I_HashTransform
   isChordFormula?: boolean
@@ -40,7 +40,7 @@ export const renderTransform = (transform: I_HashTransform): string => {
  */
 export const restoreChord = (entry: I_HashEntryShape): Chord | null => {
   if (entry.isChordFormula === false) return null
-  const chord = unpackFormulaToChord(entry.pianoKeyIdRoot, entry.formulaId)
+  const chord = unpackFormulaToChord(entry.rootPianoKeyId, entry.formulaId)
   applyTransform(chord, entry.transform)
   return chord
 }

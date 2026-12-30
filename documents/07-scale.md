@@ -1,198 +1,126 @@
-# Scale（调式）
+# Scale（调式 · 三层架构）
 
-调式（Scale）描述一组音的排列规则——C 大调、D 多利亚、宫调式……它由**根音**（pianoKeyId）和**调式 ID**（如 NATURAL_MAJOR）构成。知道这两样，调式就能告诉你每个度数是哪个音、哪些音在调内、每个级数上叠什么和弦。
+music12 采用**「第一层 45 唯一结构 × 63 文化角色档案 → 第二层客观琴键合成 → 第三层五线谱拼写」**的彻底三层解耦架构：
 
-调式和和弦的关系密切——顺阶和弦（diatonic chords）就是在一个调式的每个级数上，按三度堆叠出来的和弦。C 大调的 1 级是 Cmaj7、2 级是 Dm7、5 级是 G7……这些和弦「天然」属于 C 大调，听起来和谐。理解调式，就能理解和弦为什么在特定调里「对味」。
+1. **第一层（`ScaleMode` 45 个唯一客观结构 + `ScaleProfile` 63 张 1:N 档案卡）**：严格保证「1 种客观 `intervalList` = 1 个唯一 `scaleModeId`」，零同形重复。同形跨文化调式（如 `NATURAL_MAJOR` / `IONIAN` / `YA_YUE_ZHI` / `QING_YUE_GONG`）通过 1:N 档案卡挂载在同一结构之下，分别记录各自的中文名、文化体系、6 类音级角色（`tonic` / `characteristic` / `leading` / `pillar` / `normal` / `passing`）与 1 半音吸附解决目标（`tendencyTo`）。
+2. **第二层（`Scale` 实例）**：纯由第一层 45 条半音模板与 `rootPianoKeyId (0–11)` 实时无表合成，提供 `pianoKeyIds`、`keyMask`、`degreeToPianoKeyId`、`pianoKeyIdToDegree`、`degreeAlterations` 与顺阶和弦查询，零实例巨表开销、永不因记谱超界报错。
+3. **第三层（`ScaleSpelling`）**：按需显式调用 `getSpellings()` / `getPreferredSpelling(prefer?)` / `getSpelling(step, alter?)`，按七进制推导具体五线谱音名、变音统计、最佳实用调号与理论调等音建议（任一度需 `|alter| ≥ 3` 时显式抛 `ScaleError`）。
 
-## 创建调式
-
-```ts
-import { Scale } from "music12"
-
-const cMajor = new Scale(0, "NATURAL_MAJOR")  // C 自然大调
-const aMinor = new Scale(9, "NATURAL_MINOR")  // A 自然小调
-const dDorian = new Scale(2, "DORIAN")        // D 多利亚
-```
-
-不想算 pianoKeyId？用工厂函数，mode 名大小写都行：
+## 创建调式（兼容 45 结构 / 63 档案 / 上下行别名）
 
 ```ts
-import { getScale } from "music12"
-getScale("C", 0, "NATURAL_MAJOR")  // === new Scale(0, "NATURAL_MAJOR")
-getScale("A", 0, "natural_minor")  // 大小写不敏感
-getScale("G", 1, "DORIAN")         // G# 多利亚
+import { Scale, getScale } from "music12"
+
+const cMajor = new Scale(0, "NATURAL_MAJOR")  // 45 唯一结构主档案
+const cIonian = new Scale(0, "IONIAN")        // 激活 Ionian 档案，canonical 仍为 NATURAL_MAJOR
+const cQingGong = new Scale(0, "QING_YUE_GONG") // 激活中国清乐宫档案，携带宫商角清角徵羽变宫标签
+const cMelMin = new Scale(0, "MELODIC_MINOR") // 古典别名 → MELODIC_MINOR_ASCENDING
+
+// 工厂函数（大小写不敏感）
+getScale("C", 0, "natural_major")
+getScale("G", 1, "DORIAN")
 ```
 
-## 有哪些调式
-
-music12 内置了 63 种调式，按家族分组在 `SCALE_MODE_GROUPS` 里（七个七声调式制家族全部补全到 7 个成员，另有对称六声一组三员）：
+## 45 个唯一调式结构与 63 张文化档案
 
 ```ts
-import { SCALE_MODE_GROUPS } from "music12"
+import {
+  SCALE_MODE_GROUPS,
+  SCALE_MODE_IDS,
+  SCALE_PROFILE_IDS,
+  getScaleProfiles,
+  getScaleProfileById,
+} from "music12"
 
-SCALE_MODE_GROUPS.DIATONIC
-// ["NATURAL_MAJOR", "IONIAN", "DORIAN", ..., "NATURAL_MINOR", "AEOLIAN", "LOCRIAN"]
+SCALE_MODE_IDS.length    // 45（零重复唯一结构）
+SCALE_PROFILE_IDS.length // 63（全部 1:N 文化与音级角色档案卡）
+
+// 查看与 DORIAN 同形的全部 4 张档案卡
+getScaleProfiles("DORIAN").map(p => p.profileId)
+// ["DORIAN", "YA_YUE_YU", "QING_YUE_SHANG", "YAN_YUE_ZHI"]
+
+// 查看中国清乐宫 4 级（清角）的音级角色与半音解决目标
+getScaleProfileById("QING_YUE_GONG").degrees[4]
+// { role: "passing", label: "清角", tendencyTo: 3 }
 ```
 
-| 家族 | 成员 | 特色 |
+| 家族 (`SCALE_MODE_GROUPS`) | 唯一结构数 | 特色 |
 |---|---|---|
-| `DIATONIC` | 自然大调 + 6 个教会调式（含 IONIAN/AEOLIAN 别名键） | 西方音乐基础，7 个音 |
-| `HARMONIC_MINOR` | 全 7 个：含 `ULTRA_LOCRIAN`（♭♭7 系） | 含增二度，异域色彩 |
-| `HARMONIC_MAJOR` | 全 7 个：`DORIAN_FLAT5` `PHRYGIAN_FLAT4` `LYDIAN_FLAT3` 等 | 大调骨架 + ♭6 的暗色 |
-| `MELODIC_MINOR` | 全 7 个：含爵士关键的 **`ALTERED`** 与 `MIXOLYDIAN_FLAT6` | 爵士高级和声的基础 |
-| `MELODIC_MAJOR` | 旋律大调（下行） | I 级 |
-| `DOUBLE_HARMONIC` | 6 个：含 `LYDIAN_SHARP2_SHARP6` `ULTRAPHRYGIAN` | 含两个增二度 |
-| `NEAPOLITAN` / `HUNGARIAN` | 那不勒斯大/小调、匈牙利大调 | 特色民族调式 |
-| `CHINESE_PENTATONIC` | 宫商角徵羽 | 5 声，无半音，中国风 |
-| `CHINESE_YAYUE` / `QINGYUE` / `YANYUE` | 雅乐/清乐/燕乐 | 中国传统七声 |
-| `SYMMETRIC_HEXATONIC` | 全 3 个：`WHOLE_TONE` `PROMETHEUS` `AUGMENTED` | 对称六声，色彩均质 |
+| `DIATONIC` | 7 | 自然大/小调 + 教会调式（同形挂接 `IONIAN`/`AEOLIAN` 与中国雅/清/燕 15 调档案） |
+| `HARMONIC_MINOR` | 7 | 含 `ULTRA_LOCRIAN`（♭♭7 系） |
+| `HARMONIC_MAJOR` | 7 | 大调骨架 + ♭6 全七调式 |
+| `MELODIC_MINOR` / `MELODIC_MAJOR` | 6 + 1 | 含爵士关键 `ALTERED`；旋律小调 V 级 `MIXOLYDIAN_FLAT6` 档案挂接至 `MELODIC_MAJOR_DESCENDING` |
+| `DOUBLE_HARMONIC` | 6 | 含两个增二度（`DOUBLE_HARMONIC_MAJOR`、`HUNGARIAN_MINOR` 等） |
+| `NEAPOLITAN` / `HUNGARIAN` | 3 | 那不勒斯大/小调、匈牙利大调 |
+| `SYMMETRIC_HEXATONIC` | 3 | `WHOLE_TONE`、`PROMETHEUS`（Forte `6-34A`）、`AUGMENTED` |
+| `CHINESE_PENTATONIC` | 5 | 宫商角徵羽（5 声无半音） |
 
-> **为什么没有八声音阶（octatonic）**：减音阶（全-半交替，8 个音）在 12 个键位里放 8 个度数，必有两个度数挤在同一个 pianoKeyId 上——违反「度数 ↔ 音 1:1」铁律（鸽笼论证）。八音对称结构永久属于 special-sets 通道（同度双音键集），不进 scale 体系。
+> **为什么没有八声音阶（octatonic）**：减音阶（8 个音）违反「度数 ↔ 音 1:1」七声体系铁律，八音对称结构永久归入 special-sets 通道。
 
-教会调式（Dorian/Phrygian/Lydian...）其实就是自然大调从不同音开始弹——D Dorian 就是 C 大调从 D 开始弹到下一个 D。它们共享相同的音，但根音不同导致色彩不同。这就是为什么 D Dorian 听起来比 C 大调「暗」——因为它的根音变了，音程关系变了。
-
-## 调式知道什么
+## 第二层：客观琴键与度数查询
 
 ```ts
 const cMajor = new Scale(0, "NATURAL_MAJOR")
 
-cMajor.pianoKeyIds      // [0, 2, 4, 5, 7, 9, 11] —— 调内的音（按度数序）
+cMajor.scaleModeId       // "NATURAL_MAJOR"（45 唯一结构 ID）
+cMajor.profileId         // "NATURAL_MAJOR"（当前激活档案 ID）
+cMajor.modeName          // "自然大调"（当前激活档案名）
+cMajor.tonicQuality      // "major"（"major" | "minor" | "halfdim7" | "dim7"）
+cMajor.pianoKeyIds       // [0, 2, 4, 5, 7, 9, 11]
 cMajor.pianoKeyIdsSorted // [0, 2, 4, 5, 7, 9, 11]
-cMajor.modeName         // "自然大调"
-cMajor.type             // "major"
-cMajor.simpleDescription // "C4,D4,E4,F4,G4,A4,B4"
-cMajor.naturalNotesNum  // 6（还原音数量，统计度数 2-7）
+cMajor.keyMask           // 0xAB5（12-bit 位掩码）
+cMajor.degreeAlterations // [0, 0, 0, 0, 0, 0, 0]（1–7 度 7 槽对齐，缺度为 null）
+
+cMajor.hasPianoKeyId(0)         // true
+cMajor.getDegreeByPianoKeyId(4) // 3（调外返回 null）
+cMajor.getDegreeAndAlter(7)     // { degree: 5, alter: 0 }
+cMajor.getPianoKeyIdByDegree(5) // 7（缺度或越界抛 ScaleError）
+cMajor.getAlterByDegree(3)      // 0
 ```
 
-`degreeToPianoKeyId` 是度数到音的映射表：`{1:0, 2:2, 3:4, 4:5, 5:7, 6:9, 7:11}`。反过来 `pianoKeyIdToDegree` 是音到位度的映射，不在调里的音映射到 null。
+## 第三层：五线谱拼写与调号统计（`ScaleSpelling`）
 
-### 调号升降号查询（直查烘焙拼写表）
-
-调号和**根音拼写**有关——C♯ 大调（7 个升号）和 D♭ 大调（5 个降号）对应同一组琴键。查询时指定根音拼写字母即可：
+同一组琴键可以有不同五线谱拼写（如键 1 自然大调的 `D♭` 5 降 vs `C♯` 7 升），全部显式通过第三层方法按需推导：
 
 ```ts
-const k1 = new Scale(1, "NATURAL_MAJOR") // 键 1 上的自然大调
+const k1 = new Scale(1, "NATURAL_MAJOR")
 
-k1.getAlterSum("C")      // 7  —— 按 C♯ 读：C♯ D♯ E♯ F♯ G♯ A♯ B♯
-k1.getAlterSum("D")      // -5 —— 按 D♭ 读：D♭ E♭ F G♭ A♭ B♭ C
-k1.getAlterTimesSum("D") // -5（方向计数：升 +1 降 -1，不计重数）
+// 1. 枚举全部合法根音拼写（isNormal 优先 → 重升降最少 → 总变音最少 → 降号优先）
+const spellings = k1.getSpellings() // [D♭ 大调 (5♭), C♯ 大调 (7♯)]
 
-k1.getEqualRootNote("C").artName // "Db" —— C♯ 拼写全升（等音区），建议换 Db
+// 2. 获取最简首选拼写（平手如 F♯ 6♯ vs G♭ 6♭ 可通过 prefer: "sharp" | "flat" 决胜）
+const pref = k1.getPreferredSpelling()
+pref.rootStep          // "D"
+pref.rootAlter         // -1
+pref.keySignature      // -5
+pref.alterSum          // -5
+pref.alterDirectionSum // -5
+pref.isTheoretical     // false
+
+// 3. 指定根音拼写（支持全 35 个 |rootAlter| <= 2 根音；任一度超 |alter| >= 3 抛 ScaleError）
+const cSharp = k1.getSpelling("C", 1)
+cSharp.keySignature   // 7
+cSharp.isTheoretical  // true（全部音均带升号）
+cSharp.enharmonicRoot // ["D", -1]（建议更简的 D♭）
 ```
 
-这些数字全部直查预烘焙的拼写行——某个拼写若产生三个及以上重升/重降（如 B♯ 的 Lydian♯2♯6），在生成期已被排除，查询会直接报错并提示改用等音拼写。
+## 顺阶和弦与跨八度取音
 
-### 顺阶和弦全列表
+`getScaleDegreeChord3(degree)` 与 `getScaleDegreeChord7(degree)` 内部以该级音 `rootKey` 为最低音向上单调递增合成 MIDI 并调用 `findChord`，原位读法（`isRootPosition === true`）天然排首：
 
 ```ts
+const cMajor = new Scale(0, "NATURAL_MAJOR")
+
 cMajor.chord3OfDegreesList // ["Cmaj3", "Dmin3", "Emin3", "Fmaj3", "Gmaj3", "Amin3", "Bdim3"]
 cMajor.chord7OfDegreesList // ["Cmaj7", "Dmin7", "Emin7", "Fmaj7", "Gdom7", "Amin7", "Bhalfdim7"]
-```
 
-五声调式的缺度级自动跳过。
-
-### 大小调常用切片（加载优化）
-
-只需要自然大小调的应用（琴键高亮、调性检测 UI）可单独导入 24 条大小调切片表，避开 756 条全量调式实例数据的加载：
-
-```ts
-import { ALL_MAJOR_MINOR_SCALE_META, getMajorMinorScaleInstance } from "music12/scale"
-
-getMajorMinorScaleInstance(0, "NATURAL_MAJOR") // C 大调实例
-```
-
-## 查询：某个音在不在调里
-
-这是调式最常用的功能——判断旋律里的音是否「合法」（在调内）：
-
-```ts
-cMajor.hasPianoKeyId(0)            // true（C 在 C 大调）
-cMajor.hasPianoKeyId(1)            // false（C# 不在）
-
-cMajor.getDegreeByPianoKeyId(0)    // 1（C 是 1 度）
-cMajor.getDegreeByPianoKeyId(4)    // 3（E 是 3 度）
-cMajor.getDegreeByPianoKeyId(1)    // null（C# 不在调内）
-
-cMajor.getPianoKeyIdByDegree(5)    // 7（5 度是 G）
-cMajor.getAlterByDegree(3)         // 0（E 是还原音）
-```
-
-`getDegreeByPianoKeyId` 返回 null 表示这个音不在调内——这在分析调性外音（变化音、离调）时很有用。
-
-## 顺阶和弦
-
-这是调式最有音乐价值的功能——在每个级数上堆叠三度，得到「属于这个调」的和弦。C 大调的 7 个顺阶七和弦构成了几乎所有流行和爵士和声的基础：
-
-```ts
-cMajor.getScaleDegreeChord7(1) // Cmaj7（1 级，主功能）
-cMajor.getScaleDegreeChord7(2) // Dm7（2 级，下属功能）
-cMajor.getScaleDegreeChord7(5) // G7（5 级，属功能——制造张力）
-cMajor.getScaleDegreeChord7(7) // Bm7b5（7 级，半减七——最不稳定）
-```
-
-三和弦用 `getScaleDegreeChord3`。级数范围 1-7，超出抛 `RangeError`。
-
-结果会**优先返回以该级音为根的解释**（等和弦的其他记法排在后面）。比如 C 大调 7 级的 B-D-F-A，优先返回 Bm7b5（B 为根），而不是它的等和弦 Dm6。
-
-## 跨八度取音
-
-`getNoteByIntervalNum` 按音程序号取音，支持跨八度。1 度是根音，8 度是高八度的根音，9 度是高二度音：
-
-```ts
-cMajor.getNoteByIntervalNum(1) // { pianoKeyId: 0, octave: 0 }
-cMajor.getNoteByIntervalNum(8) // { pianoKeyId: 0, octave: 1 }（高八度）
-cMajor.getNoteByIntervalNum(9) // { pianoKeyId: 2, octave: 1 }（高二度音 D）
-```
-
-> **五声调式注意**：五声（宫商角徵羽 = 1-2-3-5-6 度）缺 4 度和 7 度，传入这些不存在的度数时安全返回 `null`（不会抛错）。
-
-## 五声调式
-
-中国五声调式只有 5 个音，没有半音（相邻音都是全音或小三度），听起来圆润、没有「刺」：
-
-```ts
-const cGong = new Scale(0, "GONG") // C 宫
-console.log(cGong.pianoKeyIds)     // [0, 2, 4, 7, 9]（C-D-E-G-A）
-console.log(cGong.pianoKeyIds.length) // 5
-```
-
-五个调式（宫商角徵羽）是同样的 5 个音，但从不同音开始——就像教会调式之于自然大调。宫调式以 C 为根，商调式以 D 为根……色彩各异。
-
-## 实战场景
-
-### 列出调内所有七和弦（和声分析）
-
-这是做和声分析的标准操作——把一个调的「和弦武器库」列出来：
-
-```ts
-const cMajor = new Scale(0, "NATURAL_MAJOR")
 for (let i = 1; i <= 7; i++) {
   const chord = cMajor.getScaleDegreeChord7(i)[0]
-  console.log(`${i} 级: ${chord.formulaId} @ ${chord.pianoKeyIdRoot}`)
+  console.log(`${i} 级: ${chord.formulaId} @ ${chord.rootPianoKeyId} (原位=${chord.isRootPosition})`)
 }
-// 1: maj7 @ 0(C), 2: min7 @ 2(D), 3: min7 @ 4(E), 4: maj7 @ 5(F),
-// 5: dom7 @ 7(G), 6: min7 @ 9(A), 7: halfdim7 @ 11(B)
-```
 
-看到这个列表，ii-V-I 的来源就清楚了：2 级 Dm7 → 5 级 G7 → 1 级 Cmaj7，它们都是 C 大调的顺阶和弦，所以听起来「顺」。
-
-### 判断旋律是否在调内
-
-```ts
-const cMajor = new Scale(0, "NATURAL_MAJOR")
-const melody = [0, 2, 4, 5, 7, 9, 11] // C 大调音阶
-melody.every(id => cMajor.hasPianoKeyId(id)) // true
-
-const withAccidental = [0, 2, 4, 6, 7] // 含 F#（不在 C 大调）
-withAccidental.every(id => cMajor.hasPianoKeyId(id)) // false
-```
-
-### 调式爵士 solo
-
-D Dorian 是爵士最常用的调式（Miles Davis 的《So What》）。知道它的音，就能在上面即兴：
-
-```ts
-const dDorian = new Scale(2, "DORIAN")
-console.log(dDorian.pianoKeyIds) // [2, 4, 5, 7, 9, 11, 0]
-// D-E-F-G-A-B-C，D Dorian 的 7 个音，都可以用来 solo
+// 跨八度取音（五声缺度安全返回 null）
+cMajor.getNoteByIntervalNum(1) // { pianoKeyId: 0, octave: 0 }
+cMajor.getNoteByIntervalNum(8) // { pianoKeyId: 0, octave: 1 }
+new Scale(0, "GONG").getNoteByIntervalNum(4) // null
 ```

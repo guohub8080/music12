@@ -127,50 +127,55 @@ describe("Chord 变换 - setOmit", () => {
   })
 })
 
-describe("Chord 音符方法", () => {
-  it("getRootNotes 返回根音（C 大三 → C）", () => {
+describe("Chord 第二层位掩码与第三层 ChordSpelling", () => {
+  it("keyMask 与 degreeToPianoKeyId 准确对应", () => {
     const c = new Chord(0, "maj3")
-    const roots = c.getRootNotes()
-    expect(roots.length).toBeGreaterThan(0)
-    expect(roots.some((n) => n.step === "C")).toBe(true)
+    expect(c.keyMask).toBe(0x091)
+    expect(c.degreeToPianoKeyId).toEqual({ 1: 0, 3: 4, 5: 7 })
   })
 
-  it("getNotesList 返回各音（C 大三 → 3个音）", () => {
-    const c = new Chord(0, "maj3")
-    const notes = c.getNotesList()
-    expect(notes).toHaveLength(3)
-    expect(notes[0].step).toBe("C")
+  it("Fm 第三层拼写严守一音一字母（F-A♭-C，绝不拼 G♯）", () => {
+    const fm = new Chord(5, "min3")
+    const sp = fm.getPreferredSpelling()
+    expect(sp.notes.map(n => `${n.step}${n.alter}`)).toEqual(["F0", "A-1", "C0"])
+    expect(sp.notes.map(n => n.octaveOffset)).toEqual([0, 0, 1])
+    expect(sp.naturalNotesNum).toBe(2)
+    expect(sp.alteredNotesNum).toBe(1)
   })
 
-  it("simpleDescription 是逗号分隔的音名", () => {
-    const c = new Chord(0, "maj3")
-    expect(c.simpleDescription).toContain("C")
-    expect(c.simpleDescription.split(",").length).toBe(3)
+  it("Cdim7 减七度必拼 B𝄫 而非 A", () => {
+    const cdim7 = new Chord(0, "dim7")
+    const sp = cdim7.getPreferredSpelling()
+    expect(sp.notes.map(n => `${n.step}${n.alter}`)).toEqual(["C0", "E-1", "G-1", "B-2"])
+    expect(sp.doubleAlteredNum).toBe(1)
+    expect(sp.isTheoretical).toBe(true)
   })
 })
 
 describe("Chord find 反查", () => {
-  it("C 大三和弦反查应找到 maj3@C", () => {
+  it("C 大三和弦反查应找到 maj3@C 且自身读法为原位", () => {
     const c = new Chord(0, "maj3")
     const results = c.find().filter((r): r is Extract<typeof r, { type: "chord" }> => r.type === "chord")
     expect(results.length).toBeGreaterThan(0)
-    // 应包含完全匹配（similarity = 1）
     const fullMatch = results.find(r => r.isExact)
     expect(fullMatch).toBeDefined()
-    expect(fullMatch!.pianoKeyIdRoot).toBe(0)
+    expect(fullMatch!.rootPianoKeyId).toBe(0)
+    expect(fullMatch!.bassPianoKeyId).toBe(0)
+    expect(fullMatch!.isRootPosition).toBe(true)
+    expect(fullMatch!.isInversion).toBe(false)
   })
 
   it("G7 反查应找到 dom7@G(Ger+6 功能读法并列)", () => {
     const g7 = new Chord(7, "dom7")
     const results = g7.find().filter((r): r is Extract<typeof r, { type: "chord" }> => r.type === "chord")
-    // P2 增六和声入册:B 调性根的 german_sixth 读法与 dom7@G
-    // 同键集并列 t1(「Ger+6 ≡ 属七」经典等价)——先排 set 读法定位 chord
     const fullMatch = results.find(r => r.isExact && r.isChordFormula)
     expect(fullMatch).toBeDefined()
-    expect(fullMatch!.pianoKeyIdRoot).toBe(7)
+    expect(fullMatch!.rootPianoKeyId).toBe(7)
+    expect(fullMatch!.isRootPosition).toBe(true)
     const ger = results.find(r => r.formulaId === "spset-german_sixth")
     expect(ger).toBeDefined()
-    expect(ger!.pianoKeyIdRoot).toBe(11)
+    expect(ger!.rootPianoKeyId).toBe(11)
+    expect(ger!.isInversion).toBe(true)
   })
 })
 

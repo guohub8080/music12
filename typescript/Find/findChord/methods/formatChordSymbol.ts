@@ -1,8 +1,18 @@
 import { defaultTo, isArray } from "es-toolkit/compat"
-import { isBoolean, isNil, isNotNil, isNumber, isString } from "es-toolkit/predicate"
+import {
+  isBoolean,
+  isNil,
+  isNotNil,
+  isNumber,
+  isString,
+} from "es-toolkit/predicate"
 import { Chord } from "@chord"
 import { cls_getScoreSymbol } from "@chord/cls/classFn/cls_getScoreSymbol"
-import { EMPTY_TRANSFORM_PANEL, type I_TransformPanel } from "@chord/static/types"
+import type { I_ParsedChordSymbol } from "@chord/methods/parseChordSymbol"
+import {
+  EMPTY_TRANSFORM_PANEL,
+  type I_TransformPanel,
+} from "@chord/static/types"
 import {
   CHORD_FORMULA_META_MAP,
   matchChordFormulaBySkeleton,
@@ -15,11 +25,15 @@ import {
 import type { I_ChordFormulaMeta } from "@chord-formula/static/types"
 import FIFTH_META from "@circle-of-fifths/static/FIFTH_META"
 import { ChordError } from "@common/processError/errorTypes"
-import { getMajorMinorScaleInstance } from "@scale/static/majorMinorScaleInstances"
+import { SCALE_MODE_META_MAP } from "@scale-mode/static/scale-mode-data"
 import { getBassPianoKeyId } from "./bassUtils"
 import { renderTransform, type I_HashTransform } from "./restoreChord"
 
-export type T_AccidentalPreference = "sharp" | "flat" | "mixed" | "pianoKeySymbol"
+export type T_AccidentalPreference =
+  | "sharp"
+  | "flat"
+  | "mixed"
+  | "pianoKeySymbol"
 export type T_ChordSymbolStyle = "score" | "ascii"
 export type T_ChordQualityStyle = "standard" | "short" | "jazz"
 
@@ -34,8 +48,8 @@ export interface I_KeyContext {
 
 export interface I_FormatChordInput {
   rootPianoKeyId: number
-  /** 支持直接传 18 骨架 id（配 decorations / transform），或反查返回的内部 97 formulaId / "power5" / special-set id */
-  skeletonId?: T_SkeletonId
+  /** 支持直接传 18 骨架 id（配 decorations / transform），power5/special-set 时可为 null */
+  skeletonId?: T_SkeletonId | null
   decorations?: I_TransformPanel
   formulaId?: string | null
   /** false = special-set 条目 */
@@ -47,6 +61,16 @@ export interface I_FormatChordInput {
   /** 可选 MIDI 列表，当 bassPianoKeyId 未提供时用 getBassPianoKeyId 计算 */
   midiPitchList?: number[]
 }
+
+/**
+ * 全链路零胶水直通输入类型（spec/06 §9.1）：
+ * 兼容 Chord 实例、I_FormatChordInput（含 I_ChordFindResult / I_HashResult /
+ * I_NotesInChordResult / I_ChromaChordCandidate / I_SimplifiedChord）与 I_ParsedChordSymbol。
+ */
+export type T_ChordDisplayTarget =
+  | Chord
+  | I_FormatChordInput
+  | I_ParsedChordSymbol
 
 export interface I_FormatChordOptions {
   /** 黑键拼写偏好（当 keyContext 未提供或未命中调内拼写时使用，默认 "mixed"） */
@@ -63,6 +87,7 @@ export interface I_FormatChordOptions {
   includeBass?: boolean
 }
 
+const LETTERS = ["C", "D", "E", "F", "G", "A", "B"] as const
 const STEP_SEMITONES: Record<string, number> = {
   C: 0,
   D: 2,
@@ -73,27 +98,31 @@ const STEP_SEMITONES: Record<string, number> = {
   B: 11,
 }
 
-const FIXED_SPELLING_TABLES: Record<T_AccidentalPreference, readonly string[]> = {
+const FIXED_SPELLING_TABLES: Record<
+  T_AccidentalPreference,
+  readonly string[]
+> = {
   mixed: ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"],
   sharp: ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"],
   flat: ["C", "D♭", "D", "E♭", "E", "F", "G♭", "G", "A♭", "A", "B♭", "B"],
-  pianoKeySymbol: ["C", "P", "D", "Q", "E", "F", "X", "G", "Y", "A", "Z", "B"],
-}
-
-interface I_ScaleNoteSpelling {
-  step: string
-  alter: number
-}
-
-interface I_BakedScaleSpellingRow {
-  tonicStep: string
-  tonicAlter: number
-  isValid?: boolean
-  notesMap: Record<string, I_ScaleNoteSpelling>
+  pianoKeySymbol: [
+    "C",
+    "P",
+    "D",
+    "Q",
+    "E",
+    "F",
+    "X",
+    "G",
+    "Y",
+    "A",
+    "Z",
+    "B",
+  ],
 }
 
 export interface I_ResolvedChordTarget {
-  kind: "chord" | "power5" | "special_set"
+  kind: "chord" | "power5" | "special_set" | "no_chord" | "unknown"
   rootPianoKeyId: number
   bassPianoKeyId: number | null
   skeletonId: T_SkeletonId | null
@@ -112,9 +141,14 @@ export const assertValidPianoKeyId = (pk: number, label: string): void => {
 }
 
 export const validateKeyContext = (keyContext: I_KeyContext): void => {
-  assertValidPianoKeyId(keyContext.tonicPianoKeyId, "keyContext.tonicPianoKeyId")
+  assertValidPianoKeyId(
+    keyContext.tonicPianoKeyId,
+    "keyContext.tonicPianoKeyId",
+  )
   if (keyContext.mode !== "major" && keyContext.mode !== "minor") {
-    throw new ChordError(`Invalid keyContext.mode: "${String(keyContext.mode)}".`)
+    throw new ChordError(
+      `Invalid keyContext.mode: "${String(keyContext.mode)}".`,
+    )
   }
   if (isNotNil(keyContext.staveAlters)) {
     if (
@@ -122,7 +156,9 @@ export const validateKeyContext = (keyContext: I_KeyContext): void => {
       !Number.isInteger(keyContext.staveAlters) ||
       Math.abs(keyContext.staveAlters) > 7
     ) {
-      throw new RangeError("keyContext.staveAlters must be an integer between -7 and 7.")
+      throw new RangeError(
+        "keyContext.staveAlters must be an integer between -7 and 7.",
+      )
     }
   }
 }
@@ -175,16 +211,20 @@ const resolvePracticalKeySignature = (
   keyContext: I_KeyContext,
   prefer: T_AccidentalPreference,
 ): I_ResolvedKeySignature => {
-  const candidates = FIFTH_META.filter((entry) => {
+  const candidates = FIFTH_META.filter(entry => {
     if (entry.mode !== keyContext.mode) return false
     if (entry.circleID < 0 || entry.circleID > 12) return false
     if (Math.abs(entry.rawStaveAlters) > 7) return false
-    const pk = ((STEP_SEMITONES[entry.rawNoteStep] + entry.rawNoteAlter) % 12 + 12) % 12
+    const pk =
+      (((STEP_SEMITONES[entry.rawNoteStep] + entry.rawNoteAlter) % 12) + 12) %
+      12
     return pk === keyContext.tonicPianoKeyId
   })
 
   if (isNotNil(keyContext.staveAlters)) {
-    const exact = candidates.find((c) => c.rawStaveAlters === keyContext.staveAlters)
+    const exact = candidates.find(
+      c => c.rawStaveAlters === keyContext.staveAlters,
+    )
     if (isNotNil(exact)) {
       return {
         staveAlters: exact.rawStaveAlters,
@@ -202,7 +242,10 @@ const resolvePracticalKeySignature = (
     }
   }
 
-  const preferFlat = prefersFlatOnEnharmonicTie(keyContext.tonicPianoKeyId, prefer)
+  const preferFlat = prefersFlatOnEnharmonicTie(
+    keyContext.tonicPianoKeyId,
+    prefer,
+  )
   const sorted = [...candidates].sort((a, b) => {
     const absDiff = Math.abs(a.rawStaveAlters) - Math.abs(b.rawStaveAlters)
     if (absDiff !== 0) return absDiff
@@ -231,22 +274,23 @@ export const spellPianoKeyId = (
     const resolvedKey = resolvePracticalKeySignature(keyContext, prefer)
     const scaleModeId =
       keyContext.mode === "major" ? "NATURAL_MAJOR" : "NATURAL_MINOR"
-    const scaleInst = getMajorMinorScaleInstance(
-      keyContext.tonicPianoKeyId,
-      scaleModeId,
-    )
-    if (isNotNil(scaleInst)) {
-      const degree = scaleInst.pianoKeyIdToDegree[pianoKeyId]
-      if (isNotNil(degree) && isNotNil(resolvedKey.tonicStep)) {
-        const rows = scaleInst.scales as I_BakedScaleSpellingRow[]
-        const row = rows.find(
-          (r) =>
-            r.tonicStep === resolvedKey.tonicStep &&
-            r.tonicAlter === resolvedKey.tonicAlter,
-        )
-        const noteObj = isNotNil(row) ? row.notesMap[String(degree)] : void 0
-        if (isNotNil(noteObj)) {
-          rawSpelling = formatStepAlter(noteObj.step, noteObj.alter)
+    const modeMeta = SCALE_MODE_META_MAP[scaleModeId]
+    if (isNotNil(resolvedKey.tonicStep) && isNotNil(resolvedKey.tonicAlter)) {
+      // 直接从第一层半音模板 + 第三层七进制公式推导调内音名（零大表、零循环依赖）
+      const tonicIdx = LETTERS.indexOf(
+        resolvedKey.tonicStep as (typeof LETTERS)[number],
+      )
+      for (let d = 1; d <= 7; d++) {
+        const semi = modeMeta.degreeSemitones[d - 1]
+        if (isNil(semi)) continue
+        if ((keyContext.tonicPianoKeyId + semi) % 12 === pianoKeyId) {
+          const step = LETTERS[(tonicIdx + d - 1) % 7]
+          const naturalDist =
+            (STEP_SEMITONES[step] - STEP_SEMITONES[resolvedKey.tonicStep] + 12) %
+            12
+          const alter = resolvedKey.tonicAlter + semi - naturalDist
+          rawSpelling = formatStepAlter(step, alter)
+          break
         }
       }
     }
@@ -267,7 +311,9 @@ export const spellPianoKeyId = (
   return style === "ascii" ? toAsciiStyle(rawSpelling) : rawSpelling
 }
 
-const cloneDecorationsFromMeta = (meta: I_ChordFormulaMeta): I_TransformPanel => {
+const cloneDecorationsFromMeta = (
+  meta: I_ChordFormulaMeta,
+): I_TransformPanel => {
   const panel: I_TransformPanel = { ...EMPTY_TRANSFORM_PANEL }
   const dec = defaultTo(meta.decorations, {})
   for (const deg of CHORD_DEGREES) {
@@ -279,11 +325,19 @@ const cloneDecorationsFromMeta = (meta: I_ChordFormulaMeta): I_TransformPanel =>
   return panel
 }
 
+const isParsedChordSymbol = (
+  input: T_ChordDisplayTarget,
+): input is I_ParsedChordSymbol =>
+  !(input instanceof Chord) &&
+  "kind" in input &&
+  "dialect" in input &&
+  "raw" in input
+
 /**
- * 统一消解 Chord | I_FormatChordInput 为内部规范结构，供 formatChordSymbol / simplifyChord / formatChordDegree 共用
+ * 统一消解 T_ChordDisplayTarget 为内部规范结构，供 formatChordSymbol / simplifyChord / formatChordDegree 共用
  */
 export const resolveChordFormattingTarget = (
-  input: Chord | I_FormatChordInput,
+  input: T_ChordDisplayTarget,
 ): I_ResolvedChordTarget => {
   if (input instanceof Chord) {
     const matchedMeta = matchChordFormulaBySkeleton(
@@ -302,6 +356,75 @@ export const resolveChordFormattingTarget = (
         : input.skeletonId,
       rawQualitySymbol: input.scoreSymbol,
       cnName: input.cnName,
+      transform: {},
+    }
+  }
+
+  if (isParsedChordSymbol(input)) {
+    if (input.kind === "no_chord" || input.kind === "unknown") {
+      return {
+        kind: input.kind,
+        rootPianoKeyId: 0,
+        bassPianoKeyId: null,
+        skeletonId: null,
+        decorations: { ...EMPTY_TRANSFORM_PANEL },
+        matchedMeta: null,
+        formulaId: "",
+        rawQualitySymbol: "",
+        cnName: "",
+        transform: {},
+      }
+    }
+    if (input.kind === "power") {
+      const rootPk = input.rootPianoKeyId as number
+      assertValidPianoKeyId(rootPk, "rootPianoKeyId")
+      if (isNotNil(input.bassPianoKeyId)) {
+        assertValidPianoKeyId(input.bassPianoKeyId, "bassPianoKeyId")
+      }
+      return {
+        kind: "power5",
+        rootPianoKeyId: rootPk,
+        bassPianoKeyId: input.bassPianoKeyId,
+        skeletonId: null,
+        decorations: { ...EMPTY_TRANSFORM_PANEL },
+        matchedMeta: null,
+        formulaId: "power5",
+        rawQualitySymbol: "5",
+        cnName: "五度和弦",
+        transform: {},
+      }
+    }
+    // kind === "chord"
+    const rootPk = input.rootPianoKeyId as number
+    assertValidPianoKeyId(rootPk, "rootPianoKeyId")
+    if (isNotNil(input.bassPianoKeyId)) {
+      assertValidPianoKeyId(input.bassPianoKeyId, "bassPianoKeyId")
+    }
+    const skel = input.skeletonId
+    if (isNil(skel) || !isSkeletonId(skel)) {
+      throw new ChordError(`Invalid skeletonId: "${String(skel)}".`)
+    }
+    const decorations: I_TransformPanel = {
+      ...EMPTY_TRANSFORM_PANEL,
+      ...defaultTo(input.decorations, {}),
+    }
+    const matchedMeta = matchChordFormulaBySkeleton(skel, decorations)
+    const baseDisplay = CHORD_FORMULA_META_MAP[skel].scoreDisplay
+    const rawQualitySymbol = isNotNil(matchedMeta)
+      ? matchedMeta.scoreDisplay
+      : cls_getScoreSymbol(baseDisplay, decorations)
+    return {
+      kind: "chord",
+      rootPianoKeyId: rootPk,
+      bassPianoKeyId: input.bassPianoKeyId,
+      skeletonId: skel,
+      decorations,
+      matchedMeta,
+      formulaId: isNotNil(matchedMeta) ? matchedMeta.chordFormulaId : skel,
+      rawQualitySymbol,
+      cnName: isNotNil(matchedMeta)
+        ? matchedMeta.cnName
+        : `${CHORD_FORMULA_META_MAP[skel].cnName}${cls_getScoreSymbol("", decorations)}`,
       transform: {},
     }
   }
@@ -349,7 +472,12 @@ export const resolveChordFormattingTarget = (
     }
   }
 
-  if (isNotNil(input.skeletonId)) {
+  // 当入参同时携带 skeletonId 与 formulaId 且未传 decorations（如 I_ChromaChordCandidate /
+  // I_NotesInChordResult / I_SimplifiedChord），优先走 formulaId 以保留完整装饰性质
+  if (
+    isNotNil(input.skeletonId) &&
+    (isNotNil(input.decorations) || isNil(input.formulaId) || input.formulaId === "")
+  ) {
     if (!isSkeletonId(input.skeletonId)) {
       throw new ChordError(`Invalid skeletonId: "${String(input.skeletonId)}".`)
     }
@@ -357,7 +485,10 @@ export const resolveChordFormattingTarget = (
       ...EMPTY_TRANSFORM_PANEL,
       ...defaultTo(input.decorations, {}),
     }
-    const matchedMeta = matchChordFormulaBySkeleton(input.skeletonId, decorations)
+    const matchedMeta = matchChordFormulaBySkeleton(
+      input.skeletonId,
+      decorations,
+    )
     const baseDisplay = CHORD_FORMULA_META_MAP[input.skeletonId].scoreDisplay
     const rawQualitySymbol = isNotNil(matchedMeta)
       ? matchedMeta.scoreDisplay
@@ -400,10 +531,10 @@ export const resolveChordFormattingTarget = (
 }
 
 /**
- * 调号与拼写偏好驱动的标准和弦记谱格式化（spec/06 §9.1）
+ * 调号与拼写偏好驱动的标准和弦记谱格式化（spec/06 §9.1，支持全链路零胶水直通）
  */
 export const formatChordSymbol = (
-  input: Chord | I_FormatChordInput,
+  input: T_ChordDisplayTarget,
   options?: I_FormatChordOptions,
 ): string => {
   const prefer: T_AccidentalPreference = defaultTo(options?.prefer, "mixed")
@@ -421,6 +552,9 @@ export const formatChordSymbol = (
   }
 
   const target = resolveChordFormattingTarget(input)
+  if (target.kind === "no_chord") return "N.C."
+  if (target.kind === "unknown") return "X"
+
   const rootStr = spellPianoKeyId(
     target.rootPianoKeyId,
     prefer,

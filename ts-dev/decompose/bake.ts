@@ -179,8 +179,8 @@ const bakeMain = (K: number) => {
         // 键集完全相同(排序后比较)
         if (keySet.size === inputSet.size && [...keySet].every(k => inputSet.has(k))) {
           setEntries.push({
-            pianoKeyIdRoot: root,
-            pianoKeySymbolRoot: SYMBOLS[root],
+            rootPianoKeyId: root,
+            rootPianoKeySymbol: SYMBOLS[root],
             formulaId: ss.setId,           // spset-xxx 前缀
             scoreDisplay: ss.scoreDisplay, // set 记谱原子({度数:变化量})
             transform: {},                 // set 无变换(完全命中)
@@ -256,8 +256,8 @@ const bakeMain = (K: number) => {
     // ── 机器产物:全量条目池(截断推迟到 policy 层)──
     // sd(scoreDisplay):chord 条目从公式表取,set 条目从 special-sets 取——字段名统一
     const chordEntries = weighted.map((r: any) => ({
-      pianoKeyIdRoot: r.root,
-      pianoKeySymbolRoot: SYMBOLS[r.root],
+      rootPianoKeyId: r.root,
+      rootPianoKeySymbol: SYMBOLS[r.root],
       isChordFormula: true,
       formulaId: r.chordFormulaId,
       scoreDisplay: defaultTo(FORMULA_DISPLAY[r.chordFormulaId], ""),
@@ -324,7 +324,7 @@ const bakeMain = (K: number) => {
         if (isNotNil(loneAddEntry)) {
           entries = entries.filter(e =>
             e.isChordFormula === false ||
-            (e.pianoKeyIdRoot === loneAddEntry.pianoKeyIdRoot && e.formulaId === loneAddEntry.formulaId),
+            (e.rootPianoKeyId === loneAddEntry.rootPianoKeyId && e.formulaId === loneAddEntry.formulaId),
           )
         }
       }
@@ -339,12 +339,12 @@ const bakeMain = (K: number) => {
         const exactRoots = new Set(
           entries
             .filter(e => e.isChordFormula && e.tier === 1 && Object.keys(e.transform).length === 0)
-            .map(e => e.pianoKeyIdRoot),
+            .map(e => e.rootPianoKeyId),
         )
         entries = entries.filter(
           e =>
             e.isChordFormula === false ||                        // set 条目不动
-            !exactRoots.has(e.pianoKeyIdRoot) ||                 // 根音无完全命中(等和弦多视角,保留)
+            !exactRoots.has(e.rootPianoKeyId) ||                 // 根音无完全命中(等和弦多视角,保留)
             Object.keys(e.transform).length === 0,               // 自身即无变换条目(保留)
         )
       }
@@ -377,9 +377,9 @@ const bakeMain = (K: number) => {
           if (isNotNil(anchored)) kept.push(anchored)
         } else if (k.type === "chord") {
           const root = isNotNil(anchored)
-            ? (anchored.pianoKeyIdRoot + defaultTo(k.rootShift, 0)) % 12
+            ? (anchored.rootPianoKeyId + defaultTo(k.rootShift, 0)) % 12
             : (primeStart + defaultTo(k.rootRel, 0)) % 12
-          const hit = chordEntries.find(e => e.formulaId === k.formula && e.pianoKeyIdRoot === root)
+          const hit = chordEntries.find(e => e.formulaId === k.formula && e.rootPianoKeyId === root)
           if (isNotNil(hit)) kept.push(hit)
           else console.warn(`⚠ verdict "${pf}"(${key}):keep ${k.formula} 未匹配(人工数据过期?)`)
         } else if (k.type === "set") {
@@ -387,9 +387,9 @@ const bakeMain = (K: number) => {
           // 如 CXY 桶 tone_tritone(锚) + italian_sixth 双 set 并行)。
           // 位移语义与 chord 分支一致:有锚用 rootShift,无锚用 rootRel。
           const root = isNotNil(anchored)
-            ? (anchored.pianoKeyIdRoot + defaultTo(k.rootShift, 0)) % 12
+            ? (anchored.rootPianoKeyId + defaultTo(k.rootShift, 0)) % 12
             : (primeStart + defaultTo(k.rootRel, 0)) % 12
-          const hit = setEntries.find(e => e.formulaId === k.formula && e.pianoKeyIdRoot === root)
+          const hit = setEntries.find(e => e.formulaId === k.formula && e.rootPianoKeyId === root)
           if (isNotNil(hit)) kept.push(hit)
           else console.warn(`⚠ verdict "${pf}"(${key}):keep set ${k.formula} 未匹配(人工数据过期?)`)
         }
@@ -406,7 +406,7 @@ const bakeMain = (K: number) => {
       // filterRest=true → 只留人工钦定;false → 钦定置顶,其余按机器顺序殿后(去重)
       entries = verdict.filterRest
         ? kept
-        : [...kept, ...entries.filter(e => !kept.some(k2 => k2.isChordFormula === e.isChordFormula && k2.formulaId === e.formulaId && k2.pianoKeyIdRoot === e.pianoKeyIdRoot))]
+        : [...kept, ...entries.filter(e => !kept.some(k2 => k2.isChordFormula === e.isChordFormula && k2.formulaId === e.formulaId && k2.rootPianoKeyId === e.rootPianoKeyId))]
       verdictHits++
     }
 
@@ -423,7 +423,7 @@ const bakeMain = (K: number) => {
     // (人工审核 hash3-report 时需要看到「滤掉了什么」才能判断规则对错)
     const machineAll = [...setEntries, ...chordEntries]
     filteredSidecar[ids.map(i => SYMBOLS[i]).sort().join("")] = machineAll.filter(
-      e => !entries.some(k => k.isChordFormula === e.isChordFormula && k.formulaId === e.formulaId && k.pianoKeyIdRoot === e.pianoKeyIdRoot),
+      e => !entries.some(k => k.isChordFormula === e.isChordFormula && k.formulaId === e.formulaId && k.rootPianoKeyId === e.rootPianoKeyId),
     )
   }
 

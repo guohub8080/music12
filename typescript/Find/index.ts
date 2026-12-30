@@ -15,6 +15,7 @@ export {
   findChordWeighted,
 } from "./findChord/index"
 export type {
+  I_FindChordConfig,
   I_BassReadingInput,
   I_HashEntry,
   I_HashResult,
@@ -28,6 +29,7 @@ export type {
   T_ChordQualityStyle,
   I_KeyContext,
   I_FormatChordInput,
+  T_ChordDisplayTarget,
   I_FormatChordOptions,
   T_SimplifyLevel,
   I_SimplifiedChord,
@@ -39,18 +41,50 @@ export type {
   I_WeightedMidiNote,
 } from "./findChord/index"
 
-// 从 Scale 模块重新导出调式类型
-export { SCALE_MODE, SCALE_MODE_IDS, SCALE_MODE_GROUPS } from "@scale/static/scaleModeTypes"
-export type { T_ScaleModeId, T_ScaleModeGroup } from "@scale/static/scaleModeTypes"
+// 从 Scale 模块重新导出调式常量与类型
+export {
+  SCALE_MODE,
+  SCALE_MODE_IDS,
+  SCALE_PROFILE_IDS,
+  SCALE_MODE_GROUPS,
+} from "@scale/static/scaleModeTypes"
+export type {
+  T_ScaleModeId,
+  T_ScaleProfileId,
+  T_ScaleModeGroup,
+} from "@scale/static/scaleModeTypes"
 
-// ==================== Notes ====================
+// ==================== Notes（对偶包含关系反查 + 度数约束反查） ====================
+export { findNotesInChords } from "./notes/findNotesInChords"
+export type {
+  T_ChordNotesScope,
+  I_FindNotesInChordsOptions,
+  I_NoteInChordMatch,
+  I_NotesInChordResult,
+} from "./notes/findNotesInChords"
+
+export { findNotesInScales } from "./notes/findNotesInScales"
+export type {
+  T_PianoKeySymbol,
+  T_PianoKeyInput,
+  T_ScaleScope,
+  I_FindNotesInScalesOptions,
+  I_NoteInScaleMatch,
+  I_NotesInScaleResult,
+} from "./notes/findNotesInScales"
+
 export { findScaleByDegreePositions } from "./notes/findScaleByDegreePositions"
-export type { I_DegreePositionConstraint, I_ScaleData } from "./notes/findScaleByDegreePositions"
-export { findNotesInScales, areNotesInScale } from "./notes/findNotesInScales"
-export type { I_NotesInScale, I_NoteDegree } from "./notes/findNotesInScales"
-export { findNoteDegreeInAllScales, findNoteDegreeInScale } from "./notes/findNoteDegreeInScales"
-export type { I_NoteDegreeInScale } from "./notes/findNoteDegreeInScales"
+export type {
+  I_DegreePositionConstraint,
+  I_FindScaleByDegreePositionsOptions,
+  I_ScaleData,
+} from "./notes/findScaleByDegreePositions"
 
 // ==================== Scale Hash ====================
 export { findByScaleHash } from "./notes/findByScaleHash"
-export type { I_ScaleHashEntry, I_ScaleHashResult, I_ScaleSpelling } from "./notes/findByScaleHash"
+export type {
+  I_ScaleHashEntry,
+  I_FindByScaleHashOptions,
+  I_ScaleHashResult,
+  I_ScaleSpelling,
+} from "./notes/findByScaleHash"

@@ -1,7 +1,7 @@
 import { isNil, isNotNil } from 'es-toolkit/predicate'
 import { useState, useMemo } from "react"
 import { toPairs, keys } from "es-toolkit/compat"
-import { Chord } from "@chord"
+import { Chord, spellingToNotes } from "@chord"
 
 // 变换类型
 type TTransformValue = "aug" | "dim" | "omit" | "add" | undefined
@@ -318,9 +318,9 @@ const ChordClassTest = () => {
 
 				{/* 音符 */}
 				<div style={{ padding: 16, background: "#f8f9fa", borderRadius: 6, marginTop: 16 }}>
-					<h3 style={{ marginTop: 0 }}>🎹 音符</h3>
+					<h3 style={{ marginTop: 0 }}>🎹 音符（第三层首选拼写）</h3>
 					<div style={{ fontSize: 20, fontWeight: "bold", marginBottom: 12 }}>
-						{chord.simpleDescription}
+						{spellingToNotes(chord.getPreferredSpelling()).map(n => `${n.artName}${n.octave}`).join(", ")}
 					</div>
 					<div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
 						{chord.pianoKeyIdsSorted.map((kid, i) => (
@@ -340,9 +340,9 @@ const ChordClassTest = () => {
 
 			{/* Notes Panel */}
 			<section style={{ marginBottom: 20 }}>
-				<h2>🎹 Notes List</h2>
+				<h2>🎹 Notes List (ChordSpelling)</h2>
 				<div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-					{chord.getNotesList().map((note, i) => (
+					{spellingToNotes(chord.getPreferredSpelling()).map((note, i) => (
 						<div key={i} style={{
 							padding: "12px 16px",
 							background: i === 0 ? "#007bff" : "#28a745",

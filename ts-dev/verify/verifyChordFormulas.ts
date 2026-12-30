@@ -98,11 +98,15 @@ for (const cid of Object.keys(dst)) {
         `${cid} intervalList 展开不符:\n    展开=${JSON.stringify(expanded)}\n    产物=${JSON.stringify(expect.intervalList)}`,
     );
 
-    // 2. 派生回填:semitonesList / notesNum / degreeToIntervalMap
+    // 2. 派生回填:semitonesList / baseKeyMask / notesNum / degreeToIntervalMap
+    const semis = expanded.map(([t, n]) => gap(t, n));
     check(
-        JSON.stringify(expanded.map(([t, n]) => gap(t, n))) === JSON.stringify(expect.semitonesList),
+        JSON.stringify(semis) === JSON.stringify(expect.semitonesList),
         `${cid} semitonesList 回填不符`,
     );
+    let expectedMask = 1;
+    for (const s of semis) expectedMask |= 1 << (((s % 12) + 12) % 12);
+    check(expectedMask === expect.baseKeyMask, `${cid} baseKeyMask 回填不符 (expect=${expectedMask}, got=${expect.baseKeyMask})`);
     check(expanded.length + 1 === expect.notesNum, `${cid} notesNum 回填不符`);
     const map: Record<string, string> = {};
     for (const [t, n] of expanded) map[String(n)] = t;

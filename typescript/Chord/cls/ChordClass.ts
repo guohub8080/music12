@@ -1,9 +1,9 @@
+import { defaultTo, some, uniq } from "es-toolkit/compat"
 import { isNil, isNotNil } from "es-toolkit/predicate"
-import { some, uniq } from "es-toolkit/compat"
-import { Note } from "@note/cls/NoteClass"
-import { getNoteByPianoKeyId } from "@note"
+import { keyMaskFromIds } from "@common/keyMask"
 import { ChordError } from "@common/processError/errorTypes"
 import type { T_IntervalType } from "@common/static/INTERVAL_TYPES"
+import type { T_AlterValue, T_NoteStep } from "@common/static/NOTE_TYPES"
 import { Interval } from "@interval/cls/IntervalClass"
 import {
   CHORD_DEGREES,
@@ -20,12 +20,18 @@ import {
   matchChordFormulaBySkeleton,
 } from "@chord-formula/static/chord-formula-data"
 import type { T_ChordFormulaId } from "@chord-formula/static/types"
+import type { I_FindChordConfig, I_FindResult } from "@find/findChord"
 import { cls_initChord } from "./classFn/cls_initChord"
 import { parseChordDegreeInput } from "./classFn/cls_setChordDegree"
 import { cls_getIntervalPanel } from "./classFn/cls_getIntervalPanel"
 import { cls_getScoreSymbol } from "./classFn/cls_getScoreSymbol"
-import { cls_getNotesList } from "./classFn/cls_getNotesList"
 import { cls_findChord } from "./classFn/cls_findChord"
+import {
+  computeChordSpellingForRoot,
+  computeChordSpellings,
+  selectPreferredChordSpelling,
+  type I_ChordSpelling,
+} from "./classFn/cls_getChordSpelling"
 import {
   EMPTY_TRANSFORM_PANEL,
   type I_ChordIntervalPanel,
@@ -40,12 +46,7 @@ import {
 const VALID_DEGREE_SET = new Set<number>(CHORD_DEGREES)
 
 /**
- * Chord —— v6.0 18 原子骨架 + 装饰面板双射模型
- *
- * 内核状态：
- *   rootPianoKeyId (0..11)
- * + skeletonId (T_SkeletonId：18 个原子功能骨架之一)
- * + decorations (I_TransformPanel：相对 skeletonId 的规范装饰/变音/省略面板)
+ * Chord —— v6.0 三层镜像模型（18 原子骨架 + 装饰面板 → 第二层客观琴键 → 第三层 ChordSpelling）
  */
 export class Chord {
   public readonly rootPianoKeyId: number
@@ -135,7 +136,7 @@ export class Chord {
 
   /** 是否携带装饰/变音/省略 */
   public get hasDecorations(): boolean {
-    return some(this.#decorations, (v) => isNotNil(v))
+    return some(this.#decorations, v => isNotNil(v))
   }
 
   /** 兼容别名：等价于 hasDecorations */
@@ -187,9 +188,6 @@ export class Chord {
 
   // ==================== 装饰、高叠延伸与剥离方法 ====================
 
-  /**
-   * 变长单点度数写入/变音（顺序无关，支持如 .set("b5")、.set("#5", "b9")）
-   */
   public set(...inputs: T_ChordDegreeInput[]): this {
     if (inputs.length === 0) {
       throw new ChordError("set() requires at least one degree input.")
@@ -214,12 +212,11 @@ export class Chord {
     return this
   }
 
-  /**
-   * 三度高叠 9 / 11 / 13 套餐（仅限 12 个六度/七度四音骨架）
-   */
   public ext(extension: 9 | 11 | 13): this {
     if (extension !== 9 && extension !== 11 && extension !== 13) {
-      throw new ChordError(`ext() only accepts 9, 11, or 13 (got ${String(extension)}).`)
+      throw new ChordError(
+        `ext() only accepts 9, 11, or 13 (got ${String(extension)}).`,
+      )
     }
     if (isTriadSkeletonId(this.#skeletonId)) {
       throw new ChordError(
@@ -247,12 +244,11 @@ export class Chord {
     return this
   }
 
-  /**
-   * 挂留切换（2 或 4）
-   */
   public setSus(susNum: 2 | 4 = 2): this {
     if (susNum !== 2 && susNum !== 4) {
-      throw new ChordError(`setSus() only accepts 2 or 4 (got ${String(susNum)}).`)
+      throw new ChordError(
+        `setSus() only accepts 2 or 4 (got ${String(susNum)}).`,
+      )
     }
     const nextPanel: I_ChordIntervalPanel = { ...this.intervalPanel }
     nextPanel[3] = void 0
@@ -271,9 +267,6 @@ export class Chord {
     return this
   }
 
-  /**
-   * 省略一个或多个度数
-   */
   public setOmit(...degrees: T_ChordIntervalNum[]): this {
     if (degrees.length === 0) {
       throw new ChordError("setOmit() requires at least one degree.")
@@ -289,9 +282,6 @@ export class Chord {
     return this
   }
 
-  /**
-   * 卸载指定度数的装饰或取消该度数的 omit，恢复当前骨架在该度数的默认状态
-   */
   public unset(...degrees: T_ChordIntervalNum[]): this {
     if (degrees.length === 0) {
       throw new ChordError("unset() requires at least one degree.")
@@ -308,28 +298,24 @@ export class Chord {
     return this
   }
 
-  /** 原地清空全部装饰，回到当前 skeletonId 纯骨架 */
   public clearDecorations(): this {
     this.#decorations = { ...EMPTY_TRANSFORM_PANEL }
     return this
   }
 
-  /** 兼容别名：原地清空全部装饰 */
   public clearTransform(): this {
     return this.clearDecorations()
   }
 
-  /** 第一阶纯剥离：返回剥掉全部装饰后的 18 功能骨架新实例（如 Cmaj7#11→Cmaj7，C69→C6，C(b5)→C） */
   public toSkeleton(): Chord {
     return new Chord(this.rootPianoKeyId, this.#skeletonId)
   }
 
-  /** 第二阶纯剥离：返回退回 6 三音/挂留根基的新实例（如 Cmaj7#11→C，C69→C，C6→C，Cø→C°） */
   public toTriadSkeleton(): Chord {
     return new Chord(this.rootPianoKeyId, this.triadSkeletonId)
   }
 
-  // ==================== 音程与音高计算属性 ====================
+  // ==================== 第二层：客观琴键与音程面板 ====================
 
   public get intervalPanel(): I_ChordIntervalPanel {
     return cls_getIntervalPanel(this.#skeletonId, this.#decorations)
@@ -368,24 +354,66 @@ export class Chord {
     return this.pianoKeyIds.length
   }
 
-  // ==================== 音符与反查 ====================
-
-  public getRootNotes(octave: number = 4): InstanceType<typeof Note>[] {
-    return getNoteByPianoKeyId(this.rootPianoKeyId, { octave })
+  /** 12-bit 键位掩码 keyMaskFromIds(pianoKeyIds) */
+  public get keyMask(): number {
+    return keyMaskFromIds(this.pianoKeyIds)
   }
 
-  public getNotesList(octave: number = 4): InstanceType<typeof Note>[] {
-    return cls_getNotesList(this.pianoKeyIds, octave)
+  /** 有效度数（含根音 1 及 2..13）→ 琴键 0–11 */
+  public get degreeToPianoKeyId(): Partial<Record<1 | T_ChordIntervalNum, number>> {
+    const result: Partial<Record<1 | T_ChordIntervalNum, number>> = {
+      1: this.rootPianoKeyId,
+    }
+    const panel = this.intervalPanel
+    for (const deg of CHORD_DEGREES) {
+      const itv = panel[deg]
+      if (isNotNil(itv)) {
+        const interval = new Interval(itv, deg)
+        result[deg] = (this.rootPianoKeyId + interval.semitoneGap) % 12
+      }
+    }
+    return result
   }
 
-  public get simpleDescription(): string {
-    return this.getNotesList()
-      .map((n) => n.simpleDescription)
-      .join(",")
-  }
-
-  public find(config?: { isStrict?: boolean }) {
+  /** 以当前 rootPianoKeyId 为最低音向上单调递增合成 MIDI 并反查和弦 */
+  public find(config?: I_FindChordConfig): I_FindResult[] {
     return cls_findChord(this, config)
+  }
+
+  // ==================== 第三层：五线谱音名拼写（ChordSpelling） ====================
+
+  /**
+   * 枚举当前 rootPianoKeyId 下 17 个标准 isNormal 候选根音拼写，
+   * 剔除 |alter| >= 3 方案并按最简谱面序排列。
+   */
+  public getSpellings(): readonly I_ChordSpelling[] {
+    return computeChordSpellings(this.rootPianoKeyId, this.intervalList)
+  }
+
+  /** 返回最简首选五线谱和弦拼写（平手时按 prefer 决胜，默认 "flat"） */
+  public getPreferredSpelling(prefer?: "flat" | "sharp"): I_ChordSpelling {
+    return selectPreferredChordSpelling(
+      this.rootPianoKeyId,
+      this.getSpellings(),
+      defaultTo(prefer, "flat"),
+    )
+  }
+
+  /**
+   * 按指定根音音名 (step, alter?) 获取第三层和弦拼写（接受全部 35 个 |rootAlter| <= 2 根音）；
+   * 键位不符或触发 |alter| >= 3 时显式抛 ChordError 并附同键合法等音建议。
+   */
+  public getSpelling(
+    step: T_NoteStep,
+    alter?: T_AlterValue,
+  ): I_ChordSpelling {
+    return computeChordSpellingForRoot(
+      this.rootPianoKeyId,
+      this.intervalList,
+      this.getSpellings(),
+      step,
+      alter,
+    )
   }
 }
 

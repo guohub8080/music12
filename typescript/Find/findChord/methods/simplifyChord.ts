@@ -1,8 +1,10 @@
 import { isArray } from "es-toolkit/compat"
 import { isNotNil, isString } from "es-toolkit/predicate"
-import { Chord } from "@chord"
 import { DEFAULT_CHORD_DEGREE_INTERVAL } from "@chord/cls/classFn/cls_setChordDegree"
-import { EMPTY_TRANSFORM_PANEL, type I_TransformPanel } from "@chord/static/types"
+import {
+  EMPTY_TRANSFORM_PANEL,
+  type I_TransformPanel,
+} from "@chord/static/types"
 import { matchChordFormulaBySkeleton } from "@chord-formula/static/chord-formula-data"
 import {
   CHORD_DEGREES,
@@ -11,9 +13,10 @@ import {
   type T_ChordIntervalNum,
   type T_SkeletonId,
 } from "@chord-formula/static/deriveSkeleton"
+import { ChordError } from "@common/processError/errorTypes"
 import {
   resolveChordFormattingTarget,
-  type I_FormatChordInput,
+  type T_ChordDisplayTarget,
 } from "./formatChordSymbol"
 import type { I_HashTransform } from "./restoreChord"
 
@@ -90,7 +93,7 @@ const decorationsToHashTransform = (
  * 和弦四档简化投影（Level 0–3，与 18 功能骨架 / 6 根基骨架双层阶梯严格对齐，spec/06 §9.2）
  */
 export const simplifyChord = (
-  input: Chord | I_FormatChordInput,
+  input: T_ChordDisplayTarget,
   level: T_SimplifyLevel,
 ): I_SimplifiedChord => {
   if (level !== 0 && level !== 1 && level !== 2 && level !== 3) {
@@ -100,6 +103,10 @@ export const simplifyChord = (
   }
 
   const target = resolveChordFormattingTarget(input)
+
+  if (target.kind === "no_chord" || target.kind === "unknown") {
+    throw new ChordError("Cannot simplify non-chord sentinel symbol.")
+  }
 
   if (target.kind === "special_set") {
     return {

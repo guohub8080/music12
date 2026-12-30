@@ -189,19 +189,35 @@ triad.scoreSymbol  // ""（即 C 大三和弦）
 Chord.fromSymbol("Cm7b5").toTriadSkeleton().skeletonId // "dim3"
 ```
 
-## 获取音符与自反查
+## 第三层：五线谱音名拼写（`ChordSpelling`）与自反查
+
+第二层 `Chord` 只承载客观琴键集合（`pianoKeyIds` / `keyMask` / `degreeToPianoKeyId`），绝不硬塞音名。需要严格五线谱三度叠置拼写（如 `Fm = F-A♭-C` 而非 `F-G♯-C`、`Cdim7 = C-E♭-G♭-B𝄫` 而非 `A`）时，显式下探第三层：
 
 ```ts
+import { Chord, spellingToNotes } from "music12"
+
+const fm = new Chord(5, "min3")
+fm.keyMask                 // 0x121（12-bit 位掩码）
+fm.degreeToPianoKeyId      // { 1: 5, 3: 8, 5: 0 }
+
+// 1. 首选最简拼写（按重升降最少 → 总变音绝对值最小 → 平手优先降号或按 prefer 决胜）
+const sp = fm.getPreferredSpelling()
+// notes: F(0), A♭(-1), C(0)，且附精确跨 C 界八度进位 octaveOffset: [0, 0, 1]
+
+// 2. 实例化为精确八度的 Note[]
+const notes = spellingToNotes(sp, 4) // [F4 (53), A♭4 (56), C5 (60)]
+
+// 3. 枚举 17 个标准常规根音拼写，或指定 35 个 |rootAlter|<=2 根音显式拼写
+const gFlatDim7 = new Chord(6, "dim7").getSpelling("G", -1)
+gFlatDim7.isTheoretical    // true（含 3 个重降音）
+gFlatDim7.enharmonicRoot   // ["F", 1]（建议更简的 F♯dim7）
+
+// 4. 反查当前和弦音集在烘焙哈希表中的全部读法（自动以 rootPianoKeyId 为最低音合成 MIDI）
 const cmaj7 = new Chord(0, "maj7")
-
-cmaj7.getRootNotes(4)   // 根音在指定八度下的等音列表（如 [C4, B#3]）
-cmaj7.getNotesList(4)   // 按度数序展开的音符列表
-cmaj7.simpleDescription // 逗号分隔的音名描述
-
-// 反查当前和弦音集在烘焙哈希表中的全部读法
 const readings = cmaj7.find()
-readings[0].formulaId   // "maj7"
-readings[0].isExact     // true
+readings[0].formulaId      // "maj7"
+readings[0].isExact        // true
+readings[0].isRootPosition // true
 ```
 
 ## 工具函数：`getChordTransformByPianoKeyIds`

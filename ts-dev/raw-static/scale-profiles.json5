@@ -1,0 +1,1015 @@
+/**
+ * scale-profiles — 调式文化与音级角色档案表（63 张 1:N 档案卡，v6.0）
+ *
+ * 本文件是 JSON5 源头，编译产物为 static-data/scale-profiles.json。
+ * 手改只改这里；产物永不手改。
+ *
+ * 每张档案卡归属于 45 个唯一客观结构 canonicalModeId 之一，承载：
+ *   - canonicalModeId: 归属的 45 唯一 ScaleMode 结构 ID
+ *   - cnName: 档案中文/通用展示名
+ *   - system: 8 类乐理体系枚举 (western_tonal | western_modal | western_symmetric |
+ *             chinese_pentatonic | chinese_yayue | chinese_qingyue | chinese_yanyue | world_other)
+ *   - description?: 档案说明
+ *   - ascendingModeId? / descendingModeId?: 古典上下行异形调式指向
+ *   - degrees: 有效度数 (1..7) 的 { role, label?, tendencyTo? }
+ *       role 6 值枚举: "tonic" | "characteristic" | "leading" | "pillar" | "normal" | "passing"
+ */
+{
+  // 1. NATURAL_MAJOR (自然大调) -> canonical: NATURAL_MAJOR
+  "NATURAL_MAJOR": {
+    "canonicalModeId": "NATURAL_MAJOR",
+    "cnName": "自然大调",
+    "system": "western_tonal",
+    "description": "西方功能大小调体系的自然大调（4→3 下属倾向、7→1 功能导音解决）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "normal"},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal", "tendencyTo": 3},
+      "5": {"role": "pillar"},
+      "6": {"role": "normal"},
+      "7": {"role": "leading", "tendencyTo": 1}
+    }
+  },
+  // 2. IONIAN (Ionian) -> canonical: NATURAL_MAJOR
+  "IONIAN": {
+    "canonicalModeId": "NATURAL_MAJOR",
+    "cnName": "Ionian",
+    "system": "western_modal",
+    "description": "中古/现代调式体系的 Ionian 调式（Imaj7 静态色彩骨干 7 度，纯 4 度为区别于 Lydian 的特征与避音）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "normal"},
+      "3": {"role": "pillar"},
+      "4": {"role": "characteristic", "tendencyTo": 3},
+      "5": {"role": "pillar"},
+      "6": {"role": "normal"},
+      "7": {"role": "pillar"}
+    }
+  },
+  // 3. LYDIAN (Lydian) -> canonical: LYDIAN
+  "LYDIAN": {
+    "canonicalModeId": "LYDIAN",
+    "cnName": "Lydian",
+    "system": "western_modal",
+    "description": "自然大调 IV 级中古调式（大三和弦基座 + 标志性增四度 ♯4→5 明亮悬浮特征音）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "normal"},
+      "3": {"role": "pillar"},
+      "4": {"role": "characteristic", "tendencyTo": 5},
+      "5": {"role": "pillar"},
+      "6": {"role": "normal"},
+      "7": {"role": "normal", "tendencyTo": 1}
+    }
+  },
+  // 4. MIXOLYDIAN (Mixolydian) -> canonical: MIXOLYDIAN
+  "MIXOLYDIAN": {
+    "canonicalModeId": "MIXOLYDIAN",
+    "cnName": "Mixolydian",
+    "system": "western_modal",
+    "description": "自然大调 V 级中古调式（大三和弦基座 + 标志性小七度 ♭7 属调式特征音）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "normal"},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal", "tendencyTo": 3},
+      "5": {"role": "pillar"},
+      "6": {"role": "normal"},
+      "7": {"role": "characteristic"}
+    }
+  },
+  // 5. NATURAL_MINOR (自然小调) -> canonical: NATURAL_MINOR
+  "NATURAL_MINOR": {
+    "canonicalModeId": "NATURAL_MINOR",
+    "cnName": "自然小调",
+    "system": "western_tonal",
+    "description": "西方功能大小调体系的自然小调（♭3/5 小三骨干，♭6→5 半音下行倾向，无上行导音）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "normal"},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal"},
+      "5": {"role": "pillar"},
+      "6": {"role": "normal", "tendencyTo": 5},
+      "7": {"role": "normal"}
+    }
+  },
+  // 6. AEOLIAN (Aeolian) -> canonical: NATURAL_MINOR
+  "AEOLIAN": {
+    "canonicalModeId": "NATURAL_MINOR",
+    "cnName": "Aeolian",
+    "system": "western_modal",
+    "description": "自然大调 VI 级中古调式（区别于 Dorian ♮6 的标志性小六度 ♭6→5 暗色特征音）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "normal"},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal"},
+      "5": {"role": "pillar"},
+      "6": {"role": "characteristic", "tendencyTo": 5},
+      "7": {"role": "normal"}
+    }
+  },
+  // 7. DORIAN (Dorian) -> canonical: DORIAN
+  "DORIAN": {
+    "canonicalModeId": "DORIAN",
+    "cnName": "Dorian",
+    "system": "western_modal",
+    "description": "自然大调 II 级中古调式（小三和弦基座 + 标志性大六度 ♮6 特征音）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "normal"},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal"},
+      "5": {"role": "pillar"},
+      "6": {"role": "characteristic"},
+      "7": {"role": "normal"}
+    }
+  },
+  // 8. PHRYGIAN (Phrygian) -> canonical: PHRYGIAN
+  "PHRYGIAN": {
+    "canonicalModeId": "PHRYGIAN",
+    "cnName": "Phrygian",
+    "system": "western_modal",
+    "description": "自然大调 III 级中古调式（小三和弦基座 + 标志性小二度 ♭2→1 上方导音倾向）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "characteristic", "tendencyTo": 1},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal"},
+      "5": {"role": "pillar"},
+      "6": {"role": "normal", "tendencyTo": 5},
+      "7": {"role": "normal"}
+    }
+  },
+  // 9. LOCRIAN (Locrian) -> canonical: LOCRIAN
+  "LOCRIAN": {
+    "canonicalModeId": "LOCRIAN",
+    "cnName": "Locrian",
+    "system": "western_modal",
+    "description": "自然大调 VII 级中古调式（半减七基座，♭2→1 与减五度 ♭5 双特征音）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "characteristic", "tendencyTo": 1},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal"},
+      "5": {"role": "characteristic"},
+      "6": {"role": "normal"},
+      "7": {"role": "normal"}
+    }
+  },
+  // 10. HARMONIC_MAJOR (和声大调) -> canonical: HARMONIC_MAJOR
+  "HARMONIC_MAJOR": {
+    "canonicalModeId": "HARMONIC_MAJOR",
+    "cnName": "和声大调",
+    "system": "western_tonal",
+    "description": "和声大调（自然大调降 VI 级：保留 7→1 功能导音，引入 ♭6→5 半音倾向与 ♭6–7 增二度）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "normal"},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal", "tendencyTo": 3},
+      "5": {"role": "pillar"},
+      "6": {"role": "characteristic", "tendencyTo": 5},
+      "7": {"role": "leading", "tendencyTo": 1}
+    }
+  },
+  // 11. DORIAN_FLAT5 (Dorian ♭5) -> canonical: DORIAN_FLAT5
+  "DORIAN_FLAT5": {
+    "canonicalModeId": "DORIAN_FLAT5",
+    "cnName": "Dorian ♭5",
+    "system": "western_modal",
+    "description": "和声大调 II 级调式（Dorian 降五度，半减七基座配大六度 ♮6）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "normal"},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal"},
+      "5": {"role": "characteristic"},
+      "6": {"role": "characteristic"},
+      "7": {"role": "normal"}
+    }
+  },
+  // 12. PHRYGIAN_FLAT4 (Phrygian ♭4) -> canonical: PHRYGIAN_FLAT4
+  "PHRYGIAN_FLAT4": {
+    "canonicalModeId": "PHRYGIAN_FLAT4",
+    "cnName": "Phrygian ♭4",
+    "system": "western_modal",
+    "description": "和声大调 III 级调式（Phrygian 减四度，♭2→1 与 ♭4→♭3 双半音特征）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "characteristic", "tendencyTo": 1},
+      "3": {"role": "pillar"},
+      "4": {"role": "characteristic", "tendencyTo": 3},
+      "5": {"role": "pillar"},
+      "6": {"role": "normal", "tendencyTo": 5},
+      "7": {"role": "normal"}
+    }
+  },
+  // 13. LYDIAN_FLAT3 (Lydian ♭3) -> canonical: LYDIAN_FLAT3
+  "LYDIAN_FLAT3": {
+    "canonicalModeId": "LYDIAN_FLAT3",
+    "cnName": "Lydian ♭3",
+    "system": "western_modal",
+    "description": "和声大调 IV 级调式（Lydian Diminished，小三基座配 ♯4→5 与大六大七度）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "normal"},
+      "3": {"role": "pillar"},
+      "4": {"role": "characteristic", "tendencyTo": 5},
+      "5": {"role": "pillar"},
+      "6": {"role": "characteristic"},
+      "7": {"role": "normal", "tendencyTo": 1}
+    }
+  },
+  // 14. MIXOLYDIAN_FLAT2 (Mixolydian ♭2) -> canonical: MIXOLYDIAN_FLAT2
+  "MIXOLYDIAN_FLAT2": {
+    "canonicalModeId": "MIXOLYDIAN_FLAT2",
+    "cnName": "Mixolydian ♭2",
+    "system": "western_modal",
+    "description": "和声大调 V 级调式（属七基座配 ♭2→1 半音张力与大六度）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "characteristic", "tendencyTo": 1},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal", "tendencyTo": 3},
+      "5": {"role": "pillar"},
+      "6": {"role": "normal"},
+      "7": {"role": "characteristic"}
+    }
+  },
+  // 15. LYDIAN_AUGMENTED_SHARP2 (Lydian Augmented ♯2) -> canonical: LYDIAN_AUGMENTED_SHARP2
+  "LYDIAN_AUGMENTED_SHARP2": {
+    "canonicalModeId": "LYDIAN_AUGMENTED_SHARP2",
+    "cnName": "Lydian Augmented ♯2",
+    "system": "western_modal",
+    "description": "和声大调 VI 级调式（增三基座配 ♯2→3、♯4、♯5 三重升变特征）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "characteristic", "tendencyTo": 3},
+      "3": {"role": "pillar"},
+      "4": {"role": "characteristic"},
+      "5": {"role": "characteristic"},
+      "6": {"role": "normal"},
+      "7": {"role": "normal", "tendencyTo": 1}
+    }
+  },
+  // 16. LOCRIAN_DOUBLE_FLAT7 (Locrian ♭♭7) -> canonical: LOCRIAN_DOUBLE_FLAT7
+  "LOCRIAN_DOUBLE_FLAT7": {
+    "canonicalModeId": "LOCRIAN_DOUBLE_FLAT7",
+    "cnName": "Locrian ♭♭7",
+    "system": "western_modal",
+    "description": "和声大调 VII 级调式（减七和弦基座，♭2→1、♭5、♭♭7 减七度特征）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "characteristic", "tendencyTo": 1},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal"},
+      "5": {"role": "characteristic"},
+      "6": {"role": "normal"},
+      "7": {"role": "characteristic"}
+    }
+  },
+  // 17. HARMONIC_MINOR (和声小调) -> canonical: HARMONIC_MINOR
+  "HARMONIC_MINOR": {
+    "canonicalModeId": "HARMONIC_MINOR",
+    "cnName": "和声小调",
+    "system": "western_tonal",
+    "description": "和声小调（自然小调升高 VII 级形成 7→1 功能导音，与 ♭6→5 构成特征增二度）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "normal"},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal"},
+      "5": {"role": "pillar"},
+      "6": {"role": "characteristic", "tendencyTo": 5},
+      "7": {"role": "leading", "tendencyTo": 1}
+    }
+  },
+  // 18. PHRYGIAN_DOMINANT (Phrygian Dominant) -> canonical: PHRYGIAN_DOMINANT
+  "PHRYGIAN_DOMINANT": {
+    "canonicalModeId": "PHRYGIAN_DOMINANT",
+    "cnName": "Phrygian Dominant",
+    "system": "western_modal",
+    "description": "和声小调 V 级调式（又称弗拉门戈属调式 / Hijaz / Freygish，大三基座配 ♭2→1 与 ♭6→5）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "characteristic", "tendencyTo": 1},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal", "tendencyTo": 3},
+      "5": {"role": "pillar"},
+      "6": {"role": "characteristic", "tendencyTo": 5},
+      "7": {"role": "normal"}
+    }
+  },
+  // 19. LOCRIAN_SHARP6 (Locrian #6) -> canonical: LOCRIAN_SHARP6
+  "LOCRIAN_SHARP6": {
+    "canonicalModeId": "LOCRIAN_SHARP6",
+    "cnName": "Locrian #6",
+    "system": "western_modal",
+    "description": "和声小调 II 级调式（半减七基座配大六度 ♮6 特征音）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "characteristic", "tendencyTo": 1},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal"},
+      "5": {"role": "characteristic"},
+      "6": {"role": "characteristic"},
+      "7": {"role": "normal"}
+    }
+  },
+  // 20. IONIAN_SHARP5 (Ionian #5) -> canonical: IONIAN_SHARP5
+  "IONIAN_SHARP5": {
+    "canonicalModeId": "IONIAN_SHARP5",
+    "cnName": "Ionian #5",
+    "system": "western_modal",
+    "description": "和声小调 III 级调式（增大七 Imaj7♯5 基座，♯5 增五度特征音）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "normal"},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal", "tendencyTo": 3},
+      "5": {"role": "characteristic"},
+      "6": {"role": "normal"},
+      "7": {"role": "normal", "tendencyTo": 1}
+    }
+  },
+  // 21. DORIAN_SHARP4 (Dorian #4) -> canonical: DORIAN_SHARP4
+  "DORIAN_SHARP4": {
+    "canonicalModeId": "DORIAN_SHARP4",
+    "cnName": "Dorian #4",
+    "system": "western_modal",
+    "description": "和声小调 IV 级调式（又称乌克兰多利亚 / Mi Shebeirach，小调基座配 ♯4→5 与 ♮6）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "normal"},
+      "3": {"role": "pillar"},
+      "4": {"role": "characteristic", "tendencyTo": 5},
+      "5": {"role": "pillar"},
+      "6": {"role": "characteristic"},
+      "7": {"role": "normal"}
+    }
+  },
+  // 22. LYDIAN_SHARP2 (Lydian #2) -> canonical: LYDIAN_SHARP2
+  "LYDIAN_SHARP2": {
+    "canonicalModeId": "LYDIAN_SHARP2",
+    "cnName": "Lydian #2",
+    "system": "western_modal",
+    "description": "和声小调 VI 级调式（大调基座配 ♯2→3 与 ♯4→5 双增音程特征）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "characteristic", "tendencyTo": 3},
+      "3": {"role": "pillar"},
+      "4": {"role": "characteristic", "tendencyTo": 5},
+      "5": {"role": "pillar"},
+      "6": {"role": "normal"},
+      "7": {"role": "normal", "tendencyTo": 1}
+    }
+  },
+  // 23. ULTRA_LOCRIAN (Ultra Locrian) -> canonical: ULTRA_LOCRIAN
+  "ULTRA_LOCRIAN": {
+    "canonicalModeId": "ULTRA_LOCRIAN",
+    "cnName": "Ultra Locrian",
+    "system": "western_modal",
+    "description": "和声小调 VII 级调式（又称 Super Locrian ♭♭7 / Altered Diminished，减七基座配 ♭2/♭4/♭5/♭♭7）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "characteristic", "tendencyTo": 1},
+      "3": {"role": "pillar"},
+      "4": {"role": "characteristic", "tendencyTo": 3},
+      "5": {"role": "characteristic"},
+      "6": {"role": "normal"},
+      "7": {"role": "characteristic"}
+    }
+  },
+  // 24. MELODIC_MAJOR_DESCENDING (旋律大调（下行）) -> canonical: MELODIC_MAJOR_DESCENDING
+  "MELODIC_MAJOR_DESCENDING": {
+    "canonicalModeId": "MELODIC_MAJOR_DESCENDING",
+    "cnName": "旋律大调（下行）",
+    "system": "western_tonal",
+    "description": "古典旋律大调下行（自然大调降 VI、VII 级，古典上行回归 NATURAL_MAJOR）",
+    "ascendingModeId": "NATURAL_MAJOR",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "normal"},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal", "tendencyTo": 3},
+      "5": {"role": "pillar"},
+      "6": {"role": "characteristic", "tendencyTo": 5},
+      "7": {"role": "characteristic"}
+    }
+  },
+  // 25. MELODIC_MINOR_ASCENDING (旋律小调（上行）) -> canonical: MELODIC_MINOR_ASCENDING
+  "MELODIC_MINOR_ASCENDING": {
+    "canonicalModeId": "MELODIC_MINOR_ASCENDING",
+    "cnName": "旋律小调（上行）",
+    "system": "western_tonal",
+    "description": "旋律小调上行 / 爵士小调（小三基座配 ♮6 特征音与 7→1 功能导音，古典下行回归 NATURAL_MINOR）",
+    "descendingModeId": "NATURAL_MINOR",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "normal"},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal"},
+      "5": {"role": "pillar"},
+      "6": {"role": "characteristic"},
+      "7": {"role": "leading", "tendencyTo": 1}
+    }
+  },
+  // 26. LYDIAN_DOMINANT (Lydian Dominant) -> canonical: LYDIAN_DOMINANT
+  "LYDIAN_DOMINANT": {
+    "canonicalModeId": "LYDIAN_DOMINANT",
+    "cnName": "Lydian Dominant",
+    "system": "western_modal",
+    "description": "旋律小调 IV 级调式（又称泛音音阶 Acoustic / Overtone scale，属和弦代换核心，♯4→5 + ♭7）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "normal"},
+      "3": {"role": "pillar"},
+      "4": {"role": "characteristic", "tendencyTo": 5},
+      "5": {"role": "pillar"},
+      "6": {"role": "normal"},
+      "7": {"role": "characteristic"}
+    }
+  },
+  // 27. DORIAN_FLAT2 (Dorian b2) -> canonical: DORIAN_FLAT2
+  "DORIAN_FLAT2": {
+    "canonicalModeId": "DORIAN_FLAT2",
+    "cnName": "Dorian b2",
+    "system": "western_modal",
+    "description": "旋律小调 II 级调式（又称 Phrygian ♮6，小调基座同时具备 ♭2→1 与 ♮6 双特征音）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "characteristic", "tendencyTo": 1},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal"},
+      "5": {"role": "pillar"},
+      "6": {"role": "characteristic"},
+      "7": {"role": "normal"}
+    }
+  },
+  // 28. LYDIAN_AUGMENTED (Lydian Augmented) -> canonical: LYDIAN_AUGMENTED
+  "LYDIAN_AUGMENTED": {
+    "canonicalModeId": "LYDIAN_AUGMENTED",
+    "cnName": "Lydian Augmented",
+    "system": "western_modal",
+    "description": "旋律小调 III 级调式（Imaj7♯5 基座，♯4 与 ♯5 双特征音）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "normal"},
+      "3": {"role": "pillar"},
+      "4": {"role": "characteristic"},
+      "5": {"role": "characteristic"},
+      "6": {"role": "normal"},
+      "7": {"role": "normal", "tendencyTo": 1}
+    }
+  },
+  // 29. LOCRIAN_SHARP2 (Locrian #2) -> canonical: LOCRIAN_SHARP2
+  "LOCRIAN_SHARP2": {
+    "canonicalModeId": "LOCRIAN_SHARP2",
+    "cnName": "Locrian #2",
+    "system": "western_modal",
+    "description": "旋律小调 VI 级调式（又称半减七音阶 Aeolian ♭5，♮2 消除传统 Locrian 的 ♭9 避音）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "characteristic"},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal"},
+      "5": {"role": "characteristic"},
+      "6": {"role": "normal"},
+      "7": {"role": "normal"}
+    }
+  },
+  // 30. MIXOLYDIAN_FLAT6 (Mixolydian ♭6) -> canonical: MELODIC_MAJOR_DESCENDING
+  "MIXOLYDIAN_FLAT6": {
+    "canonicalModeId": "MELODIC_MAJOR_DESCENDING",
+    "cnName": "Mixolydian ♭6",
+    "system": "western_modal",
+    "description": "旋律小调 V 级调式（又称 Aeolian Dominant / Hindu scale，独立爵士/调式 V7(♭13) 音阶）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "normal"},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal", "tendencyTo": 3},
+      "5": {"role": "pillar"},
+      "6": {"role": "characteristic", "tendencyTo": 5},
+      "7": {"role": "characteristic"}
+    }
+  },
+  // 31. ALTERED (Altered) -> canonical: ALTERED
+  "ALTERED": {
+    "canonicalModeId": "ALTERED",
+    "cnName": "Altered",
+    "system": "western_modal",
+    "description": "旋律小调 VII 级调式（又称 Super Locrian，爵士 V7alt 标准音阶：♭2/♭3/♭4/♭5/♭6 全变化张力）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "characteristic", "tendencyTo": 1},
+      "3": {"role": "pillar"},
+      "4": {"role": "characteristic", "tendencyTo": 3},
+      "5": {"role": "characteristic"},
+      "6": {"role": "characteristic"},
+      "7": {"role": "normal"}
+    }
+  },
+  // 32. DOUBLE_HARMONIC_MAJOR (Double Harmonic Major) -> canonical: DOUBLE_HARMONIC_MAJOR
+  "DOUBLE_HARMONIC_MAJOR": {
+    "canonicalModeId": "DOUBLE_HARMONIC_MAJOR",
+    "cnName": "Double Harmonic Major",
+    "system": "world_other",
+    "description": "双重和声大调 / 拜占庭音阶 / Hijaz Kar（♭2–3 与 ♭6–7 双增二度对称结构，♭2→1 与 7→1 双导音）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "characteristic", "tendencyTo": 1},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal", "tendencyTo": 3},
+      "5": {"role": "pillar"},
+      "6": {"role": "characteristic", "tendencyTo": 5},
+      "7": {"role": "leading", "tendencyTo": 1}
+    }
+  },
+  // 33. HUNGARIAN_MINOR (Hungarian Minor) -> canonical: HUNGARIAN_MINOR
+  "HUNGARIAN_MINOR": {
+    "canonicalModeId": "HUNGARIAN_MINOR",
+    "cnName": "Hungarian Minor",
+    "system": "world_other",
+    "description": "双重和声大调 IV 级 / 匈牙利小调 / 吉普赛小调（♯4→5 与 ♭6→5 双向半音夹击属音 + 7→1 导音）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "normal"},
+      "3": {"role": "pillar"},
+      "4": {"role": "characteristic", "tendencyTo": 5},
+      "5": {"role": "pillar"},
+      "6": {"role": "characteristic", "tendencyTo": 5},
+      "7": {"role": "leading", "tendencyTo": 1}
+    }
+  },
+  // 34. ORIENTAL (Oriental) -> canonical: ORIENTAL
+  "ORIENTAL": {
+    "canonicalModeId": "ORIENTAL",
+    "cnName": "Oriental",
+    "system": "world_other",
+    "description": "双重和声大调 V 级 / 东方调式（大三基座配 ♭2→1、♭5 与大六度 ♮6）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "characteristic", "tendencyTo": 1},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal", "tendencyTo": 3},
+      "5": {"role": "characteristic"},
+      "6": {"role": "characteristic"},
+      "7": {"role": "normal"}
+    }
+  },
+  // 35. IONIAN_SHARP2_SHARP5 (Ionian #2 #5) -> canonical: IONIAN_SHARP2_SHARP5
+  "IONIAN_SHARP2_SHARP5": {
+    "canonicalModeId": "IONIAN_SHARP2_SHARP5",
+    "cnName": "Ionian #2 #5",
+    "system": "world_other",
+    "description": "双重和声大调 VI 级调式（大三基座配 ♯2→3 与增五度 ♯5）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "characteristic", "tendencyTo": 3},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal", "tendencyTo": 3},
+      "5": {"role": "characteristic"},
+      "6": {"role": "normal"},
+      "7": {"role": "normal", "tendencyTo": 1}
+    }
+  },
+  // 36. LYDIAN_SHARP2_SHARP6 (Lydian ♯2♯6) -> canonical: LYDIAN_SHARP2_SHARP6
+  "LYDIAN_SHARP2_SHARP6": {
+    "canonicalModeId": "LYDIAN_SHARP2_SHARP6",
+    "cnName": "Lydian ♯2♯6",
+    "system": "world_other",
+    "description": "双重和声大调 II 级调式（♯2→3、♯4→5 与增六度 ♯6 三重升特征）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "characteristic", "tendencyTo": 3},
+      "3": {"role": "pillar"},
+      "4": {"role": "characteristic", "tendencyTo": 5},
+      "5": {"role": "pillar"},
+      "6": {"role": "characteristic"},
+      "7": {"role": "normal", "tendencyTo": 1}
+    }
+  },
+  // 37. ULTRAPHRYGIAN (Ultraphrygian) -> canonical: ULTRAPHRYGIAN
+  "ULTRAPHRYGIAN": {
+    "canonicalModeId": "ULTRAPHRYGIAN",
+    "cnName": "Ultraphrygian",
+    "system": "world_other",
+    "description": "双重和声大调 III 级调式（小三纯五基座配 ♭2→1、♭4→♭3 与减七度 ♭♭7）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "characteristic", "tendencyTo": 1},
+      "3": {"role": "pillar"},
+      "4": {"role": "characteristic", "tendencyTo": 3},
+      "5": {"role": "pillar"},
+      "6": {"role": "normal", "tendencyTo": 5},
+      "7": {"role": "characteristic"}
+    }
+  },
+  // 38. NEAPOLITAN_MAJOR (Neapolitan 大调) -> canonical: NEAPOLITAN_MAJOR
+  "NEAPOLITAN_MAJOR": {
+    "canonicalModeId": "NEAPOLITAN_MAJOR",
+    "cnName": "Neapolitan 大调",
+    "system": "western_modal",
+    "description": "那不勒斯大调（小三基座配那不勒斯 ♭2→1、大六度 ♮6 与 7→1 导音）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "characteristic", "tendencyTo": 1},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal"},
+      "5": {"role": "pillar"},
+      "6": {"role": "characteristic"},
+      "7": {"role": "leading", "tendencyTo": 1}
+    }
+  },
+  // 39. NEAPOLITAN_MINOR (Neapolitan 小调) -> canonical: NEAPOLITAN_MINOR
+  "NEAPOLITAN_MINOR": {
+    "canonicalModeId": "NEAPOLITAN_MINOR",
+    "cnName": "Neapolitan 小调",
+    "system": "western_modal",
+    "description": "那不勒斯小调（小三基座配那不勒斯 ♭2→1、♭6→5 与 7→1 导音）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "characteristic", "tendencyTo": 1},
+      "3": {"role": "pillar"},
+      "4": {"role": "normal"},
+      "5": {"role": "pillar"},
+      "6": {"role": "characteristic", "tendencyTo": 5},
+      "7": {"role": "leading", "tendencyTo": 1}
+    }
+  },
+  // 40. HUNGARIAN_MAJOR (Hungarian Major) -> canonical: HUNGARIAN_MAJOR
+  "HUNGARIAN_MAJOR": {
+    "canonicalModeId": "HUNGARIAN_MAJOR",
+    "cnName": "Hungarian Major",
+    "system": "world_other",
+    "description": "匈牙利大调 / Lydian Dominant ♯2（八声音阶七音子集，♯2→3、♯4→5 与 ♭7 特征）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "characteristic", "tendencyTo": 3},
+      "3": {"role": "pillar"},
+      "4": {"role": "characteristic", "tendencyTo": 5},
+      "5": {"role": "pillar"},
+      "6": {"role": "normal"},
+      "7": {"role": "characteristic"}
+    }
+  },
+  // 41. WHOLE_TONE (全音音阶) -> canonical: WHOLE_TONE
+  "WHOLE_TONE": {
+    "canonicalModeId": "WHOLE_TONE",
+    "cnName": "全音音阶",
+    "system": "western_symmetric",
+    "description": "全音音阶（Forte 6-35，T2 移调对称六声，全大二度无半音倾向，缺 7 度）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "normal"},
+      "3": {"role": "pillar"},
+      "4": {"role": "characteristic"},
+      "5": {"role": "characteristic"},
+      "6": {"role": "characteristic"}
+    }
+  },
+  // 42. PROMETHEUS (普罗米修斯音阶) -> canonical: PROMETHEUS
+  "PROMETHEUS": {
+    "canonicalModeId": "PROMETHEUS",
+    "cnName": "普罗米修斯音阶",
+    "system": "western_modal",
+    "description": "普罗米修斯音阶 / 斯克里亚宾神秘和弦音阶（Forte 6-34A 非自倒影合成六声：1 2 3 ♯4 6 ♭7，缺 5 度）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "normal"},
+      "3": {"role": "pillar"},
+      "4": {"role": "characteristic"},
+      "6": {"role": "characteristic"},
+      "7": {"role": "characteristic"}
+    }
+  },
+  // 43. AUGMENTED (增音阶) -> canonical: AUGMENTED
+  "AUGMENTED": {
+    "canonicalModeId": "AUGMENTED",
+    "cnName": "增音阶",
+    "system": "western_symmetric",
+    "description": "增音阶（Forte 6-20，T4 移调对称六声：小三-半音交替，♯2→3、♭6→5、7→1 三重半音邻接，缺 4 度）",
+    "degrees": {
+      "1": {"role": "tonic"},
+      "2": {"role": "characteristic", "tendencyTo": 3},
+      "3": {"role": "pillar"},
+      "5": {"role": "pillar"},
+      "6": {"role": "characteristic", "tendencyTo": 5},
+      "7": {"role": "characteristic", "tendencyTo": 1}
+    }
+  },
+  // 44. GONG (宫调式) -> canonical: GONG
+  "GONG": {
+    "canonicalModeId": "GONG",
+    "cnName": "宫调式",
+    "system": "chinese_pentatonic",
+    "description": "中国传统五声宫调式（以宫为主音，宫商角徵羽五正音骨干，缺 4、7 度）",
+    "degrees": {
+      "1": {"role": "tonic", "label": "宫"},
+      "2": {"role": "pillar", "label": "商"},
+      "3": {"role": "pillar", "label": "角"},
+      "5": {"role": "pillar", "label": "徵"},
+      "6": {"role": "pillar", "label": "羽"}
+    }
+  },
+  // 45. SHANG (商调式) -> canonical: SHANG
+  "SHANG": {
+    "canonicalModeId": "SHANG",
+    "cnName": "商调式",
+    "system": "chinese_pentatonic",
+    "description": "中国传统五声商调式（以商为主音，五正音骨干，缺 3、6 度）",
+    "degrees": {
+      "1": {"role": "tonic", "label": "商"},
+      "2": {"role": "pillar", "label": "角"},
+      "4": {"role": "pillar", "label": "徵"},
+      "5": {"role": "pillar", "label": "羽"},
+      "7": {"role": "pillar", "label": "宫"}
+    }
+  },
+  // 46. JUE (角调式) -> canonical: JUE
+  "JUE": {
+    "canonicalModeId": "JUE",
+    "cnName": "角调式",
+    "system": "chinese_pentatonic",
+    "description": "中国传统五声角调式（以角为主音，五正音骨干，缺 2、5 度）",
+    "degrees": {
+      "1": {"role": "tonic", "label": "角"},
+      "3": {"role": "pillar", "label": "徵"},
+      "4": {"role": "pillar", "label": "羽"},
+      "6": {"role": "pillar", "label": "宫"},
+      "7": {"role": "pillar", "label": "商"}
+    }
+  },
+  // 47. ZHI (徵调式) -> canonical: ZHI
+  "ZHI": {
+    "canonicalModeId": "ZHI",
+    "cnName": "徵调式",
+    "system": "chinese_pentatonic",
+    "description": "中国传统五声徵调式（以徵为主音，五正音骨干，缺 3、7 度）",
+    "degrees": {
+      "1": {"role": "tonic", "label": "徵"},
+      "2": {"role": "pillar", "label": "羽"},
+      "4": {"role": "pillar", "label": "宫"},
+      "5": {"role": "pillar", "label": "商"},
+      "6": {"role": "pillar", "label": "角"}
+    }
+  },
+  // 48. YU (羽调式) -> canonical: YU
+  "YU": {
+    "canonicalModeId": "YU",
+    "cnName": "羽调式",
+    "system": "chinese_pentatonic",
+    "description": "中国传统五声羽调式（以羽为主音，五正音骨干，缺 2、6 度）",
+    "degrees": {
+      "1": {"role": "tonic", "label": "羽"},
+      "3": {"role": "pillar", "label": "宫"},
+      "4": {"role": "pillar", "label": "商"},
+      "5": {"role": "pillar", "label": "角"},
+      "7": {"role": "pillar", "label": "徵"}
+    }
+  },
+  // 49. YA_YUE_GONG (雅乐宫调式) -> canonical: LYDIAN
+  "YA_YUE_GONG": {
+    "canonicalModeId": "LYDIAN",
+    "cnName": "雅乐宫调式",
+    "system": "chinese_yayue",
+    "description": "中国雅乐七声宫调式（五正音 + 二变偏音：4 级变徵→5 级徵、7 级变宫→1 级宫）",
+    "degrees": {
+      "1": {"role": "tonic", "label": "宫"},
+      "2": {"role": "pillar", "label": "商"},
+      "3": {"role": "pillar", "label": "角"},
+      "4": {"role": "passing", "label": "变徵", "tendencyTo": 5},
+      "5": {"role": "pillar", "label": "徵"},
+      "6": {"role": "pillar", "label": "羽"},
+      "7": {"role": "passing", "label": "变宫", "tendencyTo": 1}
+    }
+  },
+  // 50. YA_YUE_SHANG (雅乐商调式) -> canonical: MIXOLYDIAN
+  "YA_YUE_SHANG": {
+    "canonicalModeId": "MIXOLYDIAN",
+    "cnName": "雅乐商调式",
+    "system": "chinese_yayue",
+    "description": "中国雅乐七声商调式（五正音 + 二变偏音：3 级变徵→4 级徵、6 级变宫→7 级宫）",
+    "degrees": {
+      "1": {"role": "tonic", "label": "商"},
+      "2": {"role": "pillar", "label": "角"},
+      "3": {"role": "passing", "label": "变徵", "tendencyTo": 4},
+      "4": {"role": "pillar", "label": "徵"},
+      "5": {"role": "pillar", "label": "羽"},
+      "6": {"role": "passing", "label": "变宫", "tendencyTo": 7},
+      "7": {"role": "pillar", "label": "宫"}
+    }
+  },
+  // 51. YA_YUE_JUE (雅乐角调式) -> canonical: NATURAL_MINOR
+  "YA_YUE_JUE": {
+    "canonicalModeId": "NATURAL_MINOR",
+    "cnName": "雅乐角调式",
+    "system": "chinese_yayue",
+    "description": "中国雅乐七声角调式（五正音 + 二变偏音：2 级变徵→3 级徵、5 级变宫→6 级宫）",
+    "degrees": {
+      "1": {"role": "tonic", "label": "角"},
+      "2": {"role": "passing", "label": "变徵", "tendencyTo": 3},
+      "3": {"role": "pillar", "label": "徵"},
+      "4": {"role": "pillar", "label": "羽"},
+      "5": {"role": "passing", "label": "变宫", "tendencyTo": 6},
+      "6": {"role": "pillar", "label": "宫"},
+      "7": {"role": "pillar", "label": "商"}
+    }
+  },
+  // 52. YA_YUE_ZHI (雅乐徵调式) -> canonical: NATURAL_MAJOR
+  "YA_YUE_ZHI": {
+    "canonicalModeId": "NATURAL_MAJOR",
+    "cnName": "雅乐徵调式",
+    "system": "chinese_yayue",
+    "description": "中国雅乐七声徵调式（与自然大调同音集异构：3 级变宫→4 级宫、7 级变徵→1 级徵均为经过偏音）",
+    "degrees": {
+      "1": {"role": "tonic", "label": "徵"},
+      "2": {"role": "pillar", "label": "羽"},
+      "3": {"role": "passing", "label": "变宫", "tendencyTo": 4},
+      "4": {"role": "pillar", "label": "宫"},
+      "5": {"role": "pillar", "label": "商"},
+      "6": {"role": "pillar", "label": "角"},
+      "7": {"role": "passing", "label": "变徵", "tendencyTo": 1}
+    }
+  },
+  // 53. YA_YUE_YU (雅乐羽调式) -> canonical: DORIAN
+  "YA_YUE_YU": {
+    "canonicalModeId": "DORIAN",
+    "cnName": "雅乐羽调式",
+    "system": "chinese_yayue",
+    "description": "中国雅乐七声羽调式（与 Dorian 同音集异构：2 级变宫→3 级宫、6 级变徵→7 级徵均为经过偏音）",
+    "degrees": {
+      "1": {"role": "tonic", "label": "羽"},
+      "2": {"role": "passing", "label": "变宫", "tendencyTo": 3},
+      "3": {"role": "pillar", "label": "宫"},
+      "4": {"role": "pillar", "label": "商"},
+      "5": {"role": "pillar", "label": "角"},
+      "6": {"role": "passing", "label": "变徵", "tendencyTo": 7},
+      "7": {"role": "pillar", "label": "徵"}
+    }
+  },
+  // 54. QING_YUE_GONG (清乐宫调式) -> canonical: NATURAL_MAJOR
+  "QING_YUE_GONG": {
+    "canonicalModeId": "NATURAL_MAJOR",
+    "cnName": "清乐宫调式",
+    "system": "chinese_qingyue",
+    "description": "中国清乐七声宫调式（与自然大调同音集异构：4 级清角→3 级角、7 级变宫→1 级宫均为经过偏音）",
+    "degrees": {
+      "1": {"role": "tonic", "label": "宫"},
+      "2": {"role": "pillar", "label": "商"},
+      "3": {"role": "pillar", "label": "角"},
+      "4": {"role": "passing", "label": "清角", "tendencyTo": 3},
+      "5": {"role": "pillar", "label": "徵"},
+      "6": {"role": "pillar", "label": "羽"},
+      "7": {"role": "passing", "label": "变宫", "tendencyTo": 1}
+    }
+  },
+  // 55. QING_YUE_SHANG (清乐商调式) -> canonical: DORIAN
+  "QING_YUE_SHANG": {
+    "canonicalModeId": "DORIAN",
+    "cnName": "清乐商调式",
+    "system": "chinese_qingyue",
+    "description": "中国清乐七声商调式（与 Dorian 同音集异构：3 级清角→2 级角、6 级变宫→7 级宫均为经过偏音）",
+    "degrees": {
+      "1": {"role": "tonic", "label": "商"},
+      "2": {"role": "pillar", "label": "角"},
+      "3": {"role": "passing", "label": "清角", "tendencyTo": 2},
+      "4": {"role": "pillar", "label": "徵"},
+      "5": {"role": "pillar", "label": "羽"},
+      "6": {"role": "passing", "label": "变宫", "tendencyTo": 7},
+      "7": {"role": "pillar", "label": "宫"}
+    }
+  },
+  // 56. QING_YUE_JUE (清乐角调式) -> canonical: PHRYGIAN
+  "QING_YUE_JUE": {
+    "canonicalModeId": "PHRYGIAN",
+    "cnName": "清乐角调式",
+    "system": "chinese_qingyue",
+    "description": "中国清乐七声角调式（与 Phrygian 同音集异构：2 级清角→1 级角、5 级变宫→6 级宫均为经过偏音）",
+    "degrees": {
+      "1": {"role": "tonic", "label": "角"},
+      "2": {"role": "passing", "label": "清角", "tendencyTo": 1},
+      "3": {"role": "pillar", "label": "徵"},
+      "4": {"role": "pillar", "label": "羽"},
+      "5": {"role": "passing", "label": "变宫", "tendencyTo": 6},
+      "6": {"role": "pillar", "label": "宫"},
+      "7": {"role": "pillar", "label": "商"}
+    }
+  },
+  // 57. QING_YUE_ZHI (清乐徵调式) -> canonical: MIXOLYDIAN
+  "QING_YUE_ZHI": {
+    "canonicalModeId": "MIXOLYDIAN",
+    "cnName": "清乐徵调式",
+    "system": "chinese_qingyue",
+    "description": "中国清乐七声徵调式（与 Mixolydian 同音集异构：3 级变宫→4 级宫、7 级清角→6 级角均为经过偏音）",
+    "degrees": {
+      "1": {"role": "tonic", "label": "徵"},
+      "2": {"role": "pillar", "label": "羽"},
+      "3": {"role": "passing", "label": "变宫", "tendencyTo": 4},
+      "4": {"role": "pillar", "label": "宫"},
+      "5": {"role": "pillar", "label": "商"},
+      "6": {"role": "pillar", "label": "角"},
+      "7": {"role": "passing", "label": "清角", "tendencyTo": 6}
+    }
+  },
+  // 58. QING_YUE_YU (清乐羽调式) -> canonical: NATURAL_MINOR
+  "QING_YUE_YU": {
+    "canonicalModeId": "NATURAL_MINOR",
+    "cnName": "清乐羽调式",
+    "system": "chinese_qingyue",
+    "description": "中国清乐七声羽调式（与自然小调同音集异构：2 级变宫→3 级宫、6 级清角→5 级角均为经过偏音）",
+    "degrees": {
+      "1": {"role": "tonic", "label": "羽"},
+      "2": {"role": "passing", "label": "变宫", "tendencyTo": 3},
+      "3": {"role": "pillar", "label": "宫"},
+      "4": {"role": "pillar", "label": "商"},
+      "5": {"role": "pillar", "label": "角"},
+      "6": {"role": "passing", "label": "清角", "tendencyTo": 5},
+      "7": {"role": "pillar", "label": "徵"}
+    }
+  },
+  // 59. YAN_YUE_GONG (燕乐宫调式) -> canonical: MIXOLYDIAN
+  "YAN_YUE_GONG": {
+    "canonicalModeId": "MIXOLYDIAN",
+    "cnName": "燕乐宫调式",
+    "system": "chinese_yanyue",
+    "description": "中国燕乐七声宫调式（与 Mixolydian 同音集异构：4 级清角→3 级角、7 级闰→6 级羽均为经过偏音）",
+    "degrees": {
+      "1": {"role": "tonic", "label": "宫"},
+      "2": {"role": "pillar", "label": "商"},
+      "3": {"role": "pillar", "label": "角"},
+      "4": {"role": "passing", "label": "清角", "tendencyTo": 3},
+      "5": {"role": "pillar", "label": "徵"},
+      "6": {"role": "pillar", "label": "羽"},
+      "7": {"role": "passing", "label": "闰", "tendencyTo": 6}
+    }
+  },
+  // 60. YAN_YUE_SHANG (燕乐商调式) -> canonical: NATURAL_MINOR
+  "YAN_YUE_SHANG": {
+    "canonicalModeId": "NATURAL_MINOR",
+    "cnName": "燕乐商调式",
+    "system": "chinese_yanyue",
+    "description": "中国燕乐七声商调式（与自然小调同音集异构：3 级清角→2 级角、6 级闰→5 级羽均为经过偏音）",
+    "degrees": {
+      "1": {"role": "tonic", "label": "商"},
+      "2": {"role": "pillar", "label": "角"},
+      "3": {"role": "passing", "label": "清角", "tendencyTo": 2},
+      "4": {"role": "pillar", "label": "徵"},
+      "5": {"role": "pillar", "label": "羽"},
+      "6": {"role": "passing", "label": "闰", "tendencyTo": 5},
+      "7": {"role": "pillar", "label": "宫"}
+    }
+  },
+  // 61. YAN_YUE_JUE (燕乐角调式) -> canonical: LOCRIAN
+  "YAN_YUE_JUE": {
+    "canonicalModeId": "LOCRIAN",
+    "cnName": "燕乐角调式",
+    "system": "chinese_yanyue",
+    "description": "中国燕乐七声角调式（与 Locrian 同音集异构：2 级清角→1 级角、5 级闰→4 级羽均为经过偏音）",
+    "degrees": {
+      "1": {"role": "tonic", "label": "角"},
+      "2": {"role": "passing", "label": "清角", "tendencyTo": 1},
+      "3": {"role": "pillar", "label": "徵"},
+      "4": {"role": "pillar", "label": "羽"},
+      "5": {"role": "passing", "label": "闰", "tendencyTo": 4},
+      "6": {"role": "pillar", "label": "宫"},
+      "7": {"role": "pillar", "label": "商"}
+    }
+  },
+  // 62. YAN_YUE_ZHI (燕乐徵调式) -> canonical: DORIAN
+  "YAN_YUE_ZHI": {
+    "canonicalModeId": "DORIAN",
+    "cnName": "燕乐徵调式",
+    "system": "chinese_yanyue",
+    "description": "中国燕乐七声徵调式（与 Dorian 同音集异构：3 级闰→2 级羽、7 级清角→6 级角均为经过偏音）",
+    "degrees": {
+      "1": {"role": "tonic", "label": "徵"},
+      "2": {"role": "pillar", "label": "羽"},
+      "3": {"role": "passing", "label": "闰", "tendencyTo": 2},
+      "4": {"role": "pillar", "label": "宫"},
+      "5": {"role": "pillar", "label": "商"},
+      "6": {"role": "pillar", "label": "角"},
+      "7": {"role": "passing", "label": "清角", "tendencyTo": 6}
+    }
+  },
+  // 63. YAN_YUE_YU (燕乐羽调式) -> canonical: PHRYGIAN
+  "YAN_YUE_YU": {
+    "canonicalModeId": "PHRYGIAN",
+    "cnName": "燕乐羽调式",
+    "system": "chinese_yanyue",
+    "description": "中国燕乐七声羽调式（与 Phrygian 同音集异构：2 级闰→1 级羽、6 级清角→5 级角均为经过偏音）",
+    "degrees": {
+      "1": {"role": "tonic", "label": "羽"},
+      "2": {"role": "passing", "label": "闰", "tendencyTo": 1},
+      "3": {"role": "pillar", "label": "宫"},
+      "4": {"role": "pillar", "label": "商"},
+      "5": {"role": "pillar", "label": "角"},
+      "6": {"role": "passing", "label": "清角", "tendencyTo": 5},
+      "7": {"role": "pillar", "label": "徵"}
+    }
+  }
+}

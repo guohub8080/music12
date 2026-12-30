@@ -1,5 +1,5 @@
-// Package data — music12 移植数据层（由 ts-dev/port/generatePortData.ts 生成）。
-// 零第三方依赖：所有烘焙表以原生代码形态嵌入。
+// Package data — music12 移植数据层（由 ts-dev/port/generatePortData.ts 生成，v6.0）。
+// 零第三方依赖：所有烘焙表以原生代码形态嵌入，零实例巨表。
 package data
 
 // NoteData — 钢琴键拼法表（35 条：7 自然 + 14 常用升降 + 14 重升降）
@@ -29,7 +29,7 @@ type IntervalData struct {
 	OctaveGap             int
 }
 
-// IntervalRef — intervalList 槽位；Type=="" 且 Num==0 表示缺度（五声等）
+// IntervalRef — 音程引用槽位；Type=="" 且 Num==0 表示缺度（五声/六声等）
 type IntervalRef struct {
 	Type string
 	Num  int
@@ -48,39 +48,80 @@ type ScoreDisplay struct {
 	Degrees  []DegreeAlter
 }
 
-// TransformKV — 变换原子（omit/add/sus…）；值统一为度数列表
+// TransformKV — 变换原子（omit/add/sharp/flat）；值统一为度数列表
 type TransformKV struct {
 	Key   string
 	Value []int
 }
 
-// ChordFormulaData — 和弦公式（97 条）
+// ChordFormulaData — 第一层和弦公式（97 条，含 18 骨架双射字段与 BaseKeyMask）
 type ChordFormulaData struct {
 	Id               string
+	SkeletonId       string
+	TriadSkeletonId  string
+	IsSkeleton       bool
+	Decorations      map[int]string
 	CnName           string
 	Name             string
 	ScoreDisplay     string
 	IntervalList     []IntervalRef
 	Tags             []string
 	SemitonesList    []int
+	BaseKeyMask      uint16
 	NotesNum         int
 	DegreeToInterval map[int]string
 }
 
-// ScaleModeData — 调式（63 条）
+// ScaleModeData — 第一层 45 个唯一客观调式半音模板（1–7 度 7 槽对齐）
+// DegreeSemitones 槽为 -1 表示缺度（五声/六声），有效值 0..11；DegreeAlterations 缺度槽置 0。
 type ScaleModeData struct {
 	Id                string
-	Type              string
 	CnName            string
+	TonicQuality      string
+	DegreeIntervals   [7]IntervalRef
+	DegreeSemitones   [7]int
+	Semitones         []int
+	NotesNum          int
+	BaseKeyMask       uint16
+	DegreeAlterations [7]int
 	Forte             string
-	SameShapeAs       string
-	IntervalList      []IntervalRef
-	SemitonesList     []int
-	DegreeAlterations []int
 	Tags              []string
+	ProfileIds        []string
 }
 
-// SpecialSetData — special-set 实体（117 条，含 aug6 三兄弟）
+// ScaleDegreeRole — 六种纯客观定性音级角色（spec/05 §8.2）
+type ScaleDegreeRole string
+
+const (
+	RoleTonic          ScaleDegreeRole = "tonic"
+	RoleCharacteristic ScaleDegreeRole = "characteristic"
+	RoleLeading        ScaleDegreeRole = "leading"
+	RolePillar         ScaleDegreeRole = "pillar"
+	RoleNormal         ScaleDegreeRole = "normal"
+	RolePassing        ScaleDegreeRole = "passing"
+)
+
+// ScaleDegreeProfileData — 单音级文化与半音倾向档案
+type ScaleDegreeProfileData struct {
+	Degree     int
+	Role       ScaleDegreeRole
+	Label      string
+	TendencyTo int // 0 表示无倾向目标；有效目标为 1..7
+}
+
+// ScaleProfileData — 63 张 1:N 文化与音级角色档案卡
+type ScaleProfileData struct {
+	ProfileId        string
+	CanonicalModeId  string
+	CnName           string
+	System           string
+	Description      string
+	AscendingModeId  string
+	DescendingModeId string
+	Degrees          []ScaleDegreeProfileData
+}
+
+// SpecialSetData — special-set 实体（117 条）
 type SpecialSetData struct {
 	Id           string
 	Forte        string
@@ -89,36 +130,6 @@ type SpecialSetData struct {
 	ScoreDisplay ScoreDisplay
 	Offsets      []int
 	Tags         []string
-}
-
-// ScaleDegreeSpelling — 拼写行音位（缺度用 IsNull）
-type ScaleDegreeSpelling struct {
-	Step   string
-	Alter  int
-	IsNull bool
-}
-
-// ScaleSpellingRow — 烘焙拼写行（≥3 重升降已在生成期排除）
-type ScaleSpellingRow struct {
-	TonicStep         string
-	TonicAlter        int
-	IsTonicNormal     bool
-	IsTonicEnharmonic bool
-	AlterNoteCount    int
-	AlterSum          int
-	NotesMap          [7]ScaleDegreeSpelling // 度数 1-7
-}
-
-// ScaleInstance — 调式实例（756 条 = 63 调式 × 12 主音）
-type ScaleInstance struct {
-	PianoKeyIdRoot     int
-	ModeIdx            int // ScaleModes 下标
-	PianoKeyIds        []int
-	PianoKeyIdsSorted  []int
-	DegreeToPianoKeyId [7]int  // 度数 1-7（下标 d-1），-1=缺度
-	PianoKeyIdToDegree [12]int // 键 0-11，-1=不在调内
-	DegreeAlterations  [7]int  // 槽 0 未用，度数 1-7，-1=缺度 null
-	Scales             []ScaleSpellingRow
 }
 
 // FifthData — 五度圈调号裁决（42 条）
@@ -135,10 +146,10 @@ type FifthData struct {
 	CircleId              int
 }
 
-// HashEntry — findChord 哈希表条目（键集 → 一条读法）
+// HashEntry — findChord 哈希表条目（v6.0 根音字段统一为 RootPianoKeyId / RootPianoKeySymbol）
 type HashEntry struct {
-	PianoKeyIdRoot     int
-	PianoKeySymbolRoot string
+	RootPianoKeyId     int
+	RootPianoKeySymbol string
 	FormulaId          string
 	ScoreDisplay       ScoreDisplay
 	Transform          []TransformKV
@@ -154,45 +165,11 @@ type MaskedChordEntries struct {
 	Entries []HashEntry
 }
 
-// SpellingNote — 调式拼法中的单音
-// Spelling — 等音拼法层（输出层信息，输入永远走 pianoKeyId）
-type SpellingNote struct {
-	Step  string
-	Alter int
-}
-
-type Spelling struct {
-	RootStep            string
-	RootAlter           int
-	Notes               []SpellingNote
-	KeySignature        int
-	Accidentals         []AlterCount
-	IsTheoretical       bool
-	HasEnharmonicRoot   bool
-	EnharmonicRootStep  string
-	EnharmonicRootAlter int
-}
-
-// AlterCount — 调号中某音级步的升降数量（如 ♯4 调 → F:+1）
-type AlterCount struct {
-	Step  string
-	Count int
-}
-
-// ScaleHashEntry — findByScaleHash 条目
+// ScaleHashEntry — 精简版 findByScaleHash 条目（纯第二层身份索引，126 键集 / 540 唯一读法）
 type ScaleHashEntry struct {
 	RootPianoKeyId     int
 	RootPianoKeySymbol string
 	ScaleModeId        string
-	CnName             string
-	Type               string
-	Forte              string
-	Tags               []string
-	AliasModeIds       []string
-	PianoKeyIds        []int
-	PianoKeyIdToDegree map[int]int
-	DegreeAlterations  map[int]int
-	Spellings          []Spelling
 }
 
 // MaskedScaleEntries — 12 位掩码 → 调式读法列表
@@ -208,12 +185,4 @@ type PcsetNameEntry struct {
 	Name        string
 	Description string
 	Tags        []string
-}
-
-// NearestChordData — findPcset 最近邻扫描的单个实例（97 公式 × 12 根音，公式序×根序）
-type NearestChordData struct {
-	FormulaId  string
-	Root       int
-	SortedIds  []int
-	PkToDegree map[int]int
 }

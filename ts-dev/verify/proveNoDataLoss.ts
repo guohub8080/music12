@@ -1,25 +1,46 @@
 // @ts-nocheck
-// 证明:JSON 里「消失」的 5 个音集字段,在运行时对象上原样存在(加载器 enrich 算回)
-import ALL from "../../typescript/Chord/static/ALL_CHORD_INSTANCE_META"
-import { execSync } from "child_process"
+// 验证 v6.0 零实例巨表架构：所有 97×12 和弦与 45×12 音阶的客观键集与位掩码均实时无损推导
+import { values } from "es-toolkit/compat"
+import { CHORD_FORMULA_META_MAP } from "../../typescript/ChordFormula/static/chord-formula-data"
+import { unpackFormulaToChord } from "../../typescript/Chord/cls/unpackFormulaToChord"
+import { SCALE_MODE_META_MAP } from "../../typescript/ScaleMode/static/scale-mode-data"
+import { Scale } from "../../typescript/Scale"
+import { idsFromKeyMask, rotate } from "../../typescript/common/keyMask"
 
-// 从 git 取瘦身前的旧 JSON 作为基准
-const old = JSON.parse(execSync("git show 585f081~1:static-data/chord-instances.json", { encoding: "utf-8", maxBuffer: 1 << 28 }))
+let checked = 0
+let mismatch = 0
 
-let checked = 0, mismatch = 0
-for (let i = 0; i < old.length; i++) {
-    const o = old[i], n = ALL[i]
-    for (const k of ["pianoKeyIds", "pianoKeyIdsSorted", "notesNum", "pianoKeyIdToInterval", "intervalToPianoKeyId"]) {
-        checked++
-        if (JSON.stringify(o[k]) !== JSON.stringify(n[k])) {
-            mismatch++
-            if (mismatch <= 3) console.log(`✗ ${o.chordFormulaId}@${o.pianoKeyIdRoot}.${k}`)
-        }
+for (const meta of values(CHORD_FORMULA_META_MAP)) {
+  for (let root = 0; root < 12; root++) {
+    checked++
+    const chord = unpackFormulaToChord(root, meta.chordFormulaId)
+    const expectedMask = rotate(meta.baseKeyMask, root)
+    const expectedSorted = idsFromKeyMask(expectedMask)
+    if (
+      chord.keyMask !== expectedMask ||
+      JSON.stringify(chord.pianoKeyIdsSorted) !== JSON.stringify(expectedSorted)
+    ) {
+      mismatch++
+      console.log(`✗ Chord ${meta.chordFormulaId}@${root}`)
     }
+  }
 }
-console.log(`旧 JSON ${old.length} 条 vs 运行时对象 ${ALL.length} 条`)
-console.log(`「消失」的 5 字段 × 1056 条 = ${checked} 项逐值比对:`)
-console.log(mismatch === 0
-    ? `  全部一致 ✓ —— JSON 里没有的数据,运行时一个不缺地被算回来了`
-    : `  ${mismatch} 项不一致!`)
+
+for (const mode of values(SCALE_MODE_META_MAP)) {
+  for (let root = 0; root < 12; root++) {
+    checked++
+    const scale = new Scale(root, mode.scaleModeId)
+    const expectedMask = rotate(mode.baseKeyMask, root)
+    const expectedSorted = idsFromKeyMask(expectedMask)
+    if (
+      scale.keyMask !== expectedMask ||
+      JSON.stringify(scale.pianoKeyIdsSorted) !== JSON.stringify(expectedSorted)
+    ) {
+      mismatch++
+      console.log(`✗ Scale ${mode.scaleModeId}@${root}`)
+    }
+  }
+}
+
+console.log(`零实例表无损验证: ${checked} 项 (97×12 和弦 + 45×12 音阶) | 不一致: ${mismatch}`)
 process.exit(mismatch === 0 ? 0 : 1)

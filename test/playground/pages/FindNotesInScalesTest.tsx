@@ -1,6 +1,6 @@
 import { isNil } from 'es-toolkit/predicate'
 import { toPairs } from "es-toolkit/compat"
-import { findNotesInScales, SCALE_MODE_GROUPS, type I_NotesInScale, type T_ScaleModeId } from "@find/index"
+import { findNotesInScales, SCALE_MODE_GROUPS, type I_NotesInScaleResult, type T_ScaleModeId } from "@find/index"
 import { useState } from "react"
 
 const PIANO_KEY_NAMES = ["C", "C#/Db", "D", "D#/Eb", "E", "F", "F#/Gb", "G", "G#/Ab", "A", "A#/Bb", "B"]
@@ -14,9 +14,9 @@ const GROUP_NAMES: Record<string, string> = {
 	MELODIC_MINOR: "旋律小调",
 	DOUBLE_HARMONIC: "双重和声",
 	CHINESE_PENTATONIC: "中国五声",
-	CHINESE_YAYUE: "雅乐",
-	CHINESE_QINGYUE: "清乐",
-	CHINESE_YANYUE: "燕乐",
+	NEAPOLITAN: "那不勒斯",
+	HUNGARIAN: "匈牙利",
+	SYMMETRIC_HEXATONIC: "对称六声",
 }
 
 // 调式中文名称
@@ -50,21 +50,6 @@ const MODE_NAMES: Record<string, string> = {
 	JUE: "角",
 	ZHI: "徵",
 	YU: "羽",
-	YA_YUE_GONG: "雅乐·宫",
-	YA_YUE_SHANG: "雅乐·商",
-	YA_YUE_JUE: "雅乐·角",
-	YA_YUE_ZHI: "雅乐·徵",
-	YA_YUE_YU: "雅乐·羽",
-	QING_YUE_GONG: "清乐·宫",
-	QING_YUE_SHANG: "清乐·商",
-	QING_YUE_JUE: "清乐·角",
-	QING_YUE_ZHI: "清乐·徵",
-	QING_YUE_YU: "清乐·羽",
-	YAN_YUE_GONG: "燕乐·宫",
-	YAN_YUE_SHANG: "燕乐·商",
-	YAN_YUE_JUE: "燕乐·角",
-	YAN_YUE_ZHI: "燕乐·徵",
-	YAN_YUE_YU: "燕乐·羽",
 }
 
 // 预设和弦
@@ -87,12 +72,13 @@ const FindNotesInScalesTest = () => {
 	const [selectedKeys, setSelectedKeys] = useState<number[]>([0, 4, 7]) // 默认 C大三和弦
 	const [selectedModes, setSelectedModes] = useState<T_ScaleModeId[]>([])
 	const [selectedGroup, setSelectedGroup] = useState<string | null>(null)
-	const [results, setResults] = useState<I_NotesInScale[]>([])
+	const [results, setResults] = useState<I_NotesInScaleResult[]>([])
 
 	const handleSearch = () => {
 		if (selectedKeys.length === 0) return
 		setResults(
 			findNotesInScales(selectedKeys, {
+				scope: "all",
 				scaleModeIds: selectedModes.length > 0 ? selectedModes : undefined,
 			})
 		)
@@ -130,12 +116,12 @@ const FindNotesInScalesTest = () => {
 
 	// 按调式分组
 	const groupedResults = results.reduce((acc, result) => {
-		if (!acc[result.scale.scaleModeId]) {
-			acc[result.scale.scaleModeId] = []
+		if (!acc[result.scaleModeId]) {
+			acc[result.scaleModeId] = []
 		}
-		acc[result.scale.scaleModeId].push(result)
+		acc[result.scaleModeId].push(result)
 		return acc
-	}, {} as Record<string, I_NotesInScale[]>)
+	}, {} as Record<string, I_NotesInScaleResult[]>)
 
 	return (
 		<div style={{ padding: 20, maxWidth: 1400, margin: "0 auto" }}>
@@ -325,7 +311,7 @@ const FindNotesInScalesTest = () => {
 				</div>
 			)}
 
-			{toPairs(groupedResults).map(([modeId, modeResults]) => (
+			{Object.entries(groupedResults).map(([modeId, modeResults]) => (
 				<div key={modeId} style={{ marginBottom: 24 }}>
 					<h3 style={{ marginTop: 0, marginBottom: 12, fontSize: 16 }}>
 						{MODE_NAMES[modeId] || modeId} <span style={{ color: "#999", fontSize: 12 }}> ({modeId})</span>
@@ -341,7 +327,6 @@ const FindNotesInScalesTest = () => {
 						</thead>
 						<tbody>
 							{modeResults.map((result, i) => {
-								// 使用 result.noteDegrees 中已计算的度数信息
 								const alterSymbol = (alter: number) => {
 									return alter === 0 ? "" : alter === 1 ? "#" : alter === -1 ? "♭" : alter === 2 ? "×" : "𝄫"
 								}
@@ -350,14 +335,14 @@ const FindNotesInScalesTest = () => {
 									<tr key={i} style={{ background: i % 2 === 0 ? "#fff" : "#f8f8f8" }}>
 										<td style={{ padding: 8, border: "1px solid #ccc", fontWeight: 500 }}>
 											<code style={{ background: "#f0f0f0", padding: "2px 6px", borderRadius: 3 }}>
-												{PIANO_KEY_NAMES[result.scale.pianoKeyIdRoot]}
+												{PIANO_KEY_NAMES[result.rootPianoKeyId]}
 											</code>
 										</td>
 										<td style={{ padding: 8, border: "1px solid #ccc", fontSize: 11, fontFamily: "monospace" }}>
-											[{result.scale.pianoKeyIds.map((id) => PIANO_KEY_NAMES[id]).join(", ")}]
+											[{result.pianoKeyIds.map((id) => PIANO_KEY_NAMES[id]).join(", ")}]
 										</td>
 										<td style={{ padding: 8, border: "1px solid #ccc" }}>
-											{result.noteDegrees.map((d, j) => (
+											{result.matchedNotes.map((d, j) => (
 												<span key={j} style={{ marginRight: 12 }}>
 													<span style={{ fontWeight: 500 }}>{PIANO_KEY_NAMES[d.pianoKeyId]}</span>
 													<span style={{

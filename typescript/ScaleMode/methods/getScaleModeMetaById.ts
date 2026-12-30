@@ -1,22 +1,19 @@
-import { isNil } from 'es-toolkit/predicate';
-import { values } from 'es-toolkit/compat'
-import { SCALE_MODE_META_MAP } from '../static/SCALE_MODE_META_MAP'
-import type { I_ScaleModeMeta } from '../static/types'
+import { values } from "es-toolkit/compat"
+import { SCALE_MODE_META_MAP } from "../static/SCALE_MODE_META_MAP"
+import type { I_ScaleModeMeta } from "../static/types"
+import { resolveScaleModeId } from "./resolveScaleModeId"
 
 /**
- * 根据调式 ID 获取调式元数据
+ * 根据调式 ID / 档案 ID / 别名获取底层唯一调式元数据
  */
-export const getScaleModeMetaById = (scaleModeId: string): I_ScaleModeMeta => {
-	const meta = SCALE_MODE_META_MAP[scaleModeId]
-	if (isNil(meta)) {
-		throw new Error(`Scale mode not found: ${scaleModeId}`)
-	}
-	return meta
+export const getScaleModeMetaById = (modeOrProfileId: string): I_ScaleModeMeta => {
+  const canonicalId = resolveScaleModeId(modeOrProfileId)
+  return SCALE_MODE_META_MAP[canonicalId]
 }
 
 /**
- * 获取所有调式元数据列表
+ * 获取全部 45 个唯一调式元数据列表
  */
 export const getAllScaleModeMetaList = (): I_ScaleModeMeta[] => {
-	return values(SCALE_MODE_META_MAP)
+  return values(SCALE_MODE_META_MAP)
 }

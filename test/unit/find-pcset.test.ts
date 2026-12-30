@@ -23,7 +23,9 @@ describe("findChord:set 读法取代旧降级(命名键集一等公民)", () => 
     expect(p.cnName).toBe("半音簇")
     expect(p.setEntity.forte).toBe("3-1")
     expect(p.setEntity.pianoKeyIds).toEqual([0, 1, 2])
-    expect(p.isRootPosition).toBe(false)
+    expect(p.bassPianoKeyId).toBe(0)
+    expect(p.isRootPosition).toBe(true)
+    expect(p.isInversion).toBe(false)
   })
 
   it("C-C♯-G 命中 3-5 命名 set(裁决名 Phrygian五度)", () => {

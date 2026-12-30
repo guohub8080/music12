@@ -50,8 +50,8 @@ export function generateBaseInstances(): void {
         intervalToPianoKeyId[intervalNum] = { intervalType, pianoKeyId: keyId }
       }
       instances.push({
-        pianoKeyIdRoot: root,
-        rootSymbol: SYMBOLS[root],
+        rootPianoKeyId: root,
+        rootPianoKeySymbol: SYMBOLS[root],
         chordFormulaId: formulaId,
         pianoKeyIds,
         pianoKeySymbols: pianoKeyIds.map(k => SYMBOLS[k]),

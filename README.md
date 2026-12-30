@@ -12,9 +12,9 @@
 
 - **Note** — 音符 = (step, alter, octave) + pianoKeyId；pitchValue 正反双向（逻辑八度正向、floor/mod 反向双射）
 - **Interval** — 度数（7 进制语义）+ 半音（12 进制精确）双重表达
-- **Chord** — 18 个原子功能骨架构造 + 自由装饰/高叠（set/ext/setOmit/setSus/toSkeleton/toTriadSkeleton）+ 内部 97 词典自动认亲 + `Chord.fromSymbol` / `parseChordSymbol` 四阶段符号解析
-- **Scale** — 63 个调式（七个七声家族全补全 + 中国五声/七声 + 对称六声），顺阶和弦查询
-- **Find** — 3~7 音 3,223 键集 O(1) 哈希识别 + `scoreChroma` / `findChordWeighted` 连续权重打分 + `formatChordSymbol` / `simplifyChord` / `formatChordDegree` 调号感知展示与简化
+- **Chord** — 三层镜像架构：第一层 18 个原子功能骨架 + 内部 97 词典双射认亲 → 第二层实时琴键合成（`keyMask`、`degreeToPianoKeyId`）→ 第三层 `ChordSpelling` + `spellingToNotes` 严格五线谱拼写，并支持 `Chord.fromSymbol` / `parseChordSymbol` 四阶段符号解析
+- **Scale** — 三层镜像架构：第一层 **45 个唯一客观音程结构**（`ScaleMode`）× **63 张 1:N 文化与音级角色档案卡**（`ScaleProfile`：6 种音级角色 + 1 半音解决倾向）→ 第二层无表实时琴键合成 → 第三层 `ScaleSpelling` 五线谱拼写与调号推导
+- **Find** — 3~7 音 3,223 键集 O(1) 哈希识别（含客观 `bassPianoKeyId` / `isRootPosition` / `isInversion` 真值）+ `findNotesInChords` / `findNotesInScales` 对偶包含关系反查（7 档冷热 `T_ScaleScope`）+ `scoreChroma` / `findChordWeighted` 连续权重打分 + 全链路零胶水直通的 `formatChordSymbol` / `simplifyChord` / `formatChordDegree`
 - **KeySignature** — 调号代数、五度圈、关系调/等音调/相邻调（理论调显式标记并附等音建议）
 - **三语言同构** — typescript/（npm 包本体）、go/、rust/ 移植，行为对齐同一套 spec + static-data
 - **CLI** — go/cmd/music12 单二进制 40 个动词，JSON 输出，五平台预编译分发
@@ -77,13 +77,13 @@ const chord = getChord("C", 0, "dom7").ext(13).set("#11") // C13#11（从 18 骨
 const parsed = Chord.fromSymbol("Cmaj7#11")              // 直接解析乐谱符号
 const scale = getScale("C", 0, "NATURAL_MAJOR")          // C 大调
 
-// 反向识别：弹了 C-E-G-Bb（MIDI 60-64-67-70）
-const results = findChord([60, 64, 67, 70])
-// [{ formulaId: "dom7", isExact: true, transform: {}, cost: 0, tier: 1, ... }]
+// 反向识别：弹了 C-E-G-Bb（MIDI 60-64-67-70），只留原位即直接锁定 C7
+const results = findChord([60, 64, 67, 70], { onlyRootPosition: true })
+// [{ formulaId: "dom7", isExact: true, isRootPosition: true, transform: {}, cost: 0, tier: 1, ... }]
 
-// 等和弦并列：C6 与 Am7 是同一键集 [0,4,7,9]，两个读法都返回
+// 等和弦并列：C6 与 Am7 是同一键集 [0,4,7,9]，两个读法都返回并自动标注原位/转位
 findChord([60, 64, 67, 69])
-// [{ formulaId: "maj6", ... }, { formulaId: "min7", ... }]
+// [{ formulaId: "maj6", isRootPosition: true, ... }, { formulaId: "min7", isInversion: true, ... }]
 
 // 调号感知记谱输出与转位工具
 formatChordSymbol(parsed, { qualityStyle: "jazz" }) // "CΔ7#11"
@@ -145,10 +145,10 @@ comparisons/   与八个同类库的深度对比（tonal/teoria/music21/gingo �
 | [Radix](./documents/02-radix.md) | 7 进制（音名）/ 12 进制（半音）双体系 |
 | [Note](./documents/03-note.md) | 音符、pianoKeyId、pitchValue |
 | [Interval](./documents/04-interval.md) | 音程双重表达 |
-| [Chord](./documents/05-chord.md) | 18 骨架和弦模型、两级剥离与符号解析 |
+| [Chord](./documents/05-chord.md) | 18 骨架和弦模型、第三层拼写与符号解析 |
 | [ChordFormula](./documents/06-chord-formula.md) | 97 条和弦图鉴与多维 tags 标签系统 |
-| [Scale](./documents/07-scale.md) | 63 个调式、顺阶和弦 |
-| [Find](./documents/08-find.md) | 反向识别、Chroma 打分、记谱格式化与简化 |
+| [Scale](./documents/07-scale.md) | 45 唯一结构 × 63 档案、第三层拼写与顺阶和弦 |
+| [Find](./documents/08-find.md) | 反向识别、对偶包含反查、Chroma 打分、格式化与简化 |
 | [Factory](./documents/09-factory.md) | 工厂函数 |
 | [Advanced](./documents/10-advanced.md) | 五度圈与调号导航 |
 
@@ -157,7 +157,7 @@ comparisons/   与八个同类库的深度对比（tonal/teoria/music21/gingo �
 ## 验证
 
 ```bash
-pnpm test                 # TS：533 个测试
+pnpm test                 # TS：全量单测 + 跨语言黄金向量回放
 cd go && go test ./...    # Go：15 个包
 cd rust && cargo test
 ```

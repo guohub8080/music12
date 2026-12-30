@@ -84,7 +84,7 @@ const ScaleClassTest = () => {
 
 				{/* 调式基本信息 */}
 				<div style={{ marginTop: 16, padding: 12, background: "#e8f4fd", borderRadius: 6 }}>
-					<strong>调式信息：</strong> {scale.modeName} ({scale.type})
+					<strong>调式信息：</strong> {scale.modeName} ({scale.tonicQuality})
 					<span style={{ marginLeft: 16, color: "#666" }}>{scale.modeName}</span>
 				</div>
 			</div>
@@ -142,26 +142,22 @@ const ScaleClassTest = () => {
 									<td style={{ padding: 12 }}>{scale.modeName}</td>
 								</tr>
 								<tr style={{ borderBottom: "1px solid #eee" }}>
-									<td style={{ padding: 12, fontWeight: "bold" }}>type</td>
+									<td style={{ padding: 12, fontWeight: "bold" }}>tonicQuality</td>
 									<td style={{ padding: 12 }}>
 										<span style={{
 											padding: "4px 8px",
-											background: scale.type === "major" ? "#d4edda" : scale.type === "minor" ? "#f8d7da" : "#fff3cd",
+											background: scale.tonicQuality === "major" ? "#d4edda" : scale.tonicQuality === "minor" ? "#f8d7da" : "#fff3cd",
 											borderRadius: 4,
 											fontSize: 12,
 										}}>
-											{scale.type}
+											{scale.tonicQuality}
 										</span>
 									</td>
 								</tr>
 								<tr style={{ borderBottom: "1px solid #eee" }}>
-									<td style={{ padding: 12, fontWeight: "bold" }}>modeName</td>
-									<td style={{ padding: 12 }}>{scale.modeName}</td>
-								</tr>
-								<tr style={{ borderBottom: "1px solid #eee" }}>
-									<td style={{ padding: 12, fontWeight: "bold" }}>simpleDescription</td>
+									<td style={{ padding: 12, fontWeight: "bold" }}>preferredSpelling</td>
 									<td style={{ padding: 12, fontFamily: "monospace", background: "#f5f5f5", borderRadius: 4 }}>
-										{scale.simpleDescription}
+										{scale.getPreferredSpelling().notes.map(n => `${n.step}${n.alter > 0 ? "♯".repeat(n.alter) : n.alter < 0 ? "♭".repeat(-n.alter) : ""}`).join(", ")}
 									</td>
 								</tr>
 							</tbody>
@@ -423,19 +419,17 @@ const ScaleClassTest = () => {
 					</div>
 				)}
 
-				{/* 音符获取 */}
-				{selectedTab === "notes" && (
+				{/* 音符获取（第三层 ScaleSpelling） */}
+				{selectedTab === "notes" && (() => {
+					const sp = scale.getPreferredSpelling()
+					const fmtAlt = (a: number) => (a === 0 ? "" : a > 0 ? "♯".repeat(a) : "♭".repeat(-a))
+					return (
 					<div style={{ padding: 16 }}>
-						<h3 style={{ marginTop: 0 }}>音符获取方法</h3>
-
-						{/* getRootNote */}
+						<h3 style={{ marginTop: 0 }}>第三层 ScaleSpelling 拼写</h3>
 						<div style={{ marginBottom: 24 }}>
-							<h4 style={{ color: "#007bff" }}>getRootNote() - 返回 Note[] 数组</h4>
-							<p style={{ color: "#666", fontSize: 14 }}>
-								⚠️ 返回值是<strong>数组</strong>，包含根音的等音异名
-							</p>
-							<div style={{ display: "flex", gap: 12, marginTop: 8 }}>
-								{scale.getRootNote().map((note, idx) => (
+							<h4 style={{ color: "#007bff" }}>getPreferredSpelling()</h4>
+							<div style={{ display: "flex", gap: 12, marginTop: 8, flexWrap: "wrap" }}>
+								{sp.notes.map((n, idx) => (
 									<div
 										key={idx}
 										style={{
@@ -447,71 +441,10 @@ const ScaleClassTest = () => {
 											fontWeight: idx === 0 ? "bold" : "normal",
 										}}
 									>
-										{note.artName}{note.octave}
-										{idx === 0 && <span style={{ fontSize: 12, marginLeft: 8 }}>(常用)</span>}
+										{n.step}{fmtAlt(n.alter)} ({n.degree}度)
 									</div>
 								))}
 							</div>
-							<pre style={{ background: "#282c34", color: "#abb2bf", padding: 12, borderRadius: 6, marginTop: 12, fontSize: 12 }}>
-								{JSON.stringify(scale.getRootNote().map(n => ({ step: n.step, alter: n.alter, octave: n.octave, artName: n.artName })), null, 2)}
-							</pre>
-						</div>
-
-						{/* getNoteByDegree */}
-						<div style={{ marginBottom: 24 }}>
-							<h4 style={{ color: "#007bff" }}>getNoteByDegree(degree) - 返回 Note[] 数组</h4>
-							<p style={{ color: "#666", fontSize: 14 }}>
-								⚠️ 返回值是<strong>数组</strong>，包含该位置的等音异名（1-2 个）
-							</p>
-							<table style={{ width: "100%", borderCollapse: "collapse", marginTop: 8 }}>
-								<thead>
-									<tr style={{ background: "#f8f9fa" }}>
-										<th style={{ padding: 8, textAlign: "left" }}>度数</th>
-										<th style={{ padding: 8, textAlign: "left" }}>数组长度</th>
-										<th style={{ padding: 8, textAlign: "left" }}>音符列表（等音异名）</th>
-									</tr>
-								</thead>
-								<tbody>
-									{testDegrees.map(degree => {
-										const notes = scale.getNoteByDegree(degree)
-										return (
-											<tr key={degree} style={{ borderBottom: "1px solid #eee" }}>
-												<td style={{ padding: 8 }}>{DEGREE_NAMES[degree]}</td>
-												<td style={{ padding: 8, fontFamily: "monospace" }}>
-													<span style={{
-														background: notes.length > 1 ? "#fff3cd" : "#e8f4fd",
-														padding: "2px 8px",
-														borderRadius: 4,
-														fontWeight: "bold"
-													}}>
-														Note[{notes.length}]
-													</span>
-												</td>
-												<td style={{ padding: 8 }}>
-													<div style={{ display: "flex", gap: 12 }}>
-														{notes.map((note, idx) => (
-															<span
-																key={idx}
-																style={{
-																	padding: "4px 10px",
-																	background: idx === 0 ? "#007bff" : "#6c757d",
-																	color: "#fff",
-																	borderRadius: 4,
-																	fontSize: 14,
-																	fontWeight: idx === 0 ? "bold" : "normal",
-																}}
-															>
-																{note.artName}{note.octave}
-																{notes.length > 1 && idx === 0 && " (常用)"}
-															</span>
-														))}
-													</div>
-												</td>
-											</tr>
-										)
-									})}
-								</tbody>
-							</table>
 						</div>
 
 						{/* getNoteByIntervalNum */}
@@ -542,7 +475,8 @@ const ScaleClassTest = () => {
 							</table>
 						</div>
 					</div>
-				)}
+					)
+				})()}
 
 				{/* 和弦查询 */}
 					{selectedTab === "chords" && (
@@ -564,7 +498,7 @@ const ScaleClassTest = () => {
 										</tr>
 									</thead>
 									<tbody>
-										{testDegrees.map(degree => {
+										{testDegrees.filter(d => isNotNil(scale.degreeToPianoKeyId[d as 1|2|3|4|5|6|7])).map(degree => {
 											const results = scale.getScaleDegreeChord3(degree)
 											const rootId = scale.getPianoKeyIdByDegree(degree)
 											return (
@@ -582,14 +516,14 @@ const ScaleClassTest = () => {
 																fontSize: 13,
 																fontWeight: "bold",
 															}}>
-																{PIANO_KEY_NAMES[r.pianoKeyIdRoot]}{r.isChordFormula === false ? `·${r.cnName}` : r.formulaId}
+																{PIANO_KEY_NAMES[r.rootPianoKeyId]}{r.isChordFormula === false ? `·${r.cnName}` : r.formulaId}
 															</span>
 														))}
 													</td>
 													<td style={{ padding: 8, fontFamily: "monospace" }}>
 														{results.map((r: I_ChordFindResult, i: number) => (
 															<span key={i} style={{ display: "block", fontSize: 13 }}>
-																{PIANO_KEY_NAMES[r.pianoKeyIdRoot]}
+																{PIANO_KEY_NAMES[r.rootPianoKeyId]}
 																{!r.isRootPosition && <span style={{ color: "#999", marginLeft: 4 }}>(转位)</span>}
 															</span>
 														))}
@@ -650,7 +584,7 @@ const ScaleClassTest = () => {
 										</tr>
 									</thead>
 									<tbody>
-										{testDegrees.map(degree => {
+										{testDegrees.filter(d => isNotNil(scale.degreeToPianoKeyId[d as 1|2|3|4|5|6|7])).map(degree => {
 											const results = scale.getScaleDegreeChord7(degree)
 											const rootId = scale.getPianoKeyIdByDegree(degree)
 											return (
@@ -668,14 +602,14 @@ const ScaleClassTest = () => {
 																fontSize: 13,
 																fontWeight: "bold",
 															}}>
-																{PIANO_KEY_NAMES[r.pianoKeyIdRoot]}{r.isChordFormula === false ? `·${r.cnName}` : r.formulaId}
+																{PIANO_KEY_NAMES[r.rootPianoKeyId]}{r.isChordFormula === false ? `·${r.cnName}` : r.formulaId}
 															</span>
 														))}
 													</td>
 													<td style={{ padding: 8, fontFamily: "monospace" }}>
 														{results.map((r: I_ChordFindResult, i: number) => (
 															<span key={i} style={{ display: "block", fontSize: 13 }}>
-																{PIANO_KEY_NAMES[r.pianoKeyIdRoot]}
+																{PIANO_KEY_NAMES[r.rootPianoKeyId]}
 																{!r.isRootPosition && <span style={{ color: "#999", marginLeft: 4 }}>(转位)</span>}
 															</span>
 														))}
@@ -723,65 +657,61 @@ const ScaleClassTest = () => {
 						</div>
 					)}
 
-					{/* 统计信息 */}
-				{selectedTab === "stats" && (
+					{/* 统计信息（来自第三层 preferredSpelling） */}
+				{selectedTab === "stats" && (() => {
+					const sp = scale.getPreferredSpelling()
+					return (
 					<div style={{ padding: 16 }}>
-						<h3 style={{ marginTop: 0 }}>统计信息</h3>
+						<h3 style={{ marginTop: 0 }}>统计信息（第三层首选拼写）</h3>
 
 						<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 16 }}>
-							{/* naturalNotesNum */}
 							<div style={{ padding: 16, background: "#d4edda", border: "1px solid #c3e6cb", borderRadius: 6 }}>
 								<div style={{ fontSize: 12, color: "#155724" }}>naturalNotesNum</div>
 								<div style={{ fontSize: 32, fontWeight: "bold", color: "#155724" }}>
-									{scale.naturalNotesNum}
+									{sp.naturalNotesNum}
 								</div>
 								<div style={{ fontSize: 13, color: "#155724" }}>自然音数量</div>
 							</div>
 
-							{/* alteredNotesNum */}
 							<div style={{ padding: 16, background: "#f8d7da", border: "1px solid #f5c6cb", borderRadius: 6 }}>
 								<div style={{ fontSize: 12, color: "#721c24" }}>alteredNotesNum</div>
 								<div style={{ fontSize: 32, fontWeight: "bold", color: "#721c24" }}>
-									{scale.alteredNotesNum}
+									{sp.alteredNotesNum}
 								</div>
 								<div style={{ fontSize: 13, color: "#721c24" }}>变化音数量</div>
 							</div>
 
-							{/* sharpOrFlatNotesNum */}
 							<div style={{ padding: 16, background: "#fff3cd", border: "1px solid #ffeaa7", borderRadius: 6 }}>
-								<div style={{ fontSize: 12, color: "#856404" }}>sharpOrFlatNotesNum</div>
+								<div style={{ fontSize: 12, color: "#856404" }}>singleAlteredNum</div>
 								<div style={{ fontSize: 32, fontWeight: "bold", color: "#856404" }}>
-									{scale.sharpOrFlatNotesNum}
+									{sp.singleAlteredNum}
 								</div>
 								<div style={{ fontSize: 13, color: "#856404" }}>单升降号音</div>
 							</div>
 
-							{/* doubleSharpOrFlatNotesNum */}
 							<div style={{ padding: 16, background: "#e2e3e5", border: "1px solid #d6d8db", borderRadius: 6 }}>
-								<div style={{ fontSize: 12, color: "#383d41" }}>doubleSharpOrFlatNotesNum</div>
+								<div style={{ fontSize: 12, color: "#383d41" }}>doubleAlteredNum</div>
 								<div style={{ fontSize: 32, fontWeight: "bold", color: "#383d41" }}>
-									{scale.doubleSharpOrFlatNotesNum}
+									{sp.doubleAlteredNum}
 								</div>
 								<div style={{ fontSize: 13, color: "#383d41" }}>双升降号音</div>
 							</div>
 
-							{/* isTonicReplaced */}
 							<div style={{
 								padding: 16,
-								background: scale.isTonicReplaced ? "#f8d7da" : "#d4edda",
-								border: scale.isTonicReplaced ? "1px solid #f5c6cb" : "1px solid #c3e6cb",
+								background: sp.isTheoretical ? "#f8d7da" : "#d4edda",
+								border: sp.isTheoretical ? "1px solid #f5c6cb" : "1px solid #c3e6cb",
 								borderRadius: 6,
 							}}>
-								<div style={{ fontSize: 12, color: scale.isTonicReplaced ? "#721c24" : "#155724" }}>isTonicReplaced</div>
-								<div style={{ fontSize: 32, fontWeight: "bold", color: scale.isTonicReplaced ? "#721c24" : "#155724" }}>
-									{scale.isTonicReplaced ? "true" : "false"}
+								<div style={{ fontSize: 12, color: sp.isTheoretical ? "#721c24" : "#155724" }}>isTheoretical</div>
+								<div style={{ fontSize: 32, fontWeight: "bold", color: sp.isTheoretical ? "#721c24" : "#155724" }}>
+									{sp.isTheoretical ? "true" : "false"}
 								</div>
-								<div style={{ fontSize: 13, color: scale.isTonicReplaced ? "#721c24" : "#155724" }}>
-									{scale.isTonicReplaced ? "全变化音（根音被替换）" : "含有自然音"}
+								<div style={{ fontSize: 13, color: sp.isTheoretical ? "#721c24" : "#155724" }}>
+									{sp.isTheoretical ? "理论调" : "实用调"}
 								</div>
 							</div>
 
-							{/* pianoKeyIds length */}
 							<div style={{ padding: 16, background: "#e8f4fd", border: "1px solid #b3d9ff", borderRadius: 6 }}>
 								<div style={{ fontSize: 12, color: "#004085" }}>音级总数</div>
 								<div style={{ fontSize: 32, fontWeight: "bold", color: "#004085" }}>
@@ -793,7 +723,7 @@ const ScaleClassTest = () => {
 
 						{/* 统计详情 */}
 						<div style={{ marginTop: 24, padding: 16, background: "#f8f9fa", borderRadius: 6 }}>
-							<h4 style={{ marginTop: 0 }}>变音值分布</h4>
+							<h4 style={{ marginTop: 0 }}>相对自然大调变音分布</h4>
 							<table style={{ width: "100%", borderCollapse: "collapse" }}>
 								<thead>
 									<tr style={{ background: "#e9ecef" }}>
@@ -805,9 +735,10 @@ const ScaleClassTest = () => {
 								</thead>
 								<tbody>
 									{[-2, -1, 0, 1, 2].map(alter => {
-										const degrees = toPairs(scale.degreeAlterationsMap)
-											.filter(([_, v]) => v === alter)
-											.map(([d]) => parseInt(d))
+										const degrees = scale.degreeAlterations
+											.map((v, idx) => ({ d: idx + 1, v }))
+											.filter(({ v }) => v === alter)
+											.map(({ d }) => d)
 										return (
 											<tr key={alter} style={{ borderBottom: "1px solid #dee2e6" }}>
 												<td style={{ padding: 8, fontFamily: "monospace" }}>{alter}</td>
@@ -825,7 +756,8 @@ const ScaleClassTest = () => {
 							</table>
 						</div>
 					</div>
-				)}
+					)
+				})()}
 			</div>
 		</div>
 	)

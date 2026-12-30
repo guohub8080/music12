@@ -114,28 +114,3 @@ export type I_IntervalToPianoKeyObj = {
 export type I_IntervalToPianoKeyId = {
   [degree: number]: I_IntervalToPianoKeyObj
 }
-
-export type I_ChordNoteMeta = {
-  step: string
-  alter: number
-  octaveGapToRoot: number
-}
-
-export type I_ChordRootVariantMeta = {
-  rootNoteStep: string
-  rootNoteAlter: number
-  isRootNoteNormal: boolean
-  isValid: boolean
-  notesMap: Record<number, I_ChordNoteMeta>
-}
-
-export type I_ChordInstanceMeta = {
-  pianoKeyIdRoot: number
-  chordFormulaId: string
-  notes: I_ChordRootVariantMeta[]
-  pianoKeyIds: number[]
-  pianoKeyIdsSorted: number[]
-  notesNum: number
-  pianoKeyIdToInterval: I_PianoKeyIdToInterval
-  intervalToPianoKeyId: I_IntervalToPianoKeyId
-}

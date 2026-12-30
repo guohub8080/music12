@@ -59,7 +59,7 @@ C6  (maj6@0) = C - E - G - A → pianoKeyIdsSorted = [0, 4, 7, 9]
 Am7 (min7@9) = A - C - E - G → pianoKeyIdsSorted = [0, 4, 7, 9]
 ```
 
-在反向识别时，`findChord` 会同时保留这两种合法解释，并允许你通过 `rootNoteLocation` 或 `scoreChroma` 的 `bassChroma` 低音通道消歧。
+在反向识别时，`findChord` 会同时保留这两种合法解释，并自动标注客观的 `bassPianoKeyId`、`isRootPosition` 与 `isInversion` 真值；你也可以通过 `rootPianoKeyId`、`onlyRootPosition` 或 `scoreChroma` 的 `bassChroma` 低音通道消歧。
 
 ## 第一个例子
 
@@ -82,7 +82,7 @@ console.log(c13.scoreSymbol)                     // "13#11"
 const lydian = Chord.fromSymbol("Cmaj7#11")
 console.log(lydian.toSkeleton().scoreSymbol)     // "maj7"（一键剥离装饰退回骨架）
 
-// 创建调式
+// 创建调式（45 唯一结构 × 63 文化角色档案，支持传 "NATURAL_MAJOR" / "IONIAN" / "QING_YUE_GONG" 等）
 const cMajor = getScale("C", 0, "NATURAL_MAJOR")
 console.log(cMajor.pianoKeyIds)                  // [0, 2, 4, 5, 7, 9, 11]
 ```
@@ -92,13 +92,18 @@ console.log(cMajor.pianoKeyIds)                  // [0, 2, 4, 5, 7, 9, 11]
 ```ts
 import { findChord, findChordWeighted, formatChordSymbol } from "music12"
 
-// 离散 3–7 音键集：O(1) 哈希表直查
-const exact = findChord([60, 64, 67, 70])        // C-E-G-Bb
-console.log(exact[0].formulaId)                  // "dom7"
+// 离散 3–7 音键集：O(1) 哈希表直查，自动携带 bassPianoKeyId / isRootPosition / isInversion
+const exact = findChord([60, 64, 67, 70], { onlyRootPosition: true }) // C-E-G-Bb 原位
+console.log(exact[0].formulaId)                                       // "dom7"
 
-// 指定根音区分等和弦（maj6 vs min7）
-const onlyC6 = findChord([60, 64, 67, 69], { rootNoteLocation: 0 })
-console.log(onlyC6[0].formulaId)                 // "maj6"
+// 指定根音或只留原位，区分等和弦（maj6 vs min7）
+const onlyC6 = findChord([60, 64, 67, 69], { rootPianoKeyId: 0 })
+const rootOnly = findChord([60, 64, 67, 69], { onlyRootPosition: true })
+console.log(onlyC6[0].formulaId, rootOnly[0].formulaId) // "maj6" "maj6"
+
+// 转位结果零胶水直传 formatChordSymbol
+const inv = findChord([64, 67, 72]).find(r => r.type === "chord" && r.isExact)!
+console.log(formatChordSymbol(inv))              // "C/E"
 
 // 带权 MIDI 窗口（支持 2 音 C5 强力和弦与带经过音噪声的多音窗口）
 const power = findChordWeighted([{ midi: 60 }, { midi: 67 }])
@@ -124,9 +129,9 @@ for (let degree = 1; degree <= 7; degree++) {
 | 7/12 双进制的设计根基 | [Radix](./02-radix.md) |
 | 音符、等音、`pitchValue` 八度规则 | [Note](./03-note.md) |
 | 音程、度数、半音间距 | [Interval](./04-interval.md) |
-| 18 骨架和弦构造、两级剥离、符号解析 | [Chord](./05-chord.md) |
+| 18 骨架和弦构造、第三层拼写与符号解析 | [Chord](./05-chord.md) |
 | 97 条标准和弦图鉴与多维标签系统 | [ChordFormula](./06-chord-formula.md) |
-| 63 种调式、顺阶和弦、度数与调号查询 | [Scale](./07-scale.md) |
-| 反向识别、连续 Chroma 打分、记谱格式化与简化 | [Find](./08-find.md) |
+| 45 唯一调式结构、63 档案卡、第三层拼写与顺阶和弦 | [Scale](./07-scale.md) |
+| 反向识别、对偶包含反查、Chroma 打分、格式化与简化 | [Find](./08-find.md) |
 | 工厂函数 | [Factory](./09-factory.md) |
 | 五度圈与调号导航 | [进阶模块](./10-advanced.md) |

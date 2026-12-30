@@ -426,3 +426,51 @@ describe("v6.0 scoreChroma / findChordWeighted 连续权重打分引擎", () => 
     }
   })
 })
+
+describe("v6.0 全链路零胶水直通 (T_ChordDisplayTarget)", () => {
+  it("parseChordSymbol / findChord / findNotesInChords / scoreChroma / simplifyChord 零转换直传格式化", async () => {
+    const { findChord, findNotesInChords, Scale, spellingToNotes } = await import("../../typescript")
+
+    // parseChordSymbol 直通（含斜杠低音与 N.C./X 哨兵）
+    expect(formatChordSymbol(parseChordSymbol("G7/B"))).toBe("G7/B")
+    expect(formatChordSymbol(parseChordSymbol("N.C."))).toBe("N.C.")
+    expect(formatChordSymbol(parseChordSymbol("X"))).toBe("X")
+    expect(formatChordDegree(parseChordSymbol("N.C."), { tonicPianoKeyId: 0, mode: "major" })).toBe("N.C.")
+    expect(formatChordDegree(parseChordSymbol("X"), { tonicPianoKeyId: 0, mode: "major" })).toBe("X")
+    expect(() => simplifyChord(parseChordSymbol("N.C."), 1)).toThrow(ChordError)
+    expect(() => simplifyChord(parseChordSymbol("X"), 1)).toThrow(ChordError)
+
+    // findChord 转位结果直通 formatChordSymbol → C/E
+    const [invC] = findChord([64, 67, 72]).filter(
+      (r): r is Extract<typeof r, { type: "chord" }> => r.type === "chord" && r.isExact,
+    )
+    expect(formatChordSymbol(invC)).toBe("C/E")
+    expect(formatChordDegree(invC, { tonicPianoKeyId: 0, mode: "major" })).toBe("I/3")
+
+    // findNotesInChords 结果直通 formatChordSymbol（保留完整 formulaId 如 C9 而非退化为 C7）
+    const c9Hit = findNotesInChords(["C", "E", "D"], { scope: "all" }).find(
+      r => r.rootPianoKeyId === 0 && r.formulaId === "dom9",
+    )
+    expect(c9Hit).toBeDefined()
+    expect(formatChordSymbol(c9Hit!)).toBe("C9")
+
+    // scoreChroma 候选结果直通 formatChordSymbol
+    const [cMajHit] = scoreChroma([1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0])
+    expect(formatChordSymbol(cMajHit)).toBe("C")
+
+    // simplifyChord 结果直通 formatChordSymbol（保留 Level 1 变音如 maj7#5）
+    const lvl1 = simplifyChord({ rootPianoKeyId: 0, formulaId: "maj9#5" }, 1)
+    expect(formatChordSymbol(lvl1)).toBe("Cmaj7#5")
+
+    // 第三层 ChordSpelling 无 -0、spellingToNotes 精确八度
+    const fmSp = new Chord(5, "min3").getPreferredSpelling()
+    expect(Object.is(fmSp.notes[1].octaveOffset, 0)).toBe(true)
+    expect(spellingToNotes(fmSp, 4).map(n => n.pitchValue)).toEqual([53, 56, 60])
+
+    // 第三层 ScaleSpelling 白键 isNormal 防篡夺
+    const bLyd = new Scale(11, "LYDIAN").getPreferredSpelling()
+    expect(bLyd.rootStep).toBe("B")
+    expect(bLyd.rootAlter).toBe(0)
+  })
+})
+

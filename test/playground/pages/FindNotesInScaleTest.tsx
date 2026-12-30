@@ -1,6 +1,6 @@
-import { isNil, isNotNil } from 'es-toolkit/predicate'
+import { isNil } from 'es-toolkit/predicate'
 import { toPairs } from "es-toolkit/compat"
-import { findNoteDegreeInAllScales, SCALE_MODE, SCALE_MODE_GROUPS, type I_NoteDegreeInScale, type T_ScaleModeId } from "@find/index"
+import { findNotesInScales, SCALE_MODE, SCALE_MODE_GROUPS, type I_NotesInScaleResult, type T_ScaleModeId } from "@find/index"
 import { useState } from "react"
 
 const PIANO_KEY_NAMES = ["C", "C#/Db", "D", "D#/Eb", "E", "F", "F#/Gb", "G", "G#/Ab", "A", "A#/Bb", "B"]
@@ -14,9 +14,9 @@ const GROUP_NAMES: Record<string, string> = {
 	MELODIC_MINOR: "旋律小调",
 	DOUBLE_HARMONIC: "双重和声",
 	CHINESE_PENTATONIC: "中国五声",
-	CHINESE_YAYUE: "雅乐",
-	CHINESE_QINGYUE: "清乐",
-	CHINESE_YANYUE: "燕乐",
+	NEAPOLITAN: "那不勒斯",
+	HUNGARIAN: "匈牙利",
+	SYMMETRIC_HEXATONIC: "对称六声",
 }
 
 // 调式中文名称
@@ -50,32 +50,18 @@ const MODE_NAMES: Record<string, string> = {
 	JUE: "角",
 	ZHI: "徵",
 	YU: "羽",
-	YA_YUE_GONG: "雅乐·宫",
-	YA_YUE_SHANG: "雅乐·商",
-	YA_YUE_JUE: "雅乐·角",
-	YA_YUE_ZHI: "雅乐·徵",
-	YA_YUE_YU: "雅乐·羽",
-	QING_YUE_GONG: "清乐·宫",
-	QING_YUE_SHANG: "清乐·商",
-	QING_YUE_JUE: "清乐·角",
-	QING_YUE_ZHI: "清乐·徵",
-	QING_YUE_YU: "清乐·羽",
-	YAN_YUE_GONG: "燕乐·宫",
-	YAN_YUE_SHANG: "燕乐·商",
-	YAN_YUE_JUE: "燕乐·角",
-	YAN_YUE_ZHI: "燕乐·徵",
-	YAN_YUE_YU: "燕乐·羽",
 }
 
 const FindNotesInScaleTest = () => {
 	const [selectedKey, setSelectedKey] = useState<number>(4) // 默认 E
 	const [selectedModes, setSelectedModes] = useState<T_ScaleModeId[]>([]) // 默认空=全部
 	const [selectedGroup, setSelectedGroup] = useState<string | null>(null)
-	const [results, setResults] = useState<I_NoteDegreeInScale[]>([])
+	const [results, setResults] = useState<I_NotesInScaleResult[]>([])
 
 	const handleSearch = () => {
 		setResults(
-			findNoteDegreeInAllScales(selectedKey, {
+			findNotesInScales(selectedKey, {
+				scope: "all",
 				scaleModeIds: selectedModes.length > 0 ? selectedModes : undefined,
 			})
 		)
@@ -101,12 +87,12 @@ const FindNotesInScaleTest = () => {
 
 	// 按调式分组
 	const groupedResults = results.reduce((acc, result) => {
-		if (!acc[result.scale.scaleModeId]) {
-			acc[result.scale.scaleModeId] = []
+		if (!acc[result.scaleModeId]) {
+			acc[result.scaleModeId] = []
 		}
-		acc[result.scale.scaleModeId].push(result)
+		acc[result.scaleModeId].push(result)
 		return acc
-	}, {} as Record<string, I_NoteDegreeInScale[]>)
+	}, {} as Record<string, I_NotesInScaleResult[]>)
 
 	const degreeName = (degree: number): string => {
 		const names = ["根音", "二度", "三度", "四度", "五度", "六度", "七度"]
@@ -265,7 +251,7 @@ const FindNotesInScaleTest = () => {
 				</div>
 			)}
 
-			{toPairs(groupedResults).map(([modeId, modeResults]) => (
+			{Object.entries(groupedResults).map(([modeId, modeResults]) => (
 				<div key={modeId} style={{ marginBottom: 24 }}>
 					<h3 style={{ marginTop: 0, marginBottom: 12, fontSize: 16 }}>
 						{MODE_NAMES[modeId] || modeId} <span style={{ color: "#999", fontSize: 12 }}> ({modeId})</span>
@@ -281,12 +267,13 @@ const FindNotesInScaleTest = () => {
 						</thead>
 						<tbody>
 							{modeResults.map((result, i) => {
-								const alterSymbol = result.alter === 0 ? "" : result.alter === 1 ? "#" : result.alter === -1 ? "♭" : result.alter === 2 ? "×" : "𝄫"
+								const m = result.matchedNotes[0]
+								const alterSymbol = m.alter === 0 ? "" : m.alter === 1 ? "#" : m.alter === -1 ? "♭" : m.alter === 2 ? "×" : "𝄫"
 								return (
 									<tr key={i} style={{ background: i % 2 === 0 ? "#fff" : "#f8f8f8" }}>
 										<td style={{ padding: 8, border: "1px solid #ccc", fontWeight: 500 }}>
 											<code style={{ background: "#f0f0f0", padding: "2px 6px", borderRadius: 3 }}>
-												{PIANO_KEY_NAMES[result.scale.pianoKeyIdRoot]}
+												{PIANO_KEY_NAMES[result.rootPianoKeyId]}
 											</code>
 										</td>
 										<td style={{ padding: 8, border: "1px solid #ccc", textAlign: "center" }}>
@@ -299,27 +286,27 @@ const FindNotesInScaleTest = () => {
 												fontWeight: "bold",
 												fontSize: 12,
 											}}>
-												{result.alter === 0 ? result.degree : alterSymbol + result.degree}
+												{m.alter === 0 ? m.degree : alterSymbol + m.degree}
 											</span>
 											<span style={{ marginLeft: 6, color: "#666", fontSize: 12 }}>
-												{degreeName(result.degree)}
+												{degreeName(m.degree)}
 											</span>
 										</td>
 										<td style={{ padding: 8, border: "1px solid #ccc", textAlign: "center" }}>
 											<span style={{
 												display: "inline-block",
-												background: result.alter === 0 ? "#e9ecef" : result.alter > 0 ? "#fff3cd" : "#f8d7da",
-												color: result.alter === 0 ? "#6c757d" : result.alter > 0 ? "#856404" : "#721c24",
+												background: m.alter === 0 ? "#e9ecef" : m.alter > 0 ? "#fff3cd" : "#f8d7da",
+												color: m.alter === 0 ? "#6c757d" : m.alter > 0 ? "#856404" : "#721c24",
 												padding: "4px 8px",
 												borderRadius: 4,
 												fontSize: 13,
-												fontWeight: result.alter === 0 ? "normal" : "bold",
+												fontWeight: m.alter === 0 ? "normal" : "bold",
 											}}>
-												{result.alter === 0 ? "自然" : result.alter > 0 ? "升" : "降"} ({result.alter})
+												{m.alter === 0 ? "自然" : m.alter > 0 ? "升" : "降"} ({m.alter})
 											</span>
 										</td>
 										<td style={{ padding: 8, border: "1px solid #ccc", fontSize: 11, fontFamily: "monospace" }}>
-											[{result.scale.pianoKeyIds.map((id) => PIANO_KEY_NAMES[id]).join(", ")}]
+											[{result.pianoKeyIds.map((id) => PIANO_KEY_NAMES[id]).join(", ")}]
 										</td>
 									</tr>
 								)

@@ -519,7 +519,7 @@ const FindComplexChordTest = () => {
 										}}>
 											<td style={{ padding: 8, border: "1px solid #ccc", fontWeight: 500 }}>
 												<code style={{ background: "#f0f0f0", padding: "2px 6px", borderRadius: 3, fontSize: 13 }}>
-													{getNoteName(match.pianoKeyIdRoot)} {match.isChordFormula === false ? `·${match.cnName}` : match.formulaId}
+													{getNoteName(match.rootPianoKeyId)} {match.isChordFormula === false ? `·${match.cnName}` : match.formulaId}
 												</code>
 											</td>
 											<td style={{ padding: 8, border: "1px solid #ccc" }}>
@@ -541,15 +541,15 @@ const FindComplexChordTest = () => {
 												)}
 											</td>
 											<td style={{ padding: 8, border: "1px solid #ccc" }}>
-												[{renderNoteList(result.midiPitches.map((m: number) => m % 12), match.pianoKeyIdRoot)}]
+												[{renderNoteList(result.midiPitches.map((m: number) => m % 12), match.rootPianoKeyId)}]
 												<span style={{ marginLeft: 6 }}>
-													({renderIdList(result.midiPitches.map((m: number) => m % 12), match.pianoKeyIdRoot)})
+													({renderIdList(result.midiPitches.map((m: number) => m % 12), match.rootPianoKeyId)})
 												</span>
 											</td>
 											<td style={{ padding: 8, border: "1px solid #ccc", fontSize: 11 }}>
-												[{renderNoteList(match.chord?.pianoKeyIdsSorted ?? [], match.pianoKeyIdRoot)}]
+												[{renderNoteList(match.chord?.pianoKeyIdsSorted ?? [], match.rootPianoKeyId)}]
 												<span style={{ marginLeft: 6 }}>
-													({renderIdList(match.chord?.pianoKeyIdsSorted ?? [], match.pianoKeyIdRoot)})
+													({renderIdList(match.chord?.pianoKeyIdsSorted ?? [], match.rootPianoKeyId)})
 												</span>
 											</td>
 											<td style={{ padding: 8, border: "1px solid #ccc", fontSize: 11 }}>

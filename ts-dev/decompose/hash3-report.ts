@@ -129,7 +129,7 @@ for (const tier of [1, 2, 3, 4, 5, 6]) {
 
     for (const r of results) {
       // set 条目显示「根音 + cnName + [Forte编号]」(如 C·半音簇[3-1]),chord 条目显示「根音 + 公式id」
-      const display = !r.isChordFormula ? `${r.pianoKeySymbolRoot}·${r.cnName}[${defaultTo(SET_DEFS[r.formulaId]?.forte, "?")}]` : `${r.pianoKeySymbolRoot}${r.formulaId}`
+      const display = !r.isChordFormula ? `${r.rootPianoKeySymbol}·${r.cnName}[${defaultTo(SET_DEFS[r.formulaId]?.forte, "?")}]` : `${r.rootPianoKeySymbol}${r.formulaId}`
       // set 条目的变换列显示度数音记谱(scoreDisplay 原子渲染,如 ♭2·4);chord 条目显示变换记号
       const transformText = renderTransform(r.transform)
       const trans = !r.isChordFormula ? renderSd(r.scoreDisplay) : (transformText === "" ? "—" : transformText)
@@ -147,7 +147,7 @@ for (const tier of [1, 2, 3, 4, 5, 6]) {
       lines.push(`| tier | 和弦 | 变换 | cost |`)
       lines.push(`|---|---|---|---|`)
       for (const e of dropped) {
-        const display = !e.isChordFormula ? `${e.pianoKeySymbolRoot}·${e.cnName}[${defaultTo(SET_DEFS[e.formulaId]?.forte, "?")}]` : `${e.pianoKeySymbolRoot}${e.formulaId}`
+        const display = !e.isChordFormula ? `${e.rootPianoKeySymbol}·${e.cnName}[${defaultTo(SET_DEFS[e.formulaId]?.forte, "?")}]` : `${e.rootPianoKeySymbol}${e.formulaId}`
         const dropTransform = renderTransform(e.transform)
         lines.push(`| ${defaultTo(TIER_EMOJI[e.tier], "🔴")}${e.tier} | ~~${display}~~ | ${dropTransform === "" ? "—" : dropTransform} | ${e.cost} |`)
       }

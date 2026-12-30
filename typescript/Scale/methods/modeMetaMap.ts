@@ -1,12 +1,16 @@
-import { isNil, isNotNil } from 'es-toolkit/predicate';
-import { Scale } from "@scale/cls/ScaleClass"
-import type { T_ScaleModeId } from "@scale/static/scaleModeTypes"
+import { isNotNil } from "es-toolkit/predicate"
 import type { T_IntervalType } from "@common/static/INTERVAL_TYPES"
-import { SCALE_MODE_IDS } from "@scale/static/scaleModeTypes"
+import {
+  SCALE_MODE_ALIAS_MAP,
+  SCALE_MODE_META_MAP,
+  SCALE_PROFILE_MAP,
+} from "@scale-mode/static/scale-mode-data"
+import {
+  SCALE_PROFILE_IDS,
+  type T_ScaleModeAlias,
+} from "@scale-mode/static/types"
 
-/**
- * 调式元数据条目
- */
+/** 调式元数据条目 */
 export interface I_ModeMetaEntry {
   name: string
   type: string
@@ -14,19 +18,19 @@ export interface I_ModeMetaEntry {
 }
 
 /**
- * 调式元数据缓存（按 scaleModeId 全称索引）
- *
- * 模块加载时构建一次，覆盖全部调式(SCALE_MODE_IDS 驱动,当前 60)
- * （用 C 为根音构造，因为 name/type/intervalList 与根音无关）。
+ * 调式元数据缓存（按 63 个档案 ID 全称索引，零 Scale 实例开销）
  */
 const buildModeMetaMap = (): Record<string, I_ModeMetaEntry> => {
   const map: Record<string, I_ModeMetaEntry> = {}
-  for (const modeId of SCALE_MODE_IDS) {
-    const scaleMode = new Scale(0, modeId as T_ScaleModeId).scaleMode
-    map[modeId] = {
-      name: scaleMode.name,
-      type: scaleMode.type,
-      intervalList: scaleMode.intervalList,
+  for (const profileId of SCALE_PROFILE_IDS) {
+    const profile = SCALE_PROFILE_MAP[profileId]
+    const mode = SCALE_MODE_META_MAP[profile.canonicalModeId]
+    map[profileId] = {
+      name: profile.cnName,
+      type: mode.tonicQuality,
+      intervalList: mode.degreeIntervals
+        .slice(1)
+        .map(item => (isNotNil(item) ? ([item[0], item[1]] as [T_IntervalType, number]) : null)),
     }
   }
   return map
@@ -34,25 +38,21 @@ const buildModeMetaMap = (): Record<string, I_ModeMetaEntry> => {
 
 export const MODE_META_MAP = buildModeMetaMap()
 
-/**
- * 缩写别名（向后兼容旧调用方）
- * 旧版用 3-4 字母缩写查询，保留这些别名
- */
+/** 缩写与古典上下行便利别名 */
 const ABBR_ALIAS: Record<string, string> = {
   MAJ: "NATURAL_MAJOR",
-  ION: "NATURAL_MAJOR",
+  ION: "IONIAN",
   DOR: "DORIAN",
   PHR: "PHRYGIAN",
   LYD: "LYDIAN",
   MLY: "MIXOLYDIAN",
   MIN: "NATURAL_MINOR",
-  AEO: "NATURAL_MINOR",
+  AEO: "AEOLIAN",
   LOC: "LOCRIAN",
   HMAJ: "HARMONIC_MAJOR",
   MMAJ: "MELODIC_MAJOR_DESCENDING",
   HMIN: "HARMONIC_MINOR",
   MMIN: "MELODIC_MINOR_ASCENDING",
-  // 中国五声缩写(mtkit t_scaleMode 18 键补齐2)
   CG: "GONG",
   CS: "SHANG",
   CJ: "JUE",
@@ -61,11 +61,14 @@ const ABBR_ALIAS: Record<string, string> = {
 }
 
 /**
- * 解析 modeKey：支持全称（NATURAL_MAJOR）和缩写（MAJ）
- * @throws 无效 modeKey 时抛错
+ * 解析 modeKey：支持 45 唯一结构 ID、63 档案 ID、上下行便利别名与缩写
  */
 export const resolveModeKey = (modeKey: string): string => {
   if (isNotNil(MODE_META_MAP[modeKey])) return modeKey
+  const melodicAlias = (SCALE_MODE_ALIAS_MAP as Record<string, string>)[
+    modeKey as T_ScaleModeAlias
+  ]
+  if (isNotNil(melodicAlias)) return melodicAlias
   const full = ABBR_ALIAS[modeKey]
   if (isNotNil(full)) return full
   throw new Error(`Invalid modeKey: "${modeKey}".`)

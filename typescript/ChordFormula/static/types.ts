@@ -21,6 +21,8 @@ export interface I_ChordFormulaMeta {
   degreeToIntervalMap: { [degree: number]: T_IntervalType }
   notesNum: number
   semitonesList: number[]
+  /** 以 0 为根的 12-bit 键位掩码（u16） */
+  baseKeyMask: number
   name: string
   description?: string
   tags: T_ChordTag[]

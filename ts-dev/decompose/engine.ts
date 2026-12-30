@@ -58,7 +58,7 @@ export const decompose = (sortedIds: number[]): I_Decomposition[] => {
   const results: I_Decomposition[] = []
 
   for (const inst of ALL_CHORD_INSTANCE_META) {
-    const root = inst.pianoKeyIdRoot
+    const root = inst.rootPianoKeyId
     if (!inputSet.has(root)) continue  // 根音必须在输入里
 
     const formulaKeys = new Set(inst.pianoKeyIdsSorted)

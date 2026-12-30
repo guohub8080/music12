@@ -26,6 +26,7 @@
         4,
         7
       ],
+      "keyMask": 145,
       "notesNum": 3
     },
     "expectError": false
@@ -57,6 +58,7 @@
         7,
         10
       ],
+      "keyMask": 1156,
       "notesNum": 3
     },
     "expectError": false
@@ -88,6 +90,7 @@
         5,
         8
       ],
+      "keyMask": 292,
       "notesNum": 3
     },
     "expectError": false
@@ -119,6 +122,7 @@
         5,
         9
       ],
+      "keyMask": 546,
       "notesNum": 3
     },
     "expectError": false
@@ -150,6 +154,7 @@
         6,
         11
       ],
+      "keyMask": 2128,
       "notesNum": 3
     },
     "expectError": false
@@ -181,6 +186,7 @@
         6,
         11
       ],
+      "keyMask": 2128,
       "notesNum": 3
     },
     "expectError": false
@@ -214,6 +220,7 @@
         6,
         10
       ],
+      "keyMask": 1098,
       "notesNum": 4
     },
     "expectError": false
@@ -247,6 +254,7 @@
         8,
         10
       ],
+      "keyMask": 1298,
       "notesNum": 4
     },
     "expectError": false
@@ -280,6 +288,7 @@
         7,
         8
       ],
+      "keyMask": 393,
       "notesNum": 4
     },
     "expectError": false
@@ -313,6 +322,7 @@
         7,
         10
       ],
+      "keyMask": 1162,
       "notesNum": 4
     },
     "expectError": false
@@ -346,6 +356,7 @@
         8,
         10
       ],
+      "keyMask": 1314,
       "notesNum": 4
     },
     "expectError": false
@@ -379,6 +390,7 @@
         8,
         11
       ],
+      "keyMask": 2344,
       "notesNum": 4
     },
     "expectError": false
@@ -412,6 +424,7 @@
         6,
         9
       ],
+      "keyMask": 585,
       "notesNum": 4
     },
     "expectError": false
@@ -445,6 +458,7 @@
         7,
         10
       ],
+      "keyMask": 1220,
       "notesNum": 4
     },
     "expectError": false
@@ -478,6 +492,7 @@
         4,
         9
       ],
+      "keyMask": 533,
       "notesNum": 4
     },
     "expectError": false
@@ -511,6 +526,7 @@
         7,
         9
       ],
+      "keyMask": 660,
       "notesNum": 4
     },
     "expectError": false
@@ -544,6 +560,7 @@
         6,
         11
       ],
+      "keyMask": 2136,
       "notesNum": 4
     },
     "expectError": false
@@ -577,6 +594,7 @@
         10,
         11
       ],
+      "keyMask": 3152,
       "notesNum": 4
     },
     "expectError": false
@@ -615,6 +633,7 @@
         4,
         6
       ],
+      "keyMask": 81,
       "notesNum": 3
     },
     "expectError": false
@@ -656,6 +675,7 @@
         4,
         7
       ],
+      "keyMask": 145,
       "notesNum": 3
     },
     "expectError": false
@@ -699,6 +719,7 @@
         7,
         9
       ],
+      "keyMask": 661,
       "notesNum": 5
     },
     "expectError": false
@@ -742,6 +763,7 @@
         7,
         9
       ],
+      "keyMask": 657,
       "notesNum": 4
     },
     "expectError": false
@@ -783,6 +805,7 @@
         4,
         7
       ],
+      "keyMask": 145,
       "notesNum": 3
     },
     "expectError": false
@@ -825,6 +848,7 @@
         7,
         11
       ],
+      "keyMask": 2257,
       "notesNum": 5
     },
     "expectError": false
@@ -875,6 +899,7 @@
         9,
         11
       ],
+      "keyMask": 2773,
       "notesNum": 7
     },
     "expectError": false
@@ -922,6 +947,7 @@
         7,
         11
       ],
+      "keyMask": 2193,
       "notesNum": 4
     },
     "expectError": false
@@ -967,6 +993,7 @@
         4,
         7
       ],
+      "keyMask": 145,
       "notesNum": 3
     },
     "expectError": false
@@ -1009,6 +1036,7 @@
         7,
         9
       ],
+      "keyMask": 693,
       "notesNum": 6
     },
     "expectError": false
@@ -1049,6 +1077,7 @@
         5,
         7
       ],
+      "keyMask": 181,
       "notesNum": 5
     },
     "expectError": false
@@ -1088,6 +1117,7 @@
         5,
         8
       ],
+      "keyMask": 292,
       "notesNum": 3
     },
     "expectError": false
@@ -1133,6 +1163,7 @@
         8,
         10
       ],
+      "keyMask": 1421,
       "notesNum": 6
     },
     "expectError": false
@@ -1182,6 +1213,7 @@
         7,
         10
       ],
+      "keyMask": 1165,
       "notesNum": 5
     },
     "expectError": false
@@ -1228,6 +1260,7 @@
         4,
         10
       ],
+      "keyMask": 1043,
       "notesNum": 4
     },
     "expectError": false
@@ -1292,6 +1325,702 @@
     },
     "expectError": true,
     "errorContains": "Conflicting"
+  },
+  {
+    "id": "chordSpelling-001",
+    "module": "Chord",
+    "fn": "chordSpelling",
+    "input": {
+      "rootPianoKeyId": 5,
+      "skeletonId": "min3",
+      "method": "preferred",
+      "rootOctave": 4
+    },
+    "output": {
+      "rootStep": "F",
+      "rootAlter": 0,
+      "notes": [
+        {
+          "degree": 1,
+          "step": "F",
+          "alter": 0,
+          "octaveOffset": 0,
+          "pianoKeyId": 5
+        },
+        {
+          "degree": 3,
+          "step": "A",
+          "alter": -1,
+          "octaveOffset": 0,
+          "pianoKeyId": 8
+        },
+        {
+          "degree": 5,
+          "step": "C",
+          "alter": 0,
+          "octaveOffset": 1,
+          "pianoKeyId": 0
+        }
+      ],
+      "naturalNotesNum": 2,
+      "alteredNotesNum": 1,
+      "singleAlteredNum": 1,
+      "doubleAlteredNum": 0,
+      "alterSum": -1,
+      "absAlterSum": 1,
+      "isTheoretical": false,
+      "enharmonicRoot": null,
+      "pitchValues": [
+        53,
+        56,
+        60
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSpelling-002",
+    "module": "Chord",
+    "fn": "chordSpelling",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "dim7",
+      "method": "preferred",
+      "rootOctave": 4
+    },
+    "output": {
+      "rootStep": "C",
+      "rootAlter": 0,
+      "notes": [
+        {
+          "degree": 1,
+          "step": "C",
+          "alter": 0,
+          "octaveOffset": 0,
+          "pianoKeyId": 0
+        },
+        {
+          "degree": 3,
+          "step": "E",
+          "alter": -1,
+          "octaveOffset": 0,
+          "pianoKeyId": 3
+        },
+        {
+          "degree": 5,
+          "step": "G",
+          "alter": -1,
+          "octaveOffset": 0,
+          "pianoKeyId": 6
+        },
+        {
+          "degree": 7,
+          "step": "B",
+          "alter": -2,
+          "octaveOffset": 0,
+          "pianoKeyId": 9
+        }
+      ],
+      "naturalNotesNum": 1,
+      "alteredNotesNum": 3,
+      "singleAlteredNum": 2,
+      "doubleAlteredNum": 1,
+      "alterSum": -4,
+      "absAlterSum": 4,
+      "isTheoretical": true,
+      "enharmonicRoot": null,
+      "pitchValues": [
+        48,
+        51,
+        54,
+        57
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSpelling-003",
+    "module": "Chord",
+    "fn": "chordSpelling",
+    "input": {
+      "rootPianoKeyId": 6,
+      "skeletonId": "dim7",
+      "method": "byRoot",
+      "step": "F",
+      "alter": 1,
+      "rootOctave": 4
+    },
+    "output": {
+      "rootStep": "F",
+      "rootAlter": 1,
+      "notes": [
+        {
+          "degree": 1,
+          "step": "F",
+          "alter": 1,
+          "octaveOffset": 0,
+          "pianoKeyId": 6
+        },
+        {
+          "degree": 3,
+          "step": "A",
+          "alter": 0,
+          "octaveOffset": 0,
+          "pianoKeyId": 9
+        },
+        {
+          "degree": 5,
+          "step": "C",
+          "alter": 0,
+          "octaveOffset": 1,
+          "pianoKeyId": 0
+        },
+        {
+          "degree": 7,
+          "step": "E",
+          "alter": -1,
+          "octaveOffset": 1,
+          "pianoKeyId": 3
+        }
+      ],
+      "naturalNotesNum": 2,
+      "alteredNotesNum": 2,
+      "singleAlteredNum": 2,
+      "doubleAlteredNum": 0,
+      "alterSum": 0,
+      "absAlterSum": 2,
+      "isTheoretical": false,
+      "enharmonicRoot": null,
+      "pitchValues": [
+        54,
+        57,
+        60,
+        63
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSpelling-004",
+    "module": "Chord",
+    "fn": "chordSpelling",
+    "input": {
+      "rootPianoKeyId": 6,
+      "skeletonId": "dim7",
+      "method": "byRoot",
+      "step": "G",
+      "alter": -1,
+      "rootOctave": 4
+    },
+    "output": {
+      "rootStep": "G",
+      "rootAlter": -1,
+      "notes": [
+        {
+          "degree": 1,
+          "step": "G",
+          "alter": -1,
+          "octaveOffset": 0,
+          "pianoKeyId": 6
+        },
+        {
+          "degree": 3,
+          "step": "B",
+          "alter": -2,
+          "octaveOffset": 0,
+          "pianoKeyId": 9
+        },
+        {
+          "degree": 5,
+          "step": "D",
+          "alter": -2,
+          "octaveOffset": 1,
+          "pianoKeyId": 0
+        },
+        {
+          "degree": 7,
+          "step": "F",
+          "alter": -2,
+          "octaveOffset": 1,
+          "pianoKeyId": 3
+        }
+      ],
+      "naturalNotesNum": 0,
+      "alteredNotesNum": 4,
+      "singleAlteredNum": 1,
+      "doubleAlteredNum": 3,
+      "alterSum": -7,
+      "absAlterSum": 7,
+      "isTheoretical": true,
+      "enharmonicRoot": [
+        "F",
+        1
+      ],
+      "pitchValues": [
+        54,
+        57,
+        60,
+        63
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSpelling-005",
+    "module": "Chord",
+    "fn": "chordSpelling",
+    "input": {
+      "rootPianoKeyId": 8,
+      "skeletonId": "aug3",
+      "method": "preferred",
+      "rootOctave": 4
+    },
+    "output": {
+      "rootStep": "A",
+      "rootAlter": -1,
+      "notes": [
+        {
+          "degree": 1,
+          "step": "A",
+          "alter": -1,
+          "octaveOffset": 0,
+          "pianoKeyId": 8
+        },
+        {
+          "degree": 3,
+          "step": "C",
+          "alter": 0,
+          "octaveOffset": 1,
+          "pianoKeyId": 0
+        },
+        {
+          "degree": 5,
+          "step": "E",
+          "alter": 0,
+          "octaveOffset": 1,
+          "pianoKeyId": 4
+        }
+      ],
+      "naturalNotesNum": 2,
+      "alteredNotesNum": 1,
+      "singleAlteredNum": 1,
+      "doubleAlteredNum": 0,
+      "alterSum": -1,
+      "absAlterSum": 1,
+      "isTheoretical": false,
+      "enharmonicRoot": null,
+      "pitchValues": [
+        56,
+        60,
+        64
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSpelling-006",
+    "module": "Chord",
+    "fn": "chordSpelling",
+    "input": {
+      "rootPianoKeyId": 8,
+      "skeletonId": "aug3",
+      "method": "byRoot",
+      "step": "G",
+      "alter": 1,
+      "rootOctave": 4
+    },
+    "output": {
+      "rootStep": "G",
+      "rootAlter": 1,
+      "notes": [
+        {
+          "degree": 1,
+          "step": "G",
+          "alter": 1,
+          "octaveOffset": 0,
+          "pianoKeyId": 8
+        },
+        {
+          "degree": 3,
+          "step": "B",
+          "alter": 1,
+          "octaveOffset": 0,
+          "pianoKeyId": 0
+        },
+        {
+          "degree": 5,
+          "step": "D",
+          "alter": 2,
+          "octaveOffset": 1,
+          "pianoKeyId": 4
+        }
+      ],
+      "naturalNotesNum": 0,
+      "alteredNotesNum": 3,
+      "singleAlteredNum": 2,
+      "doubleAlteredNum": 1,
+      "alterSum": 4,
+      "absAlterSum": 4,
+      "isTheoretical": true,
+      "enharmonicRoot": [
+        "A",
+        -1
+      ],
+      "pitchValues": [
+        56,
+        60,
+        64
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSpelling-007",
+    "module": "Chord",
+    "fn": "chordSpelling",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "dom7",
+      "ops": [
+        {
+          "op": "set",
+          "args": [
+            "#9"
+          ]
+        }
+      ],
+      "method": "preferred",
+      "rootOctave": 4
+    },
+    "output": {
+      "rootStep": "C",
+      "rootAlter": 0,
+      "notes": [
+        {
+          "degree": 1,
+          "step": "C",
+          "alter": 0,
+          "octaveOffset": 0,
+          "pianoKeyId": 0
+        },
+        {
+          "degree": 3,
+          "step": "E",
+          "alter": 0,
+          "octaveOffset": 0,
+          "pianoKeyId": 4
+        },
+        {
+          "degree": 5,
+          "step": "G",
+          "alter": 0,
+          "octaveOffset": 0,
+          "pianoKeyId": 7
+        },
+        {
+          "degree": 7,
+          "step": "B",
+          "alter": -1,
+          "octaveOffset": 0,
+          "pianoKeyId": 10
+        },
+        {
+          "degree": 9,
+          "step": "D",
+          "alter": 1,
+          "octaveOffset": 1,
+          "pianoKeyId": 3
+        }
+      ],
+      "naturalNotesNum": 3,
+      "alteredNotesNum": 2,
+      "singleAlteredNum": 2,
+      "doubleAlteredNum": 0,
+      "alterSum": 0,
+      "absAlterSum": 2,
+      "isTheoretical": false,
+      "enharmonicRoot": null,
+      "pitchValues": [
+        48,
+        52,
+        55,
+        58,
+        63
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSpelling-008",
+    "module": "Chord",
+    "fn": "chordSpelling",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "min7",
+      "ops": [
+        {
+          "op": "set",
+          "args": [
+            9,
+            "b13"
+          ]
+        }
+      ],
+      "method": "preferred",
+      "rootOctave": 4
+    },
+    "output": {
+      "rootStep": "C",
+      "rootAlter": 0,
+      "notes": [
+        {
+          "degree": 1,
+          "step": "C",
+          "alter": 0,
+          "octaveOffset": 0,
+          "pianoKeyId": 0
+        },
+        {
+          "degree": 3,
+          "step": "E",
+          "alter": -1,
+          "octaveOffset": 0,
+          "pianoKeyId": 3
+        },
+        {
+          "degree": 5,
+          "step": "G",
+          "alter": 0,
+          "octaveOffset": 0,
+          "pianoKeyId": 7
+        },
+        {
+          "degree": 7,
+          "step": "B",
+          "alter": -1,
+          "octaveOffset": 0,
+          "pianoKeyId": 10
+        },
+        {
+          "degree": 9,
+          "step": "D",
+          "alter": 0,
+          "octaveOffset": 1,
+          "pianoKeyId": 2
+        },
+        {
+          "degree": 13,
+          "step": "A",
+          "alter": -1,
+          "octaveOffset": 1,
+          "pianoKeyId": 8
+        }
+      ],
+      "naturalNotesNum": 3,
+      "alteredNotesNum": 3,
+      "singleAlteredNum": 3,
+      "doubleAlteredNum": 0,
+      "alterSum": -3,
+      "absAlterSum": 3,
+      "isTheoretical": false,
+      "enharmonicRoot": null,
+      "pitchValues": [
+        48,
+        51,
+        55,
+        58,
+        62,
+        68
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSpelling-009",
+    "module": "Chord",
+    "fn": "chordSpelling",
+    "input": {
+      "rootPianoKeyId": 6,
+      "skeletonId": "maj3",
+      "method": "preferred",
+      "prefer": "flat",
+      "rootOctave": 4
+    },
+    "output": {
+      "rootStep": "G",
+      "rootAlter": -1,
+      "notes": [
+        {
+          "degree": 1,
+          "step": "G",
+          "alter": -1,
+          "octaveOffset": 0,
+          "pianoKeyId": 6
+        },
+        {
+          "degree": 3,
+          "step": "B",
+          "alter": -1,
+          "octaveOffset": 0,
+          "pianoKeyId": 10
+        },
+        {
+          "degree": 5,
+          "step": "D",
+          "alter": -1,
+          "octaveOffset": 1,
+          "pianoKeyId": 1
+        }
+      ],
+      "naturalNotesNum": 0,
+      "alteredNotesNum": 3,
+      "singleAlteredNum": 3,
+      "doubleAlteredNum": 0,
+      "alterSum": -3,
+      "absAlterSum": 3,
+      "isTheoretical": true,
+      "enharmonicRoot": null,
+      "pitchValues": [
+        54,
+        58,
+        61
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSpelling-010",
+    "module": "Chord",
+    "fn": "chordSpelling",
+    "input": {
+      "rootPianoKeyId": 6,
+      "skeletonId": "maj3",
+      "method": "preferred",
+      "prefer": "sharp",
+      "rootOctave": 4
+    },
+    "output": {
+      "rootStep": "F",
+      "rootAlter": 1,
+      "notes": [
+        {
+          "degree": 1,
+          "step": "F",
+          "alter": 1,
+          "octaveOffset": 0,
+          "pianoKeyId": 6
+        },
+        {
+          "degree": 3,
+          "step": "A",
+          "alter": 1,
+          "octaveOffset": 0,
+          "pianoKeyId": 10
+        },
+        {
+          "degree": 5,
+          "step": "C",
+          "alter": 1,
+          "octaveOffset": 1,
+          "pianoKeyId": 1
+        }
+      ],
+      "naturalNotesNum": 0,
+      "alteredNotesNum": 3,
+      "singleAlteredNum": 3,
+      "doubleAlteredNum": 0,
+      "alterSum": 3,
+      "absAlterSum": 3,
+      "isTheoretical": true,
+      "enharmonicRoot": [
+        "G",
+        -1
+      ],
+      "pitchValues": [
+        54,
+        58,
+        61
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "chordSpelling-011",
+    "module": "Chord",
+    "fn": "chordSpelling",
+    "input": {
+      "rootPianoKeyId": 4,
+      "skeletonId": "dim7",
+      "method": "byRoot",
+      "step": "F",
+      "alter": -1
+    },
+    "expectError": true,
+    "errorContains": "E"
+  },
+  {
+    "id": "chordSpelling-012",
+    "module": "Chord",
+    "fn": "chordSpelling",
+    "input": {
+      "rootPianoKeyId": 11,
+      "skeletonId": "dim7",
+      "method": "byRoot",
+      "step": "C",
+      "alter": -1
+    },
+    "expectError": true,
+    "errorContains": "B"
+  },
+  {
+    "id": "chordSpelling-013",
+    "module": "Chord",
+    "fn": "chordSpelling",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "aug3",
+      "method": "byRoot",
+      "step": "B",
+      "alter": 1
+    },
+    "expectError": true,
+    "errorContains": "C"
+  },
+  {
+    "id": "chordSpelling-014",
+    "module": "Chord",
+    "fn": "chordSpelling",
+    "input": {
+      "rootPianoKeyId": 5,
+      "skeletonId": "dom7",
+      "ops": [
+        {
+          "op": "set",
+          "args": [
+            "#9"
+          ]
+        }
+      ],
+      "method": "byRoot",
+      "step": "E",
+      "alter": 1
+    },
+    "expectError": true,
+    "errorContains": "F"
+  },
+  {
+    "id": "chordSpelling-015",
+    "module": "Chord",
+    "fn": "chordSpelling",
+    "input": {
+      "rootPianoKeyId": 0,
+      "skeletonId": "maj3",
+      "method": "byRoot",
+      "step": "D",
+      "alter": 0
+    },
+    "expectError": true,
+    "errorContains": "does not match"
   },
   {
     "id": "parseChordSymbol-001",
@@ -2620,6 +3349,4512 @@
     "errorContains": "Conflicting"
   },
   {
+    "id": "scaleProfile-001",
+    "module": "Scale",
+    "fn": "scaleProfile",
+    "input": {
+      "profileId": "NATURAL_MAJOR"
+    },
+    "output": {
+      "profileId": "NATURAL_MAJOR",
+      "canonicalModeId": "NATURAL_MAJOR",
+      "cnName": "自然大调",
+      "system": "western_tonal",
+      "ascendingModeId": null,
+      "descendingModeId": null,
+      "degrees": {
+        "1": {
+          "role": "tonic"
+        },
+        "2": {
+          "role": "normal"
+        },
+        "3": {
+          "role": "pillar"
+        },
+        "4": {
+          "role": "normal",
+          "tendencyTo": 3
+        },
+        "5": {
+          "role": "pillar"
+        },
+        "6": {
+          "role": "normal"
+        },
+        "7": {
+          "role": "leading",
+          "tendencyTo": 1
+        }
+      },
+      "siblingProfileIds": [
+        "NATURAL_MAJOR",
+        "IONIAN",
+        "YA_YUE_ZHI",
+        "QING_YUE_GONG"
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleProfile-002",
+    "module": "Scale",
+    "fn": "scaleProfile",
+    "input": {
+      "profileId": "IONIAN"
+    },
+    "output": {
+      "profileId": "IONIAN",
+      "canonicalModeId": "NATURAL_MAJOR",
+      "cnName": "Ionian",
+      "system": "western_modal",
+      "ascendingModeId": null,
+      "descendingModeId": null,
+      "degrees": {
+        "1": {
+          "role": "tonic"
+        },
+        "2": {
+          "role": "normal"
+        },
+        "3": {
+          "role": "pillar"
+        },
+        "4": {
+          "role": "characteristic",
+          "tendencyTo": 3
+        },
+        "5": {
+          "role": "pillar"
+        },
+        "6": {
+          "role": "normal"
+        },
+        "7": {
+          "role": "pillar"
+        }
+      },
+      "siblingProfileIds": [
+        "NATURAL_MAJOR",
+        "IONIAN",
+        "YA_YUE_ZHI",
+        "QING_YUE_GONG"
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleProfile-003",
+    "module": "Scale",
+    "fn": "scaleProfile",
+    "input": {
+      "profileId": "QING_YUE_GONG"
+    },
+    "output": {
+      "profileId": "QING_YUE_GONG",
+      "canonicalModeId": "NATURAL_MAJOR",
+      "cnName": "清乐宫调式",
+      "system": "chinese_qingyue",
+      "ascendingModeId": null,
+      "descendingModeId": null,
+      "degrees": {
+        "1": {
+          "role": "tonic",
+          "label": "宫"
+        },
+        "2": {
+          "role": "pillar",
+          "label": "商"
+        },
+        "3": {
+          "role": "pillar",
+          "label": "角"
+        },
+        "4": {
+          "role": "passing",
+          "label": "清角",
+          "tendencyTo": 3
+        },
+        "5": {
+          "role": "pillar",
+          "label": "徵"
+        },
+        "6": {
+          "role": "pillar",
+          "label": "羽"
+        },
+        "7": {
+          "role": "passing",
+          "label": "变宫",
+          "tendencyTo": 1
+        }
+      },
+      "siblingProfileIds": [
+        "NATURAL_MAJOR",
+        "IONIAN",
+        "YA_YUE_ZHI",
+        "QING_YUE_GONG"
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleProfile-004",
+    "module": "Scale",
+    "fn": "scaleProfile",
+    "input": {
+      "profileId": "YA_YUE_ZHI"
+    },
+    "output": {
+      "profileId": "YA_YUE_ZHI",
+      "canonicalModeId": "NATURAL_MAJOR",
+      "cnName": "雅乐徵调式",
+      "system": "chinese_yayue",
+      "ascendingModeId": null,
+      "descendingModeId": null,
+      "degrees": {
+        "1": {
+          "role": "tonic",
+          "label": "徵"
+        },
+        "2": {
+          "role": "pillar",
+          "label": "羽"
+        },
+        "3": {
+          "role": "passing",
+          "label": "变宫",
+          "tendencyTo": 4
+        },
+        "4": {
+          "role": "pillar",
+          "label": "宫"
+        },
+        "5": {
+          "role": "pillar",
+          "label": "商"
+        },
+        "6": {
+          "role": "pillar",
+          "label": "角"
+        },
+        "7": {
+          "role": "passing",
+          "label": "变徵",
+          "tendencyTo": 1
+        }
+      },
+      "siblingProfileIds": [
+        "NATURAL_MAJOR",
+        "IONIAN",
+        "YA_YUE_ZHI",
+        "QING_YUE_GONG"
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleProfile-005",
+    "module": "Scale",
+    "fn": "scaleProfile",
+    "input": {
+      "profileId": "DORIAN"
+    },
+    "output": {
+      "profileId": "DORIAN",
+      "canonicalModeId": "DORIAN",
+      "cnName": "Dorian",
+      "system": "western_modal",
+      "ascendingModeId": null,
+      "descendingModeId": null,
+      "degrees": {
+        "1": {
+          "role": "tonic"
+        },
+        "2": {
+          "role": "normal"
+        },
+        "3": {
+          "role": "pillar"
+        },
+        "4": {
+          "role": "normal"
+        },
+        "5": {
+          "role": "pillar"
+        },
+        "6": {
+          "role": "characteristic"
+        },
+        "7": {
+          "role": "normal"
+        }
+      },
+      "siblingProfileIds": [
+        "DORIAN",
+        "YA_YUE_YU",
+        "QING_YUE_SHANG",
+        "YAN_YUE_ZHI"
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleProfile-006",
+    "module": "Scale",
+    "fn": "scaleProfile",
+    "input": {
+      "profileId": "YA_YUE_YU"
+    },
+    "output": {
+      "profileId": "YA_YUE_YU",
+      "canonicalModeId": "DORIAN",
+      "cnName": "雅乐羽调式",
+      "system": "chinese_yayue",
+      "ascendingModeId": null,
+      "descendingModeId": null,
+      "degrees": {
+        "1": {
+          "role": "tonic",
+          "label": "羽"
+        },
+        "2": {
+          "role": "passing",
+          "label": "变宫",
+          "tendencyTo": 3
+        },
+        "3": {
+          "role": "pillar",
+          "label": "宫"
+        },
+        "4": {
+          "role": "pillar",
+          "label": "商"
+        },
+        "5": {
+          "role": "pillar",
+          "label": "角"
+        },
+        "6": {
+          "role": "passing",
+          "label": "变徵",
+          "tendencyTo": 7
+        },
+        "7": {
+          "role": "pillar",
+          "label": "徵"
+        }
+      },
+      "siblingProfileIds": [
+        "DORIAN",
+        "YA_YUE_YU",
+        "QING_YUE_SHANG",
+        "YAN_YUE_ZHI"
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleProfile-007",
+    "module": "Scale",
+    "fn": "scaleProfile",
+    "input": {
+      "profileId": "QING_YUE_SHANG"
+    },
+    "output": {
+      "profileId": "QING_YUE_SHANG",
+      "canonicalModeId": "DORIAN",
+      "cnName": "清乐商调式",
+      "system": "chinese_qingyue",
+      "ascendingModeId": null,
+      "descendingModeId": null,
+      "degrees": {
+        "1": {
+          "role": "tonic",
+          "label": "商"
+        },
+        "2": {
+          "role": "pillar",
+          "label": "角"
+        },
+        "3": {
+          "role": "passing",
+          "label": "清角",
+          "tendencyTo": 2
+        },
+        "4": {
+          "role": "pillar",
+          "label": "徵"
+        },
+        "5": {
+          "role": "pillar",
+          "label": "羽"
+        },
+        "6": {
+          "role": "passing",
+          "label": "变宫",
+          "tendencyTo": 7
+        },
+        "7": {
+          "role": "pillar",
+          "label": "宫"
+        }
+      },
+      "siblingProfileIds": [
+        "DORIAN",
+        "YA_YUE_YU",
+        "QING_YUE_SHANG",
+        "YAN_YUE_ZHI"
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleProfile-008",
+    "module": "Scale",
+    "fn": "scaleProfile",
+    "input": {
+      "profileId": "YAN_YUE_ZHI"
+    },
+    "output": {
+      "profileId": "YAN_YUE_ZHI",
+      "canonicalModeId": "DORIAN",
+      "cnName": "燕乐徵调式",
+      "system": "chinese_yanyue",
+      "ascendingModeId": null,
+      "descendingModeId": null,
+      "degrees": {
+        "1": {
+          "role": "tonic",
+          "label": "徵"
+        },
+        "2": {
+          "role": "pillar",
+          "label": "羽"
+        },
+        "3": {
+          "role": "passing",
+          "label": "闰",
+          "tendencyTo": 2
+        },
+        "4": {
+          "role": "pillar",
+          "label": "宫"
+        },
+        "5": {
+          "role": "pillar",
+          "label": "商"
+        },
+        "6": {
+          "role": "pillar",
+          "label": "角"
+        },
+        "7": {
+          "role": "passing",
+          "label": "清角",
+          "tendencyTo": 6
+        }
+      },
+      "siblingProfileIds": [
+        "DORIAN",
+        "YA_YUE_YU",
+        "QING_YUE_SHANG",
+        "YAN_YUE_ZHI"
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleProfile-009",
+    "module": "Scale",
+    "fn": "scaleProfile",
+    "input": {
+      "profileId": "MELODIC_MINOR_ASCENDING"
+    },
+    "output": {
+      "profileId": "MELODIC_MINOR_ASCENDING",
+      "canonicalModeId": "MELODIC_MINOR_ASCENDING",
+      "cnName": "旋律小调（上行）",
+      "system": "western_tonal",
+      "ascendingModeId": null,
+      "descendingModeId": "NATURAL_MINOR",
+      "degrees": {
+        "1": {
+          "role": "tonic"
+        },
+        "2": {
+          "role": "normal"
+        },
+        "3": {
+          "role": "pillar"
+        },
+        "4": {
+          "role": "normal"
+        },
+        "5": {
+          "role": "pillar"
+        },
+        "6": {
+          "role": "characteristic"
+        },
+        "7": {
+          "role": "leading",
+          "tendencyTo": 1
+        }
+      },
+      "siblingProfileIds": [
+        "MELODIC_MINOR_ASCENDING"
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleProfile-010",
+    "module": "Scale",
+    "fn": "scaleProfile",
+    "input": {
+      "profileId": "MELODIC_MAJOR_DESCENDING"
+    },
+    "output": {
+      "profileId": "MELODIC_MAJOR_DESCENDING",
+      "canonicalModeId": "MELODIC_MAJOR_DESCENDING",
+      "cnName": "旋律大调（下行）",
+      "system": "western_tonal",
+      "ascendingModeId": "NATURAL_MAJOR",
+      "descendingModeId": null,
+      "degrees": {
+        "1": {
+          "role": "tonic"
+        },
+        "2": {
+          "role": "normal"
+        },
+        "3": {
+          "role": "pillar"
+        },
+        "4": {
+          "role": "normal",
+          "tendencyTo": 3
+        },
+        "5": {
+          "role": "pillar"
+        },
+        "6": {
+          "role": "characteristic",
+          "tendencyTo": 5
+        },
+        "7": {
+          "role": "characteristic"
+        }
+      },
+      "siblingProfileIds": [
+        "MELODIC_MAJOR_DESCENDING",
+        "MIXOLYDIAN_FLAT6"
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleProfile-011",
+    "module": "Scale",
+    "fn": "scaleProfile",
+    "input": {
+      "profileId": "MIXOLYDIAN_FLAT6"
+    },
+    "output": {
+      "profileId": "MIXOLYDIAN_FLAT6",
+      "canonicalModeId": "MELODIC_MAJOR_DESCENDING",
+      "cnName": "Mixolydian ♭6",
+      "system": "western_modal",
+      "ascendingModeId": null,
+      "descendingModeId": null,
+      "degrees": {
+        "1": {
+          "role": "tonic"
+        },
+        "2": {
+          "role": "normal"
+        },
+        "3": {
+          "role": "pillar"
+        },
+        "4": {
+          "role": "normal",
+          "tendencyTo": 3
+        },
+        "5": {
+          "role": "pillar"
+        },
+        "6": {
+          "role": "characteristic",
+          "tendencyTo": 5
+        },
+        "7": {
+          "role": "characteristic"
+        }
+      },
+      "siblingProfileIds": [
+        "MELODIC_MAJOR_DESCENDING",
+        "MIXOLYDIAN_FLAT6"
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleProfile-012",
+    "module": "Scale",
+    "fn": "scaleProfile",
+    "input": {
+      "profileId": "PROMETHEUS"
+    },
+    "output": {
+      "profileId": "PROMETHEUS",
+      "canonicalModeId": "PROMETHEUS",
+      "cnName": "普罗米修斯音阶",
+      "system": "western_modal",
+      "ascendingModeId": null,
+      "descendingModeId": null,
+      "degrees": {
+        "1": {
+          "role": "tonic"
+        },
+        "2": {
+          "role": "normal"
+        },
+        "3": {
+          "role": "pillar"
+        },
+        "4": {
+          "role": "characteristic"
+        },
+        "6": {
+          "role": "characteristic"
+        },
+        "7": {
+          "role": "characteristic"
+        }
+      },
+      "siblingProfileIds": [
+        "PROMETHEUS"
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleProfile-013",
+    "module": "Scale",
+    "fn": "scaleProfile",
+    "input": {
+      "alias": "MELODIC_MINOR"
+    },
+    "output": {
+      "resolvedModeId": "MELODIC_MINOR_ASCENDING"
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleProfile-014",
+    "module": "Scale",
+    "fn": "scaleProfile",
+    "input": {
+      "alias": "MELODIC_MINOR_DESCENDING"
+    },
+    "output": {
+      "resolvedModeId": "NATURAL_MINOR"
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleProfile-015",
+    "module": "Scale",
+    "fn": "scaleProfile",
+    "input": {
+      "alias": "MELODIC_MAJOR_ASCENDING"
+    },
+    "output": {
+      "resolvedModeId": "NATURAL_MAJOR"
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleProfile-016",
+    "module": "Scale",
+    "fn": "scaleProfile",
+    "input": {
+      "profileId": "NON_EXISTENT_MODE"
+    },
+    "expectError": true,
+    "errorContains": "not found"
+  },
+  {
+    "id": "scaleSpelling-001",
+    "module": "Scale",
+    "fn": "scaleSpelling",
+    "input": {
+      "rootPianoKeyId": 1,
+      "modeOrProfileId": "NATURAL_MAJOR",
+      "method": "preferred"
+    },
+    "output": {
+      "rootStep": "D",
+      "rootAlter": -1,
+      "notes": [
+        {
+          "degree": 1,
+          "step": "D",
+          "alter": -1,
+          "pianoKeyId": 1
+        },
+        {
+          "degree": 2,
+          "step": "E",
+          "alter": -1,
+          "pianoKeyId": 3
+        },
+        {
+          "degree": 3,
+          "step": "F",
+          "alter": 0,
+          "pianoKeyId": 5
+        },
+        {
+          "degree": 4,
+          "step": "G",
+          "alter": -1,
+          "pianoKeyId": 6
+        },
+        {
+          "degree": 5,
+          "step": "A",
+          "alter": -1,
+          "pianoKeyId": 8
+        },
+        {
+          "degree": 6,
+          "step": "B",
+          "alter": -1,
+          "pianoKeyId": 10
+        },
+        {
+          "degree": 7,
+          "step": "C",
+          "alter": 0,
+          "pianoKeyId": 0
+        }
+      ],
+      "naturalNotesNum": 2,
+      "alteredNotesNum": 5,
+      "singleAlteredNum": 5,
+      "doubleAlteredNum": 0,
+      "alterSum": -5,
+      "alterDirectionSum": -5,
+      "absAlterSum": 5,
+      "keySignature": -5,
+      "accidentals": [],
+      "isTheoretical": false,
+      "enharmonicRoot": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleSpelling-002",
+    "module": "Scale",
+    "fn": "scaleSpelling",
+    "input": {
+      "rootPianoKeyId": 1,
+      "modeOrProfileId": "NATURAL_MAJOR",
+      "method": "byRoot",
+      "step": "C",
+      "alter": 1
+    },
+    "output": {
+      "rootStep": "C",
+      "rootAlter": 1,
+      "notes": [
+        {
+          "degree": 1,
+          "step": "C",
+          "alter": 1,
+          "pianoKeyId": 1
+        },
+        {
+          "degree": 2,
+          "step": "D",
+          "alter": 1,
+          "pianoKeyId": 3
+        },
+        {
+          "degree": 3,
+          "step": "E",
+          "alter": 1,
+          "pianoKeyId": 5
+        },
+        {
+          "degree": 4,
+          "step": "F",
+          "alter": 1,
+          "pianoKeyId": 6
+        },
+        {
+          "degree": 5,
+          "step": "G",
+          "alter": 1,
+          "pianoKeyId": 8
+        },
+        {
+          "degree": 6,
+          "step": "A",
+          "alter": 1,
+          "pianoKeyId": 10
+        },
+        {
+          "degree": 7,
+          "step": "B",
+          "alter": 1,
+          "pianoKeyId": 0
+        }
+      ],
+      "naturalNotesNum": 0,
+      "alteredNotesNum": 7,
+      "singleAlteredNum": 7,
+      "doubleAlteredNum": 0,
+      "alterSum": 7,
+      "alterDirectionSum": 7,
+      "absAlterSum": 7,
+      "keySignature": 7,
+      "accidentals": [],
+      "isTheoretical": true,
+      "enharmonicRoot": [
+        "D",
+        -1
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleSpelling-003",
+    "module": "Scale",
+    "fn": "scaleSpelling",
+    "input": {
+      "rootPianoKeyId": 8,
+      "modeOrProfileId": "LYDIAN",
+      "method": "preferred"
+    },
+    "output": {
+      "rootStep": "A",
+      "rootAlter": -1,
+      "notes": [
+        {
+          "degree": 1,
+          "step": "A",
+          "alter": -1,
+          "pianoKeyId": 8
+        },
+        {
+          "degree": 2,
+          "step": "B",
+          "alter": -1,
+          "pianoKeyId": 10
+        },
+        {
+          "degree": 3,
+          "step": "C",
+          "alter": 0,
+          "pianoKeyId": 0
+        },
+        {
+          "degree": 4,
+          "step": "D",
+          "alter": 0,
+          "pianoKeyId": 2
+        },
+        {
+          "degree": 5,
+          "step": "E",
+          "alter": -1,
+          "pianoKeyId": 3
+        },
+        {
+          "degree": 6,
+          "step": "F",
+          "alter": 0,
+          "pianoKeyId": 5
+        },
+        {
+          "degree": 7,
+          "step": "G",
+          "alter": 0,
+          "pianoKeyId": 7
+        }
+      ],
+      "naturalNotesNum": 4,
+      "alteredNotesNum": 3,
+      "singleAlteredNum": 3,
+      "doubleAlteredNum": 0,
+      "alterSum": -3,
+      "alterDirectionSum": -3,
+      "absAlterSum": 3,
+      "keySignature": -3,
+      "accidentals": [],
+      "isTheoretical": false,
+      "enharmonicRoot": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleSpelling-004",
+    "module": "Scale",
+    "fn": "scaleSpelling",
+    "input": {
+      "rootPianoKeyId": 8,
+      "modeOrProfileId": "LYDIAN",
+      "method": "byRoot",
+      "step": "G",
+      "alter": 1
+    },
+    "output": {
+      "rootStep": "G",
+      "rootAlter": 1,
+      "notes": [
+        {
+          "degree": 1,
+          "step": "G",
+          "alter": 1,
+          "pianoKeyId": 8
+        },
+        {
+          "degree": 2,
+          "step": "A",
+          "alter": 1,
+          "pianoKeyId": 10
+        },
+        {
+          "degree": 3,
+          "step": "B",
+          "alter": 1,
+          "pianoKeyId": 0
+        },
+        {
+          "degree": 4,
+          "step": "C",
+          "alter": 2,
+          "pianoKeyId": 2
+        },
+        {
+          "degree": 5,
+          "step": "D",
+          "alter": 1,
+          "pianoKeyId": 3
+        },
+        {
+          "degree": 6,
+          "step": "E",
+          "alter": 1,
+          "pianoKeyId": 5
+        },
+        {
+          "degree": 7,
+          "step": "F",
+          "alter": 2,
+          "pianoKeyId": 7
+        }
+      ],
+      "naturalNotesNum": 0,
+      "alteredNotesNum": 7,
+      "singleAlteredNum": 5,
+      "doubleAlteredNum": 2,
+      "alterSum": 9,
+      "alterDirectionSum": 7,
+      "absAlterSum": 9,
+      "keySignature": 7,
+      "accidentals": [
+        [
+          "C",
+          2
+        ],
+        [
+          "F",
+          2
+        ]
+      ],
+      "isTheoretical": true,
+      "enharmonicRoot": [
+        "A",
+        -1
+      ]
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleSpelling-005",
+    "module": "Scale",
+    "fn": "scaleSpelling",
+    "input": {
+      "rootPianoKeyId": 0,
+      "modeOrProfileId": "HUNGARIAN_MAJOR",
+      "method": "preferred"
+    },
+    "output": {
+      "rootStep": "C",
+      "rootAlter": 0,
+      "notes": [
+        {
+          "degree": 1,
+          "step": "C",
+          "alter": 0,
+          "pianoKeyId": 0
+        },
+        {
+          "degree": 2,
+          "step": "D",
+          "alter": 1,
+          "pianoKeyId": 3
+        },
+        {
+          "degree": 3,
+          "step": "E",
+          "alter": 0,
+          "pianoKeyId": 4
+        },
+        {
+          "degree": 4,
+          "step": "F",
+          "alter": 1,
+          "pianoKeyId": 6
+        },
+        {
+          "degree": 5,
+          "step": "G",
+          "alter": 0,
+          "pianoKeyId": 7
+        },
+        {
+          "degree": 6,
+          "step": "A",
+          "alter": 0,
+          "pianoKeyId": 9
+        },
+        {
+          "degree": 7,
+          "step": "B",
+          "alter": -1,
+          "pianoKeyId": 10
+        }
+      ],
+      "naturalNotesNum": 4,
+      "alteredNotesNum": 3,
+      "singleAlteredNum": 3,
+      "doubleAlteredNum": 0,
+      "alterSum": 1,
+      "alterDirectionSum": 1,
+      "absAlterSum": 3,
+      "keySignature": -1,
+      "accidentals": [
+        [
+          "D",
+          1
+        ],
+        [
+          "F",
+          1
+        ]
+      ],
+      "isTheoretical": false,
+      "enharmonicRoot": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleSpelling-006",
+    "module": "Scale",
+    "fn": "scaleSpelling",
+    "input": {
+      "rootPianoKeyId": 6,
+      "modeOrProfileId": "NATURAL_MAJOR",
+      "method": "preferred",
+      "prefer": "flat"
+    },
+    "output": {
+      "rootStep": "G",
+      "rootAlter": -1,
+      "notes": [
+        {
+          "degree": 1,
+          "step": "G",
+          "alter": -1,
+          "pianoKeyId": 6
+        },
+        {
+          "degree": 2,
+          "step": "A",
+          "alter": -1,
+          "pianoKeyId": 8
+        },
+        {
+          "degree": 3,
+          "step": "B",
+          "alter": -1,
+          "pianoKeyId": 10
+        },
+        {
+          "degree": 4,
+          "step": "C",
+          "alter": -1,
+          "pianoKeyId": 11
+        },
+        {
+          "degree": 5,
+          "step": "D",
+          "alter": -1,
+          "pianoKeyId": 1
+        },
+        {
+          "degree": 6,
+          "step": "E",
+          "alter": -1,
+          "pianoKeyId": 3
+        },
+        {
+          "degree": 7,
+          "step": "F",
+          "alter": 0,
+          "pianoKeyId": 5
+        }
+      ],
+      "naturalNotesNum": 1,
+      "alteredNotesNum": 6,
+      "singleAlteredNum": 6,
+      "doubleAlteredNum": 0,
+      "alterSum": -6,
+      "alterDirectionSum": -6,
+      "absAlterSum": 6,
+      "keySignature": -6,
+      "accidentals": [],
+      "isTheoretical": false,
+      "enharmonicRoot": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleSpelling-007",
+    "module": "Scale",
+    "fn": "scaleSpelling",
+    "input": {
+      "rootPianoKeyId": 6,
+      "modeOrProfileId": "NATURAL_MAJOR",
+      "method": "preferred",
+      "prefer": "sharp"
+    },
+    "output": {
+      "rootStep": "F",
+      "rootAlter": 1,
+      "notes": [
+        {
+          "degree": 1,
+          "step": "F",
+          "alter": 1,
+          "pianoKeyId": 6
+        },
+        {
+          "degree": 2,
+          "step": "G",
+          "alter": 1,
+          "pianoKeyId": 8
+        },
+        {
+          "degree": 3,
+          "step": "A",
+          "alter": 1,
+          "pianoKeyId": 10
+        },
+        {
+          "degree": 4,
+          "step": "B",
+          "alter": 0,
+          "pianoKeyId": 11
+        },
+        {
+          "degree": 5,
+          "step": "C",
+          "alter": 1,
+          "pianoKeyId": 1
+        },
+        {
+          "degree": 6,
+          "step": "D",
+          "alter": 1,
+          "pianoKeyId": 3
+        },
+        {
+          "degree": 7,
+          "step": "E",
+          "alter": 1,
+          "pianoKeyId": 5
+        }
+      ],
+      "naturalNotesNum": 1,
+      "alteredNotesNum": 6,
+      "singleAlteredNum": 6,
+      "doubleAlteredNum": 0,
+      "alterSum": 6,
+      "alterDirectionSum": 6,
+      "absAlterSum": 6,
+      "keySignature": 6,
+      "accidentals": [],
+      "isTheoretical": false,
+      "enharmonicRoot": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleSpelling-008",
+    "module": "Scale",
+    "fn": "scaleSpelling",
+    "input": {
+      "rootPianoKeyId": 11,
+      "modeOrProfileId": "LYDIAN",
+      "method": "preferred"
+    },
+    "output": {
+      "rootStep": "B",
+      "rootAlter": 0,
+      "notes": [
+        {
+          "degree": 1,
+          "step": "B",
+          "alter": 0,
+          "pianoKeyId": 11
+        },
+        {
+          "degree": 2,
+          "step": "C",
+          "alter": 1,
+          "pianoKeyId": 1
+        },
+        {
+          "degree": 3,
+          "step": "D",
+          "alter": 1,
+          "pianoKeyId": 3
+        },
+        {
+          "degree": 4,
+          "step": "E",
+          "alter": 1,
+          "pianoKeyId": 5
+        },
+        {
+          "degree": 5,
+          "step": "F",
+          "alter": 1,
+          "pianoKeyId": 6
+        },
+        {
+          "degree": 6,
+          "step": "G",
+          "alter": 1,
+          "pianoKeyId": 8
+        },
+        {
+          "degree": 7,
+          "step": "A",
+          "alter": 1,
+          "pianoKeyId": 10
+        }
+      ],
+      "naturalNotesNum": 1,
+      "alteredNotesNum": 6,
+      "singleAlteredNum": 6,
+      "doubleAlteredNum": 0,
+      "alterSum": 6,
+      "alterDirectionSum": 6,
+      "absAlterSum": 6,
+      "keySignature": 6,
+      "accidentals": [],
+      "isTheoretical": false,
+      "enharmonicRoot": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleSpelling-009",
+    "module": "Scale",
+    "fn": "scaleSpelling",
+    "input": {
+      "rootPianoKeyId": 0,
+      "modeOrProfileId": "GONG",
+      "method": "preferred"
+    },
+    "output": {
+      "rootStep": "C",
+      "rootAlter": 0,
+      "notes": [
+        {
+          "degree": 1,
+          "step": "C",
+          "alter": 0,
+          "pianoKeyId": 0
+        },
+        {
+          "degree": 2,
+          "step": "D",
+          "alter": 0,
+          "pianoKeyId": 2
+        },
+        {
+          "degree": 3,
+          "step": "E",
+          "alter": 0,
+          "pianoKeyId": 4
+        },
+        {
+          "degree": 5,
+          "step": "G",
+          "alter": 0,
+          "pianoKeyId": 7
+        },
+        {
+          "degree": 6,
+          "step": "A",
+          "alter": 0,
+          "pianoKeyId": 9
+        }
+      ],
+      "naturalNotesNum": 5,
+      "alteredNotesNum": 0,
+      "singleAlteredNum": 0,
+      "doubleAlteredNum": 0,
+      "alterSum": 0,
+      "alterDirectionSum": 0,
+      "absAlterSum": 0,
+      "keySignature": 0,
+      "accidentals": [],
+      "isTheoretical": false,
+      "enharmonicRoot": null
+    },
+    "expectError": false
+  },
+  {
+    "id": "scaleSpelling-010",
+    "module": "Scale",
+    "fn": "scaleSpelling",
+    "input": {
+      "rootPianoKeyId": 10,
+      "modeOrProfileId": "WHOLE_TONE",
+      "method": "byRoot",
+      "step": "A",
+      "alter": 1
+    },
+    "expectError": true,
+    "errorContains": "B♭"
+  },
+  {
+    "id": "scaleSpelling-011",
+    "module": "Scale",
+    "fn": "scaleSpelling",
+    "input": {
+      "rootPianoKeyId": 10,
+      "modeOrProfileId": "LYDIAN_SHARP2_SHARP6",
+      "method": "byRoot",
+      "step": "A",
+      "alter": 1
+    },
+    "expectError": true,
+    "errorContains": "B♭"
+  },
+  {
+    "id": "scaleSpelling-012",
+    "module": "Scale",
+    "fn": "scaleSpelling",
+    "input": {
+      "rootPianoKeyId": 9,
+      "modeOrProfileId": "LYDIAN",
+      "method": "byRoot",
+      "step": "G",
+      "alter": 2
+    },
+    "expectError": true,
+    "errorContains": "A"
+  },
+  {
+    "id": "scaleSpelling-013",
+    "module": "Scale",
+    "fn": "scaleSpelling",
+    "input": {
+      "rootPianoKeyId": 4,
+      "modeOrProfileId": "LOCRIAN_DOUBLE_FLAT7",
+      "method": "byRoot",
+      "step": "F",
+      "alter": -1
+    },
+    "expectError": true,
+    "errorContains": "E"
+  },
+  {
+    "id": "scaleSpelling-014",
+    "module": "Scale",
+    "fn": "scaleSpelling",
+    "input": {
+      "rootPianoKeyId": 4,
+      "modeOrProfileId": "ALTERED",
+      "method": "byRoot",
+      "step": "F",
+      "alter": -1
+    },
+    "expectError": true,
+    "errorContains": "E"
+  },
+  {
+    "id": "findChord-001",
+    "module": "Find",
+    "fn": "findChord",
+    "input": {
+      "midiPitchList": [
+        60,
+        64,
+        67
+      ]
+    },
+    "output": [
+      {
+        "type": "chord",
+        "rootPianoKeyId": 0,
+        "rootPianoKeySymbol": "C",
+        "bassPianoKeyId": 0,
+        "isRootPosition": true,
+        "isInversion": false,
+        "formulaId": "maj3",
+        "isChordFormula": true,
+        "chordName": "Cmaj3",
+        "isExact": true,
+        "cost": 0,
+        "tier": 1
+      },
+      {
+        "type": "chord",
+        "rootPianoKeyId": 7,
+        "rootPianoKeySymbol": "G",
+        "bassPianoKeyId": 0,
+        "isRootPosition": false,
+        "isInversion": true,
+        "formulaId": "sus4add6",
+        "isChordFormula": true,
+        "chordName": "Gsus4add6",
+        "isExact": false,
+        "cost": 0,
+        "tier": 2
+      }
+    ],
+    "expectError": false
+  },
+  {
+    "id": "findChord-002",
+    "module": "Find",
+    "fn": "findChord",
+    "input": {
+      "midiPitchList": [
+        64,
+        67,
+        72
+      ]
+    },
+    "output": [
+      {
+        "type": "chord",
+        "rootPianoKeyId": 0,
+        "rootPianoKeySymbol": "C",
+        "bassPianoKeyId": 4,
+        "isRootPosition": false,
+        "isInversion": true,
+        "formulaId": "maj3",
+        "isChordFormula": true,
+        "chordName": "Cmaj3",
+        "isExact": true,
+        "cost": 0,
+        "tier": 1
+      },
+      {
+        "type": "chord",
+        "rootPianoKeyId": 7,
+        "rootPianoKeySymbol": "G",
+        "bassPianoKeyId": 4,
+        "isRootPosition": false,
+        "isInversion": true,
+        "formulaId": "sus4add6",
+        "isChordFormula": true,
+        "chordName": "Gsus4add6",
+        "isExact": false,
+        "cost": 0,
+        "tier": 2
+      }
+    ],
+    "expectError": false
+  },
+  {
+    "id": "findChord-003",
+    "module": "Find",
+    "fn": "findChord",
+    "input": {
+      "midiPitchList": [
+        60,
+        64,
+        67,
+        69
+      ]
+    },
+    "output": [
+      {
+        "type": "chord",
+        "rootPianoKeyId": 0,
+        "rootPianoKeySymbol": "C",
+        "bassPianoKeyId": 0,
+        "isRootPosition": true,
+        "isInversion": false,
+        "formulaId": "maj6",
+        "isChordFormula": true,
+        "chordName": "Cmaj6",
+        "isExact": true,
+        "cost": 0,
+        "tier": 1
+      },
+      {
+        "type": "chord",
+        "rootPianoKeyId": 9,
+        "rootPianoKeySymbol": "A",
+        "bassPianoKeyId": 0,
+        "isRootPosition": false,
+        "isInversion": true,
+        "formulaId": "min7",
+        "isChordFormula": true,
+        "chordName": "Amin7",
+        "isExact": true,
+        "cost": 0,
+        "tier": 1
+      }
+    ],
+    "expectError": false
+  },
+  {
+    "id": "findChord-004",
+    "module": "Find",
+    "fn": "findChord",
+    "input": {
+      "midiPitchList": [
+        60,
+        64,
+        67,
+        69
+      ],
+      "config": {
+        "onlyRootPosition": true
+      }
+    },
+    "output": [
+      {
+        "type": "chord",
+        "rootPianoKeyId": 0,
+        "rootPianoKeySymbol": "C",
+        "bassPianoKeyId": 0,
+        "isRootPosition": true,
+        "isInversion": false,
+        "formulaId": "maj6",
+        "isChordFormula": true,
+        "chordName": "Cmaj6",
+        "isExact": true,
+        "cost": 0,
+        "tier": 1
+      }
+    ],
+    "expectError": false
+  },
+  {
+    "id": "findChord-005",
+    "module": "Find",
+    "fn": "findChord",
+    "input": {
+      "midiPitchList": [
+        60,
+        64,
+        67,
+        69
+      ],
+      "config": {
+        "rootPianoKeyId": 9
+      }
+    },
+    "output": [
+      {
+        "type": "chord",
+        "rootPianoKeyId": 9,
+        "rootPianoKeySymbol": "A",
+        "bassPianoKeyId": 0,
+        "isRootPosition": false,
+        "isInversion": true,
+        "formulaId": "min7",
+        "isChordFormula": true,
+        "chordName": "Amin7",
+        "isExact": true,
+        "cost": 0,
+        "tier": 1
+      }
+    ],
+    "expectError": false
+  },
+  {
+    "id": "findChord-006",
+    "module": "Find",
+    "fn": "findChord",
+    "input": {
+      "midiPitchList": [
+        60,
+        64,
+        71
+      ]
+    },
+    "output": [
+      {
+        "type": "chord",
+        "rootPianoKeyId": 11,
+        "rootPianoKeySymbol": "B",
+        "bassPianoKeyId": 0,
+        "isRootPosition": false,
+        "isInversion": true,
+        "formulaId": "spset-phrygian_sus",
+        "isChordFormula": false,
+        "chordName": "B·Phrygian挂留前三音",
+        "isExact": true,
+        "cost": 0,
+        "tier": 1
+      },
+      {
+        "type": "chord",
+        "rootPianoKeyId": 0,
+        "rootPianoKeySymbol": "C",
+        "bassPianoKeyId": 0,
+        "isRootPosition": true,
+        "isInversion": false,
+        "formulaId": "maj7",
+        "isChordFormula": true,
+        "chordName": "Cmaj7",
+        "isExact": false,
+        "cost": 0,
+        "tier": 2
+      }
+    ],
+    "expectError": false
+  },
+  {
+    "id": "findChord-007",
+    "module": "Find",
+    "fn": "findChord",
+    "input": {
+      "midiPitchList": [
+        60,
+        63,
+        64
+      ]
+    },
+    "output": [
+      {
+        "type": "chord",
+        "rootPianoKeyId": 0,
+        "rootPianoKeySymbol": "C",
+        "bassPianoKeyId": 0,
+        "isRootPosition": true,
+        "isInversion": false,
+        "formulaId": "spset-split_third",
+        "isChordFormula": false,
+        "chordName": "C·分叉三和弦",
+        "isExact": true,
+        "cost": 0,
+        "tier": 1
+      }
+    ],
+    "expectError": false
+  },
+  {
+    "id": "findChord-008",
+    "module": "Find",
+    "fn": "findChord",
+    "input": {
+      "midiPitchList": [
+        -1,
+        3,
+        6
+      ]
+    },
+    "output": [
+      {
+        "type": "chord",
+        "rootPianoKeyId": 11,
+        "rootPianoKeySymbol": "B",
+        "bassPianoKeyId": 11,
+        "isRootPosition": true,
+        "isInversion": false,
+        "formulaId": "maj3",
+        "isChordFormula": true,
+        "chordName": "Bmaj3",
+        "isExact": true,
+        "cost": 0,
+        "tier": 1
+      },
+      {
+        "type": "chord",
+        "rootPianoKeyId": 6,
+        "rootPianoKeySymbol": "X",
+        "bassPianoKeyId": 11,
+        "isRootPosition": false,
+        "isInversion": true,
+        "formulaId": "sus4add6",
+        "isChordFormula": true,
+        "chordName": "Xsus4add6",
+        "isExact": false,
+        "cost": 0,
+        "tier": 2
+      }
+    ],
+    "expectError": false
+  },
+  {
+    "id": "findChord-009",
+    "module": "Find",
+    "fn": "findChord",
+    "input": {
+      "midiPitchList": [
+        -4,
+        -1,
+        4
+      ]
+    },
+    "output": [
+      {
+        "type": "chord",
+        "rootPianoKeyId": 4,
+        "rootPianoKeySymbol": "E",
+        "bassPianoKeyId": 8,
+        "isRootPosition": false,
+        "isInversion": true,
+        "formulaId": "maj3",
+        "isChordFormula": true,
+        "chordName": "Emaj3",
+        "isExact": true,
+        "cost": 0,
+        "tier": 1
+      },
+      {
+        "type": "chord",
+        "rootPianoKeyId": 11,
+        "rootPianoKeySymbol": "B",
+        "bassPianoKeyId": 8,
+        "isRootPosition": false,
+        "isInversion": true,
+        "formulaId": "sus4add6",
+        "isChordFormula": true,
+        "chordName": "Bsus4add6",
+        "isExact": false,
+        "cost": 0,
+        "tier": 2
+      }
+    ],
+    "expectError": false
+  },
+  {
+    "id": "findChord-010",
+    "module": "Find",
+    "fn": "findChord",
+    "input": {
+      "midiPitchList": [
+        -13,
+        -10,
+        -7,
+        -4
+      ]
+    },
+    "output": [
+      {
+        "type": "chord",
+        "rootPianoKeyId": 2,
+        "rootPianoKeySymbol": "D",
+        "bassPianoKeyId": 11,
+        "isRootPosition": false,
+        "isInversion": true,
+        "formulaId": "dim7",
+        "isChordFormula": true,
+        "chordName": "Ddim7",
+        "isExact": true,
+        "cost": 0,
+        "tier": 1
+      },
+      {
+        "type": "chord",
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "bassPianoKeyId": 11,
+        "isRootPosition": false,
+        "isInversion": true,
+        "formulaId": "dim7",
+        "isChordFormula": true,
+        "chordName": "Fdim7",
+        "isExact": true,
+        "cost": 0,
+        "tier": 1
+      },
+      {
+        "type": "chord",
+        "rootPianoKeyId": 8,
+        "rootPianoKeySymbol": "Y",
+        "bassPianoKeyId": 11,
+        "isRootPosition": false,
+        "isInversion": true,
+        "formulaId": "dim7",
+        "isChordFormula": true,
+        "chordName": "Ydim7",
+        "isExact": true,
+        "cost": 0,
+        "tier": 1
+      },
+      {
+        "type": "chord",
+        "rootPianoKeyId": 11,
+        "rootPianoKeySymbol": "B",
+        "bassPianoKeyId": 11,
+        "isRootPosition": true,
+        "isInversion": false,
+        "formulaId": "dim7",
+        "isChordFormula": true,
+        "chordName": "Bdim7",
+        "isExact": true,
+        "cost": 0,
+        "tier": 1
+      }
+    ],
+    "expectError": false
+  },
+  {
+    "id": "findChord-011",
+    "module": "Find",
+    "fn": "findChord",
+    "input": {
+      "midiPitchList": [
+        60,
+        64
+      ]
+    },
+    "expectError": true,
+    "errorContains": "at least 3"
+  },
+  {
+    "id": "findChord-012",
+    "module": "Find",
+    "fn": "findChord",
+    "input": {
+      "midiPitchList": [
+        60,
+        64,
+        67
+      ],
+      "config": {
+        "rootPianoKeyId": 12
+      }
+    },
+    "expectError": true,
+    "errorContains": "between 0 and 11"
+  },
+  {
+    "id": "findNotesInChords-001",
+    "module": "Find",
+    "fn": "findNotesInChords",
+    "input": {
+      "notes": "C"
+    },
+    "output": [
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "formulaId": "maj3",
+        "skeletonId": "maj3",
+        "triadSkeletonId": "maj3",
+        "chordName": "Fmaj3",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 8,
+        "rootPianoKeySymbol": "Y",
+        "formulaId": "maj3",
+        "skeletonId": "maj3",
+        "triadSkeletonId": "maj3",
+        "chordName": "Ymaj3",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 4,
+            "intervalType": "maj",
+            "intervalNum": 3
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "formulaId": "min3",
+        "skeletonId": "min3",
+        "triadSkeletonId": "min3",
+        "chordName": "Fmin3",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 9,
+        "rootPianoKeySymbol": "A",
+        "formulaId": "min3",
+        "skeletonId": "min3",
+        "triadSkeletonId": "min3",
+        "chordName": "Amin3",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 3,
+            "intervalType": "min",
+            "intervalNum": 3
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 6,
+        "rootPianoKeySymbol": "X",
+        "formulaId": "dim3",
+        "skeletonId": "dim3",
+        "triadSkeletonId": "dim3",
+        "chordName": "Xdim3",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 6,
+            "intervalType": "dim",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 9,
+        "rootPianoKeySymbol": "A",
+        "formulaId": "dim3",
+        "skeletonId": "dim3",
+        "triadSkeletonId": "dim3",
+        "chordName": "Adim3",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 3,
+            "intervalType": "min",
+            "intervalNum": 3
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 4,
+        "rootPianoKeySymbol": "E",
+        "formulaId": "aug3",
+        "skeletonId": "aug3",
+        "triadSkeletonId": "aug3",
+        "chordName": "Eaug3",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 8,
+            "intervalType": "aug",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 8,
+        "rootPianoKeySymbol": "Y",
+        "formulaId": "aug3",
+        "skeletonId": "aug3",
+        "triadSkeletonId": "aug3",
+        "chordName": "Yaug3",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 4,
+            "intervalType": "maj",
+            "intervalNum": 3
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "formulaId": "sus2",
+        "skeletonId": "sus2",
+        "triadSkeletonId": "sus2",
+        "chordName": "Fsus2",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 10,
+        "rootPianoKeySymbol": "Z",
+        "formulaId": "sus2",
+        "skeletonId": "sus2",
+        "triadSkeletonId": "sus2",
+        "chordName": "Zsus2",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 2,
+            "intervalType": "maj",
+            "intervalNum": 2
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "formulaId": "sus4",
+        "skeletonId": "sus4",
+        "triadSkeletonId": "sus4",
+        "chordName": "Fsus4",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 7,
+        "rootPianoKeySymbol": "G",
+        "formulaId": "sus4",
+        "skeletonId": "sus4",
+        "triadSkeletonId": "sus4",
+        "chordName": "Gsus4",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 5,
+            "intervalType": "p",
+            "intervalNum": 4
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 3,
+        "rootPianoKeySymbol": "Q",
+        "formulaId": "maj6",
+        "skeletonId": "maj6",
+        "triadSkeletonId": "maj3",
+        "chordName": "Qmaj6",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 9,
+            "intervalType": "maj",
+            "intervalNum": 6
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "formulaId": "maj6",
+        "skeletonId": "maj6",
+        "triadSkeletonId": "maj3",
+        "chordName": "Fmaj6",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 8,
+        "rootPianoKeySymbol": "Y",
+        "formulaId": "maj6",
+        "skeletonId": "maj6",
+        "triadSkeletonId": "maj3",
+        "chordName": "Ymaj6",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 4,
+            "intervalType": "maj",
+            "intervalNum": 3
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 3,
+        "rootPianoKeySymbol": "Q",
+        "formulaId": "min6",
+        "skeletonId": "min6",
+        "triadSkeletonId": "min3",
+        "chordName": "Qmin6",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 9,
+            "intervalType": "maj",
+            "intervalNum": 6
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "formulaId": "min6",
+        "skeletonId": "min6",
+        "triadSkeletonId": "min3",
+        "chordName": "Fmin6",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 9,
+        "rootPianoKeySymbol": "A",
+        "formulaId": "min6",
+        "skeletonId": "min6",
+        "triadSkeletonId": "min3",
+        "chordName": "Amin6",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 3,
+            "intervalType": "min",
+            "intervalNum": 3
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 1,
+        "rootPianoKeySymbol": "P",
+        "formulaId": "maj7",
+        "skeletonId": "maj7",
+        "triadSkeletonId": "maj3",
+        "chordName": "Pmaj7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 11,
+            "intervalType": "maj",
+            "intervalNum": 7
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "formulaId": "maj7",
+        "skeletonId": "maj7",
+        "triadSkeletonId": "maj3",
+        "chordName": "Fmaj7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 8,
+        "rootPianoKeySymbol": "Y",
+        "formulaId": "maj7",
+        "skeletonId": "maj7",
+        "triadSkeletonId": "maj3",
+        "chordName": "Ymaj7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 4,
+            "intervalType": "maj",
+            "intervalNum": 3
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 2,
+        "rootPianoKeySymbol": "D",
+        "formulaId": "dom7",
+        "skeletonId": "dom7",
+        "triadSkeletonId": "maj3",
+        "chordName": "Ddom7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 10,
+            "intervalType": "min",
+            "intervalNum": 7
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "formulaId": "dom7",
+        "skeletonId": "dom7",
+        "triadSkeletonId": "maj3",
+        "chordName": "Fdom7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 8,
+        "rootPianoKeySymbol": "Y",
+        "formulaId": "dom7",
+        "skeletonId": "dom7",
+        "triadSkeletonId": "maj3",
+        "chordName": "Ydom7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 4,
+            "intervalType": "maj",
+            "intervalNum": 3
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 2,
+        "rootPianoKeySymbol": "D",
+        "formulaId": "min7",
+        "skeletonId": "min7",
+        "triadSkeletonId": "min3",
+        "chordName": "Dmin7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 10,
+            "intervalType": "min",
+            "intervalNum": 7
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "formulaId": "min7",
+        "skeletonId": "min7",
+        "triadSkeletonId": "min3",
+        "chordName": "Fmin7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 9,
+        "rootPianoKeySymbol": "A",
+        "formulaId": "min7",
+        "skeletonId": "min7",
+        "triadSkeletonId": "min3",
+        "chordName": "Amin7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 3,
+            "intervalType": "min",
+            "intervalNum": 3
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 2,
+        "rootPianoKeySymbol": "D",
+        "formulaId": "halfdim7",
+        "skeletonId": "halfdim7",
+        "triadSkeletonId": "dim3",
+        "chordName": "Dhalfdim7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 10,
+            "intervalType": "min",
+            "intervalNum": 7
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 6,
+        "rootPianoKeySymbol": "X",
+        "formulaId": "halfdim7",
+        "skeletonId": "halfdim7",
+        "triadSkeletonId": "dim3",
+        "chordName": "Xhalfdim7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 6,
+            "intervalType": "dim",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 9,
+        "rootPianoKeySymbol": "A",
+        "formulaId": "halfdim7",
+        "skeletonId": "halfdim7",
+        "triadSkeletonId": "dim3",
+        "chordName": "Ahalfdim7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 3,
+            "intervalType": "min",
+            "intervalNum": 3
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 3,
+        "rootPianoKeySymbol": "Q",
+        "formulaId": "dim7",
+        "skeletonId": "dim7",
+        "triadSkeletonId": "dim3",
+        "chordName": "Qdim7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 9,
+            "intervalType": "dim",
+            "intervalNum": 7
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 6,
+        "rootPianoKeySymbol": "X",
+        "formulaId": "dim7",
+        "skeletonId": "dim7",
+        "triadSkeletonId": "dim3",
+        "chordName": "Xdim7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 6,
+            "intervalType": "dim",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 9,
+        "rootPianoKeySymbol": "A",
+        "formulaId": "dim7",
+        "skeletonId": "dim7",
+        "triadSkeletonId": "dim3",
+        "chordName": "Adim7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 3,
+            "intervalType": "min",
+            "intervalNum": 3
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 1,
+        "rootPianoKeySymbol": "P",
+        "formulaId": "minmaj7",
+        "skeletonId": "minmaj7",
+        "triadSkeletonId": "min3",
+        "chordName": "Pminmaj7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 11,
+            "intervalType": "maj",
+            "intervalNum": 7
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "formulaId": "minmaj7",
+        "skeletonId": "minmaj7",
+        "triadSkeletonId": "min3",
+        "chordName": "Fminmaj7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 9,
+        "rootPianoKeySymbol": "A",
+        "formulaId": "minmaj7",
+        "skeletonId": "minmaj7",
+        "triadSkeletonId": "min3",
+        "chordName": "Aminmaj7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 3,
+            "intervalType": "min",
+            "intervalNum": 3
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 2,
+        "rootPianoKeySymbol": "D",
+        "formulaId": "dom7sus2",
+        "skeletonId": "dom7sus2",
+        "triadSkeletonId": "sus2",
+        "chordName": "Ddom7sus2",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 10,
+            "intervalType": "min",
+            "intervalNum": 7
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "formulaId": "dom7sus2",
+        "skeletonId": "dom7sus2",
+        "triadSkeletonId": "sus2",
+        "chordName": "Fdom7sus2",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 10,
+        "rootPianoKeySymbol": "Z",
+        "formulaId": "dom7sus2",
+        "skeletonId": "dom7sus2",
+        "triadSkeletonId": "sus2",
+        "chordName": "Zdom7sus2",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 2,
+            "intervalType": "maj",
+            "intervalNum": 2
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 2,
+        "rootPianoKeySymbol": "D",
+        "formulaId": "dom7sus4",
+        "skeletonId": "dom7sus4",
+        "triadSkeletonId": "sus4",
+        "chordName": "Ddom7sus4",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 10,
+            "intervalType": "min",
+            "intervalNum": 7
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "formulaId": "dom7sus4",
+        "skeletonId": "dom7sus4",
+        "triadSkeletonId": "sus4",
+        "chordName": "Fdom7sus4",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 7,
+        "rootPianoKeySymbol": "G",
+        "formulaId": "dom7sus4",
+        "skeletonId": "dom7sus4",
+        "triadSkeletonId": "sus4",
+        "chordName": "Gdom7sus4",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 5,
+            "intervalType": "p",
+            "intervalNum": 4
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 1,
+        "rootPianoKeySymbol": "P",
+        "formulaId": "maj7sus2",
+        "skeletonId": "maj7sus2",
+        "triadSkeletonId": "sus2",
+        "chordName": "Pmaj7sus2",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 11,
+            "intervalType": "maj",
+            "intervalNum": 7
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "formulaId": "maj7sus2",
+        "skeletonId": "maj7sus2",
+        "triadSkeletonId": "sus2",
+        "chordName": "Fmaj7sus2",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 10,
+        "rootPianoKeySymbol": "Z",
+        "formulaId": "maj7sus2",
+        "skeletonId": "maj7sus2",
+        "triadSkeletonId": "sus2",
+        "chordName": "Zmaj7sus2",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 2,
+            "intervalType": "maj",
+            "intervalNum": 2
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 1,
+        "rootPianoKeySymbol": "P",
+        "formulaId": "maj7sus4",
+        "skeletonId": "maj7sus4",
+        "triadSkeletonId": "sus4",
+        "chordName": "Pmaj7sus4",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 11,
+            "intervalType": "maj",
+            "intervalNum": 7
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "formulaId": "maj7sus4",
+        "skeletonId": "maj7sus4",
+        "triadSkeletonId": "sus4",
+        "chordName": "Fmaj7sus4",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 7,
+        "rootPianoKeySymbol": "G",
+        "formulaId": "maj7sus4",
+        "skeletonId": "maj7sus4",
+        "triadSkeletonId": "sus4",
+        "chordName": "Gmaj7sus4",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 5,
+            "intervalType": "p",
+            "intervalNum": 4
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "formulaId": "power5",
+        "skeletonId": null,
+        "triadSkeletonId": null,
+        "chordName": "Fpower5",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      }
+    ],
+    "expectError": false
+  },
+  {
+    "id": "findNotesInChords-002",
+    "module": "Find",
+    "fn": "findNotesInChords",
+    "input": {
+      "notes": 0,
+      "options": {
+        "includeOwnRoot": true,
+        "formulaIds": [
+          "maj3",
+          "min3",
+          "power5"
+        ]
+      }
+    },
+    "output": [
+      {
+        "rootPianoKeyId": 0,
+        "rootPianoKeySymbol": "C",
+        "formulaId": "maj3",
+        "skeletonId": "maj3",
+        "triadSkeletonId": "maj3",
+        "chordName": "Cmaj3",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 0,
+            "intervalType": "p",
+            "intervalNum": 1
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "formulaId": "maj3",
+        "skeletonId": "maj3",
+        "triadSkeletonId": "maj3",
+        "chordName": "Fmaj3",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 8,
+        "rootPianoKeySymbol": "Y",
+        "formulaId": "maj3",
+        "skeletonId": "maj3",
+        "triadSkeletonId": "maj3",
+        "chordName": "Ymaj3",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 4,
+            "intervalType": "maj",
+            "intervalNum": 3
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 0,
+        "rootPianoKeySymbol": "C",
+        "formulaId": "min3",
+        "skeletonId": "min3",
+        "triadSkeletonId": "min3",
+        "chordName": "Cmin3",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 0,
+            "intervalType": "p",
+            "intervalNum": 1
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "formulaId": "min3",
+        "skeletonId": "min3",
+        "triadSkeletonId": "min3",
+        "chordName": "Fmin3",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 9,
+        "rootPianoKeySymbol": "A",
+        "formulaId": "min3",
+        "skeletonId": "min3",
+        "triadSkeletonId": "min3",
+        "chordName": "Amin3",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 3,
+            "intervalType": "min",
+            "intervalNum": 3
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 0,
+        "rootPianoKeySymbol": "C",
+        "formulaId": "power5",
+        "skeletonId": null,
+        "triadSkeletonId": null,
+        "chordName": "Cpower5",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 0,
+            "intervalType": "p",
+            "intervalNum": 1
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "formulaId": "power5",
+        "skeletonId": null,
+        "triadSkeletonId": null,
+        "chordName": "Fpower5",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      }
+    ],
+    "expectError": false
+  },
+  {
+    "id": "findNotesInChords-003",
+    "module": "Find",
+    "fn": "findNotesInChords",
+    "input": {
+      "notes": [
+        "C",
+        "E"
+      ],
+      "options": {
+        "formulaIds": [
+          "maj3",
+          "min3",
+          "maj7",
+          "min7"
+        ]
+      }
+    },
+    "output": [
+      {
+        "rootPianoKeyId": 0,
+        "rootPianoKeySymbol": "C",
+        "formulaId": "maj3",
+        "skeletonId": "maj3",
+        "triadSkeletonId": "maj3",
+        "chordName": "Cmaj3",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 0,
+            "intervalType": "p",
+            "intervalNum": 1
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 4,
+            "intervalType": "maj",
+            "intervalNum": 3
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 9,
+        "rootPianoKeySymbol": "A",
+        "formulaId": "min3",
+        "skeletonId": "min3",
+        "triadSkeletonId": "min3",
+        "chordName": "Amin3",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 3,
+            "intervalType": "min",
+            "intervalNum": 3
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 0,
+        "rootPianoKeySymbol": "C",
+        "formulaId": "maj7",
+        "skeletonId": "maj7",
+        "triadSkeletonId": "maj3",
+        "chordName": "Cmaj7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 0,
+            "intervalType": "p",
+            "intervalNum": 1
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 4,
+            "intervalType": "maj",
+            "intervalNum": 3
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "formulaId": "maj7",
+        "skeletonId": "maj7",
+        "triadSkeletonId": "maj3",
+        "chordName": "Fmaj7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 11,
+            "intervalType": "maj",
+            "intervalNum": 7
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 9,
+        "rootPianoKeySymbol": "A",
+        "formulaId": "min7",
+        "skeletonId": "min7",
+        "triadSkeletonId": "min3",
+        "chordName": "Amin7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 3,
+            "intervalType": "min",
+            "intervalNum": 3
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      }
+    ],
+    "expectError": false
+  },
+  {
+    "id": "findNotesInChords-004",
+    "module": "Find",
+    "fn": "findNotesInChords",
+    "input": {
+      "notes": [
+        "C",
+        "E"
+      ],
+      "options": {
+        "excludeRoots": [
+          "C"
+        ],
+        "formulaIds": [
+          "maj3",
+          "min3",
+          "maj7"
+        ]
+      }
+    },
+    "output": [
+      {
+        "rootPianoKeyId": 9,
+        "rootPianoKeySymbol": "A",
+        "formulaId": "min3",
+        "skeletonId": "min3",
+        "triadSkeletonId": "min3",
+        "chordName": "Amin3",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 3,
+            "intervalType": "min",
+            "intervalNum": 3
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "formulaId": "maj7",
+        "skeletonId": "maj7",
+        "triadSkeletonId": "maj3",
+        "chordName": "Fmaj7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 11,
+            "intervalType": "maj",
+            "intervalNum": 7
+          }
+        ]
+      }
+    ],
+    "expectError": false
+  },
+  {
+    "id": "findNotesInChords-005",
+    "module": "Find",
+    "fn": "findNotesInChords",
+    "input": {
+      "notes": [
+        "C",
+        "G"
+      ],
+      "options": {
+        "formulaIds": [
+          "power5",
+          "maj3"
+        ]
+      }
+    },
+    "output": [
+      {
+        "rootPianoKeyId": 0,
+        "rootPianoKeySymbol": "C",
+        "formulaId": "power5",
+        "skeletonId": null,
+        "triadSkeletonId": null,
+        "chordName": "Cpower5",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 0,
+            "intervalType": "p",
+            "intervalNum": 1
+          },
+          {
+            "pianoKeyId": 7,
+            "pianoKeySymbol": "G",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 0,
+        "rootPianoKeySymbol": "C",
+        "formulaId": "maj3",
+        "skeletonId": "maj3",
+        "triadSkeletonId": "maj3",
+        "chordName": "Cmaj3",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 0,
+            "intervalType": "p",
+            "intervalNum": 1
+          },
+          {
+            "pianoKeyId": 7,
+            "pianoKeySymbol": "G",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          }
+        ]
+      }
+    ],
+    "expectError": false
+  },
+  {
+    "id": "findNotesInChords-006",
+    "module": "Find",
+    "fn": "findNotesInChords",
+    "input": {
+      "notes": [
+        0,
+        4,
+        7,
+        10
+      ],
+      "options": {
+        "scope": "all",
+        "formulaIds": [
+          "dom7",
+          "dom9"
+        ]
+      }
+    },
+    "output": [
+      {
+        "rootPianoKeyId": 0,
+        "rootPianoKeySymbol": "C",
+        "formulaId": "dom7",
+        "skeletonId": "dom7",
+        "triadSkeletonId": "maj3",
+        "chordName": "Cdom7",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 0,
+            "intervalType": "p",
+            "intervalNum": 1
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 4,
+            "intervalType": "maj",
+            "intervalNum": 3
+          },
+          {
+            "pianoKeyId": 7,
+            "pianoKeySymbol": "G",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          },
+          {
+            "pianoKeyId": 10,
+            "pianoKeySymbol": "Z",
+            "semitones": 10,
+            "intervalType": "min",
+            "intervalNum": 7
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 0,
+        "rootPianoKeySymbol": "C",
+        "formulaId": "dom9",
+        "skeletonId": "dom7",
+        "triadSkeletonId": "maj3",
+        "chordName": "Cdom9",
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 0,
+            "intervalType": "p",
+            "intervalNum": 1
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 4,
+            "intervalType": "maj",
+            "intervalNum": 3
+          },
+          {
+            "pianoKeyId": 7,
+            "pianoKeySymbol": "G",
+            "semitones": 7,
+            "intervalType": "p",
+            "intervalNum": 5
+          },
+          {
+            "pianoKeyId": 10,
+            "pianoKeySymbol": "Z",
+            "semitones": 10,
+            "intervalType": "min",
+            "intervalNum": 7
+          }
+        ]
+      }
+    ],
+    "expectError": false
+  },
+  {
+    "id": "findNotesInChords-007",
+    "module": "Find",
+    "fn": "findNotesInChords",
+    "input": {
+      "notes": []
+    },
+    "expectError": true,
+    "errorContains": "at least 1"
+  },
+  {
+    "id": "findNotesInChords-008",
+    "module": "Find",
+    "fn": "findNotesInChords",
+    "input": {
+      "notes": "C#"
+    },
+    "expectError": true,
+    "errorContains": "Invalid note symbol"
+  },
+  {
+    "id": "findNotesInChords-009",
+    "module": "Find",
+    "fn": "findNotesInChords",
+    "input": {
+      "notes": "C",
+      "options": {
+        "formulaIds": [
+          "unknown_chord"
+        ]
+      }
+    },
+    "expectError": true,
+    "errorContains": "Unknown chord formulaId"
+  },
+  {
+    "id": "findNotesInScales-001",
+    "module": "Find",
+    "fn": "findNotesInScales",
+    "input": {
+      "notes": "C"
+    },
+    "output": [
+      {
+        "rootPianoKeyId": 1,
+        "rootPianoKeySymbol": "P",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "P·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 11,
+            "degree": 7,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 3,
+        "rootPianoKeySymbol": "Q",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "Q·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 9,
+            "degree": 6,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "F·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "degree": 5,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 7,
+        "rootPianoKeySymbol": "G",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "G·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 5,
+            "degree": 4,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 8,
+        "rootPianoKeySymbol": "Y",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "Y·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 4,
+            "degree": 3,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 10,
+        "rootPianoKeySymbol": "Z",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "Z·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 2,
+            "degree": 2,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 2,
+        "rootPianoKeySymbol": "D",
+        "scaleModeId": "NATURAL_MINOR",
+        "activeProfileId": "NATURAL_MINOR",
+        "cnName": "自然小调",
+        "scaleName": "D·自然小调",
+        "profileIds": [
+          "NATURAL_MINOR",
+          "AEOLIAN",
+          "YA_YUE_JUE",
+          "QING_YUE_YU",
+          "YAN_YUE_SHANG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 10,
+            "degree": 7,
+            "alter": -1
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 4,
+        "rootPianoKeySymbol": "E",
+        "scaleModeId": "NATURAL_MINOR",
+        "activeProfileId": "NATURAL_MINOR",
+        "cnName": "自然小调",
+        "scaleName": "E·自然小调",
+        "profileIds": [
+          "NATURAL_MINOR",
+          "AEOLIAN",
+          "YA_YUE_JUE",
+          "QING_YUE_YU",
+          "YAN_YUE_SHANG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 8,
+            "degree": 6,
+            "alter": -1
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "scaleModeId": "NATURAL_MINOR",
+        "activeProfileId": "NATURAL_MINOR",
+        "cnName": "自然小调",
+        "scaleName": "F·自然小调",
+        "profileIds": [
+          "NATURAL_MINOR",
+          "AEOLIAN",
+          "YA_YUE_JUE",
+          "QING_YUE_YU",
+          "YAN_YUE_SHANG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "degree": 5,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 7,
+        "rootPianoKeySymbol": "G",
+        "scaleModeId": "NATURAL_MINOR",
+        "activeProfileId": "NATURAL_MINOR",
+        "cnName": "自然小调",
+        "scaleName": "G·自然小调",
+        "profileIds": [
+          "NATURAL_MINOR",
+          "AEOLIAN",
+          "YA_YUE_JUE",
+          "QING_YUE_YU",
+          "YAN_YUE_SHANG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 5,
+            "degree": 4,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 9,
+        "rootPianoKeySymbol": "A",
+        "scaleModeId": "NATURAL_MINOR",
+        "activeProfileId": "NATURAL_MINOR",
+        "cnName": "自然小调",
+        "scaleName": "A·自然小调",
+        "profileIds": [
+          "NATURAL_MINOR",
+          "AEOLIAN",
+          "YA_YUE_JUE",
+          "QING_YUE_YU",
+          "YAN_YUE_SHANG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 3,
+            "degree": 3,
+            "alter": -1
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 10,
+        "rootPianoKeySymbol": "Z",
+        "scaleModeId": "NATURAL_MINOR",
+        "activeProfileId": "NATURAL_MINOR",
+        "cnName": "自然小调",
+        "scaleName": "Z·自然小调",
+        "profileIds": [
+          "NATURAL_MINOR",
+          "AEOLIAN",
+          "YA_YUE_JUE",
+          "QING_YUE_YU",
+          "YAN_YUE_SHANG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 2,
+            "degree": 2,
+            "alter": 0
+          }
+        ]
+      }
+    ],
+    "expectError": false
+  },
+  {
+    "id": "findNotesInScales-002",
+    "module": "Find",
+    "fn": "findNotesInScales",
+    "input": {
+      "notes": "C",
+      "options": {
+        "scope": "major",
+        "includeOwnRoot": true
+      }
+    },
+    "output": [
+      {
+        "rootPianoKeyId": 0,
+        "rootPianoKeySymbol": "C",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "C·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 0,
+            "degree": 1,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 1,
+        "rootPianoKeySymbol": "P",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "P·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 11,
+            "degree": 7,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 3,
+        "rootPianoKeySymbol": "Q",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "Q·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 9,
+            "degree": 6,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "F·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "degree": 5,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 7,
+        "rootPianoKeySymbol": "G",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "G·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 5,
+            "degree": 4,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 8,
+        "rootPianoKeySymbol": "Y",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "Y·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 4,
+            "degree": 3,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 10,
+        "rootPianoKeySymbol": "Z",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "Z·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 2,
+            "degree": 2,
+            "alter": 0
+          }
+        ]
+      }
+    ],
+    "expectError": false
+  },
+  {
+    "id": "findNotesInScales-003",
+    "module": "Find",
+    "fn": "findNotesInScales",
+    "input": {
+      "notes": "C",
+      "options": {
+        "scope": "diatonic",
+        "limit": 6
+      }
+    },
+    "output": [
+      {
+        "rootPianoKeyId": 1,
+        "rootPianoKeySymbol": "P",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "P·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 11,
+            "degree": 7,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 3,
+        "rootPianoKeySymbol": "Q",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "Q·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 9,
+            "degree": 6,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "F·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "degree": 5,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 7,
+        "rootPianoKeySymbol": "G",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "G·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 5,
+            "degree": 4,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 8,
+        "rootPianoKeySymbol": "Y",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "Y·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 4,
+            "degree": 3,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 10,
+        "rootPianoKeySymbol": "Z",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "Z·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 2,
+            "degree": 2,
+            "alter": 0
+          }
+        ]
+      }
+    ],
+    "expectError": false
+  },
+  {
+    "id": "findNotesInScales-004",
+    "module": "Find",
+    "fn": "findNotesInScales",
+    "input": {
+      "notes": [
+        "C",
+        "E"
+      ],
+      "options": {
+        "scope": [
+          "majorMinor",
+          "pentatonic"
+        ]
+      }
+    },
+    "output": [
+      {
+        "rootPianoKeyId": 0,
+        "rootPianoKeySymbol": "C",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "C·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 0,
+            "degree": 1,
+            "alter": 0
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 4,
+            "degree": 3,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "F·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "degree": 5,
+            "alter": 0
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 11,
+            "degree": 7,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 7,
+        "rootPianoKeySymbol": "G",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "G·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 5,
+            "degree": 4,
+            "alter": 0
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 9,
+            "degree": 6,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 2,
+        "rootPianoKeySymbol": "D",
+        "scaleModeId": "NATURAL_MINOR",
+        "activeProfileId": "NATURAL_MINOR",
+        "cnName": "自然小调",
+        "scaleName": "D·自然小调",
+        "profileIds": [
+          "NATURAL_MINOR",
+          "AEOLIAN",
+          "YA_YUE_JUE",
+          "QING_YUE_YU",
+          "YAN_YUE_SHANG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 10,
+            "degree": 7,
+            "alter": -1
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 2,
+            "degree": 2,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 4,
+        "rootPianoKeySymbol": "E",
+        "scaleModeId": "NATURAL_MINOR",
+        "activeProfileId": "NATURAL_MINOR",
+        "cnName": "自然小调",
+        "scaleName": "E·自然小调",
+        "profileIds": [
+          "NATURAL_MINOR",
+          "AEOLIAN",
+          "YA_YUE_JUE",
+          "QING_YUE_YU",
+          "YAN_YUE_SHANG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 8,
+            "degree": 6,
+            "alter": -1
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 0,
+            "degree": 1,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 9,
+        "rootPianoKeySymbol": "A",
+        "scaleModeId": "NATURAL_MINOR",
+        "activeProfileId": "NATURAL_MINOR",
+        "cnName": "自然小调",
+        "scaleName": "A·自然小调",
+        "profileIds": [
+          "NATURAL_MINOR",
+          "AEOLIAN",
+          "YA_YUE_JUE",
+          "QING_YUE_YU",
+          "YAN_YUE_SHANG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 3,
+            "degree": 3,
+            "alter": -1
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 7,
+            "degree": 5,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 0,
+        "rootPianoKeySymbol": "C",
+        "scaleModeId": "GONG",
+        "activeProfileId": "GONG",
+        "cnName": "宫调式",
+        "scaleName": "C·宫调式",
+        "profileIds": [
+          "GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 0,
+            "degree": 1,
+            "alter": 0
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 4,
+            "degree": 3,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 2,
+        "rootPianoKeySymbol": "D",
+        "scaleModeId": "SHANG",
+        "activeProfileId": "SHANG",
+        "cnName": "商调式",
+        "scaleName": "D·商调式",
+        "profileIds": [
+          "SHANG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 10,
+            "degree": 7,
+            "alter": -1
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 2,
+            "degree": 2,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 4,
+        "rootPianoKeySymbol": "E",
+        "scaleModeId": "JUE",
+        "activeProfileId": "JUE",
+        "cnName": "角调式",
+        "scaleName": "E·角调式",
+        "profileIds": [
+          "JUE"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 8,
+            "degree": 6,
+            "alter": -1
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 0,
+            "degree": 1,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 7,
+        "rootPianoKeySymbol": "G",
+        "scaleModeId": "ZHI",
+        "activeProfileId": "ZHI",
+        "cnName": "徵调式",
+        "scaleName": "G·徵调式",
+        "profileIds": [
+          "ZHI"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 5,
+            "degree": 4,
+            "alter": 0
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 9,
+            "degree": 6,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 9,
+        "rootPianoKeySymbol": "A",
+        "scaleModeId": "YU",
+        "activeProfileId": "YU",
+        "cnName": "羽调式",
+        "scaleName": "A·羽调式",
+        "profileIds": [
+          "YU"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 3,
+            "degree": 3,
+            "alter": -1
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 7,
+            "degree": 5,
+            "alter": 0
+          }
+        ]
+      }
+    ],
+    "expectError": false
+  },
+  {
+    "id": "findNotesInScales-005",
+    "module": "Find",
+    "fn": "findNotesInScales",
+    "input": {
+      "notes": [
+        "C",
+        "D"
+      ],
+      "options": {
+        "scaleModeIds": [
+          "YA_YUE_YU"
+        ],
+        "excludeRoots": [
+          "C"
+        ]
+      }
+    },
+    "output": [
+      {
+        "rootPianoKeyId": 2,
+        "rootPianoKeySymbol": "D",
+        "scaleModeId": "DORIAN",
+        "activeProfileId": "YA_YUE_YU",
+        "cnName": "雅乐羽调式",
+        "scaleName": "D·雅乐羽调式",
+        "profileIds": [
+          "DORIAN",
+          "YA_YUE_YU",
+          "QING_YUE_SHANG",
+          "YAN_YUE_ZHI"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 10,
+            "degree": 7,
+            "alter": -1
+          },
+          {
+            "pianoKeyId": 2,
+            "pianoKeySymbol": "D",
+            "semitones": 0,
+            "degree": 1,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "scaleModeId": "DORIAN",
+        "activeProfileId": "YA_YUE_YU",
+        "cnName": "雅乐羽调式",
+        "scaleName": "F·雅乐羽调式",
+        "profileIds": [
+          "DORIAN",
+          "YA_YUE_YU",
+          "QING_YUE_SHANG",
+          "YAN_YUE_ZHI"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "degree": 5,
+            "alter": 0
+          },
+          {
+            "pianoKeyId": 2,
+            "pianoKeySymbol": "D",
+            "semitones": 9,
+            "degree": 6,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 7,
+        "rootPianoKeySymbol": "G",
+        "scaleModeId": "DORIAN",
+        "activeProfileId": "YA_YUE_YU",
+        "cnName": "雅乐羽调式",
+        "scaleName": "G·雅乐羽调式",
+        "profileIds": [
+          "DORIAN",
+          "YA_YUE_YU",
+          "QING_YUE_SHANG",
+          "YAN_YUE_ZHI"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 5,
+            "degree": 4,
+            "alter": 0
+          },
+          {
+            "pianoKeyId": 2,
+            "pianoKeySymbol": "D",
+            "semitones": 7,
+            "degree": 5,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 9,
+        "rootPianoKeySymbol": "A",
+        "scaleModeId": "DORIAN",
+        "activeProfileId": "YA_YUE_YU",
+        "cnName": "雅乐羽调式",
+        "scaleName": "A·雅乐羽调式",
+        "profileIds": [
+          "DORIAN",
+          "YA_YUE_YU",
+          "QING_YUE_SHANG",
+          "YAN_YUE_ZHI"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 3,
+            "degree": 3,
+            "alter": -1
+          },
+          {
+            "pianoKeyId": 2,
+            "pianoKeySymbol": "D",
+            "semitones": 5,
+            "degree": 4,
+            "alter": 0
+          }
+        ]
+      }
+    ],
+    "expectError": false
+  },
+  {
+    "id": "findNotesInScales-006",
+    "module": "Find",
+    "fn": "findNotesInScales",
+    "input": {
+      "notes": [
+        0,
+        4,
+        7
+      ],
+      "options": {
+        "scope": "major"
+      }
+    },
+    "output": [
+      {
+        "rootPianoKeyId": 0,
+        "rootPianoKeySymbol": "C",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "C·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 0,
+            "degree": 1,
+            "alter": 0
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 4,
+            "degree": 3,
+            "alter": 0
+          },
+          {
+            "pianoKeyId": 7,
+            "pianoKeySymbol": "G",
+            "semitones": 7,
+            "degree": 5,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 5,
+        "rootPianoKeySymbol": "F",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "F·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 7,
+            "degree": 5,
+            "alter": 0
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 11,
+            "degree": 7,
+            "alter": 0
+          },
+          {
+            "pianoKeyId": 7,
+            "pianoKeySymbol": "G",
+            "semitones": 2,
+            "degree": 2,
+            "alter": 0
+          }
+        ]
+      },
+      {
+        "rootPianoKeyId": 7,
+        "rootPianoKeySymbol": "G",
+        "scaleModeId": "NATURAL_MAJOR",
+        "activeProfileId": "NATURAL_MAJOR",
+        "cnName": "自然大调",
+        "scaleName": "G·自然大调",
+        "profileIds": [
+          "NATURAL_MAJOR",
+          "IONIAN",
+          "YA_YUE_ZHI",
+          "QING_YUE_GONG"
+        ],
+        "matchedNotes": [
+          {
+            "pianoKeyId": 0,
+            "pianoKeySymbol": "C",
+            "semitones": 5,
+            "degree": 4,
+            "alter": 0
+          },
+          {
+            "pianoKeyId": 4,
+            "pianoKeySymbol": "E",
+            "semitones": 9,
+            "degree": 6,
+            "alter": 0
+          },
+          {
+            "pianoKeyId": 7,
+            "pianoKeySymbol": "G",
+            "semitones": 0,
+            "degree": 1,
+            "alter": 0
+          }
+        ]
+      }
+    ],
+    "expectError": false
+  },
+  {
+    "id": "findNotesInScales-007",
+    "module": "Find",
+    "fn": "findNotesInScales",
+    "input": {
+      "notes": []
+    },
+    "expectError": true,
+    "errorContains": "at least 1"
+  },
+  {
+    "id": "findNotesInScales-008",
+    "module": "Find",
+    "fn": "findNotesInScales",
+    "input": {
+      "notes": "Bb"
+    },
+    "expectError": true,
+    "errorContains": "Invalid note symbol"
+  },
+  {
+    "id": "findNotesInScales-009",
+    "module": "Find",
+    "fn": "findNotesInScales",
+    "input": {
+      "notes": "C",
+      "options": {
+        "scope": "bad_scope"
+      }
+    },
+    "expectError": true,
+    "errorContains": "Unknown scale scope"
+  },
+  {
+    "id": "findNotesInScales-010",
+    "module": "Find",
+    "fn": "findNotesInScales",
+    "input": {
+      "notes": "C",
+      "options": {
+        "scaleModeIds": [
+          "BAD_MODE"
+        ]
+      }
+    },
+    "expectError": true,
+    "errorContains": "Unknown scaleModeId"
+  },
+  {
     "id": "formatChordSymbol-001",
     "module": "Find",
     "fn": "formatChordSymbol",
@@ -2993,6 +8228,20 @@
   },
   {
     "id": "formatChordSymbol-024",
+    "module": "Find",
+    "fn": "formatChordSymbol",
+    "input": {
+      "chord": {
+        "rootPianoKeyId": 0,
+        "skeletonId": "dom7",
+        "formulaId": "dom9"
+      }
+    },
+    "output": "C9",
+    "expectError": false
+  },
+  {
+    "id": "formatChordSymbol-025",
     "module": "Find",
     "fn": "formatChordSymbol",
     "input": {
