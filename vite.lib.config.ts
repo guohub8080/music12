@@ -38,6 +38,7 @@ export default defineConfig({
         minifyIdentifiers: false,
     },
     build: {
+        target: 'es2025',
         lib: {
             entry: {
                 'index': resolve(__dirname, 'typescript/index.ts'),

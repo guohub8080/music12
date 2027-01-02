@@ -4,6 +4,7 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "rootDir": "typescript",
+    "types": [],
     "declaration": true,
     "declarationMap": true,
     "declarationDir": "dist/types",

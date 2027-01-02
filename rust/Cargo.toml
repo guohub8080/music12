@@ -1,7 +1,8 @@
 [package]
 name = "music12"
-version = "6.0.0"
+version = "6.0.1"
 edition = "2024"
+rust-version = "1.101"
 description = "music12 Rust 移植——以钢琴键（pianoKeyId）为一等公民的乐理库（纯计算零依赖，支持可选 serde）"
 license-file = "../LICENSE"
 
